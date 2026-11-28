@@ -359,6 +359,7 @@ EVTNAME201064;Lost in the Temple;;;;;;;;;;;;;x
 EVTOPTA201064;We are doomed!;;;;;;;;;;;;;x
 EVTNAME201070;Agamemnon's Mask;;;;;;;;;;;;;x
 EVTNAME201065;The Sanctuary;;;;;;;;;;;;;x
+EVTDESC201065;A wide hall. Symbols and scenes decorate the walls. It seems, that we have left the labyrinth. We look up, to the ceiling, higher than 20 feet. Snakes, made of stone, surround a portal on the other side. He sits on a bench, a plate on his thighs-the food on it, which we ‘sacrificed’. He is skinny and old. He notices us, but doesn’t react. While he is eating, we come nearer. ‘I’m sure, that behind this portal, there is something very important’, I say to Henry. ‘Clearly. An old, skinny man is guarding it. Every important chambered is guarded by an old, skinny, mysterious. Hell, he lacks only a long white beard and a crusader-sword!’ Henry…’, I try to . Henry can become very sarcastic in such situation. ‘And he is eating our provision!’ ‘Please, please… don’t be so loud, my ears’, quits the old man his meal. ‘If you calm down, I’m willing to answer your questions. This is the Temple of the Sun. A holy place. And I’m the guard of the heritage of our progenitors.’;;;;;;;;;;;;;x
 EVTOPTA201065;Who is that strange guy?;;;;;;;;;;;;;x
 EVTDESC201066;Itâ€™s the duty of my family to protect this placeâ€™, he begins. â€˜Since generations, one man in one generation takes it on. The people from the near villages come to this sanctuary, bringing food and clothes, so I can concentrate on my service. But times are changing. And I canâ€™t protect a culture which will die. The young people in the Andes are not interested in our past or our religion.â€™ He stands up, nodding, then he looks to us. â€˜I know what you want. But do you really know what you want?â€™ â€˜Oh, that is such a clichÃ©. An old mysterious man is protecting an ancient place, all his life, and then, when-casually-two archaeologists come around, he spends time on philosophical phrasesâ€¦â€™ â€˜Henry!â€™ â€˜It is true!â€™, my colleague underlines. The old man grins. â€˜Anywayâ€™, he begins, â€˜what are you going to do?â€™;;;;;;;;;;;;;x
 EVTNAME201066;The Decision;;;;;;;;;;;;;x
@@ -1149,6 +1150,7 @@ EVTDESC201082;The $FROMCOUNTRY_ADJ$ have refused to grant our explorers and arch
 EVTNAME201082;$FROMCOUNTRY$ denies access;;;;;;;;;;;;;x
 EVTOPTA201082;That's rather unfortunate.;;;;;;;;;;;;;x
 EVTNAME201083;An Archive of Harappan Tablets;;;;;;;;;;;;;x
+EVTDESC201083;Copper seals with a script—could this be a form of writing? Satisfyingly, our archaeologists have uncovered an entire archive of ancient tablets during their latest expedition. They believe this archive was once part of a grand palace belonging to an unknown ruler of the Harappan civilization.;;;;;;;;;;;;;x
 EVTOPTA201083;That belongs in a museum!;;;;;;;;;;;;;x
 EVTDESC201084;Today is an exceptional day for $COUNTRY_ADJ$ archaeology. After months of research and excavation, our team has uncovered an ancient palace dating back to the Bronze Age. Our archaeologists estimate that these structures are over 5,000 years old, belonging to the Harappan civilization!;;;;;;;;;;;;;x
 EVTNAME201084;Harappan Palace Found;;;;;;;;;;;;;x
