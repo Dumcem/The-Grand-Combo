@@ -155,8 +155,14 @@ It multiplies the cap by the number of counted ports at or above
 `min_port_level` (`0x0051F818–0x0051F885`). A negative cap stores the
 unlimited sentinel. The build checks skip the negative ceiling and reject
 a class at its cached ceiling (`0x0051418D–0x005141B0`,
-`0x005142DD–0x005142FD`). Exact membership in the built/queued count
-remains outside this trace. The original tooltip uses the raw field
+`0x005142DD–0x005142FD`). The getter `0x00539130` reads the country's
+class count at `+0x140`. Recalculation `0x0051F990` clears that table,
+increments it for ships in the country's fleets (`0x0051FA56–0x0051FAB5`)
+and increments the same class entry for qualifying naval construction
+orders in its provinces (`0x0051FAC3–0x0051FB45`). The normal enqueue
+path adds to the province list (`0x0057D393` → `0x004B5F60`) and
+recalculates the count at `0x0057D515`. This verifies that both existing
+ships and queued orders consume the national ceiling. The original tooltip uses the raw field
 (`0x00736D3C`) and the national ceiling (`0x0071524B`).
 
 Alice 1.3.0 keeps the minimum port level and overseas restriction in
@@ -565,6 +571,22 @@ The generic positivity correction and generic tooling improvements remain
 possible upstream contributions. This new production curve is an explicit fork
 design choice; acceptance upstream is not assumed. No sync or push is involved.
 
+### Victoria II 3.04 naval construction at enqueue
+
+The Steam unit parser stores the fixed-point `build_time` at definition
+offset `+0xC0` (`0x005BAB0D–0x005BAB23`). The ordinary construction command
+passes that class definition, the ordering country and the target province to
+`0x00514310`. It combines the class time with the sum of 1,000, a country
+modifier from `[country+0xA60]+0x50` and, for a naval class, a province
+modifier from `[province+0x9C]+0x2F8`. The resulting fixed-point time is
+converted to whole days by division with truncation. In
+`0x0057D3B1–0x0057D3FE` the command adds 24 times those days to the world
+date representation and passes both dates into construction initialization
+(`0x004911A0–0x004911AE`). This proves the modified scheduled duration at
+enqueue. The mapping from the two modifier slots to script keywords,
+subsequent queue progression, supply delays and actual delivery remain
+outside this trace.
+
 ### Alice 1.3.0 naval construction and scripted grants
 
 The audit emits an `alice_naval_construction` INFO row for each effective naval
@@ -601,7 +623,8 @@ The cruiser, for example, keeps a 240-day floor with national times of 150 and
 130 days. The audit leaves queue position, age, material completion and delivery
 eligibility unknown without observations. The contract is source-level verified
 for Alice 1.3.0. Actual delivery dates, sustained throughput and Victoria II's
-construction formula remain unresolved. [Enqueue date](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/commands.cpp#L805-L809) ·
+delivery after enqueue remain unresolved. The scheduled-duration formula is
+traced for [3.04](#victoria-ii-304-naval-construction-at-enqueue). [Enqueue date](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/commands.cpp#L805-L809) ·
 [Delivery conditions](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/economy/economy.cpp#L4599-L4655)
 
 Core and Timeline select `TGC/decisions/3_Clean-Up.txt`. The decisions
