@@ -42,7 +42,7 @@ descrizioni archeologiche, verificato il conteggio navale inclusivo della
 coda e isolato la formula 3.04 all'accodamento. I sei profili risolvono
 tutte le 340 chiavi letterali degli eventi archeologici. Il caso
 [OOB_SHARED_BARODA](#oob_shared_baroda--eserciti-iniziali-ricavati-da-un-oob-condiviso)
-richiede una scelta sugli eserciti iniziali. Verificare sempre la punta
+è stato risolto con la ripartizione per provincia d'origine approvata. Verificare sempre la punta
 effettiva e la working tree prima di riprendere.
 
 Al checkpoint `8cb7dd337` il validatore 1966 passa su 25 aree e 300 occorrenze tecnologiche.
@@ -63,7 +63,7 @@ nuova coda resta senza riscontro runtime.
 | 7 | [LTU](#ltu_core_cleanup--ordine-della-pulizia-sic-e-pap) e [FACTORY_STATE](#factory_state--presenza-di-fabbriche-nello-stato) consolidati. [NAVAL_TIMING e NAVAL_AI](#questioni-rinviate) richiedono obiettivi e confronti effettivi. |
 | 8 | [Intersezioni dei submod](deployment/local_deployment.md#optional-component-overlaps) inventariate. Il JIT e le prestazioni restano alle [verifiche runtime](#verifiche-runtime). |
 | 9–11 | I consumatori e i limiti sono nelle [schede unità e Marina](#ricerca-economia-e-unità) e in [ALICE_REMAINING](#questioni-rinviate). I valori ignorati non vanno spostati in uno scope più ampio senza provarne equivalenza e conseguenze. |
-| 12–13 | [Guardie SUB_*](#workaround-navali) e [riscontri OOB](#ordini-di-battaglia-e-storia). Controlli di cassa SUB_AI_AFFORDABILITY applicati all'ingresso e all'esecuzione. Riaprire i percorsi Alice al supporto della consegna. Per gli OOB resta la decisione sugli eserciti condivisi di Baroda e servono riscontri storici mirati per le altre esclusioni residue. |
+| 12–13 | [Guardie SUB_*](#workaround-navali) e [riscontri OOB](#ordini-di-battaglia-e-storia). Controlli di cassa SUB_AI_AFFORDABILITY applicati all'ingresso e all'esecuzione. Riaprire i percorsi Alice al supporto della consegna. Gli eserciti condivisi di Baroda sono corretti. Per le altre esclusioni OOB servono riscontri storici mirati. |
 | 14 | [EVENT_ORPHAN](event_orphan_review.md#inventario). Unione polacca corretta. Ripristinate due descrizioni archeologiche presenti upstream. Gli ingressi dubbi e i segnaposto conservano le condizioni di riesame per ID. |
 | 15–17 | [BALANCE e CRASH_1949](#questioni-rinviate), [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna). Modello di audit aggiornato. Restano obiettivi numerici fondati su ruoli misurabili, un dispatch effettivo con scope adeguati e una fixture identificabile a ridosso dell'arresto. |
 
@@ -151,15 +151,18 @@ Kazakhstan ha **zero posti POP idonei**, con un POP soldato da 200 in ciascuna d
 
 ### OOB_SHARED_BARODA — Eserciti iniziali ricavati da un OOB condiviso
 
-**Decisione pendente · differenza tra i motori.** Le storie di BER (Baroda), MAI (Idar), RPP (Rajpipla) e SUR (Dharampur) puntano tutte a `BER_oob.txt`. Nei quattro salvataggi sintetici 3.04 del 3 gennaio 1836 dei Task 14–15, con digest verificato, compaiono 2, 1, 3 e 3 reggimenti rispettivamente. Ogni paese usa il nome della stessa armata e la stessa provincia di schieramento (1295). I POP associati nel salvataggio core appartengono ai rispettivi paesi. Alice 1.3.0 assegna l'OOB a BER dal nome del file e ignora il riferimento nelle storie paese. I tre reggimenti BER con origine a 1294 o 1292 compaiono già in OOB_OWNER (log Task 36 e Task 45, righe 313–315). I sette reggimenti che MAI, RPP e SUR ricevono in 3.04 sono un effetto distinto, fuori dalle 135 esclusioni diagnosticate dal caricatore Alice.
+**Approvata e implementata · verifica statica nei sei profili.** Il progetto conserva i sei reggimenti definiti nel file condiviso e li assegna per provincia d'origine. Le tre armate iniziano nelle rispettive capitali: Baroda (1295), Patan (1294) e Rajkot (1292). I sei reparti restano irregolari, con gli stessi nomi e `home`. Idar e Rajpipla usano file dedicati con un nome d'armata proprio. Dharampur non ha un OOB iniziale. POP, confini e definizioni di capacità restano quelli esistenti.
 
-Upstream `2e4009812` ha introdotto le tre storie riutilizzando il riferimento di Baroda. `85f173164` conserva lo stesso schema. Le stesse tre storie copiavano anche la capitale 1295, corretta poi in `9b2f2a47b`. Nel controllo del 1836, gli altri cinque riferimenti condivisi hanno un solo titolare territoriale oppure, per MAH, un OOB vuoto. La storia disponibile non indica gli organici desiderati. La scelta riguarda il numero e il luogo degli eserciti iniziali, quindi precede eventuali modifiche ai dati condivisi.
+| Paese | Provincia posseduta, controllata e con core | Reparti | Posti iniziali Alice 1.3.0 |
+| --- | ---: | ---: | ---: |
+| BER · Baroda | 1295 | 3 | 8 |
+| MAI · Idar | 1294 | 2 | 3 |
+| RPP · Rajpipla | 1292 | 1 | 4 |
+| SUR · Dharampur | 1296 | 0 | 2 |
 
-1. **Raccomandata come base di intervento.** Ripartire fra i proprietari delle province d'origine i sei reparti definiti dall'OOB: 3 a BER, 2 a MAI, 1 a RPP, 0 a SUR. Usare file distinti e schieramenti coerenti con il territorio. Si preserva l'organico scritto, con una distribuzione diversa dagli esiti 3.04 osservati.
-2. Adottare come riferimento i 2/1/3/3 reparti osservati su 3.04. Servono file dedicati e una decisione separata per il terzo reparto di SUR, che eccede i due posti iniziali disponibili in Alice con i POP attuali. Occorre anche definire lo schieramento dei tre paesi minori.
-3. Conservare la divergenza attuale finché nuove fonti o una scelta di bilanciamento definiscano gli organici.
+Il modello usa il minimo di 1.000 per singolo POP soldato e `floor(size / 2000) + 1` per ciascun POP idoneo. La regressione verifica file effettivi, direttive, proprietà, schieramento, tipi, nomi, origini e capacità. In 3.04 ogni storia indirizza al proprio OOB. In Alice il prefisso di ciascun file identifica il medesimo paese. Core, Timeline, Loader e Alice selezionano gli stessi file pertinenti. La variazione si applica all'inizializzazione. Nessuna migrazione degli eserciti già salvati. Il nuovo scenario Alice e una nuova partita 3.04 restano fuori dall'evidenza raccolta. [Regressione](../tools/deploy/tests/test_alice_profile.py) · [Caricamento Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp#L3297-L3348) · [Schema storia Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parser_defs.txt#L1223-L1251)
 
-Le attività indipendenti proseguono. Il caso è rilevante per upstream e una patch dipende dallo stesso contratto. [OOB condiviso](../TGC/history/units/BER_oob.txt) · [Provenienza fixture](#oob_no_pop--reggimenti-privi-di-pop-soldato) · [Caricamento Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp#L3297-L3348) · [Schema storia Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parser_defs.txt#L1223-L1251)
+**Evidenza storica.** Upstream `2e4009812` copiò nelle tre nuove storie il riferimento e la capitale di Baroda. Un commit successivo corresse le capitali. Nelle quattro fixture 3.04 dei Task 14–15 al 3 gennaio 1836, con digest verificato, i quattro paesi avevano rispettivamente 2, 1, 3 e 3 reggimenti, tutti con la stessa armata a 1295. Alice caricava il template solo per BER e scartava le tre origini estere già conteggiate in OOB_OWNER. I sette reggimenti negli altri paesi restano fuori dalle 135 esclusioni registrate. Degli altri cinque riferimenti condivisi al 1836, quattro hanno un solo titolare territoriale e quello MAH punta a un OOB vuoto. [Provenienza fixture](#oob_no_pop--reggimenti-privi-di-pop-soldato) · [Commit originario](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/2e4009812cd6c6d5322ce2fb6766d1688c446da5)
 
 ### OOB_SEARCH — Ricerca in un’altra provincia
 

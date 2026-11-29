@@ -1,9 +1,10 @@
-"""Static contracts for the Project Alice 1.3.0 event overlay."""
+"""Static contracts for Project Alice 1.3.0 and shared profile content."""
 from collections import Counter
 from datetime import date, timedelta
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
+import re
 import subprocess
 import sys
 import unittest
@@ -111,6 +112,44 @@ class AliceProfileTests(unittest.TestCase):
         assert descriptor_values(text, "user_dir") == [cid]
         assert descriptor_values(text, "replace_path") == descriptor_values(core_text, "replace_path")
         assert not descriptor_values(text, "load") and "dependencies" not in text
+
+    def test_baroda_orders_of_battle_use_each_countrys_own_recruits(self):
+        expected = {
+            "BER": ("Beroda", "1295", "Beroda", ["1st Baroda", "2nd Baroda", "3rd Baroda"]),
+            "MAI": ("Idar", "1294", "Patan", ["1st Patan", "2nd Patan"]),
+            "RPP": ("Rajpipla", "1292", "Rajkot", ["1st Rajkot"]),
+            "SUR": ("Dharampur", "1296", "Surat", []),
+        }
+        for profile, files in self.inventories.items():
+            india = {n.key: n for n in nodes(files["history/pops/1836.1.1/India.txt"])}
+            defines = files["common/defines.lua"].read_bytes()
+            minimum, step = (int(re.search(rb"\b" + key + rb"\s*=\s*(\d+)\b", defines)[1])
+                             for key in (b"POP_MIN_SIZE_FOR_REGIMENT", b"POP_SIZE_PER_REGIMENT"))
+            for tag, (country, home, province, names) in expected.items():
+                with self.subTest(profile=profile, tag=tag):
+                    history = nodes(files[f"history/countries/{tag} - {country}.txt"])
+                    land = nodes(files[f"history/provinces/india/{home} - {province}.txt"])
+                    listed = [(n.keyword, n.value) for n in land if not n.is_group]
+                    self.assertIn(("owner", tag), listed)
+                    self.assertIn(("controller", tag), listed)
+                    self.assertIn(("add_core", tag), listed)
+                    references = [n.value for n in walk(history) if n.keyword == "oob"]
+                    filename = f"{tag}_oob.txt"
+                    if not names:
+                        self.assertFalse(references)
+                        self.assertNotIn(f"history/units/{filename}", files)
+                        continue
+                    self.assertEqual(references, [filename])
+                    army, = nodes(files[f"history/units/{filename}"])
+                    self.assertEqual(army.keyword, "army")
+                    self.assertEqual(scalar(army, "location"), home)
+                    regiments = [n for n in army.children if n.keyword == "regiment"]
+                    self.assertEqual([(scalar(n, "name"), scalar(n, "type"), scalar(n, "home"))
+                                      for n in regiments],
+                                     [(name, "irregular", home) for name in names])
+                    soldiers = [int(scalar(n, "size")) for n in india[home].children if n.keyword == "soldiers"]
+                    self.assertGreaterEqual(sum(size // step + 1 for size in soldiers if size >= minimum),
+                                            len(regiments))
 
     def test_profiles_publish_only_the_expected_changes(self):
         for profile in ("core", "core+1966", *EXTENDER_CATALOGS):

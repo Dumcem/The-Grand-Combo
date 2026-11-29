@@ -1,0 +1,14 @@
+army = {
+	name = "Idar Army"
+	location = 1294
+	regiment = {
+		name= "1st Patan"
+		type = irregular
+		home = 1294
+	}
+	regiment = {
+		name= "2nd Patan"
+		type = irregular
+		home = 1294
+	}
+}

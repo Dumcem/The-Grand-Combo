@@ -1,0 +1,9 @@
+army = {
+	name = "Rajpipla Army"
+	location = 1292
+	regiment = {
+		name= "1st Rajkot"
+		type = irregular
+		home = 1292
+	}
+}
