@@ -733,6 +733,17 @@ pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 
 **ALICE_REMAINING · patch locale per `limit_per_port`.** Il Task Alice 01 ha confermato il difetto su [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf). La correzione sperimentale è nel commit locale Alice `fdac378b357350175f87b23995845bab547e58ec`, branch `codex/naval-limit-per-port`. Compilazione Release Windows verificata. Passano i sei test sintetici sul limite, inclusi coda, cessione del porto, IA, template, host multiplayer e ricostruzione di scenario e salvataggio. La patch agisce nel motore e si applica alle quattro classi TGC con valore positivo. Per renderla operativa serve una futura adozione autorizzata con la verifica dei profili TGC. La baseline supportata è Victoria II 3.04 e Project Alice 1.3.0. La replica di `priority` attende un riscontro sulla precedenza grafica completa. [Contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values)
 
+**ALICE_REMAINING · audit indipendente Task 01B.** La revisione locale Alice
+`ec825953a936fae711aa7ed94d2f135fd7383bea` integra la localizzazione
+mancante e usa i posti residui per anteprime e invii di template e
+costruzioni navali raggruppate. L'audit ha confermato nel binario Steam
+3.04 la semantica dei valori limite documentata nel
+[contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values).
+La patch è candidata a Draft PR con la matrice CI ufficiale da verificare
+dopo autorizzazione. Se la classe preferita dall'IA ha esaurito i posti,
+il selettore può lasciare inattiva quella categoria anche in presenza
+di una classe alternativa costruibile. Il ripiego rientra in NAVAL_AI.
+
 ## Verifiche runtime
 
 Prima di autorizzare una prova live occorrono una domanda tecnica concreta, l'esito delle verifiche già esaurite su codice, documentazione, sorgenti dei motori e test deterministici, il motivo per cui solo il motore può rispondere, la decisione tecnica che dipende dall'esito e l'esperimento minimo sufficiente. Completezza, prudenza, copertura sistematica e conferma generica sono motivi insufficienti. Se manca una condizione, la prova resta sospesa e si registra il limite dell'evidenza. Motori e profili si scelgono in funzione della domanda. Restano obbligatori i controlli statici, la validazione di scenario, i validator, gli audit e le regressioni deterministiche applicabili secondo [AGENTS.md](../AGENTS.md). Il criterio si applica anche alle prove live citate nelle ricette storiche del registro upstream e degli altri documenti di riferimento. La compatibilità dei vecchi salvataggi resta best effort. [Criterio operativo e casi](deployment/runtime_lab_matrix.md#criterio-di-necessità-delle-prove-live)

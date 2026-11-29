@@ -150,10 +150,14 @@ validator remain targeted checks, not full parsers for those languages.
 
 **Naval construction ceiling (`limit_per_port`).** In Steam 3.04 the
 unit parser stores the signed value in `CSubUnitDefinition+0xA4`
-(`0x005BB1F0`). The navy code caches a per-country, per-class maximum.
+(`0x005BB1F0`). The constructor initializes that field to `-1`
+(`0x005BA377`), so omission is unlimited. The navy code caches a
+per-country, per-class maximum.
 It multiplies the cap by the number of counted ports at or above
 `min_port_level` (`0x0051F818–0x0051F885`). A negative cap stores the
-unlimited sentinel. The build checks skip the negative ceiling and reject
+unlimited sentinel. An explicit cap of zero forbids new orders. A
+negative `min_port_level` yields zero capacity for a nonnegative cap
+(`0x0051F830–0x0051F88F`). The build checks skip the negative ceiling and reject
 a class at its cached ceiling (`0x0051418D–0x005141B0`,
 `0x005142DD–0x005142FD`). The getter `0x00539130` reads the country's
 class count at `+0x140`. Recalculation `0x0051F990` clears that table,
