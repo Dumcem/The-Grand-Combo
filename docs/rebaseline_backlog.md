@@ -460,7 +460,33 @@ Decisioni. Riesaminare se cambia il consumatore di allow. Stato Registrata.
 
 I quattro profili Victoria II 3.04 conservano `has_factories = yes`. Il valutatore Steam 3.04 a `0x009013e0` confronta il conteggio della lista dello stato con il booleano. Il cantiere della prima fabbrica entra nella lista prima del completamento. Il distinto `has_building = factory` a `0x008ce600` richiede, nello scope statale, un livello positivo, meno di 11 giorni senza input e assenza di chiusura manuale. In scope solo provinciale legge le strutture provinciali. La differenza sul primo cantiere fra i profili TGC è approvata. Le evidenze TGC restano statiche. [Catalogo dei valutatori 3.04](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/data/trigger-vtables.txt) · [Struttura delle fabbriche](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Economy/object-storage.md)
 
-**Alice dopo 1.3.0 · patch locale del motore.** Il `main` a `ed7941d246198687d44ac07d4770eedfd2daecdf` restituisce ancora sempre vero. La patch locale `codex/factory-presence-triggers` al commit `d9a5011ba0bc2c466468da45c8701e2fc1bffbee` legge fabbriche costruite e cantieri nelle province dell'effettiva istanza statale, con uscita anticipata. L'helper provinciale legge solo la provincia. L'alias scriptato Alice `has_building = factory` mantiene il controllo statale, anche quando parte da una provincia. Le fixture Windows Debug e Release coprono costruzione, fabbrica aperta e chiusa, espansione, annullamento, demolizione, regione divisa, cambio di proprietà simulato sulle relazioni, comparatori negativi e controlli per tipo. Nel microbenchmark sintetico Release il costo mediano è 4,04–5,59 ns per interrogazione contro 3,75–5,13 ns del ripristino storico. L'inlining del controllo provinciale elimina una chiamata per provincia dal binario ottimizzato. Restano da misurare il costo nel ciclo POP completo e da verificare la matrice ufficiale. [Helper upstream](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/economy_stats.cpp#L1033-L1075) · [Disattivazione del 2025](https://github.com/schombert/Project-Alice/commit/64615ec85e8a51596f34904dd21e7256569f1d9b)
+**Alice dopo 1.3.0 · contributo upstream FACTORY_STATE.** Alla revisione
+`ed7941d246198687d44ac07d4770eedfd2daecdf` i due helper generici restituiscono sempre vero.
+La Draft PR #2364 propone il commit `4f5a62e574b1f73a814503eec9a48c119b052607`
+del branch `Dumcem/Project-Alice:codex/factory-presence-triggers` verso il `main`
+ufficiale. L'helper statale legge fabbriche costruite e cantieri nelle province
+dell'effettiva istanza statale e termina al primo riscontro. L'helper
+provinciale legge la singola provincia. L'alias scriptato Alice
+`has_building = factory` conserva lo scope statale anche quando parte da una provincia.
+[Draft PR #2364](https://github.com/schombert/Project-Alice/pull/2364) · [Commit pubblicato](https://github.com/Dumcem/Project-Alice/commit/4f5a62e574b1f73a814503eec9a48c119b052607) · [Disattivazione del 2025](https://github.com/schombert/Project-Alice/commit/64615ec85e8a51596f34904dd21e7256569f1d9b)
+
+Le build locali Windows Debug e Release SSE e le fixture per trigger nativi
+scalari e vettoriali, FIF e controlli per tipo sono passate. L'audit indipendente
+ha verificato anche 93 asserzioni su funzioni generate da LLVM in Windows Release SSE.
+Nel benchmark dell'helper la penalità sugli stati vuoti si è ripetuta. Nel
+modificatore POP sintetico, le mediane nei due ordinamenti sono 11,82–14,99 ns
+per POP con il ripristino, 12,03–19,49 ns con la scansione storica e 3,74–3,94 ns
+con lo stub. Le differenze appaiate rispetto alla scansione storica cambiano segno
+fra le esecuzioni. Nei modificatori POP di TGC figurano 54 occorrenze, fra cui
+nove nei pesi provinciali di destinazione. Più destinazioni possono ripetere la
+verifica per lo stesso stato. Restano da misurare il costo del ciclo POP e da
+verificare il comportamento del JIT in campagna.
+[Percorso POP di Alice](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/demographics.cpp)
+
+Al 30 novembre 2026, Build Matrix e Build AppImage sulla #2364 risultano
+`action_required` con zero job avviati. Compilazioni, packaging e test
+automatizzati in CI restano senza riscontro per questo commit.
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46486111940) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46486111965)
 
 Il predicato generico ripristinato può correggere regole statali anche fuori dai due eventi TGC, incluse promozione e migrazione dei POP. Per le rivolte resta necessario il requisito approvato della fabbrica completata. Riesaminare i due carrier e il trigger dopo l'adozione autorizzata di una release pertinente. L'eventuale ritiro richiede un controllo equivalente al requisito TGC oppure una decisione esplicita sui cantieri.
 
@@ -746,12 +772,16 @@ Con MSVC 2022 passano localmente Debug x64 e Release SSE per `Alice`,
 navali con 85 asserzioni, 21 casi CTest selezionati inclusi i test navali
 e 2 test di parsing dei file di gioco.
 
-Al 30 novembre 2026, la [Build Matrix ufficiale](https://github.com/schombert/Project-Alice/actions/runs/46365946380)
-è in `action_required` con zero job avviati. Windows Debug (Visual Studio
-2026) e Linux Debug (Clang 23) attendono l'approvazione di un maintainer.
-La matrice compila i target. I risultati Catch2 sono locali. Il ripiego
-dell'IA su classi alternative resta in NAVAL_AI e la precedenza grafica
-completa di `priority` rimane da verificare. Per un'adozione futura servono
+Al 30 novembre 2026, Build Matrix ha compilato Windows Debug con Visual Studio
+2026 e Linux Debug con Clang 23 sul commit pubblicato. Build AppImage ha
+compilato, confezionato e caricato l'artefatto Linux. Le regressioni Catch2 e
+CTest sono locali. La PR resta Draft dopo sei commenti inline aperti sulle
+precondizioni dei comandi navali e sulla copertura del checksum dello
+scenario. Il passaggio a Ready for review resta sospeso.
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46365946380) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46365946208) · [Revisione](https://github.com/schombert/Project-Alice/pull/2363#pullrequestreview-6111741102)
+
+Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
+grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
 una decisione esplicita sulla versione di Alice, il riesame della correzione
 disponibile e la validazione dei profili core e core+1966 su scenari rigenerati
 dai deployment verificati. La baseline corrente è Victoria II 3.04 e Alice 1.3.0.
