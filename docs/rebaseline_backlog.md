@@ -764,8 +764,9 @@ confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Pro
 La [Draft PR #2363](https://github.com/schombert/Project-Alice/pull/2363) è
 aperta verso `schombert/Project-Alice:main` da
 [`Dumcem/Project-Alice:codex/naval-limit-per-port`](https://github.com/Dumcem/Project-Alice/tree/codex/naval-limit-per-port)
-al commit `ec825953a936fae711aa7ed94d2f135fd7383bea`. La revisione pubblicata
-include le correzioni di localizzazione e dei lotti dell’audit indipendente.
+al commit `87e4c440a02a30e083e644be4cb4d0a9906ee10a`. La prima revisione,
+`ec825953a936fae711aa7ed94d2f135fd7383bea`, includeva le correzioni di
+localizzazione e dei lotti dell’audit indipendente.
 L'evidenza nativa è nel [contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values).
 Con MSVC 2022 passano localmente Debug x64 e Release SSE per `Alice`,
 `AliceIncremental` e `tests_project`. Entrambi i profili superano 7 test
@@ -780,7 +781,7 @@ precondizioni dei comandi navali e sulla copertura del checksum dello
 scenario. Il passaggio a Ready for review resta sospeso.
 [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46365946380) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46365946208) · [Revisione](https://github.com/schombert/Project-Alice/pull/2363#pullrequestreview-6111741102)
 
-Il seguito locale del Task 01D è `87e4c440a02a30e083e644be4cb4d0a9906ee10a`.
+Il seguito del Task 01D è stato pubblicato con il Task 01E.
 I quattro rami dell'IA verificano `can_start_naval_unit_construction`
 prima di chiamare l'esecutore `void`. Le code del giocatore e dell'host
 validano ogni ordine sullo stato aggiornato. La regressione sul writer
@@ -788,12 +789,22 @@ reale conferma che alterare il solo `limit_per_port` cambia il checksum
 nell'header, mentre i byte della sezione DataContainer hashati da upstream
 restano identici. Le definizioni delle unità sono serializzate prima di
 `checksum_offset`. Il contributo al checksum resta limitato alle classi
-navali con tetto configurato e preserva il digest precedente per le classi
-illimitate. In Windows Debug x64 e Release SSE con MSVC 2022 sono stati
+navali con tetto configurato e preserva il digest precedente per scenari
+senza tetti navali a parità di dati serializzati. In Windows Debug x64 e
+Release SSE con MSVC 2022 sono stati
 compilati `Alice`, `AliceIncremental` e `tests_project`. In entrambi i
 profili passano gli 8 casi navali con 144 asserzioni e gli stessi 8 casi
-via CTest. La CI pubblica citata sopra riguarda `ec825953`. Il seguito
-locale attende autorizzazione alla pubblicazione.
+via CTest. La descrizione della Draft PR riporta queste verifiche. Sono
+state pubblicate le risposte sulla [separazione dei comandi](https://github.com/schombert/Project-Alice/pull/2363#discussion_r4744328140)
+e sul [checksum](https://github.com/schombert/Project-Alice/pull/2363#discussion_r4744328519).
+I sei thread restano irrisolti. GitHub li segnala come riferiti a righe
+superate dal nuovo commit.
+
+Su `87e4c440`, [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46495100928)
+e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46495101037)
+risultano in `action_required` con zero job avviati. Le compilazioni
+ufficiali Windows e Linux del nuovo commit attendono l'approvazione di un
+maintainer. Gli esiti ufficiali riportati sopra si riferiscono a `ec825953`.
 
 Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
 grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
