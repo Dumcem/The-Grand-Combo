@@ -780,6 +780,21 @@ precondizioni dei comandi navali e sulla copertura del checksum dello
 scenario. Il passaggio a Ready for review resta sospeso.
 [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46365946380) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46365946208) · [Revisione](https://github.com/schombert/Project-Alice/pull/2363#pullrequestreview-6111741102)
 
+Il seguito locale del Task 01D è `87e4c440a02a30e083e644be4cb4d0a9906ee10a`.
+I quattro rami dell'IA verificano `can_start_naval_unit_construction`
+prima di chiamare l'esecutore `void`. Le code del giocatore e dell'host
+validano ogni ordine sullo stato aggiornato. La regressione sul writer
+reale conferma che alterare il solo `limit_per_port` cambia il checksum
+nell'header, mentre i byte della sezione DataContainer hashati da upstream
+restano identici. Le definizioni delle unità sono serializzate prima di
+`checksum_offset`. Il contributo al checksum resta limitato alle classi
+navali con tetto configurato e preserva il digest precedente per le classi
+illimitate. In Windows Debug x64 e Release SSE con MSVC 2022 sono stati
+compilati `Alice`, `AliceIncremental` e `tests_project`. In entrambi i
+profili passano gli 8 casi navali con 144 asserzioni e gli stessi 8 casi
+via CTest. La CI pubblica citata sopra riguarda `ec825953`. Il seguito
+locale attende autorizzazione alla pubblicazione.
+
 Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
 grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
 una decisione esplicita sulla versione di Alice, il riesame della correzione
