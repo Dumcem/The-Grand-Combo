@@ -731,18 +731,28 @@ pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 
 **NAVAL_AI · candidato circoscritto al motore.** Il `main` sceglie ancora lo scafo più alto prima di controllare i porti. È fattibile mantenere la graduatoria e ripiegare sulla migliore classe costruibile. Eviterebbe categorie bloccate in questo e altri mod. Verificare due classi sbloccate, porti sopra e sotto soglia, assenza di candidati e refit separato. Varietà della flotta e ruolo della portaerei richiedono scelte distinte. [Selettore](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/ai/ai.cpp#L472-L611)
 
-**ALICE_REMAINING · patch locale per `limit_per_port`.** Il Task Alice 01 ha confermato il difetto su [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf). La correzione sperimentale è nel commit locale Alice `fdac378b357350175f87b23995845bab547e58ec`, branch `codex/naval-limit-per-port`. Compilazione Release Windows verificata. Passano i sei test sintetici sul limite, inclusi coda, cessione del porto, IA, template, host multiplayer e ricostruzione di scenario e salvataggio. La patch agisce nel motore e si applica alle quattro classi TGC con valore positivo. Per renderla operativa serve una futura adozione autorizzata con la verifica dei profili TGC. La baseline supportata è Victoria II 3.04 e Project Alice 1.3.0. La replica di `priority` attende un riscontro sulla precedenza grafica completa. [Contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values)
+**ALICE_REMAINING · contributo upstream per `limit_per_port`.** Il difetto è
+confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf).
+La [Draft PR #2363](https://github.com/schombert/Project-Alice/pull/2363) è
+aperta verso `schombert/Project-Alice:main` da
+[`Dumcem/Project-Alice:codex/naval-limit-per-port`](https://github.com/Dumcem/Project-Alice/tree/codex/naval-limit-per-port)
+al commit `ec825953a936fae711aa7ed94d2f135fd7383bea`. La revisione pubblicata
+include le correzioni di localizzazione e dei lotti dell’audit indipendente.
+L'evidenza nativa è nel [contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values).
+Con MSVC 2022 passano localmente Debug x64 e Release SSE per `Alice`,
+`AliceIncremental` e `tests_project`. Entrambi i profili superano 7 test
+navali con 85 asserzioni, 21 casi CTest selezionati inclusi i test navali
+e 2 test di parsing dei file di gioco.
 
-**ALICE_REMAINING · audit indipendente Task 01B.** La revisione locale Alice
-`ec825953a936fae711aa7ed94d2f135fd7383bea` integra la localizzazione
-mancante e usa i posti residui per anteprime e invii di template e
-costruzioni navali raggruppate. L'audit ha confermato nel binario Steam
-3.04 la semantica dei valori limite documentata nel
-[contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values).
-La patch è candidata a Draft PR con la matrice CI ufficiale da verificare
-dopo autorizzazione. Se la classe preferita dall'IA ha esaurito i posti,
-il selettore può lasciare inattiva quella categoria anche in presenza
-di una classe alternativa costruibile. Il ripiego rientra in NAVAL_AI.
+Al 30 novembre 2026, la [Build Matrix ufficiale](https://github.com/schombert/Project-Alice/actions/runs/46365946380)
+è in `action_required` con zero job avviati. Windows Debug (Visual Studio
+2026) e Linux Debug (Clang 23) attendono l'approvazione di un maintainer.
+La matrice compila i target. I risultati Catch2 sono locali. Il ripiego
+dell'IA su classi alternative resta in NAVAL_AI e la precedenza grafica
+completa di `priority` rimane da verificare. Per un'adozione futura servono
+una decisione esplicita sulla versione di Alice, il riesame della correzione
+disponibile e la validazione dei profili core e core+1966 su scenari rigenerati
+dai deployment verificati. La baseline corrente è Victoria II 3.04 e Alice 1.3.0.
 
 ## Verifiche runtime
 
