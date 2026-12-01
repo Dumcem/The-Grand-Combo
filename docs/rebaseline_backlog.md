@@ -826,11 +826,40 @@ e sul [checksum](https://github.com/schombert/Project-Alice/pull/2363#discussion
 I sei thread restano irrisolti. GitHub li segnala come riferiti a righe
 superate dal nuovo commit.
 
-Su `87e4c440`, [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46495100928)
-e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46495101037)
-risultano in `action_required` con zero job avviati. Le compilazioni
-ufficiali Windows e Linux del nuovo commit attendono l'approvazione di un
-maintainer. Gli esiti ufficiali riportati sopra si riferiscono a `ec825953`.
+Su `87e4c440` sono passati [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46495100928)
+(Windows Debug con Visual Studio 2026 e Linux Debug con Clang 23) e
+[Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46495101037).
+La PR resta Draft e i sei thread restano irrisolti.
+
+Nel Task 01F il revisore ha confermato che il checksum degli scenari
+esclude la sezione handwritten e ha raccomandato di rinviare la copertura
+alla correzione generale del motore. La prova del Task 01D confrontava
+due serializzazioni con il solo `limit_per_port` diverso. Cambiavano i byte
+prima di `checksum_offset`, mentre la sezione DataContainer sottoposta a
+hash da upstream era identica. La variazione del checksum nell'header
+misurata allora dipendeva dal contributo supplementare sperimentale.
+[Osservazione del revisore](https://github.com/schombert/Project-Alice/pull/2363#discussion_r4746580026) ·
+[Fixture del confronto](https://github.com/Dumcem/Project-Alice/blob/87e4c440a02a30e083e644be4cb4d0a9906ee10a/tests/naval_construction_tests.cpp#L126)
+
+Il commit locale `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`
+ripristina il writer upstream e rimuove il test che imponeva un hash
+specifico per il tetto. `limit_per_port` resta serializzato. La versione
+scenario 185 richiede di rigenerare le cache, comprese quelle prodotte con
+il checksum sperimentale. A parità di dati DataContainer, differenze nei
+campi handwritten, incluso il tetto, possono passare inosservate al
+confronto del checksum nel multiplayer. Il seguito è locale e la CI
+pubblica riguarda ancora `87e4c440`.
+Sul commit locale passano le build Windows Debug x64 e Release SSE di
+`Alice`, `AliceIncremental` e `tests_project` con MSVC 2022.
+In entrambi i profili passano i 7 casi navali con 102 asserzioni e gli
+stessi 7 casi via CTest.
+
+**Possibile intervento separato · checksum degli scenari.** Valutare
+l'inclusione automatica dei campi handwritten non locali nel checksum
+generale di Alice. Il riesame deve considerare la determinazione dei
+campi locali, la stabilità del digest fra piattaforme e gli effetti su
+cache, salvataggi e handshake multiplayer. La valutazione resta separata
+dal contributo navale.
 
 Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
 grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
