@@ -783,8 +783,8 @@ aggiornamento della cache nel percorso scriptato resta da accertare.
 Il commit Alice locale `dcb6c477948f5d89447fe2eedafff57a26e05232` crea
 una flotta per chiamata con le relazioni e il piazzamento militari
 esistenti. Il compilatore registra lo scope nazionale nel bytecode
-numerico dentro la cella opcode esistente. Per attivare i numeri degli
-scenari compilati prima della patch occorre rigenerarli. Gli ID invalidi
+numerico dentro la cella opcode esistente. Il Task 04B usa il controllo
+di versione di Alice per escludere le vecchie cache scenario. Gli ID invalidi
 e `current` senza controllore nazionale sono no-op difensivi in Alice.
 Ciò include il controllo di una fazione ribelle, che Alice rappresenta
 con una relazione distinta. Una flotta nell'interno mantiene la posizione
@@ -817,11 +817,118 @@ a livello sorgente. La matrice ufficiale Visual Studio 2026 e Linux
 Clang 23 resta da eseguire sul contributo.
 
 Le 166 chiamate su ciascuna delle due composizioni TGC usano `current`
-in otto file effettivi condivisi. La patch è candidata per tutti i nove
-percorsi. L'adozione richiede una decisione sulla versione, la verifica
-della revisione integrata e scenari rigenerati e validati per core e
-core+1966. Il ritiro di ogni guardia resta soggetto alle verifiche in
-tabella e a una decisione esplicita sul singolo ramo.
+in otto file effettivi condivisi. La patch rende tecnicamente eseguibili
+le consegne di tutti i nove percorsi. L'adozione richiede una decisione
+sulla versione, la verifica della revisione integrata e scenari rigenerati
+e validati per core e core+1966. Il ritiro di ogni guardia resta soggetto
+alle verifiche in tabella e a una decisione esplicita sul singolo ramo.
+
+#### SUB_UNIT_NAVAL — Verifica indipendente Task 04B
+
+**Contratto nativo.** Sullo stesso binario Steam 3.04, il parser
+`0x00886E29–0x00886EA3` conferma i tre selettori e l'ID letterale.
+L'esecuzione a `0x00886460–0x00886489` legge `THIS+0x10`, `THIS+0x34`
+(provincia di `FROM`) o la provincia primaria, secondo la forma. Le
+forme esplicite usano il riferimento nazionale `+0x08/+0x0C` dello
+scope corrente. `current` lo sostituisce con `provincia+0x130/+0x134`
+a `0x008864B5–0x008864C5`. Il confronto del controllore con il
+proprietario (`+0x12C`) è a `0x008CA361`. Le allocazioni sono
+`0x008865B1` e `0x008865EA`. Il collegamento della nave è a
+`0x00886733` e il piazzamento scrive la provincia in `flotta+0xDC`
+a `0x005CB79D`, senza confrontarne il controllore con il destinatario
+né richiedere un porto. Il controllo virtuale a `0x0088649B` distingue
+la definizione valida da quella nulla (`0x00A31490` e `0x0058CFD0`),
+senza imporre sblocchi nazionali. Il costruttore inizializza `+0x3C` e
+`+0x40` al valore pieno e `+0x34` a zero. Il serializzatore
+`0x005BEC50` identifica rispettivamente i campi tramite i token
+`strength`, `organisation` ed `experience`. Il percorso di
+concessione non interroga il tetto di costruzione, mentre il ricalcolo
+`0x0051FA56–0x0051FAB5` conta le navi registrate per classe. Resta
+indeterminato quando questa concessione aggiorni la cache nativa,
+insieme alla simulazione successiva di una flotta nell'interno e al
+risultato nativo in province ribelli o senza controllore nazionale.
+[Layout degli scope](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/triggers-and-scopes.md)
+
+**Eventi e scope.** Il fix del riferimento raggruppato a un evento
+provinciale già censito resta nel candidato come prerequisito diretto di
+`sub_unit = { ... value = THIS }`. In Alice il runtime usa la provincia
+destinataria come primaria e `THIS`, anche per l'opzione di un giocatore.
+Il compilatore della forma breve e il ramo per riferimento non ancora
+censito adottavano già questo tipo. Il fix corregge anche effetti
+preesistenti. Una catena con ritardi attraversa paese → provincia → paese
+e usa `set_country_flag` per distinguere il proprietario raggiunto da
+`THIS`, il paese chiamante in `FROM` e la provincia chiamante trasmessa
+al secondo evento. In 3.04 il costruttore di scope fissa `THIS` alla
+nuova radice. `CProvinceEventEffect` (`0x0088D6B0`) copia la provincia
+bersaglio e associa il riferimento del chiamante. `CCountryEventEffect`
+(`0x0088D370`) valorizza anche il campo provincia del chiamante quando
+disponibile. Alice conserva uno slot `FROM` tipizzato e accoda anche
+gli effetti evento senza ritardo per il giorno corrente. La parità
+generale nell'ordine degli effetti, con chiamanti di tipi diversi per
+lo stesso ID o con campi nativi simultanei resta fuori da questo fix.
+La registrazione provinciale di `THIS` in `on_battle_won` e
+`on_battle_lost` resta un'anomalia separata.
+
+**Cache, salvataggi e invarianti Alice.** Il commit locale
+`f955eec3ecda1992f23bac51ab0585d8bb3c63df` invalida le cache e
+corregge la selezione del bersaglio IA per le flotte interne. Il flag della forma numerica
+`0x8000` è distinto dai flag scope e resta fuori da `code_mask`.
+Il compilatore e il deduplicatore conservano la cella intera. Dispatch
+e tooltip condividono il decoder, e la sezione scenario serializza gli
+effetti e i loro indici. La versione scenario passa da 184 a 186 nel
+candidato autonomo. La versione 185 è già usata dalla PR #2363. Una
+composizione che debba distinguersi da entrambe le versioni autonome
+richiede un nuovo numero, per esempio 187. Il formato save resta 45
+con i controlli di checksum esistenti. Le code serializzano ID e
+scope, e gli effetti si risolvono dallo scenario caricato. Un eventuale
+caricamento di un save storico resta subordinato alla corrispondenza
+con lo scenario rigenerato. La fixture navale interna verifica
+piazzamento, attrito, eiezione, assenza di una rotta e conteggio della
+capacità usata. Alice ricalcola la capacità logistica al normale
+aggiornamento. Il bersaglio IA ora ignora le flotte nemiche senza
+sbocco prima del confronto delle distanze, evitando che un candidato
+interno cancelli un bersaglio marittimo valido. Una flotta interna
+resta elencabile nella finestra militare e priva dell'icona portuale.
+La diagnostica di scenario per gli ordini di battaglia sull'interno
+ha un percorso distinto. Spostare la consegna alla costa cambierebbe
+la destinazione richiesta dallo script.
+
+**Regressioni e composizione.** MSVC 2022 e Ninja ricompilano `Alice`,
+`AliceIncremental` e `tests_project` in Windows Debug x64 e Release SSE.
+Passano nove casi Catch2, 322 asserzioni e gli stessi nove casi via
+CTest per profilo. Le aggiunte coprono cache 184 e 185, dispatch
+differito, opzione accodata, flag preesistenti, flotte nell'interno
+e round-trip con un'opzione nazionale e un evento provinciale pendenti.
+Passano anche le 15 regressioni statiche TGC dei Task 34 e 35.
+GitHub conferma la testa di #2363 a `1fd89dc0`. La prova 04A resta
+applicabile al conteggio delle concessioni: il merge a tre vie
+integra i due percorsi IA distinti e segnala il solo conflitto sulla
+versione scenario. NAVAL_AI resta indipendente. La combinazione con
+un nuovo numero di formato e la CI ufficiale restano da verificare.
+[PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
+
+**Rischi nei dati TGC.** Il controllo allo scope di consegna è presente
+in SUB_AI_GP, SUB_AI_SP e SUB_FRA. I primi due accoppiano gli addebiti
+ai rami idonei. Per SUB_FRA, se manca un porto idoneo, la selezione
+salta sia gli undici trasporti sia la riduzione di infamia. Il flag
+una tantum e i due cicli di eventi coloniali vengono prima della selezione.
+
+| Percorso | Esito dell'audit statico degli script |
+| --- | --- |
+| SUB_SWE | Göteborg deve essere posseduta. Il prelievo POP e il flag avvengono anche se l'occupante è il destinatario del cruiser. |
+| SUB_FISH | I porti sono selezionati per proprietà e costa. Il costo, le penalità e il cooldown precedono due estrazioni indipendenti per porto. Le estrazioni possono dare zero navi oppure premiare gli occupanti dei porti selezionati. |
+| SUB_BEIYANG | L'ingresso verifica la tecnologia e l'assenza di guerra per almeno un candidato, poi invita tutte le grandi potenze ammesse per tag senza ripetere questi due requisiti. Il fornitore che accetta riceve 50.000 e avvia l'evento Qing a cinque giorni. L'opzione Qing addebita 80.000 senza ricontrollare il saldo e mette in coda i sette ironclad a 730 giorni. La consegna spetta a chi allora controlla Weihaiwei, senza verifica di proprietà o controllo Qing. Più fornitori possono incassare. L'eventuale accorpamento degli eventi Qing nel motore originale resta da dimostrare. |
+| SUB_EIC | L'opzione dell'EIC, accodata a 20 giorni, prima rilascia SRI e fa ereditare a ENG le province di SRI, poi consegna 20 manowar, 20 commerce raider e 10 steam transport al controllore di Colombo. In Alice un trasferimento effettivo imposta anche il controllore. Se Colombo rimane fuori dal trasferimento, ad esempio dopo una precedente perdita territoriale, lo script legge comunque il controllore di 1321. La presenza di questa condizione è provata staticamente. Il comportamento di un trasferimento sotto occupazione nel motore originale resta da confermare. |
+| SUB_JAP | Il Giappone spende 80.000 per il pacchetto, con due ironclad per il giocatore e altre 14 navi per l'IA. Entrambi i rami leggono il controllore di Edo senza verificare che sia giapponese. La decisione *Line of Advantage* resta indipendente. |
+| SUB_RUS | L'IA paga 100.000 per otto ironclad e otto trasporti, il giocatore 150.000 per quattro ironclad. Il requisito di pace non verifica il possesso di San Pietroburgo. La consegna spetta al controllore di 994. La riforma autonoma dell'esercito resta indipendente. |
+
+Le consegne al controllore sbagliato e i costi senza consegna sono
+riproducibili come esiti condizionali della struttura degli script
+anche in Victoria II 3.04. L'audit non attribuisce a questi esiti una
+frequenza in campagna. Le guardie restano attive. Il candidato motore è
+riusabile da altri mod e può rendere superflui i workaround dopo
+integrazione e adozione verificata. Le correzioni generiche ai dati TGC
+andranno valutate separatamente prima di una candidatura a TGC upstream.
 
 ## Questioni rinviate
 
