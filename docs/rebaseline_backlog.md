@@ -743,7 +743,12 @@ indipendenti conservano il proprio ingresso. Le guardie escludono i
 pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 [Decisioni navali](../TGC/decisions/3_Clean-Up.txt#L674) · [Regressione](../tools/tests/test_task34_naval.py)
 
-**SUB_UNIT_NAVAL · candidato locale Task 04A.** I quattro handler sono vuoti
+**SUB_UNIT_NAVAL · Draft PR #2365.** Il branch pubblico
+`Dumcem:codex/naval-sub-unit-effect` punta a
+`f955eec3ecda1992f23bac51ab0585d8bb3c63df`, esaminato nel Task 04B.
+La [Draft PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
+ha come base `main` a `ed7941d246198687d44ac07d4770eedfd2daecdf`.
+I quattro handler sono vuoti
 sul [main ufficiale verificato `ed7941d2`](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/scripting/effects.cpp#L4371-L4386).
 La [PR #2039](https://github.com/schombert/Project-Alice/pull/2039/files),
 dipendente dalla [#2019](https://github.com/schombert/Project-Alice/pull/2019),
@@ -903,9 +908,21 @@ Passano anche le 15 regressioni statiche TGC dei Task 34 e 35.
 GitHub conferma la testa di #2363 a `1fd89dc0`. La prova 04A resta
 applicabile al conteggio delle concessioni: il merge a tre vie
 integra i due percorsi IA distinti e segnala il solo conflitto sulla
-versione scenario. NAVAL_AI resta indipendente. La combinazione con
-un nuovo numero di formato e la CI ufficiale restano da verificare.
+versione scenario. Il contributo resta indipendente da #2363, #2364
+e NAVAL_AI. La combinazione con un nuovo numero di formato resta da
+verificare.
 [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
+
+**CI ufficiale al 1° dicembre 2026.** Il run
+[Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46680587275)
+sul commit pubblicato è registrato come `action_required`, in attesa di
+autorizzazione, con zero job eseguiti. Build Matrix non compare fra i run
+ufficiali rilevati. Al checkpoint non risultano workflow riusciti,
+falliti o in corso per questo commit. L'eventuale adozione TGC richiede
+il riesame della revisione effettivamente integrata e dei suoi riscontri
+CI. Prima di ritirare ciascuna delle nove guardie, valgono la validazione
+degli scenari delle due composizioni e le verifiche di percorso riportate
+nella tabella iniziale e nell'audit qui sotto.
 
 **Rischi nei dati TGC.** Il controllo allo scope di consegna è presente
 in SUB_AI_GP, SUB_AI_SP e SUB_FRA. I primi due accoppiano gli addebiti
