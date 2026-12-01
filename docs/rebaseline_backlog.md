@@ -707,20 +707,20 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 
 | ID e percorso | Chiamate | Disponibilità su Alice 1.3.0 | Victoria II e verifica specifica prima del ripristino |
 | --- | ---: | --- | --- |
-| SUB_AI_GP · `ai_give_warships_steamer` in [3_Clean-Up](../TGC/decisions/3_Clean-Up.txt) | 45 | Pacchetto AI per grandi potenze ed EIC escluso nel `potential`. Addebiti, consegna e cooldown restano accoppiati. | Conservati tutti i rami, la selezione e gli effetti. Verificare requisiti di grande potenza/EIC, costi, cooldown e quantità effettive. |
-| SUB_AI_SP · `ai_give_warships_steamer_secondary_power` in [3_Clean-Up](../TGC/decisions/3_Clean-Up.txt) | 14 | Pacchetto AI per potenze secondarie escluso prima degli effetti. | Conservati tutti i rami originali. Verificare requisiti delle potenze secondarie, addebiti, cooldown e consegna. |
-| SUB_FRA · `ai_french_west_africa` in [France](../TGC/decisions/France.txt) | 11 | Restano effetti coloniali, flag una tantum e riduzione d’infamia alle condizioni AI originali. La guardia salta i trasporti. | Conservati concessione e ordine originali. Verificare destinatario, porto, infamia ed effetti coloniali una sola volta. |
-| SUB_SWE · `svenska_pansarbats_foreningen` in [SWE](../TGC/decisions/SWE.txt) | 1 | Decisione esclusa prima del prelievo dai risparmi dei POP e degli effetti del pacchetto. | Conservati prelievo, condizioni e concessione. Verificare la sorgente dei fondi e la consegna nel porto previsto. |
-| SUB_FISH · `conscript_fishermen` in [UncivFlavor](../TGC/decisions/UncivFlavor.txt) | 2 | Decisione esclusa prima dell’addebito di 10.000, delle penalità e del cooldown condiviso di 3.650 giorni. | Conservato il pacchetto. Verificare penalità, flag, costo, cooldown e consegna di entrambe le unità. |
-| SUB_BEIYANG · [Decisione](../TGC/decisions/China.txt) ed [eventi 99951–99953](../TGC/events/China.txt) | 7 | Resta la modernizzazione. Il contratto estero, l’accredito di 50.000 al fornitore, l’addebito di 80.000 a Qing e la consegna sono esclusi. Gli eventi già in coda possono mostrare il testo. | Conservati attori, condizioni, province, tempi ed effetti originali. Verificare sia la catena nuova sia ciascuna opzione accodata, con gli stessi soggetti, importi e sette unità. |
-| SUB_EIC · evento 9990013 in [EIC](../TGC/events/EIC.txt) | 50 | Restano il trasferimento di Ceylon e gli sviluppi successivi. Il ramo navale a Colombo è escluso. | Conservati trasferimento e flotta. Verificare rilascio e acquisizione territoriale, ordine, porto e consegna delle 50 unità. |
-| SUB_JAP · `imperial_japanese_navy` in [JAP](../TGC/decisions/JAP.txt) | 16 | Esclusi pacchetto, costo di 80.000 e benefici. Restano ricerca ordinaria e *Line of Advantage*. | Conservato il pacchetto originale. Verificare ricerca, effetti portuali e diplomatici e concessione, oltre alla decisione indipendente. |
-| SUB_RUS · `russian_navy_reforms` in [RUS](../TGC/decisions/RUS.txt) | 20 | Esclusi pacchetto, costi e benefici. Restano ricerca ordinaria e riforma autonoma dell’esercito. | Conservato il pacchetto originale. Verificare rami AI/giocatore, costi di 100.000/150.000, tecnologie, benefici e riforma indipendente. |
+| SUB_AI_GP · `ai_give_warships_steamer` in [3_Clean-Up](../TGC/decisions/3_Clean-Up.txt) | 45 | Pacchetto AI per grandi potenze ed EIC escluso nel `potential`. Addebiti, consegna e cooldown restano accoppiati. | Conservati tutti i rami, la selezione e gli effetti. Verificare requisiti di grande potenza/EIC e porto controllato da `THIS`, poi addebiti, cooldown e consegne ripetute di ciascun ramo. |
+| SUB_AI_SP · `ai_give_warships_steamer_secondary_power` in [3_Clean-Up](../TGC/decisions/3_Clean-Up.txt) | 14 | Pacchetto AI per potenze secondarie escluso prima degli effetti. | Conservati tutti i rami originali. Verificare requisiti delle potenze secondarie e porto controllato da `THIS`, poi addebiti cumulativi, cooldown e quantità. |
+| SUB_FRA · `ai_french_west_africa` in [France](../TGC/decisions/France.txt) | 11 | Restano effetti coloniali, flag una tantum e riduzione d’infamia alle condizioni AI originali. La guardia salta i trasporti. | Conservati concessione e ordine originali. Verificare il porto selezionato e il suo controllore, gli undici trasporti e l'esecuzione una sola volta di infamia ed effetti coloniali. |
+| SUB_SWE · `svenska_pansarbats_foreningen` in [SWE](../TGC/decisions/SWE.txt) | 1 | Decisione esclusa prima del prelievo dai risparmi dei POP e degli effetti del pacchetto. | Conservati prelievo, condizioni e concessione. Verificare prelievo dai POP, flag e destinatario a Göteborg (329), anche con la provincia occupata. |
+| SUB_FISH · `conscript_fishermen` in [UncivFlavor](../TGC/decisions/UncivFlavor.txt) | 2 | Decisione esclusa prima dell’addebito di 10.000, delle penalità e del cooldown condiviso di 3.650 giorni. | Conservato il pacchetto. Verificare il controllo dei porti scelti, gli esiti casuali per i due tipi di nave, penalità, flag, costo e cooldown condiviso. |
+| SUB_BEIYANG · [Decisione](../TGC/decisions/China.txt) ed [eventi 99951–99953](../TGC/events/China.txt) | 7 | Resta la modernizzazione. Il contratto estero, l’accredito di 50.000 al fornitore, l’addebito di 80.000 a Qing e la consegna sono esclusi. Gli eventi già in coda possono mostrare il testo. | Conservati attori, condizioni, province, tempi ed effetti originali. Verificare catena nuova e opzioni accodate, soggetti e importi, ritardo di 730 giorni e controllore effettivo di Weihaiwei (1569) alla consegna delle sette unità. |
+| SUB_EIC · evento 9990013 in [EIC](../TGC/events/EIC.txt) | 50 | Restano il trasferimento di Ceylon e gli sviluppi successivi. Il ramo navale a Colombo è escluso. | Conservati trasferimento e flotta. Verificare, anche da un evento accodato, rilascio di SRI e acquisizione da ENG prima di leggere il controllore di Colombo (1321) e consegnare le 50 unità. |
+| SUB_JAP · `imperial_japanese_navy` in [JAP](../TGC/decisions/JAP.txt) | 16 | Esclusi pacchetto, costo di 80.000 e benefici. Restano ricerca ordinaria e *Line of Advantage*. | Conservato il pacchetto originale. Verificare ricerca, effetti portuali e diplomatici, costo di 80.000, controllore di Edo (1649) e consegne dei rami AI/giocatore. Controllare anche la decisione indipendente. |
+| SUB_RUS · `russian_navy_reforms` in [RUS](../TGC/decisions/RUS.txt) | 20 | Esclusi pacchetto, costi e benefici. Restano ricerca ordinaria e riforma autonoma dell’esercito. | Conservato il pacchetto originale. Verificare rami AI/giocatore, costi di 100.000/150.000, tecnologie, benefici e controllore di San Pietroburgo (994) alla consegna. Controllare anche la riforma indipendente. |
 | **Totale per composizione** | **166** | **Nove percorsi** | Il profilo Timeline usa gli stessi file core. |
 
 Origine delle guardie nei commit [3dadb6622](https://github.com/Dumcem/The-Grand-Combo/commit/3dadb66229261876b8b5eba463f52d8e21d9d9fe), [7696c503a](https://github.com/Dumcem/The-Grand-Combo/commit/7696c503a9a984aa6e48a6b02ebfa4a8f9418613) e [8ccb9326d](https://github.com/Dumcem/The-Grand-Combo/commit/8ccb9326db0bbeef603b17405a9bf84e6e2abe7b). Il contratto e la distinzione fra guardie d’ingresso e guardie nelle opzioni sono descritti nell’[audit tecnico](../TGC/docs/1966_balance_audit.md#alice-130-naval-construction-and-scripted-grants). [Handler Alice 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L4365-L4380)
 
-**Condizione comune di riesame per ogni percorso.** L’implementazione effettiva di `sub_unit` o di un equivalente può rendere superflua la guardia. Verificare quantità, tipi, provincia, proprietario, scope, fallimenti parziali e comportamento con gli eventi già in coda. Confrontare i rami V2 con i blocchi pre-guardia e ripetere le regressioni dei [Task 34](../tools/tests/test_task34_naval.py) e [Task 35](../tools/tests/test_task35_sub_unit.py) in entrambe le composizioni, con controlli drift e validator/auditor dove richiesti da [AGENTS.md](../AGENTS.md). Dopo deployment controllato, rigenerare lo scenario Alice della baseline adottata e verificare caricamento e semantica dei percorsi. Il ripristino resta candidato e richiede una decisione esplicita per ciascun ramo.
+**Condizione comune di riesame per ogni percorso.** L’implementazione effettiva di `sub_unit` o di un equivalente può rendere superflua la guardia. Verificare quantità, tipi, provincia, proprietario, controllore al momento della consegna, scope, fallimenti parziali ed eventi già in coda. Confrontare i rami V2 con i blocchi pre-guardia e ripetere le regressioni dei [Task 34](../tools/tests/test_task34_naval.py) e [Task 35](../tools/tests/test_task35_sub_unit.py) in entrambe le composizioni, con controlli drift e validator/auditor dove richiesti da [AGENTS.md](../AGENTS.md). Dopo deployment controllato, rigenerare lo scenario Alice della baseline adottata e verificare caricamento e semantica dei percorsi. Il ripristino resta candidato e richiede una decisione esplicita per ciascun ramo.
 
 **Controllo delle code.** Nei sei inventari i percorsi condividono gli script
 core. Per Beiyang e EIC, nella 1.3.0 anche una definizione raggiunta da
@@ -743,7 +743,85 @@ indipendenti conservano il proprio ingresso. Le guardie escludono i
 pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 [Decisioni navali](../TGC/decisions/3_Clean-Up.txt#L674) · [Regressione](../tools/tests/test_task34_naval.py)
 
-**Alice dopo 1.3.0 · candidato navale per `sub_unit`.** I quattro handler sono ancora vuoti. La PR #2039 si è chiusa senza integrazione e costituisce materiale storico. Tutte le 166 consegne protette del fork usano `value = current`. Una patch navale autonoma, di fattibilità media, servirebbe questi percorsi e gli altri mod con la stessa istruzione. Prima servono fixture 3.04 su provincia, proprietario, porto, occupazione, disarmo e limiti. Verificare forme letterali e `current`/`THIS`/`FROM`, consegne ripetute, cambi di proprietà e salvataggi. La creazione terrestre con legame ai POP richiede un contratto distinto. Ritirare le guardie ramo per ramo solo dopo adozione e verifica della consegna. [Handler](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/scripting/effects.cpp#L4371-L4386) · [PR #2039](https://github.com/schombert/Project-Alice/pull/2039/files)
+**SUB_UNIT_NAVAL · candidato locale Task 04A.** I quattro handler sono vuoti
+sul [main ufficiale verificato `ed7941d2`](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/scripting/effects.cpp#L4371-L4386).
+La [PR #2039](https://github.com/schombert/Project-Alice/pull/2039/files),
+dipendente dalla [#2019](https://github.com/schombert/Project-Alice/pull/2019),
+si è chiusa senza integrazione. Tentava la concessione navale in `current`
+usando il proprietario e richiedendo una costa. Lasciava vuoti `THIS` e
+`FROM` e leggeva la provincia dallo scope nella forma numerica.
+
+In Steam 3.04, SHA-256
+`62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648`,
+il parser è a `0x00886DB0` e l'esecuzione a `0x00886410`. Sono riscontri
+statici sul binario nativo. Il campo del controllore in `current` è distinto
+dal proprietario, come conferma il confronto in `CControlledByTrigger`
+a `0x008CA361`. La risoluzione di `THIS` e `FROM` legge rispettivamente
+la provincia e il campo `from_province` dello scope radice. L'ID letterale
+viene letto dal payload. [Layout nativo degli scope ed effetti](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/triggers-and-scopes.md)
+
+| Forma implementata in Alice | Destinazione | Destinatario |
+| --- | --- | --- |
+| `current` | Provincia primaria | Controllore al momento dell'effetto |
+| `THIS` | Provincia della radice `THIS` | Nazione primaria |
+| `FROM` | Provincia in `FROM` | Nazione primaria |
+| ID numerico | Provincia dell'ID mappato | Nazione primaria |
+
+Per ogni chiamata navale valida, 3.04 alloca direttamente una nave e una
+nuova flotta, con forza e organizzazione al 100% ed esperienza zero. Il
+percorso `0x008865B1–0x00886733` aggira la coda, i costi e i beni di
+costruzione, i requisiti tecnologici, il disarmo, i vincoli di
+costa/base/oltremare, la capacità navale e `limit_per_port`. I riferimenti
+provinciali espliciti permettono una destinazione diversa dal territorio
+controllato dal destinatario. È verificata l'assegnazione anche a province
+interne. Navigazione, posizione grafica e simulazione successiva in 3.04
+restano fuori dalla prova statica. Il ricalcolo nativo del tetto
+(`0x0051F990`) conta la nuova nave nella flotta nazionale. Il momento di
+aggiornamento della cache nel percorso scriptato resta da accertare.
+[Contratto del tetto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values)
+
+Il commit Alice locale `dcb6c477948f5d89447fe2eedafff57a26e05232` crea
+una flotta per chiamata con le relazioni e il piazzamento militari
+esistenti. Il compilatore registra lo scope nazionale nel bytecode
+numerico dentro la cella opcode esistente. Per attivare i numeri degli
+scenari compilati prima della patch occorre rigenerarli. Gli ID invalidi
+e `current` senza controllore nazionale sono no-op difensivi in Alice.
+Ciò include il controllo di una fazione ribelle, che Alice rappresenta
+con una relazione distinta. Una flotta nell'interno mantiene la posizione
+assegnata e la navigazione ordinaria continua a richiedere un collegamento
+al mare per uscire. La compilazione di `THIS` nei riferimenti provinciali
+`on_battle_won` e `on_battle_lost` conserva la registrazione preesistente
+dello scope come nazione. La verifica Task 04A copre invece l'ingresso da
+`province_event` e la successiva consegna di `FROM` a un evento nazionale.
+La componente terrestre resta una questione distinta.
+[Registrazione on-action](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/parsing/parsers_declarations.cpp#L2014-L2041)
+
+Con MSVC 2022 e Ninja, `Alice`, `AliceIncremental` e `tests_project`
+compilano in Windows Debug x64 e Release SSE. In ciascun profilo passano
+6 fixture navali con 240 asserzioni e 15 casi CTest selezionati. Le
+fixture eseguono parser ed effetti, scope ed eventi accodati, occupazione,
+consegne ripetute, classi inattive, input invalidi, ricalcolo di
+capacità impiegata e round-trip scenario/save in memoria. Sono verificate
+le sostituzioni della localizzazione dei tooltip. Passano anche le 15
+regressioni statiche TGC dei Task 34 e 35.
+
+Nella composizione temporanea con la [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
+a `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`, due concessioni della
+stessa classe a fronte di un solo posto consentito producono entrambe la
+nave. Dopo la prima concessione il normale comando di costruzione viene
+rifiutato, anche dopo la seconda. Il conteggio composto è subito pari a
+due, senza ordini in coda. In Debug x64 e Release SSE passano 14 casi
+Catch2 con 368 asserzioni e gli stessi 14 casi via CTest. Il selettore
+NAVAL_AI legge le navi dalle stesse relazioni usate dalla patch, verificato
+a livello sorgente. La matrice ufficiale Visual Studio 2026 e Linux
+Clang 23 resta da eseguire sul contributo.
+
+Le 166 chiamate su ciascuna delle due composizioni TGC usano `current`
+in otto file effettivi condivisi. La patch è candidata per tutti i nove
+percorsi. L'adozione richiede una decisione sulla versione, la verifica
+della revisione integrata e scenari rigenerati e validati per core e
+core+1966. Il ritiro di ogni guardia resta soggetto alle verifiche in
+tabella e a una decisione esplicita sul singolo ramo.
 
 ## Questioni rinviate
 
