@@ -757,7 +757,33 @@ pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 
 **NAVAL_TIMING · correzione integrata in sviluppo.** La #2324 rimuove il minimo legato alla data di accodamento. Il tempo nazionale moltiplicato per il fattore globale regola l'approvvigionamento e i giorni di progresso necessari. Avanza la testa della coda se il porto è controllato. Servono giorni sufficienti e paniere completo. Il tempo richiesto può cambiare durante i lavori, a differenza del termine programmato all'accodamento in 3.04. Alla prossima adozione verificare coda, carenze e curve prima di ritarare i valori. [PR #2324](https://github.com/schombert/Project-Alice/pull/2324) · [Avanzamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/construction.cpp#L1182-L1259)
 
-**NAVAL_AI · candidato circoscritto al motore.** Il `main` sceglie ancora lo scafo più alto prima di controllare i porti. È fattibile mantenere la graduatoria e ripiegare sulla migliore classe costruibile. Eviterebbe categorie bloccate in questo e altri mod. Verificare due classi sbloccate, porti sopra e sotto soglia, assenza di candidati e refit separato. Varietà della flotta e ruolo della portaerei richiedono scelte distinte. [Selettore](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/ai/ai.cpp#L472-L611)
+**NAVAL_AI · contributo sperimentale al motore.** Sul `main` ufficiale
+`ed7941d246198687d44ac07d4770eedfd2daecdf`, una fixture con porto di livello 1,
+classe preferita con requisito 2 e alternativa con requisito 1 lascia la coda
+vuota. Il commit Alice locale `28df7a01a3a6445db8536450e7e83012bcf2ef27` accoda
+l'alternativa nella stessa fixture. Il selettore conserva una classe per categoria
+e per ciclo, per scafo base e ID a parità, e verifica ogni ordine con
+`can_start_naval_unit_construction`. Restano in vigore la priorità dei porti, la
+regola sulla coda nazionale e la ripartizione esistente dei punti navali. Un
+budget insufficiente per la classe ammissibile ferma gli ordini della categoria.
+Il percorso del refit è invariato. [Selettore upstream](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/ai/ai.cpp#L472-L611)
+
+Le fixture autonome superano 8 casi navali con 38 asserzioni e 17 casi CTest
+selezionati per profilo Windows Debug e Release SSE con MSVC 2022 e Ninja.
+La composizione isolata con la [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
+a `87e4c440` supera in ciascun profilo 2 casi mirati con 57 asserzioni, gli 8
+casi della PR con 144 asserzioni e i 10 casi selezionati via CTest. Un tetto già
+raggiunto consente il ripiego. Se il tetto viene raggiunto
+durante gli accodamenti, il selettore conserva la classe scelta fino alla
+successiva iterazione ammessa dalla regola della coda. I due percorsi trasporto
+addebitano i punti dei soli ordini accodati. I due contributi condividono il
+blocco IA e, se integrati, usano il selettore comune e il comando con il tetto.
+
+La patch è candidata a revisione upstream. Per un'eventuale adozione TGC
+servono una decisione sulla versione, la verifica della revisione integrata e
+scenari rigenerati e validati per core e core+1966. Alice 1.3.0 resta la baseline
+supportata. Varietà delle flotte, ruolo delle portaerei, bilanciamento navale e
+confronto con Victoria II restano aperti.
 
 **ALICE_REMAINING · contributo upstream per `limit_per_port`.** Il difetto è
 confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf).
