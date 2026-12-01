@@ -779,7 +779,8 @@ successiva iterazione ammessa dalla regola della coda. I due percorsi trasporto
 addebitano i punti dei soli ordini accodati. I due contributi condividono il
 blocco IA e, se integrati, usano il selettore comune e il comando con il tetto.
 
-La patch è candidata a revisione upstream. Per un'eventuale adozione TGC
+L'implementazione locale del Task 03A è completata. La pubblicazione
+upstream resta sospesa. Per un'eventuale adozione TGC
 servono una decisione sulla versione, la verifica della revisione integrata e
 scenari rigenerati e validati per core e core+1966. Alice 1.3.0 resta la baseline
 supportata. Varietà delle flotte, ruolo delle portaerei, bilanciamento navale e
@@ -790,7 +791,7 @@ confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Pro
 La [Draft PR #2363](https://github.com/schombert/Project-Alice/pull/2363) è
 aperta verso `schombert/Project-Alice:main` da
 [`Dumcem/Project-Alice:codex/naval-limit-per-port`](https://github.com/Dumcem/Project-Alice/tree/codex/naval-limit-per-port)
-al commit `87e4c440a02a30e083e644be4cb4d0a9906ee10a`. La prima revisione,
+al commit `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`. La prima revisione,
 `ec825953a936fae711aa7ed94d2f135fd7383bea`, includeva le correzioni di
 localizzazione e dei lotti dell’audit indipendente.
 L'evidenza nativa è nel [contratto 3.04](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values).
@@ -841,25 +842,34 @@ misurata allora dipendeva dal contributo supplementare sperimentale.
 [Osservazione del revisore](https://github.com/schombert/Project-Alice/pull/2363#discussion_r4746580026) ·
 [Fixture del confronto](https://github.com/Dumcem/Project-Alice/blob/87e4c440a02a30e083e644be4cb4d0a9906ee10a/tests/naval_construction_tests.cpp#L126)
 
-Il commit locale `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`
+Il commit `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`, pubblicato nel Task 01G,
 ripristina il writer upstream e rimuove il test che imponeva un hash
 specifico per il tetto. `limit_per_port` resta serializzato. La versione
 scenario 185 richiede di rigenerare le cache, comprese quelle prodotte con
 il checksum sperimentale. A parità di dati DataContainer, differenze nei
 campi handwritten, incluso il tetto, possono passare inosservate al
-confronto del checksum nel multiplayer. Il seguito è locale e la CI
-pubblica riguarda ancora `87e4c440`.
-Sul commit locale passano le build Windows Debug x64 e Release SSE di
+confronto del checksum nel multiplayer. Per il multiplayer servono gli
+stessi dati scenario. La descrizione della Draft PR riporta il percorso
+originale e le conseguenze per la compatibilità. I sei thread restano
+irrisolti e GitHub li segnala come riferiti a righe superate dal diff.
+[Risposta tecnica](https://github.com/schombert/Project-Alice/pull/2363#discussion_r4750886152)
+
+Sul nuovo commit passano localmente le build Windows Debug x64 e Release SSE di
 `Alice`, `AliceIncremental` e `tests_project` con MSVC 2022.
 In entrambi i profili passano i 7 casi navali con 102 asserzioni e gli
 stessi 7 casi via CTest.
+Al 1 dicembre 2026, [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46602633046)
+e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46602633040)
+su `1fd89dc0` riportano `action_required` con zero job avviati e attendono
+l'approvazione di un maintainer. I risultati positivi precedenti si
+riferiscono a `87e4c440`.
 
-**Possibile intervento separato · checksum degli scenari.** Valutare
+**SCENARIO_CHECKSUM · possibile intervento separato da valutare.** Valutare
 l'inclusione automatica dei campi handwritten non locali nel checksum
 generale di Alice. Il riesame deve considerare la determinazione dei
 campi locali, la stabilità del digest fra piattaforme e gli effetti su
-cache, salvataggi e handshake multiplayer. La valutazione resta separata
-dal contributo navale.
+cache, salvataggi e handshake multiplayer. L'implementazione richiede
+un mandato separato.
 
 Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
 grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
