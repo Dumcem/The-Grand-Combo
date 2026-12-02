@@ -320,15 +320,19 @@ Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Il Task 0
 
 **Traccia.** 0 errori e 2 warning. Log 252, 290. [on_actions.txt](../TGC/common/on_actions.txt#L9) · [MEXFlavor.txt](../TGC/events/MEXFlavor.txt#L719) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L1909-L1922) · [Alice · nations_parsing.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/nations_parsing.cpp#L1373-L1407) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L5783) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L6005)
 
-**Alice dopo 1.3.0.** La punta ufficiale verificata è `ed7941d246198687d44ac07d4770eedfd2daecdf`. Registra entrambi i ganci come provinciali e termina le battaglie terrestri e navali senza consumarli. Il callback Lua terrestre è distinto. In Alice il compilatore nazionale risolve `owner` come la nazione corrente e quello provinciale compila `tag` come controllo del proprietario. Le due letture coesistono alla radice degli eventi di battaglia in 3.04. La [PR SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365) documenta già la registrazione anomala. [Registrazione](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/parsing/parsers_declarations.cpp#L2014-L2042) · [Fine battaglia](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/military/military.cpp#L6238-L6256) · [Scope `owner`](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/parsing/trigger_parsing.cpp#L361-L387)
+**Alice dopo 1.3.0.** Il `main` ufficiale verificato per il Task 05C è `a3006d9e8d229dc52877a5dd76a6cfab230a745d`, 26 commit dopo `ed7941d2`. Registra ancora entrambi i ganci come provinciali e termina le battaglie terrestri e navali senza consumarli. Il callback Lua terrestre è distinto. In Alice il compilatore nazionale risolve `owner` come la nazione corrente e quello provinciale compila `tag` come controllo del proprietario. Le due letture coesistono alla radice degli eventi di battaglia in 3.04. [Confronto upstream](https://github.com/schombert/Project-Alice/compare/ed7941d2...a3006d9e) · [Registrazione](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/parsers_declarations.cpp#L2014-L2042) · [Fine battaglia](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/military/military.cpp#L6238-L6256)
 
 **Task 05B · audit del ramo locale.** Sul ramo `codex/battle-on-action-events`, i commit `93610780` e `7083dbe8` riesaminano e correggono `b93e87a328e91204ecfe1d76d921f39364708d33` del Task 05A. La variante di battaglia viene compilata per entrambe le dichiarazioni e conserva paese, provincia e `FROM` vuoto fino alle opzioni e ai tooltip. Il Task 05B corregge il lato vincente nella cancellazione di eserciti e flotte, esclude dai destinatari chi ha già perso il ruolo nella guerra e scarta le selezioni per paesi eliminati prima del riuso dell'ID. La consegna ora segue il join del worker demografico, prima della pubblicazione e dell'autosalvataggio. Le chiamate a ritardo zero prodotte dagli eventi di battaglia vengono elaborate dopo il lotto corrente. Le selezioni successive restano nell'ordine dei lotti.
 
 **Scope e identità.** Al routing del sito per `province_id`, modificatori provinciali, `owner`, `controller` e chiamata provinciale esplicita si aggiungono `terrain`, `is_coastal`, `is_colonial`, `controlled_by`, `any_neighbor_province` e `any_pop`. I trigger memorizzati usano i tipi dichiarati. Gli ID ordinari restano distinti e associati alla variante di battaglia dopo la compilazione. Una consegna di battaglia riconosce le finestre pendenti della stessa definizione per il destinatario, applica comunque `immediate` e conserva la normale semantica delle consegne ordinarie. La selezione pesata convalida i token, usa un totale a 64 bit e può ripetere una voce marcata `fire_only_once`. Lo storico della scansione ordinaria è condiviso quando esiste.
 
-**Formati.** Lo scenario 189 invalida la precedente cache sperimentale 187 dopo il cambio del record on-action e del bytecode. Il save resta 45 e conserva discriminante, provincia e variante degli eventi pendenti. Il checksum esistente resta quello del segmento DataContainer. Una variazione nei soli pesi delle tabelle scritte a mano può lasciare lo stesso digest. Il riesame generale di questa lacuna è in [SCENARIO_CHECKSUM](#scenario_checksum). La composizione locale con #2363 a `1fd89dc0` e #2365 a `f955eec3` usa lo scenario 190, distinto anche dal precedente 188. [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) · [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365)
+**Allineamento Task 05C.** Rebase senza conflitti sul nuovo `main`. Il ramo conserva gli aggiornamenti upstream ad attrito navale, ciclo giornaliero e accesso alle adiacenze. La fixture usa la nuova firma di creazione delle adiacenze. La dismissione IA delle navi introdotta upstream esclude le battaglie in corso. Il dispatch resta dopo il join dei worker e prima dell'autosalvataggio.
 
-**Regressioni.** MSVC 2022 e Ninja compilano `Alice`, `AliceIncremental` e `tests_project` in Windows Debug x64 e Release SSE. Ogni profilo supera 13 casi Catch2 con 464 asserzioni e 13 casi CTest. La composizione Debug `9fa46468` supera 29 casi Catch2 con 846 asserzioni e 17 casi CTest selezionati. `sub_unit = current` usa il controllore del sito e la nave conta nel suo limite nazionale. `THIS` mantiene la provincia di battaglia e usa la nazione corrente, anche dentro `owner`. La forma numerica usa la provincia indicata e il `FROM` iniziale vuoto non crea unità. La matrice VS 2026 e Linux Clang 23 del candidato resta senza riscontro.
+**Pubblicazione e verifiche Task 05C.** La Draft PR #2366 è aperta e GitHub la segnala integrabile sul `main` verificato. Il ramo pubblicato punta a `f312238273b3627c31463019ff1a2a2390b11d78`. Con MSVC 2022 e Ninja, Windows Debug x64 e Release SSE compilano `Alice`, `AliceIncremental` e `tests_project`. Per ciascun profilo passano 13 casi Catch2 con 464 asserzioni e gli stessi 13 casi via CTest. Le fixture includono la variante ordinaria degli eventi condivisi e il round-trip del contesto pendente. Al 2 dicembre 2026 Build Matrix e Build AppImage sono in `action_required`, con zero job avviati. La CI ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti per questo commit. [Draft PR #2366](https://github.com/schombert/Project-Alice/pull/2366) · [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46849626784) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46849626429)
+
+**Formati.** Lo scenario 191 invalida anche le cache sperimentali anteriori al nuovo schema DataContainer. Il record degli eventi pendenti conserva discriminante, provincia e variante e la patch mantiene il save 45 di upstream. Il caricamento ordinario richiede il checksum dello scenario corrispondente. Una variazione nei soli pesi delle tabelle scritte a mano può lasciare lo stesso digest. Il riesame generale di questa lacuna è in [SCENARIO_CHECKSUM](#scenario_checksum).
+
+**Composizione storica.** Su `ed7941d2`, la composizione Debug `9fa46468` con #2363 a `1fd89dc0` e #2365 a `f955eec3` supera 29 casi Catch2 con 846 asserzioni e 17 casi CTest selezionati. Lo scenario composito è 190. La fixture verifica destinatario, provincia e conteggio nel limite nazionale delle concessioni navali. I risultati valgono per la base precedente. [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) · [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365)
 
 **Limiti e condizioni di adozione.** Il routing per operatore lascia scoperti effetti che richiedono una provincia alla radice, tra cui `change_terrain` e `secede_province`. Alice conserva il solo paese nel `FROM` della chiamata nazionale dal gancio, dove 3.04 può trasmettere anche la provincia. Un eventuale intervento può ampliare il routing caso per caso oppure progettare uno scope composto per compilazione, tooltip e code. Quest'ultimo richiede un mandato separato e regressioni sugli eventi ordinari. Il ripristino delle finestre native resta da dimostrare. Prima di adottare il dispatch servono una decisione sulla versione e la validazione degli scenari rigenerati dai deployment core e core+1966. La baseline supportata è Alice 1.3.0. La decisione sulla cattura resta nella [scheda della catena TGC](event_orphan_review.md#contratto-di-fine-battaglia-in-304).
 
@@ -501,6 +505,8 @@ automatizzati in CI restano senza riscontro per questo commit.
 [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46486111940) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46486111965)
 
 Il predicato generico ripristinato può correggere regole statali anche fuori dai due eventi TGC, incluse promozione e migrazione dei POP. Per le rivolte resta necessario il requisito approvato della fabbrica completata. Riesaminare i due carrier e il trigger dopo l'adozione autorizzata di una release pertinente. L'eventuale ritiro richiede un controllo equivalente al requisito TGC oppure una decisione esplicita sui cantieri.
+
+Un commento del 1º dicembre 2026 ricorda possibili ragioni ulteriori rispetto alle prestazioni per la disattivazione di `has_factory`. Il commento non le identifica. La motivazione storica resta aperta e il contratto tecnico verificato resta quello già documentato. [Commento alla Draft PR #2364](https://github.com/schombert/Project-Alice/pull/2364#issuecomment-7316450652)
 
 ### CARRINGTON_SCHEDULING — Annuncio storico del settembre 1859
 
@@ -936,6 +942,8 @@ CI. Prima di ritirare ciascuna delle nove guardie, valgono la validazione
 degli scenari delle due composizioni e le verifiche di percorso riportate
 nella tabella iniziale e nell'audit qui sotto.
 
+**Integrabilità su Alice `a3006d9e`.** La simulazione Git trova un solo conflitto, di testo, in fondo a `assets/localisation/en-US/alice.csv`. Vanno mantenute la chiave `scripted_naval_unit` e le due nuove chiavi upstream `leader_entry_tt` e `show_assigned_leaders_tt`. Le firme della creazione della nave e dell'arrivo della flotta restano utilizzabili. L'arrivo ora inizializza la data fuori raggio e invalida percorsi logistici. Alla ripresa, risolvere la localizzazione e verificare concessioni in mare e nell'entroterra, tooltip e round-trip del save sulla nuova base.
+
 **Rischi nei dati TGC.** Il controllo allo scope di consegna è presente
 in SUB_AI_GP, SUB_AI_SP e SUB_FRA. I primi due accoppiano gli addebiti
 ai rami idonei. Per SUB_FRA, se manca un porto idoneo, la selezione
@@ -999,6 +1007,8 @@ servono una decisione sulla versione, la verifica della revisione integrata e
 scenari rigenerati e validati per core e core+1966. Alice 1.3.0 resta la baseline
 supportata. Varietà delle flotte, ruolo delle portaerei, bilanciamento navale e
 confronto con Victoria II restano aperti.
+
+La simulazione Git con `a3006d9e` integra il ramo senza conflitti. Le nuove regole di attrito e dismissione possono influenzare le flotte dopo la costruzione. Il selettore upstream continua a non cercare un'altra classe quando la preferita non è costruibile. Alla ripresa servono una prova mirata del ripiego e un controllo dell'interazione con il rifornimento sulla nuova base.
 
 **ALICE_REMAINING · contributo upstream per `limit_per_port`.** Il difetto è
 confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf).
@@ -1072,11 +1082,20 @@ Sul nuovo commit passano localmente le build Windows Debug x64 e Release SSE di
 `Alice`, `AliceIncremental` e `tests_project` con MSVC 2022.
 In entrambi i profili passano i 7 casi navali con 102 asserzioni e gli
 stessi 7 casi via CTest.
-Al 1 dicembre 2026, [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46602633046)
-e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46602633040)
-su `1fd89dc0` riportano `action_required` con zero job avviati e attendono
-l'approvazione di un maintainer. I risultati positivi precedenti si
-riferiscono a `87e4c440`.
+Al 2 dicembre 2026 entrambi i workflow di `1fd89dc0` sono riusciti. Build Matrix
+ha compilato Linux Debug con Clang e Windows Debug, inclusi `Alice` e
+`AliceIncremental` su Windows. Build AppImage ha compilato, confezionato e
+caricato il pacchetto Linux. Nei job non risultano regressioni eseguite.
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46602633046) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46602633040)
+
+**Ricognizione su Alice `a3006d9e`.** Analisi statica e simulazione Git sui quattro contributi, senza nuove compilazioni.
+
+| Contributo | Esito sulla nuova base |
+| --- | --- |
+| [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) | Compatibile senza modifiche apparenti. Il tetto per classe e gli ordini in coda restano distinti dalla nuova penalità globale di rifornimento. Riesaminare il round-trip con lo schema DataContainer aggiornato in caso di allineamento. |
+| [FACTORY_STATE #2364](https://github.com/schombert/Project-Alice/pull/2364) | Compatibile senza modifiche apparenti. Relazioni di fabbriche, cantieri e province dello stato utilizzate dalla patch invariate. I predicati upstream restano stub. |
+| [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365) | Allineamento circoscritto alla localizzazione inglese. Verifiche mirate di arrivo e persistenza da eseguire alla ripresa. |
+| NAVAL_AI `28df7a01` | Compatibile senza modifiche apparenti. Il ripiego resta necessario. Pubblicazione sospesa. |
 
 <a id="scenario_checksum"></a>
 
