@@ -430,7 +430,7 @@ Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Il Task 0
 
 **Allineamento Task 05C.** Rebase senza conflitti sul nuovo `main`. Il ramo conserva gli aggiornamenti upstream ad attrito navale, ciclo giornaliero e accesso alle adiacenze. La fixture usa la nuova firma di creazione delle adiacenze. La dismissione IA delle navi introdotta upstream esclude le battaglie in corso. Il dispatch resta dopo il join dei worker e prima dell'autosalvataggio.
 
-**Pubblicazione e verifiche Task 05C.** La Draft PR #2366 è aperta e GitHub la segnala integrabile sul `main` verificato. Il ramo pubblicato punta a `f312238273b3627c31463019ff1a2a2390b11d78`. Con MSVC 2022 e Ninja, Windows Debug x64 e Release SSE compilano `Alice`, `AliceIncremental` e `tests_project`. Per ciascun profilo passano 13 casi Catch2 con 464 asserzioni e gli stessi 13 casi via CTest. Le fixture includono la variante ordinaria degli eventi condivisi e il round-trip del contesto pendente. Al 2 dicembre 2026 Build Matrix e Build AppImage sono in `action_required`, con zero job avviati. La CI ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti per questo commit. [Draft PR #2366](https://github.com/schombert/Project-Alice/pull/2366) · [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46849626784) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46849626429)
+**Pubblicazione e verifiche Task 05C.** La PR #2366 è aperta e GitHub la segnala integrabile sul `main` verificato. Il ramo pubblicato punta a `f312238273b3627c31463019ff1a2a2390b11d78`. Con MSVC 2022 e Ninja, Windows Debug x64 e Release SSE compilano `Alice`, `AliceIncremental` e `tests_project`. Per ciascun profilo passano 13 casi Catch2 con 464 asserzioni e gli stessi 13 casi via CTest. Le fixture includono la variante ordinaria degli eventi condivisi e il round-trip del contesto pendente. Al 2 dicembre 2026 Build Matrix e Build AppImage sono in `action_required`, con zero job avviati. La CI ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti per questo commit. [PR #2366](https://github.com/schombert/Project-Alice/pull/2366) · [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46849626784) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46849626429)
 
 **Formati.** Lo scenario 191 invalida anche le cache sperimentali anteriori al nuovo schema DataContainer. Il record degli eventi pendenti conserva discriminante, provincia e variante e la patch mantiene il save 45 di upstream. Il caricamento ordinario richiede il checksum dello scenario corrispondente. Una variazione nei soli pesi delle tabelle scritte a mano può lasciare lo stesso digest. L'evidenza sulla lacuna è conservata in [SCENARIO_CHECKSUM](#scenario_checksum).
 
@@ -580,13 +580,13 @@ I quattro profili Victoria II 3.04 conservano `has_factories = yes`. Il valutato
 
 **Alice dopo 1.3.0 · contributo upstream FACTORY_STATE.** Alla revisione
 `ed7941d246198687d44ac07d4770eedfd2daecdf` i due helper generici restituiscono sempre vero.
-La Draft PR #2364 propone il commit `4f5a62e574b1f73a814503eec9a48c119b052607`
+La PR #2364 propone il commit `4f5a62e574b1f73a814503eec9a48c119b052607`
 del branch `Dumcem/Project-Alice:codex/factory-presence-triggers` verso il `main`
 ufficiale. L'helper statale legge fabbriche costruite e cantieri nelle province
 dell'effettiva istanza statale e termina al primo riscontro. L'helper
 provinciale legge la singola provincia. L'alias scriptato Alice
 `has_building = factory` conserva lo scope statale anche quando parte da una provincia.
-[Draft PR #2364](https://github.com/schombert/Project-Alice/pull/2364) · [Commit pubblicato](https://github.com/Dumcem/Project-Alice/commit/4f5a62e574b1f73a814503eec9a48c119b052607) · [Disattivazione del 2025](https://github.com/schombert/Project-Alice/commit/64615ec85e8a51596f34904dd21e7256569f1d9b)
+[PR #2364](https://github.com/schombert/Project-Alice/pull/2364) · [Commit pubblicato](https://github.com/Dumcem/Project-Alice/commit/4f5a62e574b1f73a814503eec9a48c119b052607) · [Disattivazione del 2025](https://github.com/schombert/Project-Alice/commit/64615ec85e8a51596f34904dd21e7256569f1d9b)
 
 Le build locali Windows Debug e Release SSE e le fixture per trigger nativi
 scalari e vettoriali, FIF e controlli per tipo sono passate. L'audit indipendente
@@ -608,7 +608,7 @@ automatizzati in CI restano senza riscontro per questo commit.
 
 Il predicato generico ripristinato può correggere regole statali anche fuori dai due eventi TGC, incluse promozione e migrazione dei POP. Per le rivolte resta necessario il requisito approvato della fabbrica completata. Riesaminare i due carrier e il trigger dopo l'adozione autorizzata di una release pertinente. L'eventuale ritiro richiede un controllo equivalente al requisito TGC oppure una decisione esplicita sui cantieri.
 
-Un commento del 1º dicembre 2026 ricorda possibili ragioni ulteriori rispetto alle prestazioni per la disattivazione di `has_factory`. Il commento non le identifica. La motivazione storica resta aperta e il contratto tecnico verificato resta quello già documentato. [Commento alla Draft PR #2364](https://github.com/schombert/Project-Alice/pull/2364#issuecomment-7316450652)
+Un commento del 1º dicembre 2026 ricorda possibili ragioni ulteriori rispetto alle prestazioni per la disattivazione di `has_factory`. Il commento non le identifica. La motivazione storica resta aperta e il contratto tecnico verificato resta quello già documentato. [Commento alla PR #2364](https://github.com/schombert/Project-Alice/pull/2364#issuecomment-7316450652)
 
 ### CARRINGTON_SCHEDULING — Annuncio storico del settembre 1859
 
@@ -863,11 +863,11 @@ indipendenti conservano il proprio ingresso. Le guardie escludono i
 pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 [Decisioni navali](../TGC/decisions/3_Clean-Up.txt#L674) · [Regressione](../tools/tests/test_task34_naval.py)
 
-**SUB_UNIT_NAVAL · Draft PR #2365.** Il branch pubblico
+**SUB_UNIT_NAVAL · PR #2365.** Il branch pubblico
 `Dumcem:codex/naval-sub-unit-effect` punta a
 `730383d1ed1da12899a2b5d4e3655558f66d6a6d`, commit di merge
 pubblicato nel Task 04D con push fast-forward.
-La [Draft PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
+La [PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
 è aperta e GitHub la segnala integrabile su `main` a
 `a3006d9e8d229dc52877a5dd76a6cfab230a745d`.
 I quattro handler sono vuoti
@@ -1108,7 +1108,7 @@ andranno valutate separatamente prima di una candidatura a TGC upstream.
 
 **NAVAL_TIMING · correzione integrata in sviluppo.** La #2324 rimuove il minimo legato alla data di accodamento. Il tempo nazionale moltiplicato per il fattore globale regola l'approvvigionamento e i giorni di progresso necessari. Avanza la testa della coda se il porto è controllato. Servono giorni sufficienti e paniere completo. Il tempo richiesto può cambiare durante i lavori, a differenza del termine programmato all'accodamento in 3.04. Alla prossima adozione verificare coda, carenze e curve prima di ritarare i valori. [PR #2324](https://github.com/schombert/Project-Alice/pull/2324) · [Avanzamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/construction.cpp#L1182-L1259)
 
-**NAVAL_AI · Draft PR #2367.** Il Task 03B ha riallineato senza conflitti il
+**NAVAL_AI · PR #2367.** Il Task 03B ha riallineato senza conflitti il
 selettore al `main` ufficiale `a3006d9e8d229dc52877a5dd76a6cfab230a745d` e ha
 aggiunto una regressione sul superamento della capacità di rifornimento navale.
 La patch pubblicata punta a `4e58db274eb71e9d099039c1f68a60d64a781a7e`. Il `main`
@@ -1116,7 +1116,7 @@ lascia la coda vuota se la classe preferita richiede un porto di livello 2 e
 l'unico porto è di livello 1, anche con un'alternativa sbloccata e costruibile.
 La patch seleziona una classe per categoria e per ciclo, per scafo base e ID a
 parità, e verifica ogni ordine prima di accodarlo. Conserva priorità dei porti,
-regola della coda nazionale, budget e refit. [Draft PR #2367](https://github.com/schombert/Project-Alice/pull/2367)
+regola della coda nazionale, budget e refit. [PR #2367](https://github.com/schombert/Project-Alice/pull/2367)
 · [Selettore upstream](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/ai/ai.cpp#L515-L650)
 
 La #2362 conserva il calcolo della dimensione desiderata della flotta. La
@@ -1153,7 +1153,7 @@ e confronto con Victoria II restano aperti.
 
 **ALICE_REMAINING · contributo upstream per `limit_per_port`.** Il difetto è
 confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf).
-La [Draft PR #2363](https://github.com/schombert/Project-Alice/pull/2363) è
+La [PR #2363](https://github.com/schombert/Project-Alice/pull/2363) è
 aperta verso `schombert/Project-Alice:main` da
 [`Dumcem/Project-Alice:codex/naval-limit-per-port`](https://github.com/Dumcem/Project-Alice/tree/codex/naval-limit-per-port)
 al commit `1fd89dc06c2184afaa2232aa65bbccfb9c48ae72`. La prima revisione,
@@ -1238,15 +1238,46 @@ caricato il pacchetto Linux. Nei job non risultano regressioni eseguite.
 | [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365) | Allineamento circoscritto alla localizzazione inglese. Verifiche mirate di arrivo e persistenza da eseguire alla ripresa. |
 | [NAVAL_AI #2367](https://github.com/schombert/Project-Alice/pull/2367) | Allineato e verificato sulla nuova base. La composizione con #2363 usa il selettore NAVAL_AI al posto delle quattro guardie IA sovrapposte e applica il tetto per classe nel comando di costruzione. |
 
-**ALICE_REMAINING · fase di sviluppo conclusa.** I cinque contributi del
-programma TGC–Alice sono pubblicati come Draft PR
-([#2363](https://github.com/schombert/Project-Alice/pull/2363),
-[#2364](https://github.com/schombert/Project-Alice/pull/2364),
-[#2365](https://github.com/schombert/Project-Alice/pull/2365),
-[#2366](https://github.com/schombert/Project-Alice/pull/2366) e
-[#2367](https://github.com/schombert/Project-Alice/pull/2367)).
-L'integrazione upstream e l'eventuale adozione TGC restano aperte.
-CANAL_CONTROL è chiusa e SCENARIO_CHECKSUM resta fuori dal programma.
+<a id="alice-task-08-checkpoint"></a>
+
+**ALICE_REMAINING · Task 08 · checkpoint del 2 dicembre 2026.** Il ramo
+[`Dumcem/Project-Alice:tgc`](https://github.com/Dumcem/Project-Alice/tree/tgc)
+e il tag [`tgc-checkpoint-2026-12-02`](https://github.com/Dumcem/Project-Alice/tree/tgc-checkpoint-2026-12-02)
+puntano a `f126b642cff401e229765c1f29486eaa3ba0e616`. Il `main` del fork
+è stato allineato in fast-forward alla base ufficiale
+[`a3006d9e`](https://github.com/schombert/Project-Alice/commit/a3006d9e8d229dc52877a5dd76a6cfab230a745d).
+Le cinque PR sono aperte e Ready for review. Il ramo conserva la
+provenienza di ciascun contributo.
+
+| PR | Revisione integrata | CI ufficiale alla verifica |
+| --- | --- | --- |
+| [#2363 · limit_per_port](https://github.com/schombert/Project-Alice/pull/2363) | `1fd89dc0` | [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46602633046) e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46602633040) superate |
+| [#2364 · FACTORY_STATE](https://github.com/schombert/Project-Alice/pull/2364) | `4f5a62e5` | `action_required` |
+| [#2365 · SUB_UNIT](https://github.com/schombert/Project-Alice/pull/2365) | `730383d1` | `action_required` |
+| [#2366 · BATTLE_EVENT](https://github.com/schombert/Project-Alice/pull/2366) | `f3122382` | `action_required` |
+| [#2367 · NAVAL_AI](https://github.com/schombert/Project-Alice/pull/2367) | `4e58db27` | `action_required` |
+
+**Verifiche e build.** MSVC 2022 e Ninja compilano `Alice`,
+`AliceIncremental` e `tests_project` in Windows Debug x64 e Release SSE.
+Per ogni profilo passano 46 casi Catch2 con 1.237 asserzioni e gli stessi
+46 casi in CTest, comprese le interazioni fra le correzioni, il round-trip
+dei dati e il rifiuto delle versioni incompatibili. Il checkpoint usa
+scenario **193** e save **47**. La build locale Release SSE include launcher,
+asset e librerie runtime e si trova nel pacchetto
+`2026-12-02-f126b642-win64-sse` con `BUILD.json` e `SHA256SUMS.txt`.
+La [politica permanente del fork](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md)
+disciplina contributi, monitoraggio delle PR, sincronizzazioni e autonomia
+del ramo consolidato.
+
+**Adozione.** La baseline di TGC resta Victoria II 3.04 e Project Alice 1.3.0.
+Per valutare il nuovo checkpoint, rigenerare e validare gli scenari core
+e core+1966 dal deployment verificato. Verificare i comportamenti protetti
+prima di considerare il ritiro delle guardie e degli overlay. L'adozione
+richiede una decisione esplicita. Per FACTORY_STATE restano aperte le
+prestazioni complessive e le eventuali ulteriori motivazioni storiche
+della disattivazione. Le fixture sintetiche documentano gli scope di
+BATTLE_EVENT e le regole navali verificate. Gli esiti delle campagne
+restano da accertare. CANAL_CONTROL è chiusa. SCENARIO_CHECKSUM è rinviato.
 
 <a id="scenario_checksum"></a>
 
