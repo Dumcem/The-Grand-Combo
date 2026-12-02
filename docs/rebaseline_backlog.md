@@ -17,6 +17,14 @@ La baseline supportata è **Project Alice 1.3.0**, insieme a **Victoria II origi
 | Evidenza | **Sorgenti** equivale a SOURCE-LEVEL VERIFIED. **Dati** equivale a STATIC DATA VERIFIED. **Runtime** richiede osservazione riproducibile del comportamento indicato. **Aperta** equivale a UNRESOLVED. |
 | Classe Task 37 | **A** perdita funzionale dimostrata, **B** possibile incompatibilità, **C** problema di contenuto, **D** differenza d’implementazione, **E** diagnostico senza impatto ordinario accertato, **F** indeterminato. |
 
+**Perimetro dei contributi a Project Alice.** Il programma mira a
+ripristinare funzionalità di Victoria II usate da TGC, correggere
+difetti del motore con conseguenze concrete sulla mod, eliminare
+workaround TGC ormai superflui e migliorare in modo significativo
+la simulazione di TGC. La manutenzione generale del motore è fuori
+perimetro. Le anomalie rilevate incidentalmente restano documentate
+con il relativo grado di evidenza.
+
 ## Indice
 
 | Area | Voci |
@@ -25,7 +33,7 @@ La baseline supportata è **Project Alice 1.3.0**, insieme a **Victoria II origi
 | [Eventi, decisioni e mappa](#eventi-decisioni-e-mappa) | OPTIONS_AID, OPTIONS_CANAL, CANAL_CONTROL, BATTLE_EVENT, EVENT_REF, USS_VICTORY_SCOPE, MEX_RECONQUEST_NOTIFY, LITERACY, REG_MOD, SANTA_MOD, EVENT_ORPHAN, EVENT_DEBUG, EVENT_MILITARY, MILITARY_HIRE_PAYMENT, PICTURE, EMPTY_ALLOW, FACTORY_STATE, CARRINGTON_SCHEDULING, CARRINGTON_RECIPIENTS, GREAT_WAR_ALLIANCE, LTU_CORE_CLEANUP, PETROGRAD_LEGACY, PETROGRAD_NAME_STATE, GOLD_RUSH_SCOPE, GOLD_RUSH_TEXT |
 | [Ricerca, economia e unità](#ricerca-economia-e-unità) | TECH_AI, SCHOOL, TEXTILE, NAV_ORG, BLOCKADE, NAV_ATTR, UNIT_BASKET, UNIT_MORALE, UNIT_REINF, UNIT_STRENGTH, UNIT_WEIGHT, STEAM, ARTILLERY |
 | [Workaround navali](#workaround-navali) | SUB_AI_GP, SUB_AI_SP, SUB_FRA, SUB_SWE, SUB_FISH, SUB_BEIYANG, SUB_EIC, SUB_JAP, SUB_RUS |
-| [Questioni rinviate](#questioni-rinviate) | NAVAL_AI, NAVAL_TIMING, ALICE_REMAINING, BALANCE, CRASH_1949 |
+| [Questioni rinviate](#questioni-rinviate) | NAVAL_AI, NAVAL_TIMING, ALICE_REMAINING, BALANCE, CRASH_1949, [SCENARIO_CHECKSUM](#scenario_checksum) |
 | [Verifiche runtime](#verifiche-runtime) | Profili installati, JIT Alice, salvataggi, Loader e prestazioni |
 | [Manutenzione e chiusura](#manutenzione-e-chiusura) | Regole per aggiornamenti, revisioni del motore e chiusura |
 
@@ -62,7 +70,7 @@ nuova coda resta senza riscontro runtime.
 | 3 | [Petrograd](#petrograd_legacy--premi-già-riscossi-nei-salvataggi-storici) conserva le guardie una tantum. [Gold Rush](#gold_rush_scope--proprietà-divisa-e-trasferimenti-durante-la-corsa-alloro) conserva la politica territoriale attuale. Riaprire con una decisione o un riscontro nuovo sui salvataggi. |
 | 4 | [Carrington](#carrington_scheduling--annuncio-storico-del-settembre-1859) consolidato. [Anatolia](#anatolia--perimetro-di-500291-e-verifiche-runtime) ha perimetro approvato e guardie consolidate. Vassallaggio e destinazioni approvati e verificati staticamente. Restano gli esiti runtime indicati nella scheda. |
 | 5 | [Contratti Loader](deployment/script_extender_profile.md#contratti-dei-consumatori) riesaminati. Un residuo richiede il termine ottomano esatto. Legare la chiusura alla firma richiede un segnale dal plugin. |
-| 6 | [Migrazione](upstream_delta_register.md#eccezioni-di-contenuto-e-condizioni-di-riesame), [TECH_AI](#tech_ai--condizione-ai-nel-contesto-errato) e [CANAL_CONTROL](#canal_control--controllo-marittimo-degli-attraversamenti) conservano i limiti indicati. La durata dei lavori, il flag di trattativa del Chunnel e la pulizia Direct Immigration sono corretti. CHUNNEL_NEGOTIATED_COMPLETION implementata e verificata staticamente sui due motori. |
+| 6 | [Migrazione](upstream_delta_register.md#eccezioni-di-contenuto-e-condizioni-di-riesame) e [TECH_AI](#tech_ai--condizione-ai-nel-contesto-errato) conservano i limiti indicati. [CANAL_CONTROL](#canal_control--controllo-marittimo-degli-attraversamenti) è chiusa con equivalenza funzionale verificata staticamente nelle condizioni esaminate. La durata dei lavori, il flag di trattativa del Chunnel e la pulizia Direct Immigration sono corretti. CHUNNEL_NEGOTIATED_COMPLETION implementata e verificata staticamente sui due motori. |
 | 7 | [LTU](#ltu_core_cleanup--ordine-della-pulizia-sic-e-pap) e [FACTORY_STATE](#factory_state--presenza-di-fabbriche-nello-stato) consolidati. [NAVAL_TIMING e NAVAL_AI](#questioni-rinviate) richiedono obiettivi e confronti effettivi. |
 | 8 | [Intersezioni dei submod](deployment/local_deployment.md#optional-component-overlaps) inventariate. Il JIT e le prestazioni restano alle [verifiche runtime](#verifiche-runtime). |
 | 9–11 | I consumatori e i limiti sono nelle [schede unità e Marina](#ricerca-economia-e-unità) e in [ALICE_REMAINING](#questioni-rinviate). I valori ignorati non vanno spostati in uno scope più ampio senza provarne equivalenza e conseguenze. |
@@ -304,7 +312,7 @@ Alla scadenza l'evento verifica che i lavori siano in corso e l'arco 12 sia chiu
 
 **Salvataggi.** Una costruzione già finanziata prima di questo aggiornamento non ha il timer richiesto. Per quella partita usare la revisione precedente. Un vecchio popup di finanziamento aperto può ancora accodare un termine se la trattativa è aperta. Il prestigio richiede un ruolo già registrato, che può mancare nella vecchia trattativa bilaterale. Un popup d'inaugurazione pregresso rimane consultabile, con opzione senza effetti. La datazione ai motori è verificata staticamente e nel modello deterministico. Lo scenario Alice aggiornato e una partita con la nuova coda restano senza riscontro runtime.
 
-**Aperta · P2 · decisione sul controllo dell'attraversamento.**
+**Chiusa · configurazione TGC confermata · verifica statica.**
 In Alice 1.3.0 la colonna `Through` dei canali 12, 13 e 14 viene
 scartata perché identifica una provincia marina. Lo stato iniziale
 chiuso e l'inaugurazione restano disponibili. Tutti e tre gli archi
@@ -358,7 +366,7 @@ per gli stretti ordinari. [PR #2323](https://github.com/schombert/Project-Alice/
 · [Parser](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/provinces_parsing.cpp#L111-L166)
 · [Predicato di transito](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/provinces/province.cpp#L1647-L1678)
 
-**Limiti di un eventuale intervento.** Il pathfinding militare
+**Osservazioni incidentali su Alice in sviluppo.** Il pathfinding militare
 e logistico consulta il bit impassabile e, per gli archi non
 contigui, il blocco per paese. Il movimento ordinario ricontrolla
 il blocco all'arrivo. La logistica pianifica aggiornamenti agli
@@ -381,17 +389,25 @@ i bit di un arco CSV. [Bordi](https://github.com/schombert/Project-Alice/blob/a3
 · [Logistica](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/logistics/logistics.cpp#L2652-L2705)
 · [Inaugurazione](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/provinces/province.cpp#L2431-L2436)
 
-**Riesame.** Il Task 06A sospende la patch Alice e la candidatura
-upstream. Il blocco navale dopo l'inaugurazione sarebbe una
-funzionalità aggiuntiva. Per TGC resta da scegliere tra il transito
-dopo l'apertura, il controllo politico affidato a una provincia
-terrestre e una regola navale esplicita. Prima di un'eventuale
-adozione servono un contratto sul blocco, regressioni dei consumatori
-effettivi e scenari rigenerati per core e core+1966. Le 11 regressioni
-statiche del profilo Alice, comprese le quattro del Chunnel, passano
-sul checkpoint TGC `6a5645698`. Compilazioni e nuove fixture
-del motore restano differite con la patch. I formati sono registrati
-in [SCENARIO_CHECKSUM](#scenario_checksum).
+**Equivalenza funzionale nelle condizioni esaminate.** Con le
+province marine di controllo prive di controllore, Victoria II 3.04
+e Alice 1.3.0 danno lo stesso esito per il Chunnel. L'arco resta
+chiuso fino all'inaugurazione, poi è percorribile dalle unità
+terrestri che soddisfano i normali requisiti di accesso, anche in
+presenza di flotte ostili. Gli Alaska Bridge 1 e 2 conservano la
+configurazione attuale e restano chiusi nei profili verificati.
+Gli stretti ordinari conservano il blocco navale previsto da ciascun
+motore. La decisione conferma i dati TGC e chiude l'indagine senza
+patch o candidatura upstream.
+
+**Limiti della verifica.** L'equivalenza si fonda sul riscontro
+statico del binario 3.04, sui sorgenti Alice, sui dati TGC e sulle
+11 regressioni statiche del profilo Alice, comprese le quattro sul
+Chunnel, passate a `6a5645698`. I salvataggi storici attestano lo
+stato delle province marine. Il transito in partita, l'inaugurazione
+e l'effetto delle flotte non sono stati verificati con nuove prove
+runtime. Le osservazioni sui formati restano in
+[SCENARIO_CHECKSUM](#scenario_checksum).
 
 **Traccia.** 0 errori e 3 warning su Alice 1.3.0. Log 205–207.
 [Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/provinces_parsing.cpp#L129-L158)
@@ -416,7 +432,7 @@ Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Il Task 0
 
 **Pubblicazione e verifiche Task 05C.** La Draft PR #2366 è aperta e GitHub la segnala integrabile sul `main` verificato. Il ramo pubblicato punta a `f312238273b3627c31463019ff1a2a2390b11d78`. Con MSVC 2022 e Ninja, Windows Debug x64 e Release SSE compilano `Alice`, `AliceIncremental` e `tests_project`. Per ciascun profilo passano 13 casi Catch2 con 464 asserzioni e gli stessi 13 casi via CTest. Le fixture includono la variante ordinaria degli eventi condivisi e il round-trip del contesto pendente. Al 2 dicembre 2026 Build Matrix e Build AppImage sono in `action_required`, con zero job avviati. La CI ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti per questo commit. [Draft PR #2366](https://github.com/schombert/Project-Alice/pull/2366) · [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46849626784) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46849626429)
 
-**Formati.** Lo scenario 191 invalida anche le cache sperimentali anteriori al nuovo schema DataContainer. Il record degli eventi pendenti conserva discriminante, provincia e variante e la patch mantiene il save 45 di upstream. Il caricamento ordinario richiede il checksum dello scenario corrispondente. Una variazione nei soli pesi delle tabelle scritte a mano può lasciare lo stesso digest. Il riesame generale di questa lacuna è in [SCENARIO_CHECKSUM](#scenario_checksum).
+**Formati.** Lo scenario 191 invalida anche le cache sperimentali anteriori al nuovo schema DataContainer. Il record degli eventi pendenti conserva discriminante, provincia e variante e la patch mantiene il save 45 di upstream. Il caricamento ordinario richiede il checksum dello scenario corrispondente. Una variazione nei soli pesi delle tabelle scritte a mano può lasciare lo stesso digest. L'evidenza sulla lacuna è conservata in [SCENARIO_CHECKSUM](#scenario_checksum).
 
 **Composizione storica.** Su `ed7941d2`, la composizione Debug `9fa46468` con #2363 a `1fd89dc0` e #2365 a `f955eec3` supera 29 casi Catch2 con 846 asserzioni e 17 casi CTest selezionati. Lo scenario composito è 190. La fixture verifica destinatario, provincia e conteggio nel limite nazionale delle concessioni navali. I risultati valgono per la base precedente. [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) · [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365)
 
@@ -1212,12 +1228,17 @@ caricato il pacchetto Linux. Nei job non risultano regressioni eseguite.
 
 <a id="scenario_checksum"></a>
 
-**SCENARIO_CHECKSUM · possibile intervento separato da valutare.** Valutare
-l'inclusione automatica dei campi handwritten non locali nel checksum
-generale di Alice. Il riesame deve considerare la determinazione dei
-campi locali, la stabilità del digest fra piattaforme e gli effetti su
-cache, salvataggi e handshake multiplayer. L'implementazione richiede
-un mandato separato.
+**SCENARIO_CHECKSUM · Rinviato · fuori dal programma corrente di
+compatibilità TGC–Alice.** La copertura del digest lascia fuori
+campi handwritten non locali. Di conseguenza, due scenari che
+differiscono solo in uno di questi campi potrebbero presentare lo
+stesso digest all'handshake multiplayer. Le conseguenze effettive
+in una sessione multiplayer restano senza riscontro runtime. Le
+evidenze su checksum, cache, layout e versioni restano registrate.
+L'eventuale inclusione automatica dei campi handwritten non locali,
+la distinzione dai campi locali e la stabilità del digest fra
+piattaforme ricadono in un eventuale mandato separato. Il contributo
+e le ulteriori indagini sono rinviati.
 
 **Validità dei formati dopo #2362.** Il confronto dal checkpoint
 `ed7941d2` a `a3006d9e` lascia lo scenario a 184 e il save a 45.
