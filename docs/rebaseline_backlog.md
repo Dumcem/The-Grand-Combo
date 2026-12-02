@@ -1108,36 +1108,48 @@ andranno valutate separatamente prima di una candidatura a TGC upstream.
 
 **NAVAL_TIMING · correzione integrata in sviluppo.** La #2324 rimuove il minimo legato alla data di accodamento. Il tempo nazionale moltiplicato per il fattore globale regola l'approvvigionamento e i giorni di progresso necessari. Avanza la testa della coda se il porto è controllato. Servono giorni sufficienti e paniere completo. Il tempo richiesto può cambiare durante i lavori, a differenza del termine programmato all'accodamento in 3.04. Alla prossima adozione verificare coda, carenze e curve prima di ritarare i valori. [PR #2324](https://github.com/schombert/Project-Alice/pull/2324) · [Avanzamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/construction.cpp#L1182-L1259)
 
-**NAVAL_AI · contributo sperimentale al motore.** Sul `main` ufficiale
-`ed7941d246198687d44ac07d4770eedfd2daecdf`, una fixture con porto di livello 1,
-classe preferita con requisito 2 e alternativa con requisito 1 lascia la coda
-vuota. Il commit Alice locale `28df7a01a3a6445db8536450e7e83012bcf2ef27` accoda
-l'alternativa nella stessa fixture. Il selettore conserva una classe per categoria
-e per ciclo, per scafo base e ID a parità, e verifica ogni ordine con
-`can_start_naval_unit_construction`. Restano in vigore la priorità dei porti, la
-regola sulla coda nazionale e la ripartizione esistente dei punti navali. Un
-budget insufficiente per la classe ammissibile ferma gli ordini della categoria.
-Il percorso del refit è invariato. [Selettore upstream](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/ai/ai.cpp#L472-L611)
+**NAVAL_AI · Draft PR #2367.** Il Task 03B ha riallineato senza conflitti il
+selettore al `main` ufficiale `a3006d9e8d229dc52877a5dd76a6cfab230a745d` e ha
+aggiunto una regressione sul superamento della capacità di rifornimento navale.
+La patch pubblicata punta a `4e58db274eb71e9d099039c1f68a60d64a781a7e`. Il `main`
+lascia la coda vuota se la classe preferita richiede un porto di livello 2 e
+l'unico porto è di livello 1, anche con un'alternativa sbloccata e costruibile.
+La patch seleziona una classe per categoria e per ciclo, per scafo base e ID a
+parità, e verifica ogni ordine prima di accodarlo. Conserva priorità dei porti,
+regola della coda nazionale, budget e refit. [Draft PR #2367](https://github.com/schombert/Project-Alice/pull/2367)
+· [Selettore upstream](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/ai/ai.cpp#L515-L650)
 
-Le fixture autonome superano 8 casi navali con 38 asserzioni e 17 casi CTest
-selezionati per profilo Windows Debug e Release SSE con MSVC 2022 e Ninja.
-La composizione isolata con la [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
-a `87e4c440` supera in ciascun profilo 2 casi mirati con 57 asserzioni, gli 8
-casi della PR con 144 asserzioni e i 10 casi selezionati via CTest. Un tetto già
-raggiunto consente il ripiego. Se il tetto viene raggiunto
-durante gli accodamenti, il selettore conserva la classe scelta fino alla
-successiva iterazione ammessa dalla regola della coda. I due percorsi trasporto
-addebitano i punti dei soli ordini accodati. I due contributi condividono il
-blocco IA e, se integrati, usano il selettore comune e il comando con il tetto.
+La #2362 conserva il calcolo della dimensione desiderata della flotta. La
+penalità globale si applica al rifornimento e ai rinforzi delle flotte. La
+fixture con uso di 36 punti su 30 e fattore 0,8 conferma il ripiego per il
+decimo trasporto e il rispetto del budget di combattimento. Attrito,
+dismissione e sostenibilità nel corso di una campagna restano distinti
+dall'ammissibilità degli ordini navali. La patch autonoma conserva
+scenario/save 184/45 e lo schema DataContainer del `main` verificato. [PR #2362](https://github.com/schombert/Project-Alice/pull/2362)
 
-L'implementazione locale del Task 03A è completata. La pubblicazione
-upstream resta sospesa. Per un'eventuale adozione TGC
-servono una decisione sulla versione, la verifica della revisione integrata e
-scenari rigenerati e validati per core e core+1966. Alice 1.3.0 resta la baseline
-supportata. Varietà delle flotte, ruolo delle portaerei, bilanciamento navale e
-confronto con Victoria II restano aperti.
+Con MSVC 2022 e Ninja, Windows Debug x64 e Release SSE compilano `Alice`,
+`AliceIncremental` e `tests_project`. In ciascun profilo passano 9 casi Catch2
+con 45 asserzioni e 18 CTest selezionati. La composizione isolata
+`64237f52` con la #2363 a `1fd89dc0` sulla nuova base passa in Release SSE
+con 3 casi mirati e 66 asserzioni, i 7 casi della #2363 con 102 asserzioni
+e 10 CTest. Le fixture coprono navi esistenti e ordini pendenti, ripiego
+a tetto già raggiunto, blocco prima dell'ordine che supererebbe il tetto
+e contabilizzazione degli ordini effettivi. Il tetto per classe resta
+distinto dalla penalità globale. La composizione usa scenario 192 e save 45.
+[PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
 
-La simulazione Git con `a3006d9e` integra il ramo senza conflitti. Le nuove regole di attrito e dismissione possono influenzare le flotte dopo la costruzione. Il selettore upstream continua a non cercare un'altra classe quando la preferita non è costruibile. Alla ripresa servono una prova mirata del ripiego e un controllo dell'interazione con il rifornimento sulla nuova base.
+Al 2 dicembre 2026 la Draft PR è aperta e GitHub la segnala integrabile
+sulla base verificata. Build Matrix e Build AppImage sono in `action_required`
+in attesa di autorizzazione, con zero job avviati. Su questo commit la CI
+ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti.
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46922543863)
+· [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46922544463)
+
+Per l'eventuale adozione TGC servono una decisione sulla versione, la verifica
+delle revisioni integrate e la validazione di scenari core e core+1966
+rigenerati da deployment verificati. La baseline resta Victoria II 3.04 e
+Alice 1.3.0. Varietà delle flotte, ruolo delle portaerei, bilanciamento navale
+e confronto con Victoria II restano aperti.
 
 **ALICE_REMAINING · contributo upstream per `limit_per_port`.** Il difetto è
 confermato in Alice alla revisione [`ed7941d2`](https://github.com/schombert/Project-Alice/commit/ed7941d246198687d44ac07d4770eedfd2daecdf).
@@ -1217,14 +1229,24 @@ ha compilato Linux Debug con Clang e Windows Debug, inclusi `Alice` e
 caricato il pacchetto Linux. Nei job non risultano regressioni eseguite.
 [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46602633046) · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46602633040)
 
-**Ricognizione su Alice `a3006d9e`.** Analisi statica e simulazione Git sui quattro contributi, senza nuove compilazioni.
+**Ricognizione su Alice `a3006d9e`.** La ricognizione iniziale usava analisi statica e simulazione Git. La tabella include le verifiche di composizione del Task 03B.
 
 | Contributo | Esito sulla nuova base |
 | --- | --- |
-| [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) | Compatibile senza modifiche apparenti. Il tetto per classe e gli ordini in coda restano distinti dalla nuova penalità globale di rifornimento. Riesaminare il round-trip con lo schema DataContainer aggiornato in caso di allineamento. |
+| [limit_per_port #2363](https://github.com/schombert/Project-Alice/pull/2363) | Il Task 03B verifica la composizione con NAVAL_AI e la ricostruzione del limite da scenario e save nello schema aggiornato. Il tetto per classe e gli ordini in coda restano distinti dalla penalità globale di rifornimento. |
 | [FACTORY_STATE #2364](https://github.com/schombert/Project-Alice/pull/2364) | Compatibile senza modifiche apparenti. Relazioni di fabbriche, cantieri e province dello stato utilizzate dalla patch invariate. I predicati upstream restano stub. |
 | [SUB_UNIT #2365](https://github.com/schombert/Project-Alice/pull/2365) | Allineamento circoscritto alla localizzazione inglese. Verifiche mirate di arrivo e persistenza da eseguire alla ripresa. |
-| NAVAL_AI `28df7a01` | Compatibile senza modifiche apparenti. Il ripiego resta necessario. Pubblicazione sospesa. |
+| [NAVAL_AI #2367](https://github.com/schombert/Project-Alice/pull/2367) | Allineato e verificato sulla nuova base. La composizione con #2363 usa il selettore NAVAL_AI al posto delle quattro guardie IA sovrapposte e applica il tetto per classe nel comando di costruzione. |
+
+**ALICE_REMAINING · fase di sviluppo conclusa.** I cinque contributi del
+programma TGC–Alice sono pubblicati come Draft PR
+([#2363](https://github.com/schombert/Project-Alice/pull/2363),
+[#2364](https://github.com/schombert/Project-Alice/pull/2364),
+[#2365](https://github.com/schombert/Project-Alice/pull/2365),
+[#2366](https://github.com/schombert/Project-Alice/pull/2366) e
+[#2367](https://github.com/schombert/Project-Alice/pull/2367)).
+L'integrazione upstream e l'eventuale adozione TGC restano aperte.
+CANAL_CONTROL è chiusa e SCENARIO_CHECKSUM resta fuori dal programma.
 
 <a id="scenario_checksum"></a>
 
