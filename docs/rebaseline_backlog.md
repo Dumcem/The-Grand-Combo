@@ -304,13 +304,99 @@ Alla scadenza l'evento verifica che i lavori siano in corso e l'arco 12 sia chiu
 
 **Salvataggi.** Una costruzione già finanziata prima di questo aggiornamento non ha il timer richiesto. Per quella partita usare la revisione precedente. Un vecchio popup di finanziamento aperto può ancora accodare un termine se la trattativa è aperta. Il prestigio richiede un ruolo già registrato, che può mancare nella vecchia trattativa bilaterale. Un popup d'inaugurazione pregresso rimane consultabile, con opzione senza effetti. La datazione ai motori è verificata staticamente e nel modello deterministico. Lo scenario Alice aggiornato e una partita con la nuova coda restano senza riscontro runtime.
 
-**A · Alta · P2 · Sorgenti · Misto · Entrambe.** Alice azzera la provincia di controllo dei canali 12, 13 e 14. Il controllo del blocco non interviene dopo l’apertura. Solo per il 12 è stato trovato un enable attivo.
+**Aperta · P2 · decisione sul controllo dell'attraversamento.**
+In Alice 1.3.0 la colonna `Through` dei canali 12, 13 e 14 viene
+scartata perché identifica una provincia marina. Lo stato iniziale
+chiuso e l'inaugurazione restano disponibili. Tutti e tre gli archi
+uniscono province terrestri prive di un confine comune nel bitmap.
+La sola inaugurazione attiva nei profili verificati è quella del
+Chunnel (12). Gli Alaska Bridge (13 e 14) rimangono chiusi alla
+partenza. L'evento `37002` e la consegna di `37000` conservano
+il percorso sopra documentato. [Adiacenze](../TGC/map/adjacencies.csv#L486)
+· [Test statici del deployment](../tools/deploy/tests/test_alice_profile.py)
 
-Mappa e infrastrutture. Una riga `sea` conserva il blocco della flotta ma torna percorribile senza inaugurazione. Una riga `canal` con provincia terrestre conserva l'inaugurazione ma la chiusura dipende da controllo ribelle o ostile della provincia scelta. In Alice 1.3.0 il solo CSV non combina inaugurazione e controllo navale per questi archi. Il Chunnel collega Canterbury e Arras. I due archi Alaska restano senza ingresso di apertura. Serve un contratto distinto su chi possa chiudere un attraversamento completato prima di cambiare tipo o provincia.
+**Contratto nativo del transito.** Nel medesimo binario Steam 3.04
+citato sopra, il parser conserva `Through` anche per le righe `canal`
+(0x0049C365–0x0049C399 e 0x0049C474–0x0049C509). `Data` è lo
+slot di inaugurazione per quel tipo. Il filtro del percorso a
+0x005B9810 ne richiede l'attivazione, poi chiama il predicato
+0x005B9690. `enable_canal` scrive 1 nello slot anche se già aperto
+(0x006802D0). Il vettore `canals` è scritto a 0x00680B41 e riletto
+a 0x00681F48. L'attraversamento `sea` consulta le unità navali
+presenti nella provincia `Through`, dalla prospettiva del paese
+che si muove. L'attraversamento `canal` consulta il controllore di
+`Through` per guerra e ribelli anche quando `Through` designa
+una provincia marina (0x005B9772–0x005B97FC). Il movimento effettivo
+richiama il predicato a 0x005D29BC. Nei salvataggi storici
+le province marine 2724, 3133 e 2897 hanno controllore nullo.
+Lo slot paese 0, `---`, ha relazioni inizializzate senza guerra
+(0x0055A824–0x0055A85A, 0x0055C20B–0x0055C225 e 0x0092D63E).
+Per un paese ordinario resta il filtro di destinazione dopo
+l'apertura. La presenza di una flotta ostile da sola non chiude
+il canale. Le righe `land`
+ricadono nel tipo ordinario 0 (0x0049C2C3), privo di queste due
+condizioni. I controlli d'accesso alla destinazione operano
+separatamente (0x005B984D–0x005B98BA). Un arco fra due estremi
+terrestri non consente il transito di una flotta. La penalità di combattimento è −2 per `sea` e
+−1 per `river`. `canal` segue il percorso ordinario a questo
+riguardo (0x00594F6A–0x00594F7D). Anche il blocco economico è
+distinto. `is_blockaded` legge il flag della provincia a 0x008CA9E0.
 
-**Traccia.** 0 errori e 3 warning. Log 205–207. [adjacencies.csv](../TGC/map/adjacencies.csv#L486) · [Alice · provinces_parsing.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/provinces_parsing.cpp#L129-L158) · [Alice · province.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L1480-L1509) · [Alice · province.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L2238-L2242)
+**Alice dopo 1.3.0.** Sul `main` ufficiale verificato
+`a3006d9e8d229dc52877a5dd76a6cfab230a745d`, la #2323 è integrata
+e riguarda la geometria dei percorsi. La #2362, integrata al
+medesimo HEAD, introduce la relazione opzionale `blocking_prov`
+e l'indice inverso per provincia. Il parser scarta ancora
+`Through` marino per `canal`. Lo scarto era stato introdotto
+deliberatamente dalla #2122 per preservare gli attraversamenti
+inaugurabili senza autorità di blocco. Il nuovo schema può
+rappresentare una provincia marina, ma collegarla al predicato
+attuale significherebbe passare al controllo da flotte previsto
+per gli stretti ordinari. [PR #2323](https://github.com/schombert/Project-Alice/pull/2323)
+· [PR #2122](https://github.com/schombert/Project-Alice/pull/2122)
+· [PR #2362](https://github.com/schombert/Project-Alice/pull/2362)
+· [Parser](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/provinces_parsing.cpp#L111-L166)
+· [Predicato di transito](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/provinces/province.cpp#L1647-L1678)
 
-**Alice dopo 1.3.0 · intervento upstream correlato in corso.** La PR aperta #2362 modifica la rappresentazione dei collegamenti e conserva lo scarto del controllo marino. La #2323 riguardava la geometria. Anche nel `main` il controllo in mare resta scartato. Un intervento separato richiede il contratto sull'autorità di chiusura e la stabilizzazione della rappresentazione. La verifica deve coprire chiusura iniziale, inaugurazione unica, flotta ostile e cambio di controllo. [Parser](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/parsing/provinces_parsing.cpp#L137-L159) · [PR #2323](https://github.com/schombert/Project-Alice/pull/2323) · [PR #2362](https://github.com/schombert/Project-Alice/pull/2362)
+**Limiti di un eventuale intervento.** Il pathfinding militare
+e logistico consulta il bit impassabile e, per gli archi non
+contigui, il blocco per paese. Il movimento ordinario ricontrolla
+il blocco all'arrivo. La logistica pianifica aggiornamenti agli
+estremi quando la flotta entra nella provincia di blocco. L'uscita
+accoda le rotte della provincia lasciata, senza la stessa
+notifica agli estremi. La cancellazione della flotta e l'apertura
+con `enable_canal` non accodano quella notifica. La pace accoda
+le rotte dei partecipanti. All'entrata in guerra, una flotta
+già in posizione passa dal ramo senza cambio di provincia. Le
+rotte con una richiesta di transito e prive di un percorso valido
+ritentano settimanalmente. Un percorso alternativo valido può
+restare in uso. Il flag
+`sea_strait_crossing_bit` assegna anche la penalità di combattimento
+degli stretti e costituisce una scelta a parte. I riferimenti
+fuori intervallo in `Through` e gli archi con estremi già
+contigui richiederebbero fixture dedicate. Il parser indicizza
+`Through` e la costruzione dei bordi dal bitmap può cancellare
+i bit di un arco CSV. [Bordi](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/map/map_borders.cpp#L219-L234)
+· [Movimento](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/military/military.cpp#L8952-L9001)
+· [Logistica](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/logistics/logistics.cpp#L2652-L2705)
+· [Inaugurazione](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/provinces/province.cpp#L2431-L2436)
+
+**Riesame.** Il Task 06A sospende la patch Alice e la candidatura
+upstream. Il blocco navale dopo l'inaugurazione sarebbe una
+funzionalità aggiuntiva. Per TGC resta da scegliere tra il transito
+dopo l'apertura, il controllo politico affidato a una provincia
+terrestre e una regola navale esplicita. Prima di un'eventuale
+adozione servono un contratto sul blocco, regressioni dei consumatori
+effettivi e scenari rigenerati per core e core+1966. Le 11 regressioni
+statiche del profilo Alice, comprese le quattro del Chunnel, passano
+sul checkpoint TGC `6a5645698`. Compilazioni e nuove fixture
+del motore restano differite con la patch. I formati sono registrati
+in [SCENARIO_CHECKSUM](#scenario_checksum).
+
+**Traccia.** 0 errori e 3 warning su Alice 1.3.0. Log 205–207.
+[Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/provinces_parsing.cpp#L129-L158)
+· [Controllo 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L1480-L1509)
+· [Inaugurazione 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L2238-L2242)
 
 ### BATTLE_EVENT — Catena della cattura di Santa Anna
 
@@ -1132,6 +1218,33 @@ generale di Alice. Il riesame deve considerare la determinazione dei
 campi locali, la stabilità del digest fra piattaforme e gli effetti su
 cache, salvataggi e handshake multiplayer. L'implementazione richiede
 un mandato separato.
+
+**Validità dei formati dopo #2362.** Il confronto dal checkpoint
+`ed7941d2` a `a3006d9e` lascia lo scenario a 184 e il save a 45.
+La PR sostituisce il campo salvato `canal_or_blockade_province` con
+la relazione `blocking_prov`, aggiunge `days_low_supply` alle navi
+e rimpiazza il contatore fuori portata delle flotte con
+`outside_naval_range_since` di tipo data. Il formato DataContainer
+identifica i campi per record. Nei record correnti il riferimento
+`blocking_prov` figura sia nello scenario sia nel save e la lettura
+ricostruisce l'indice inverso. L'uguaglianza dei numeri di versione
+non basta a garantire il recupero dei valori precedenti. L'esito
+dei caricamenti incrociati e l'eventuale correzione generale restano
+da verificare. I rami allineati [#2365](https://github.com/schombert/Project-Alice/pull/2365)
+(`730383d1`) e [#2366](https://github.com/schombert/Project-Alice/pull/2366)
+(`f3122382`) dichiarano rispettivamente scenario/save 187/46 e 191/45.
+[Schema](https://github.com/schombert/Project-Alice/compare/ed7941d2...a3006d9e)
+· [Versioni upstream](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/gamestate/serialization.hpp#L193-L205)
+
+**Cache e checksum.** Una modifica alla semantica del CSV richiederebbe
+scenari rigenerati anche a layout invariato. Il digest BLAKE2b copre
+la sezione scenario DataContainer, compreso `blocking_prov`, e parte
+dopo il blocco scritto a mano, che include la tabella degli ID canale.
+Il caricamento ordinario verifica la versione del save e il checksum
+dello scenario associato. Questo controllo è distinto dall'ammissione
+di una cache con la stessa versione scenario. [Confine del digest](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/gamestate/serialization.cpp#L797-L808)
+· [Scrittura del digest](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/gamestate/serialization.cpp#L1094-L1110)
+· [Lettura del save](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/gamestate/serialization.cpp#L1405-L1436)
 
 Il ripiego dell'IA su classi alternative resta in NAVAL_AI e la precedenza
 grafica completa di `priority` rimane da verificare. Per un'adozione futura servono
