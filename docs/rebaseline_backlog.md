@@ -763,9 +763,11 @@ pacchetti non supportati sia all'ingresso sia all'effetto in Alice.
 
 **SUB_UNIT_NAVAL · Draft PR #2365.** Il branch pubblico
 `Dumcem:codex/naval-sub-unit-effect` punta a
-`f955eec3ecda1992f23bac51ab0585d8bb3c63df`, esaminato nel Task 04B.
+`730383d1ed1da12899a2b5d4e3655558f66d6a6d`, commit di merge
+pubblicato nel Task 04D con push fast-forward.
 La [Draft PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
-ha come base `main` a `ed7941d246198687d44ac07d4770eedfd2daecdf`.
+è aperta e GitHub la segnala integrabile su `main` a
+`a3006d9e8d229dc52877a5dd76a6cfab230a745d`.
 I quattro handler sono vuoti
 sul [main ufficiale verificato `ed7941d2`](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/scripting/effects.cpp#L4371-L4386).
 La [PR #2039](https://github.com/schombert/Project-Alice/pull/2039/files),
@@ -901,7 +903,7 @@ e tooltip condividono il decoder, e la sezione scenario serializza gli
 effetti e i loro indici. La versione scenario passa da 184 a 186 nel
 candidato autonomo. La versione 185 è già usata dalla PR #2363. Una
 composizione che debba distinguersi da entrambe le versioni autonome
-richiede un nuovo numero, per esempio 187. Il formato save resta 45
+richiede un nuovo numero. Nel Task 04B il formato save era ancora 45
 con i controlli di checksum esistenti. Le code serializzano ID e
 scope, e gli effetti si risolvono dallo scenario caricato. Un eventuale
 caricamento di un save storico resta subordinato alla corrispondenza
@@ -916,7 +918,7 @@ La diagnostica di scenario per gli ordini di battaglia sull'interno
 ha un percorso distinto. Spostare la consegna alla costa cambierebbe
 la destinazione richiesta dallo script.
 
-**Regressioni e composizione.** MSVC 2022 e Ninja ricompilano `Alice`,
+**Regressioni Task 04B e composizione storica.** MSVC 2022 e Ninja ricompilano `Alice`,
 `AliceIncremental` e `tests_project` in Windows Debug x64 e Release SSE.
 Passano nove casi Catch2, 322 asserzioni e gli stessi nove casi via
 CTest per profilo. Le aggiunte coprono cache 184 e 185, dispatch
@@ -931,18 +933,43 @@ e NAVAL_AI. La combinazione con un nuovo numero di formato resta da
 verificare.
 [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
 
-**CI ufficiale al 1° dicembre 2026.** Il run
-[Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46680587275)
-sul commit pubblicato è registrato come `action_required`, in attesa di
-autorizzazione, con zero job eseguiti. Build Matrix non compare fra i run
-ufficiali rilevati. Al checkpoint non risultano workflow riusciti,
-falliti o in corso per questo commit. L'eventuale adozione TGC richiede
-il riesame della revisione effettivamente integrata e dei suoi riscontri
-CI. Prima di ritirare ciascuna delle nove guardie, valgono la validazione
-degli scenari delle due composizioni e le verifiche di percorso riportate
-nella tabella iniziale e nell'audit qui sotto.
+**Allineamento Task 04D.** L'unico conflitto, in
+`assets/localisation/en-US/alice.csv`, è risolto conservando
+`scripted_naval_unit`, `leader_entry_tt` e `show_assigned_leaders_tt`.
+La routine condivisa di arrivo imposta la data fuori raggio in mare
+aperto e la azzera a terra. La consegna in mare accoda il ricalcolo
+delle rotte nemiche nella destinazione e agli estremi delle adiacenze
+che quella provincia marittima può bloccare. La nave nuova parte
+con zero giorni di rifornimento insufficiente e segue le regole
+ordinarie di attrito e dismissione IA. La scarsità di rifornimenti
+può causare danni anche a una nave che non risulta fuori raggio.
 
-**Integrabilità su Alice `a3006d9e`.** La simulazione Git trova un solo conflitto, di testo, in fondo a `assets/localisation/en-US/alice.csv`. Vanno mantenute la chiave `scripted_naval_unit` e le due nuove chiavi upstream `leader_entry_tt` e `show_assigned_leaders_tt`. Le firme della creazione della nave e dell'arrivo della flotta restano utilizzabili. L'arrivo ora inizializza la data fuori raggio e invalida percorsi logistici. Alla ripresa, risolvere la localizzazione e verificare concessioni in mare e nell'entroterra, tooltip e round-trip del save sulla nuova base.
+Lo scenario passa da 186 a **187** e il save da 45 a **46**. Il nuovo
+schema upstream sostituisce il contatore navale con una data persistente,
+aggiunge i giorni di scarso rifornimento alle navi e cambia la
+rappresentazione delle adiacenze bloccabili. Il controllo di versione
+esclude le cache e i salvataggi precedenti. Si applica la politica
+di checksum esistente.
+
+**Regressioni Task 04D.** In Windows Debug x64 e Release SSE, MSVC 2022
+e Ninja compilano `Alice`, `AliceIncremental` e `tests_project`.
+Per ogni profilo passano 10 casi Catch2 con 377 asserzioni e gli stessi
+10 casi via CTest. Le fixture coprono tooltip, concessioni in mare,
+porto ed entroterra, invalidazione logistica, attrito, esclusione delle
+unità appena concesse dalla dismissione e rilettura degli stati navali, degli
+effetti compilati e degli eventi pendenti. Le composizioni con
+`limit_per_port` e BATTLE_EVENT sono riscontri storici della base
+precedente. La nuova revisione è stata verificata autonomamente.
+
+**CI ufficiale al 2 dicembre 2026.** Sul commit `730383d1`,
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46900452961)
+e [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46900452990)
+sono in `action_required`, in attesa di autorizzazione, con zero job
+avviati. L'eventuale adozione TGC richiede il riesame della revisione
+effettivamente integrata, dei suoi riscontri CI e dei limiti residui
+descritti nell'audit. Prima di un eventuale ritiro di ciascuna delle
+nove guardie valgono la validazione degli scenari delle due composizioni
+e le verifiche specifiche della tabella iniziale.
 
 **Rischi nei dati TGC.** Il controllo allo scope di consegna è presente
 in SUB_AI_GP, SUB_AI_SP e SUB_FRA. I primi due accoppiano gli addebiti
