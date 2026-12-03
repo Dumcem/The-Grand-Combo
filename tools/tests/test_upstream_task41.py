@@ -42,7 +42,7 @@ def conditions(nodes, tag, countries, global_flags=(), year=1847):
             passed = value in global_flags
         elif key in ('war', 'is_vassal'):
             passed = country.get(key, 'no') == value
-        elif key in ('ruling_party_ideology', 'owns', 'truce_with'):
+        elif key in ('ruling_party_ideology', 'owns', 'truce_with', 'war_with'):
             passed = country.get(key) == value
         else:
             raise AssertionError(f'Unmodelled trigger {key}')
@@ -142,6 +142,39 @@ class UpstreamEventTests(unittest.TestCase):
             self.assertFalse(conditions(invite_gate, 'AUS', switzerland))
         self.assertFalse(conditions(invite_gate, 'ENG', {'SWI': {'ruling_party_ideology': 'liberal'}}))
 
+    def test_santa_anna_capture_is_recorded_before_either_choice(self):
+        on_actions = parse_script((ROOT / 'TGC/common/on_actions.txt').read_text(encoding='cp1252'))
+        hook, = (node for node in on_actions.definitions if node.key == 'on_battle_won')
+        capture_entry, = (node for node in walk(on_actions.definitions) if node.value == '44840')
+        self.assertIn(capture_entry, hook.children)
+        self.assertEqual(capture_entry.key, '100')
+        path = 'TGC/events/MEXFlavor.txt'
+        capture = event(path, 44840)
+        gate = member(capture, 'trigger').children
+        flag = scalar(member(capture, 'immediate', required=True), 'set_global_flag', required=True)
+        self.assertEqual(flag, 'santa_anna_captured')
+        self.assertEqual(scalar(capture, 'is_triggered_only'), 'yes')
+        self.assertEqual(scalar(capture, 'fire_only_once'), 'yes')
+        countries = {'TEX': {'war_with': 'MEX'}, 'MEX': {'flags': {'santa_anna_in_charge'}}}
+        self.assertTrue(conditions(gate, 'TEX', countries, year=1836))
+        self.assertFalse(conditions(gate, 'TEX', countries, year=1836, global_flags={flag}))
+        self.assertFalse(conditions(gate, 'TEX', countries, year=1836, global_flags={'santa_anna_dead'}))
+        self.assertFalse(conditions(gate, 'TEX', countries, year=1840))
+        self.assertFalse(conditions(gate, 'MEX', countries, year=1836))
+        self.assertFalse(conditions(gate, 'TEX', dict(countries, TEX={}), year=1836))
+        self.assertFalse(conditions(gate, 'TEX', dict(countries, MEX={}), year=1836))
+
+        treaty, execute = (node for node in capture.children if node.key == 'option')
+        self.assertIsNone(scalar(treaty, 'set_global_flag'))
+        self.assertEqual(scalar(execute, 'set_global_flag'), 'santa_anna_dead')
+        self.assertEqual(scalar(member(execute, 'MEX'), 'clr_country_flag'), 'santa_anna_in_charge')
+        self.assertEqual([scalar(member(choice, 'ai_chance'), 'factor')
+                          for choice in (treaty, execute)], ['100', '0'])
+        for event_id in range(44840, 44847):
+            flag_effects = [(node.key, node.value) for node in walk(event(path, event_id).children)
+                            if node.key in ('set_global_flag', 'clr_global_flag') and node.value == flag]
+            self.assertEqual(flag_effects, [('set_global_flag', flag)] if event_id == 44840 else [])
+
     def test_velasco_branch_controls_independence_after_peace(self):
         path = 'TGC/events/MEXFlavor.txt'
         capture = event(path, 44840)
@@ -173,6 +206,17 @@ class UpstreamEventTests(unittest.TestCase):
                 self.assertEqual(conditions(gate, 'TEX', {'TEX': tex, 'MEX': mexico}, flags), expected)
                 self.assertFalse(conditions(gate, 'USA', {'USA': tex, 'MEX': mexico}, flags))
         self.assertEqual(scalar(member(independence, 'option'), 'set_global_flag'), 'texas_independent')
+
+        for event_id in (44844, 44845):
+            appeal, alone = (node for node in event(path, event_id).children if node.key == 'option')
+            self.assertEqual(scalar(member(appeal, 'USA'), 'country_event'), '44846')
+            self.assertIsNone(member(alone, 'USA'))
+            for choice, weight in ((appeal, '100'), (alone, '0')):
+                self.assertEqual(scalar(member(choice, 'ai_chance'), 'factor'), weight)
+                if event_id == 44844:
+                    self.assertEqual(scalar(member(choice, 'random_owned'), 'change_controller'), 'TEX')
+                else:
+                    self.assertEqual(scalar(choice, 'remove_country_modifier'), 'treaties_of_velasco')
 
 
 if __name__ == '__main__':

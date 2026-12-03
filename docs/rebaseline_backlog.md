@@ -416,11 +416,30 @@ runtime. Le osservazioni sui formati restano in
 · [Controllo 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L1480-L1509)
 · [Inaugurazione 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/provinces/province.cpp#L2238-L2242)
 
+### REBEL_PARTY_SUPPORT — Militanza dopo la vittoria teocratica
+
+**Corretto nei dati · Core e Timeline.** Il commit upstream `091a3fc13` introdusse sei effetti post-vittoria con la stessa riduzione di militanza di quattro punti e il filtro `agree_with_ruling_party = yes`. La prima famiglia teocratica del fork in `a2f6cedc9`, i ribelli di Legacy/Test e la famiglia teocratica di CWE consultata non contengono quel filtro. `978d0ed7e` lo introduce nei venti blocchi confessionali con la stessa forma in `demands_enforced_effect → any_pop → limit` delle sei vittorie esistenti. Upstream corregge quelle sei istruzioni a `0.5` in `81f56b379`, soglia già ripristinata nel fork da `e84191e7a`. La collocazione, l'effetto identico e l'assenza di una soglia teocratica distinta motivano l'applicazione della stessa correzione ai venti casi, con tutti gli altri effetti preservati. La base upstream `85f173164` ha solo le sei istruzioni numeriche. [Introduzione upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/091a3fc13) · [Generalizzazione](https://github.com/Dumcem/The-Grand-Combo/commit/978d0ed7e) · [Correzione upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/81f56b379)
+
+**Victoria II Steam 3.04.** Il file originale `poptypes/aristocrats.txt` usa soglie da 0,10 a 1. Nel binario con l'[impronta dei Task 05](event_orphan_review.md#contratto-di-fine-battaglia-in-304), la vtable di `CAgreeWithRulingPartyTrigger` identifica il caricatore `0x008E5AE0` e la valutazione `0x008FF0F0`. La lettura in virgola fissa `0x0098FDD0` passa il testo a una conversione intera in base dieci e, in presenza del punto, legge la frazione. Il percorso di conversione senza cifre per `yes` produce zero. Il confronto a `0x008FF154–0x008FF160` include l'uguaglianza. Questi sono riscontri statici del binario originale. [Mappa pubblica della vtable](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/data/trigger-vtables.txt)
+
+**Alice Dumcem.** Il parser richiede un float in scope POP e compila il semplice `=` numerico come `>=`. Il valutatore divide il supporto demografico all'ideologia del partito di governo per la dimensione del POP. Gli effetti teocratici impostano l'ideologia di governo reazionaria prima del filtro. Un POP al 50% o sopra riceve `militancy = -4`, uno sotto soglia è escluso. Il vecchio `yes` generava un errore per blocco e lasciava la soglia zero. La 1.3.0 storica ripiegava silenziosamente su zero. [Parser](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/trigger_parsing.hpp#L97-L108) · [Valutatore](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/scripting/triggers.cpp#L3743-L3757) · [Diagnostica storica](#alice-task-09)
+
 ### BATTLE_EVENT — Catena della cattura di Santa Anna
 
-**Aperta · Alta · P1 · contratto della cattura.** Il checkpoint Dumcem adottato include il dispatch, con evidenza sintetica del motore e verifica di caricamento degli scenari TGC. In Alice ufficiale 1.3.0 il gancio registra `44840` come provinciale e TGC lo definisce nazionale. La conclusione della battaglia è priva di dispatch. Le diramazioni `44841–44844` dipendono dall'attivazione di `44840`. La consegna della catena TGC in campagna resta da verificare.
+**Unicità corretta · Alta · P1 per la pertinenza della vittoria.** Il checkpoint Dumcem adottato include il dispatch. La versione ufficiale storica 1.3.0 registrava `44840` come provinciale e mancava di dispatch. In TGC il solo ingresso di `44840` resta `on_battle_won`, con peso 100, destinatario TEX, guerra in corso con MEX, Santa Anna in carica e vivo, prima del 1840. Il Task 11 aggiunge `santa_anna_captured` come guardia globale e lo imposta in `immediate`. Ogni selezione successiva vede la cattura già registrata, anche con una scelta pendente o dopo il rifiuto messicano. Il flag dura per la campagna. Nei salvataggi antecedenti manca finché la cattura non scatta con la nuova versione.
 
-Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Il Task 05A ha verificato il [contratto di fine battaglia del binario Steam 3.04](event_orphan_review.md#contratto-di-fine-battaglia-in-304). Il finalizzatore comune a terra e mare seleziona per paese di entrambi i lati. Gli script possono leggere paese e provincia nello stesso contesto, e la selezione non filtra lo storico `fire_only_once`. La localizzazione della battaglia non identifica l'avversario o il comandante. La catena può quindi aprirsi dopo una vittoria contro un terzo paese durante la guerra con MEX. La revisione progettuale della cattura resta aperta anche dopo un eventuale ripristino del dispatch. [Catena e condizioni di riesame](event_orphan_review.md#difetti-e-condizioni-di-riesame)
+Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Prima la finestra dipendeva dalle occupazioni e dalla presenza di truppe messicane nel territorio texano. Il commit e la localizzazione indicano una vittoria pertinente contro le forze messicane e la successiva cattura di Santa Anna in Texas. Il gancio attestato nei Task 05 seleziona per paese e provincia, con `FROM` vuoto, sia a terra sia in mare. Anche una vittoria contro un terzo paese, contro ribelli o in mare può quindi aprire la catena durante la guerra con MEX. Il tag avversario, la guerra della battaglia e il comandante non sono esposti allo script comune. La proprietà, il controllo e le unità presenti nella provincia descrivono il luogo o lo stato corrente. [Contratto 3.04](event_orphan_review.md#contratto-di-fine-battaglia-in-304) · [Commit upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/82e6ddcac3308e776bdf4ce624e9e93cd33c7b16) · [Testi](../TGC/localisation/00_events_0040000.csv#L420)
+
+**Stati e opzioni.** `44805` imposta `santa_anna_in_charge` su MEX. `44834`, l'esecuzione di `44840` e la deposizione teocratica in MEX lo cancellano. La cattura e sei eventi di rivolta lo leggono. L'esecuzione è l'unico produttore di `santa_anna_dead`, letto da `44834` e da `44840`. La negoziazione apre `44841`. Il trattato pieno conclude la guerra, rimuove i core MEX dalle province possedute da TEX e apre `44842`, unico produttore di `texas_velasco_peace`, poi letto da `99960`. Il cessate il fuoco conclude la guerra e apre `44843`. Entrambe le chiusure trattano gli alleati di MEX che risultano ancora in guerra con TEX e applicano `treaties_of_velasco` per 1.825 o 1.095 giorni. Il rifiuto lascia proseguire la guerra e apre `44844` con l'appello USA facoltativo. Una nuova guerra durante il modificatore può aprire `44845`, che lo rimuove e può richiamare lo stesso `44846`. Quest'ultimo modifica influenza, relazioni e alleanze.
+
+Le opzioni già aperte continuano a produrre gli effetti originari anche se nel frattempo cambia il governo o termina la guerra. Il testo di `44841` dà per finita la permanenza al potere di Santa Anna mentre le tre opzioni messicane applicano `power_vacuum` e lasciano il flag politico al suo ciclo esistente. Resta da decidere se e come far scadere gli effetti bellici o politici quando una risposta è pendente. In particolare, una pace esterna può precedere il ramo che cede core o quello che chiede appoggio USA. Le opzioni di trattato e cessate il fuoco arrivano già dopo `end_war`, quindi una guardia bellica indiscriminata impedirebbe anche gli esiti normali. Scelte, pesi IA, effetti e testi sono conservati. [Catena](../TGC/events/MEXFlavor.txt#L717) · [Consumatore del trattato](../TGC/events/USA_Minors.txt#L2229)
+
+| Alternativa | Beneficio e limiti | Costo e compatibilità |
+| --- | --- | --- |
+| Mantenere il gancio con unicità | Conserva il ritmo e ogni vittoria pertinente oggi ammessa. Una vittoria estranea, navale o contro ribelli può consumare l'unica cattura. | Minimo, condiviso dai target. Raccomandato finché manca una decisione sulla regola di battaglia. |
+| Limitare a terra e a una zona texana concordata | Può escludere vittorie navali ed esterne. Rimangono terzi e ribelli nella zona. Alcune vittorie contro MEX fuori zona andrebbero perse. | Moderato, con mappa e predicati provinciali da verificare su entrambi i target. |
+| Legare la cattura alla situazione della guerra TEX–MEX | Una regola su pressione militare o territorio descriverebbe questa guerra. Potrebbe attivarsi senza la battaglia richiesta dalla narrazione o mancare dopo una vittoria pertinente. | Cambia tempi e bilanciamento. Richiede una regola nuova e verifica dei trigger sui due target. |
+| Esporre guerra, avversari e tipo di battaglia nel motore | Permetterebbe il filtro più stretto. Per provare la presenza di Santa Anna servirebbe anche l'identità del comandante o una scelta narrativa esplicita. | Alto, con nuovi contratti e test in Alice e nessun equivalente comune attestato in 3.04. L'eventuale contributo al motore serve un incarico distinto. |
 
 **Traccia.** 0 errori e 2 warning. Log 252, 290. [on_actions.txt](../TGC/common/on_actions.txt#L9) · [MEXFlavor.txt](../TGC/events/MEXFlavor.txt#L719) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L1909-L1922) · [Alice · nations_parsing.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/nations_parsing.cpp#L1373-L1407) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L5783) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L6005)
 
@@ -826,6 +845,48 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 ## Workaround navali
 
 <a id="sub-unit-task-10c"></a>
+
+### Task 11 — Verifica delle vittorie teocratiche e della cattura di Santa Anna
+
+[Soglia di militanza](#rebel_party_support--militanza-dopo-la-vittoria-teocratica) ·
+[Unicità della cattura e decisioni aperte](#battle_event--catena-della-cattura-di-santa-anna)
+
+Le sei composizioni di deployment ereditano gli script del core. Le 210
+regressioni statiche TGC e i 13 casi già compilati di Alice per il gancio di
+battaglia e la composizione con le concessioni navali passano, con 424
+asserzioni nelle fixture del motore. Il drift rispetto a `70a894eef`
+riporta zero FAIL e WARN in entrambe le direzioni. I file modificati
+sono fuori dal perimetro del validator e dell'audit di bilanciamento 1966.
+
+Su `f126b642` il laboratorio Windows Sandbox ha generato lo scenario 193 e
+lo ha caricato fino alla finestra iniziale dopo `plan → apply → verify`
+della revisione `0bf8f38b0`. La verifica si ferma prima della campagna.
+Il confronto per firma con il Task 10C rimuove esattamente i venti errori
+di parsing dei ribelli per profilo. Le altre firme coincidono, compresi
+i 34 errori preesistenti di tecnologie e invenzioni Timeline.
+
+| Profilo | Errori prima → dopo | Avvisi invariati | SHA-256 dello scenario |
+| --- | ---: | ---: | --- |
+| `core+alice` | 20 → 0 | 320 | `452ce531e9af0b89a888df565ee0d1acc3e20f5f967f5cdc2b3d61e61540a123` |
+| `core+alice+1966` | 54 → 34 | 320 | `7ce6cfa327c5d9cbec379dbc583ad10e1875b05df2b515aa6a3797bcaffd608f` |
+
+Ricevute di deployment, run e log nelle sessioni locali
+`task11-dumcem-core` e `task11-dumcem-1966` del [laboratorio](deployment/runtime_lab_operations.md).
+La suite di deployment conta 137 casi, con sei salti dovuti ai privilegi
+del filesystem e un caso che fallisce in tre profili. La nuova regressione
+dei sei inventari passa.
+
+**Difetto incidentale del test Loader · Bassa · P3 · Preesistente.**
+`test_profiles_inherit_upstream_event_modifiers_without_legacy_income`
+confronta il file attivo con un blob storico che esclude il modificatore
+`beiyang_fleet_under_construction` del Task 10C. Le stesse tre asserzioni
+falliscono su una working copy pulita di `70a894eef` per Core, Core+1966
+e Core+Loader. La selezione del file corretta precede il confronto dei
+byte che fallisce. Il difetto riguarda l'atteso del test e lascia rossa
+la suite completa. Riesaminare il confronto quando si aggiorna la
+regressione Loader, preservando la verifica sui modificatori di reddito.
+[Test](../tools/deploy/tests/test_extender_profile.py#L130) ·
+[Modificatore Beiyang](https://github.com/Dumcem/The-Grand-Combo/commit/f0570f759)
 
 ### Task 10C — Contratto Beiyang e chiusura delle concessioni navali
 
@@ -1574,9 +1635,10 @@ protetti e coincidono le impronte del supplemento Lua.
 Alice tipizza il parametro come numero in entrambe le versioni. Il parser
 1.3.0 ignorava le lettere e restituiva zero. Il parser della base ufficiale
 `a3006d9e` segnala il token invalido e il chiamante conserva zero come
-ripiego. È un problema di dati e di contratto dello script, reso visibile
-dal parser più rigoroso. La soglia voluta e la semantica Victoria II 3.04
-restano da verificare prima di cambiare i dati. [Script TGC](../TGC/common/rebel_types.txt#L496) · [Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/float_from_chars.cpp#L30-L67) · [Parser upstream del checkpoint](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/float_from_chars.cpp#L30-L67)
+ripiego. È un problema di dati reso visibile dal parser più rigoroso.
+Il [riesame del Task 11](#rebel_party_support--militanza-dopo-la-vittoria-teocratica)
+ricostruisce il confronto su Victoria II 3.04 e documenta la correzione.
+[Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/float_from_chars.cpp#L30-L67) · [Parser upstream del checkpoint](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/float_from_chars.cpp#L30-L67)
 
 In entrambi i profili scompaiono le due segnalazioni di registrazione di `44840` e le
 quattro sui successori. La regressione sintetica del motore copre il

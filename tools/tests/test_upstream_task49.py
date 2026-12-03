@@ -63,22 +63,37 @@ class UpstreamFirstTests(unittest.TestCase):
 
     def test_ruling_party_support_threshold_after_rebel_victory(self):
         # Upstream 81f56b379 sets these six POP filters to 0.5.
-        rebels = ('reactionary', 'fascist', 'communist', 'carlist', 'christino', 'socialist')
+        rebels = {f'{name}_rebels' for name in
+                  ('reactionary', 'fascist', 'communist', 'carlist', 'christino', 'socialist')}
         path = 'common/rebel_types.txt'
         for timeline in (None, 'TGC_Timeline_1966'):
             source = compose_runtime(ROOT, timeline_root=timeline).require(path)
             data = (ROOT / source).read_bytes().decode('latin-1')
             rebel_definitions = parse_script(data, file=source).definitions
-            for name in rebels:
+            theocratic = {node.key for node in rebel_definitions
+                          if node.key.endswith('_theocratic_rebels')}
+            self.assertEqual(len(theocratic), 20)
+            self.assertEqual({node.key for node in rebel_definitions
+                              if any(child.key == 'agree_with_ruling_party'
+                                     for child in walk(node.children))}, rebels | theocratic)
+            for name in sorted(rebels | theocratic):
                 with self.subTest(profile=timeline or 'core', rebels=name):
-                    definition, = (node for node in rebel_definitions if node.key == f'{name}_rebels')
+                    definition, = (node for node in rebel_definitions if node.key == name)
                     effect = section(definition, 'demands_enforced_effect')
-                    threshold, = (
-                        member(section(pop, 'limit'), 'agree_with_ruling_party', required=True)
-                        for pop in effect.children
-                        if pop.key == 'any_pop' and scalar(pop, 'militancy') == '-4'
+                    threshold, = (node for node in walk(definition.children)
+                                  if node.key == 'agree_with_ruling_party')
+                    pop, = (
+                        node for node in effect.children if node.key == 'any_pop'
+                        and (limit := member(node, 'limit')) is not None and threshold in limit.children
                     )
+                    self.assertEqual(section(pop, 'limit').children, (threshold,))
                     self.assertEqual((threshold.operator, threshold.value), ('=', '0.5'))
+                    # Both supported runtimes use an inclusive numeric threshold.
+                    threshold_value = float(threshold.value)
+                    reduction = int(scalar(pop, 'militancy'))
+                    for support, expected in ((0, 6), (0.49, 6), (0.5, 2), (0.51, 2), (1, 2)):
+                        militancy = 6 + reduction if support >= threshold_value else 6
+                        self.assertEqual(militancy, expected)
 
     def test_native_menu_uses_a_country_pending_flag_until_any_response(self):
         pending = 'native_policy_menu_pending'

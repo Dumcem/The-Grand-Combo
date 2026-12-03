@@ -180,6 +180,17 @@ class AliceProfileTests(unittest.TestCase):
                              "localisation/00_events_0090000.csv"):
                     self.assertEqual(files[path], CORE / path)
 
+    def test_capture_chain_and_rebel_victories_use_core_scripts_in_all_profiles(self):
+        paths = (
+            "common/on_actions.txt", "common/rebel_types.txt", "events/MEXFlavor.txt",
+            "events/Revolution_Event_Theocracy.txt", "events/USA_Minors.txt",
+            "localisation/00_events_0040000.csv",
+        )
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                for path in paths:
+                    self.assertEqual(files[path], CORE / path)
+
     def test_amazon_region_has_unique_south_american_provinces_in_all_profiles(self):
         region_path = "map/region.txt"
         continent_path = "map/continent.txt"
