@@ -825,9 +825,76 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 
 ## Workaround navali
 
+<a id="sub-unit-task-10c"></a>
+
+### Task 10C — Contratto Beiyang e chiusura delle concessioni navali
+
+**Nove percorsi ripristinati sui target del fork.** La modernizzazione mantiene
+i requisiti, le infrastrutture, le riforme, la ricerca e gli effetti politici
+originali, inclusi CHI e KMT. L'invito è un effetto separato. Estrae un solo
+paese fra ENG, GER e GCF quando esiste, è una grande potenza, possiede la
+tecnologia richiesta e non è in guerra con Qing. Se nessuno è idoneo al
+momento dell'effetto, la modernizzazione prosegue e non parte un invito.
+
+| Stato | Transizione verificata nello script |
+| --- | --- |
+| Richiesta | Il fornitore conserva il proprio flag e Qing marca la richiesta prima di accodare `99951`. Una risposta richiede entrambi i flag e Qing come mittente. Il rifiuto chiude la richiesta e conserva il costo in prestigio e relazioni. Non viene selezionato un sostituto. |
+| Accettata | `99951` ricontrolla l'idoneità, consuma la richiesta e, se valida, marca l'accettazione su Qing. `99952` arriva dopo 5 giorni con il fornitore come mittente. |
+| Pagata | `99952` richiede Qing esistente, accettazione pendente e mittente selezionato. Consuma l'accettazione prima del nuovo controllo di cassa e idoneità. Se valido, addebita 80.000 a Qing e accredita 50.000 al fornitore nella stessa opzione. Un esito negativo non sposta denaro e una nuova esecuzione non ripete il pagamento. |
+| In costruzione o in attesa | Il pagamento imposta lo stato pagato e il modificatore senza effetti economici di durata 730 giorni. Trascorso il termine, `99953` può scattare al successivo controllo degli eventi solo se Qing esiste e ha un porto proprio controllato. In assenza di porti il contratto resta pagato, senza ripianificare eventi né ripetere pagamenti. |
+| Consegnata | L'effetto immediato ricontrolla stato, data e porto. Il selettore sceglie Weihaiwei se idonea, altrimenti un altro porto proprio e controllato da Qing. Concede sette ironclad nella stessa provincia e consuma lo stato pagato. L'opzione del messaggio non esegue effetti. |
+
+Il termine è applicato dal modificatore. Dumcem rimuove i modificatori
+temporanei dopo la data di scadenza e controlla gli eventi autonomi a blocchi
+su un ciclo di 32 giorni. Victoria II usa il suo controllo periodico degli
+eventi. La consegna può quindi seguire il termine di costruzione di alcuni
+giorni anche se il porto è già disponibile. Se Qing scompare definitivamente, il contratto
+non viene assegnato ad altri paesi e non genera rimborsi. I popup e contratti
+precedenti senza i nuovi stati non sono recuperati. Il vecchio flag di
+modernizzazione resta valido e il flag storico del costruttore non viene
+letto come prova di pagamento. Le vecchie opzioni sopravvissute a una
+ricarica non possono da sole muovere denaro o creare navi. La rigenerazione
+dello scenario Alice può rendere incompatibili i salvataggi del vecchio
+scenario.
+
+Le condizioni nelle opzioni usano il paese destinatario come `THIS` e il
+mittente come `FROM`. Gli effetti di pagamento si eseguono nella stessa
+opzione in scope Qing e fornitore. Il ramo di consegna è un evento autonomo
+con controllo anche nell'effetto immediato. [Sorgente della decisione](../TGC/decisions/China.txt#L2202) ·
+[Eventi](../TGC/events/China.txt#L8043) · [Coda Alice](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/scripting/effects.cpp#L4261-L4275) ·
+[Scadenza dei modificatori in Alice](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/gamestate/modifiers.cpp#L958-L970) ·
+[Controllo periodico in Alice](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/scripting/events.cpp#L609-L667) ·
+[Confini di esecuzione in 3.04](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/script-execution-boundaries.md)
+
+La correzione generica `f0570f759` mantiene le guardie Alice per i target
+upstream che ne hanno bisogno. `9ece62837` le ritira dal contratto nel fork.
+[Candidatura e composizione con #445](upstream_delta_register.md#sub_unit--concessioni-navali)
+
+**Regressioni.** Passano 209 test statici TGC, 12 test dei profili e le 11
+fixture Dumcem già compilate (437 asserzioni). I test del contratto leggono
+le decisioni e gli eventi effettivi. Coprono la selezione, i pagamenti, le
+opzioni duplicate, i cambi di controllo, la scomparsa di Qing e il termine
+di costruzione. Gli inventari dei sei profili confermano gli stessi file
+per catena, modificatore e localizzazione e le 166 chiamate navali. I
+controlli di drift nelle due direzioni non riportano FAIL o WARN. I
+controlli 1966 dedicati non sono richiesti dai file condivisi modificati.
+
+**Scenari Dumcem.** Contenuti di `9ece62837`, distribuiti con
+`plan → apply → verify` in Windows Sandbox sul checkpoint `f126b642`.
+Generazione e caricamento fino alla finestra iniziale sono verifiche di
+scenario. La consegna in campagna non è stata osservata.
+
+| Profilo | Generazione e caricamento | Errori non fatali / avvisi | SHA-256 scenario 193 |
+| --- | --- | --- | --- |
+| `core+alice` | Riusciti | 20 / 320, diagnostici identici al Task 10B | `a1aca10306d40857d811d0344589a1f91b44f1a20a2d3c054253663a8c978d77` |
+| `core+alice+1966` | Riusciti | 54 / 320, diagnostici identici al Task 10B | `33422a6f79f439e7ce260cd9ed2214a493200068d7a30f92bc672654e0f197dc` |
+
+Ricevute di deployment, diagnostici e log nelle sessioni locali
+`task10c-dumcem-core` e `task10c-dumcem-1966` del laboratorio.
+
 ### Task 10B — Ripristino su Victoria II 3.04 e Alice Dumcem
 
-**Otto percorsi riaperti · Beiyang ancora aperto · P2.** Il fork supporta
+**Esito del Task 10B, prima della correzione Beiyang.** Il fork supporta
 Victoria II 3.04 e Dumcem `f126b642`. La decisione del Task 10B ritira
 l'indicatore proposto nel Task 10. Gli stessi script alimentano tutti i sei
 profili. I 166 effetti restano dichiarati, 159 nei rami riaperti e 7 in
@@ -1544,7 +1611,7 @@ Sono passati 15 casi navali e 11 casi dei profili Alice.
 | `limit_per_port` | Il parser scarta il campo. | Il checkpoint applica i valori esistenti a costruzioni e coda. Nessuna mitigazione TGC diretta rilevata. Conservare le definizioni delle classi e il significato nativo dei limiti. | Correzione del motore già in #2363. |
 | NAVAL_AI | La classe preferita può lasciare la coda vuota. | Nessun workaround TGC dedicato alla selezione. Il checkpoint seleziona un'alternativa costruibile. La composizione delle flotte resta una questione distinta. | Correzione del motore già in #2367. |
 | FACTORY_STATE | L'overlay evita il vero incondizionato del predicato generico. | Conservare il predicato a 35 tipi negli otto controlli per 10150 e 200049. Conta fabbriche completate anche chiuse e filtra per titolare. Il generico ripristinato considera anche i cantieri. Sostituirlo allargherebbe il requisito approvato. Le prestazioni complessive e le ragioni storiche della disattivazione restano aperte. | Valutare una patch solo se il progetto originale adotta il medesimo requisito e una composizione Alice equivalente. |
-| [SUB_*](#workaround-navali) | Alla qualifica del Task 09, le guardie proteggevano nove percorsi con 166 effetti navali per profilo. | Il [Task 10B](#task-10b--ripristino-su-victoria-ii-304-e-alice-dumcem) riapre otto percorsi con i controlli di solvibilità e dei destinatari. Mantiene la protezione del contratto Beiyang per un difetto di contenuto. | Le guardie storiche sono candidabili se upstream sostiene una versione Alice senza consegna navale. |
+| [SUB_*](#workaround-navali) | Alla qualifica del Task 09, le guardie proteggevano nove percorsi con 166 effetti navali per profilo. | I Task 10B e [10C](#sub-unit-task-10c) ripristinano tutti i percorsi con i controlli di solvibilità, destinatario e contratto. | Le guardie storiche sono nella #445. Il contratto Beiyang è un candidato separato. |
 | BATTLE_EVENT | La catena 44840–44844 manca di dispatch. | TGC ha il solo gancio originale e nessuna consegna sostitutiva. Il checkpoint ripristina il dispatch. Evitare un secondo ingresso che possa duplicare l'evento. Resta aperto il contratto della cattura durante una guerra con più avversari. | Correzione del motore già in #2366. Un eventuale intervento sulla cattura richiede una decisione separata. |
 | OPTIONS_AID e OPTIONS_CANAL | L'overlay preserva le opzioni oltre le otto supportate. | Il checkpoint eredita il limite 12 da #2251. Le 10/11 scelte originali rientrano nel parser, mentre l'overlay conserva ancora la paginazione. I carrier sostituiscono il file e non duplicano gli eventi. Riesaminare la sola paginazione per capacità, mantenendo correzioni comuni del Chunnel e verificando scadenze, pesi IA, destinatari e timer. | Conservare la mitigazione per i target che ne hanno bisogno. Valutare un contributo se upstream adotta gli stessi profili. |
 

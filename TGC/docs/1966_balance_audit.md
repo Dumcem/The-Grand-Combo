@@ -679,9 +679,11 @@ their original text.
 Past transfers are left as recorded. These are static and source-level checks.
 [Queued event dispatch](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L474-L491)
 
-Task 10B sets Victoria II 3.04 and the adopted Dumcem checkpoint as the
-supported runtimes. Eight paths use the shared naval effects on both engines,
-with recipient checks where ownership and control can diverge. Beiyang remains
-guarded on Dumcem pending a decision on the contract. The 1.3.0 mitigations
-above document the earlier compatibility policy and the relevant upstream
-evidence. [Task 10B results](../../docs/rebaseline_backlog.md#task-10b--ripristino-su-victoria-ii-304-e-alice-dumcem)
+All nine paths use the shared naval effects on Victoria II 3.04 and the
+adopted Dumcem checkpoint after Task 10C. The Beiyang purchase settles
+once for one supplier, then delivers all seven ironclads in a port Qing
+owns and controls. The construction modifier prevents premature delivery.
+A paid fleet waits for a port through the regular event trigger without
+further payments or queued retries. The 1.3.0 mitigations above document
+the earlier compatibility policy and the upstream evidence.
+[Current contract and verification](../../docs/rebaseline_backlog.md#sub-unit-task-10c)

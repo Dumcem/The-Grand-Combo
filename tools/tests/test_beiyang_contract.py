@@ -267,4 +267,3 @@ class BeiyangContractTests(unittest.TestCase):
                 self.assertEqual(m.ships,[('QNG',port,'ironclad')]*7 if port else [])
                 self.assertEqual(m.moves,[('QNG',-80000),('ENG',50000)])
                 self.assertEqual(len(m.outbox),2)
-
