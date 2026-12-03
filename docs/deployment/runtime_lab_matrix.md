@@ -73,7 +73,6 @@ Questi casi restano sospesi per la parte live. Le domande indicano dove cercare 
 
 | Caso | Domanda residua e verifica preliminare |
 | --- | --- |
-| [BATTLE_EVENT / Santa Anna](../event_orphan_review.md#prove-runtime-da-riprendere) | Il gancio battaglia originale di 3.04 consegna `44840` con gli scope richiesti? Esaurire prima ricerca sul binario e riferimenti tecnici utili. In Alice 1.3.0 manca il consumo del gancio e il riferimento è provinciale, con corpo nazionale. |
 | GOLD RUSH | Il cambio di proprietario di 104 tra accodamento e scelta altera lo scope effettivo di `99903` in 3.04? Prima confrontare sorgenti, guardie, flag e storico di esecuzione con casi deterministici, usando le fixture disponibili se pertinenti. |
 | [ANATOLIA](../rebaseline_backlog.md#anatolia--perimetro-di-500291-e-verifiche-runtime) | Il binario 3.04 conferma l'aggiornamento della proprietà durante `500291`. Resta aperto il momento della riassegnazione della capitale russa. Le decisioni sul vassallaggio e su 500294 sono registrate nel backlog. |
 | LOADER_TREATY | Quale clausola è rimasta inapplicata nel caso ottomano e quale stato la rende inapplicabile? Confrontare prima codice del consumatore e tracce archiviate. Resta separata la domanda sul costo effettivo di `acquire_province`. |

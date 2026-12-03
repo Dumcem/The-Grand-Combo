@@ -22,7 +22,7 @@ python -B -m unittest discover -s tools/deploy/tests -v
 ```
 
 La prima suite verifica strumenti e regressioni statiche dei contenuti. La
-seconda usa repository e installazioni simulate e controlla i quattro profili
+seconda usa repository e installazioni simulate e controlla i sei profili
 dai file tracciati. Usare un checkout con cronologia per i confronti Loader con
 revisioni storiche e Windows per junction e attributi nativi. I risultati
 indicano gli eventuali casi saltati per limiti del filesystem o dei privilegi.
@@ -40,6 +40,7 @@ in [AGENTS.md](../AGENTS.md) e i comandi del [validator](../TGC/docs/1966_extens
 ## Re-baseline e questioni aperte
 
 - [Registro della re-baseline](rebaseline_backlog.md) — questioni tecniche, stato delle verifiche e condizioni di riesame.
+- [Compatibilità adottata e prossimi passi](rebaseline_backlog.md#riallineamento-alla-compatibilità-adottata) — overlay effettivi, responsabilità tra mod e motore e condizioni per riprendere le verifiche.
 - [Riesame EVENT_ORPHAN](event_orphan_review.md) — inventario dei 48 ID storici, registrazione nei motori e casi runtime pendenti.
 
 ## Sincronizzazione upstream

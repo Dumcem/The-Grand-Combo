@@ -34,7 +34,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Explicitly assess whether contributing to Project Alice would be preferable to a mod workaround. Consider benefits for this and other mods, scope, complexity, regressions, maintainability, verification, and related work already underway. Keep any mod workaround proportionate and reversible, and document the conditions for its removal.
 - Obtain explicit authorization before adopting a different engine checkpoint or changing a supported runtime, modifying the engine, creating a fork, preparing an external patch for application or submission, or opening an external issue or pull request. Investigation, documentation, and an assessment of a possible contribution do not authorize those actions.
 - Compatibility means that the mod remains valid and functionally coherent on the supported runtimes. Intentional engine differences can produce different simulation results.
-- Changes affecting engine compatibility must include the applicable Project Alice static/scenario validation when such validation is available. Compatibility regressions are treated as implementation regressions, not optional follow-up work.
+- Verify changes affecting engine compatibility under the [runtime verification policy](#runtime-verification-policy). Treat concrete compatibility regressions as implementation regressions and address them before closing the change.
 - After upstream TGC synchronization, consider Project Alice compatibility as part of the mandatory regression review together with core/1966 synchronization.
 - If preserving the supported runtimes requires a substantive gameplay or design compromise, report the conflict and obtain a project decision before proceeding.
 
@@ -61,12 +61,19 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Deploy managed components from the repository to the live Victoria II installation with `tools/deploy/deploy_tgc.py`, following `docs/deployment/local_deployment.md`. Do not replace this workflow with manual copy, synchronization, or ad-hoc file deletion.
 - Use the normal deployment lifecycle `plan → apply → verify`. Review the plan before applying it, and treat a failed or recovery-required transaction according to the deployment tool's documented recovery procedure rather than repairing its state manually.
 - When source changes must be exercised or validated in a runtime, deploy the intended repository state through the deployment tool first so the live installation corresponds to the source under review.
-- When Project Alice scenario validation is required after relevant deployed changes, generate or regenerate the Alice scenario from that verified live deployment rather than relying on a scenario built from an older live state.
+- For a new Project Alice scenario check, generate the scenario from the verified deployment of the revision and profile under review. Existing scenarios and receipts can support a conclusion when their engine, inputs and relevant dependencies still match the question.
 
 ## Runtime verification policy
 
-- Follow the binding rule for live tests in the Project Hub. Prefer source review, static analysis, deterministic regressions, fixtures and documentation. Before any live campaign test on Victoria II or Project Alice, record the concrete question those methods cannot answer and why running the engine in a campaign is necessary. Limit indispensable runs to the profiles, interactions and repetitions needed to answer it.
-- Scenario generation and loading are separate checks. Run them when required by the technical policies above.
+Choose checks that provide the most confidence for the time, resources and quota they consume. Use the applicable level without creating a separate approval or classification step for routine changes.
+
+1. **Minimal.** Review the diff and use syntax or targeted checks for simple corrections and documentation.
+2. **Ordinary.** For normal script changes, review the engine and script contracts, run pertinent deterministic regressions, verify the effective compositions and reuse applicable evidence.
+3. **Scenario.** Use verified deployment, scenario generation and scenario loading when a concrete compatibility risk remains after cheaper checks. Record generation and loading separately.
+4. **Full.** Extend the lab, build and test the relevant profiles when justified by engine changes, substantial integrations or a significant checkpoint. Reuse applicable builds and fixtures.
+
+- Briefly state the specific risk that warrants level 3 or 4. Share evidence across Core and Timeline when the relevant effective inputs and dependencies coincide. Group nonurgent scenario checks at meaningful checkpoints and record the pending check, revision and risk. Run checks needed to prevent a concrete regression before closing the change.
+- A campaign run establishes a different kind of evidence. Apply the Project Hub's stricter rule on live tests. Before running a campaign on Victoria II or Project Alice, record the concrete question that source review, static analysis, regressions, fixtures and scenario checks cannot answer, and why the campaign is necessary. Limit indispensable runs to the required profiles, interactions and repetitions. Do not assign playtesting to the user.
 
 ## Re-baseline verification policy — temporary
 
@@ -115,7 +122,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Apply the Shared Workspace operating rules on work artifacts and cleanup. Scale these checks and the handover record to the scope and impact of the work.
 
 ## Validation trigger policy
-Run validation from repository root only when the current task includes:
+The following dedicated 1966 checks apply independently of the verification level. Run them from the repository root only when the current task includes:
 
 - changes to files covered by the 1966 extension ruleset/tooling, or
 - analysis/review requests specifically about 1966 extension validity or balance.

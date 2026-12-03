@@ -384,7 +384,8 @@ of `Dumcem/Project-Alice:tgc`. Official Project Alice 1.3.0 is a historical
 reference for earlier deployments. The assembled Alice profiles are verified
 at the file level. Engine installation, scenario generation, mod activation
 and runtime compatibility are separate steps. See the [adoption record](../rebaseline_backlog.md#alice-task-09).
-The validation and drift triggers are defined in `AGENTS.md`. The Loader Timeline profile also checks its
+Follow the [verification policy](../../AGENTS.md#runtime-verification-policy) when choosing runtime checks.
+The [1966 validation triggers](../../AGENTS.md#validation-trigger-policy) and [drift policy](../../AGENTS.md#tgc-core--1966-timeline-submod-synchronization) apply separately. The Loader Timeline profile also checks its
 effective file inventory separately because the 1966 tools use the canonical
 core and Timeline descriptors.
 

@@ -76,7 +76,7 @@ nuova coda resta senza riscontro runtime.
 | 9–11 | I consumatori e i limiti sono nelle [schede unità e Marina](#ricerca-economia-e-unità) e in [ALICE_REMAINING](#questioni-rinviate). I valori ignorati non vanno spostati in uno scope più ampio senza provarne equivalenza e conseguenze. |
 | 12–13 | [Guardie SUB_*](#workaround-navali) e [riscontri OOB](#ordini-di-battaglia-e-storia). Controlli di cassa SUB_AI_AFFORDABILITY applicati all'ingresso e all'esecuzione. Il ripristino successivo su Dumcem è registrato nel Task 10B. Gli eserciti condivisi di Baroda sono corretti. Per le altre esclusioni OOB servono riscontri storici mirati. |
 | 14 | [EVENT_ORPHAN](event_orphan_review.md#inventario). Unione polacca corretta. Ripristinate due descrizioni archeologiche presenti upstream. Gli ingressi dubbi e i segnaposto conservano le condizioni di riesame per ID. |
-| 15–17 | [BALANCE e CRASH_1949](#questioni-rinviate), [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna). Modello di audit aggiornato e dispatch adottato su Dumcem. Restano obiettivi numerici fondati su ruoli misurabili, il contratto della cattura e una fixture identificabile a ridosso dell'arresto. |
+| 15–17 | [BALANCE e CRASH_1949](#questioni-rinviate), [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna). Modello di audit aggiornato e dispatch adottato su Dumcem. Restano obiettivi numerici fondati su ruoli misurabili e una fixture identificabile a ridosso dell'arresto. Il Task 12 chiude il contratto della cattura. |
 
 ### Chiusura della campagna autonoma
 
@@ -90,7 +90,7 @@ aggiornano lo stato operativo. Gli esiti e i limiti del mandato restano nelle sc
 | Risolti nel fork | Spartizione USS, Carrington, pulizia LTU, Anatolia B/C e deportazione, controllo di cassa navale, notifiche MEX, inaugurazione Chunnel, Baroda, localizzazioni archeologiche e correzioni dimostrate nell'audit 1966. Lo stato tecnico specifica la copertura statica e i casi di salvataggio. |
 | Mitigati sulla baseline | Overlay fabbriche e opzioni evento, guardie SUB_* e casi OOB conservati con le capacità correnti. Riesaminare il ritiro dopo una revisione adottata e una verifica del comportamento protetto. |
 | Affrontabili con mandati mirati | Compatibilità motore di `limit_per_port`, ripiego navale IA, predicato fabbriche e consegna `sub_unit` navale. Queste correzioni e gli aggiornamenti upstream per opzioni, OOB e logistica sono ora nel [checkpoint adottato](#alice-task-09). Il perimetro e i controlli sono nelle rispettive schede. |
-| Rinviati per decisione a quel checkpoint | Autorità di chiusura dei canali, poi chiusa nelle condizioni esaminate. Restano il contratto Santa Anna, i rami archeologici economici e concorrenza, l'opzione D Anatolia se TUR è riemersa, gli obiettivi misurabili del bilanciamento e l'attivazione dei valori oggi inerti. |
+| Rinviati per decisione a quel checkpoint | L'autorità di chiusura dei canali e il contratto Santa Anna sono stati chiusi successivamente. Restano i rami archeologici economici e concorrenza, l'opzione D Anatolia se TUR è riemersa, gli obiettivi misurabili del bilanciamento e l'attivazione dei valori oggi inerti. |
 | Rinviati per evidenza o supporto | Crash 1949, JIT Windows e residui runtime hanno condizioni specifiche nelle schede. Lo smembramento Loader richiede i termini ottomani o una fixture equivalente e un segnale applicativo se la chiusura deve seguire la firma. Restano aperti gli OOB che richiedono evidenza storica e i campi che richiedono un consumatore di motore. |
 
 ## Provenienza della diagnostica Alice
@@ -426,20 +426,13 @@ runtime. Le osservazioni sui formati restano in
 
 ### BATTLE_EVENT — Catena della cattura di Santa Anna
 
-**Unicità corretta · Alta · P1 per la pertinenza della vittoria.** Il checkpoint Dumcem adottato include il dispatch. La versione ufficiale storica 1.3.0 registrava `44840` come provinciale e mancava di dispatch. In TGC il solo ingresso di `44840` resta `on_battle_won`, con peso 100, destinatario TEX, guerra in corso con MEX, Santa Anna in carica e vivo, prima del 1840. Il Task 11 aggiunge `santa_anna_captured` come guardia globale e lo imposta in `immediate`. Ogni selezione successiva vede la cattura già registrata, anche con una scelta pendente o dopo il rifiuto messicano. Il flag dura per la campagna. Nei salvataggi antecedenti manca finché la cattura non scatta con la nuova versione.
+**Chiusa · Unicità verificata e astrazione accettata.** Il checkpoint Dumcem adottato include il dispatch. La versione ufficiale storica 1.3.0 registrava `44840` come provinciale e mancava di dispatch. In TGC il solo ingresso di `44840` resta `on_battle_won`, con peso 100, destinatario TEX, guerra in corso con MEX, Santa Anna in carica e vivo, prima del 1840. Il Task 11 aggiunge `santa_anna_captured` come guardia globale e lo imposta in `immediate`. Ogni selezione successiva vede la cattura già registrata, anche con una scelta pendente o dopo il rifiuto messicano. Il flag dura per la campagna. Nei salvataggi antecedenti manca finché la cattura non scatta con la nuova versione.
 
 Il passaggio dal MTTH alla vittoria in battaglia risale a `82e6ddcac`. Prima la finestra dipendeva dalle occupazioni e dalla presenza di truppe messicane nel territorio texano. Il commit e la localizzazione indicano una vittoria pertinente contro le forze messicane e la successiva cattura di Santa Anna in Texas. Il gancio attestato nei Task 05 seleziona per paese e provincia, con `FROM` vuoto, sia a terra sia in mare. Anche una vittoria contro un terzo paese, contro ribelli o in mare può quindi aprire la catena durante la guerra con MEX. Il tag avversario, la guerra della battaglia e il comandante non sono esposti allo script comune. La proprietà, il controllo e le unità presenti nella provincia descrivono il luogo o lo stato corrente. [Contratto 3.04](event_orphan_review.md#contratto-di-fine-battaglia-in-304) · [Commit upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/82e6ddcac3308e776bdf4ce624e9e93cd33c7b16) · [Testi](../TGC/localisation/00_events_0040000.csv#L420)
 
 **Stati e opzioni.** `44805` imposta `santa_anna_in_charge` su MEX. `44834`, l'esecuzione di `44840` e la deposizione teocratica in MEX lo cancellano. La cattura e sei eventi di rivolta lo leggono. L'esecuzione è l'unico produttore di `santa_anna_dead`, letto da `44834` e da `44840`. La negoziazione apre `44841`. Il trattato pieno conclude la guerra, rimuove i core MEX dalle province possedute da TEX e apre `44842`, unico produttore di `texas_velasco_peace`, poi letto da `99960`. Il cessate il fuoco conclude la guerra e apre `44843`. Entrambe le chiusure trattano gli alleati di MEX che risultano ancora in guerra con TEX e applicano `treaties_of_velasco` per 1.825 o 1.095 giorni. Il rifiuto lascia proseguire la guerra e apre `44844` con l'appello USA facoltativo. Una nuova guerra durante il modificatore può aprire `44845`, che lo rimuove e può richiamare lo stesso `44846`. Quest'ultimo modifica influenza, relazioni e alleanze.
 
-Le opzioni già aperte continuano a produrre gli effetti originari anche se nel frattempo cambia il governo o termina la guerra. Il testo di `44841` dà per finita la permanenza al potere di Santa Anna mentre le tre opzioni messicane applicano `power_vacuum` e lasciano il flag politico al suo ciclo esistente. Resta da decidere se e come far scadere gli effetti bellici o politici quando una risposta è pendente. In particolare, una pace esterna può precedere il ramo che cede core o quello che chiede appoggio USA. Le opzioni di trattato e cessate il fuoco arrivano già dopo `end_war`, quindi una guardia bellica indiscriminata impedirebbe anche gli esiti normali. Scelte, pesi IA, effetti e testi sono conservati. [Catena](../TGC/events/MEXFlavor.txt#L717) · [Consumatore del trattato](../TGC/events/USA_Minors.txt#L2229)
-
-| Alternativa | Beneficio e limiti | Costo e compatibilità |
-| --- | --- | --- |
-| Mantenere il gancio con unicità | Conserva il ritmo e ogni vittoria pertinente oggi ammessa. Una vittoria estranea, navale o contro ribelli può consumare l'unica cattura. | Minimo, condiviso dai target. Raccomandato finché manca una decisione sulla regola di battaglia. |
-| Limitare a terra e a una zona texana concordata | Può escludere vittorie navali ed esterne. Rimangono terzi e ribelli nella zona. Alcune vittorie contro MEX fuori zona andrebbero perse. | Moderato, con mappa e predicati provinciali da verificare su entrambi i target. |
-| Legare la cattura alla situazione della guerra TEX–MEX | Una regola su pressione militare o territorio descriverebbe questa guerra. Potrebbe attivarsi senza la battaglia richiesta dalla narrazione o mancare dopo una vittoria pertinente. | Cambia tempi e bilanciamento. Richiede una regola nuova e verifica dei trigger sui due target. |
-| Esporre guerra, avversari e tipo di battaglia nel motore | Permetterebbe il filtro più stretto. Per provare la presenza di Santa Anna servirebbe anche l'identità del comandante o una scelta narrativa esplicita. | Alto, con nuovi contratti e test in Alice e nessun equivalente comune attestato in 3.04. L'eventuale contributo al motore serve un incarico distinto. |
+Il Task 12 approva il contratto condiviso. Ogni vittoria che soddisfa il trigger può consumare l'unica cattura, anche contro terzi, ribelli o in mare. Le opzioni pendenti conservano gli effetti originari anche se nel frattempo cambia il governo o arriva una pace, compresi la cessione dei core e l'eventuale appello USA. Scelte, pesi IA, effetti e testi restano quelli esistenti. Il Task 11 ha verificato la catena staticamente e il caricamento di entrambi gli scenari Dumcem. Un filtro di battaglia più stretto o la scadenza delle opzioni richiedono una nuova motivazione progettuale. [Catena](../TGC/events/MEXFlavor.txt#L717) · [Regressioni](#task-11--verifica-delle-vittorie-teocratiche-e-della-cattura-di-santa-anna)
 
 **Traccia.** 0 errori e 2 warning. Log 252, 290. [on_actions.txt](../TGC/common/on_actions.txt#L9) · [MEXFlavor.txt](../TGC/events/MEXFlavor.txt#L719) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L1909-L1922) · [Alice · nations_parsing.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/nations_parsing.cpp#L1373-L1407) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L5783) · [Alice · military.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L6005)
 
@@ -519,7 +512,7 @@ Le sei composizioni risolvono entrambi gli ID una sola volta dallo stesso `China
 - **Inattivi per scelta già attestata.** `2610`, `9000007–9000009`, `83`, `500002`, `500007`, `500131`, `500134` e `500201`. I due test amazzonici `8500/8501` sono riservati alla diagnostica, con uso effettivo da accertare.
 - **THE_AMAZON_FOREST.** Correzione geografica verificata staticamente. Il reset diagnostico `8501` resta aperto per `QQQ`, invocabilità e portata della rimozione di proprietà. [Evidenza e condizioni di riesame](event_orphan_review.md#the_amazon_forest-e-reset-diagnostico)
 - **Indus, ingresso e chiusura corretti staticamente.** La sovrapposizione del reticolo idrografico colloca Harappa in 1227, Lahore. La decisione diplomatica raggiunge `201080` sul proprietario corrente e le due opzioni rispondono al richiedente. Le guardie preservano la chiusura di `201086` anche con risposte pendenti. Rimangono da definire il comportamento AI, le richieste simultanee e i pagamenti in rapporto agli altri scavi. [Cartografia, scope e residui](event_orphan_review.md#indus-e-harappa)
-- **Limite di Alice ufficiale 1.3.0.** Il difetto di registrazione e dispatch di [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna) blocca `44841–44844` sulla 1.3.0. La consegna della catena TGC in 3.04 e su Dumcem resta da osservare.
+- **Limite di Alice ufficiale 1.3.0.** Il difetto di registrazione e dispatch di [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna) blocca `44841–44844` sulla 1.3.0. L'evidenza dei target correnti si ferma prima della campagna.
 - **Altri casi indeterminati.** 26 ID, per i quali manca un ingresso previsto verificabile o una decisione su destinatario, requisiti e conseguenze. Le prove di ripresa sono nell’[inventario](event_orphan_review.md#inventario). Per `500007` la correzione testuale locale di `068c8cabf` resta pertinente a un eventuale riuso; la PR #435 riguarda `203903`.
 
 **Traccia.** 0 errori e 48 warning storici, log 211–221, 236–251, 253–256, 273–288, 291. Il Task 13 riscontra 45 warning di questa coorte in ciascun profilo. L’[inventario](event_orphan_review.md#inventario) conserva la corrispondenza log–ID. [Confronto Task 13](event_orphan_review.md#confronto-diagnostico-alice-130)
@@ -849,7 +842,7 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 ### Task 11 — Verifica delle vittorie teocratiche e della cattura di Santa Anna
 
 [Soglia di militanza](#rebel_party_support--militanza-dopo-la-vittoria-teocratica) ·
-[Unicità della cattura e decisioni aperte](#battle_event--catena-della-cattura-di-santa-anna)
+[Unicità e contratto della cattura](#battle_event--catena-della-cattura-di-santa-anna)
 
 Le sei composizioni di deployment ereditano gli script del core. Le 210
 regressioni statiche TGC e i 13 casi già compilati di Alice per il gancio di
@@ -876,15 +869,16 @@ La suite di deployment conta 137 casi, con sei salti dovuti ai privilegi
 del filesystem e un caso che fallisce in tre profili. La nuova regressione
 dei sei inventari passa.
 
-**Difetto incidentale del test Loader · Bassa · P3 · Preesistente.**
+**Difetto incidentale del test Loader · Risolto nel Task 12.**
 `test_profiles_inherit_upstream_event_modifiers_without_legacy_income`
 confronta il file attivo con un blob storico che esclude il modificatore
 `beiyang_fleet_under_construction` del Task 10C. Le stesse tre asserzioni
 falliscono su una working copy pulita di `70a894eef` per Core, Core+1966
 e Core+Loader. La selezione del file corretta precede il confronto dei
-byte che fallisce. Il difetto riguarda l'atteso del test e lascia rossa
-la suite completa. Riesaminare il confronto quando si aggiorna la
-regressione Loader, preservando la verifica sui modificatori di reddito.
+byte che fallisce. Il Task 12 riconcilia l'atteso con l'aggiunta
+Beiyang, conserva il confronto indipendente con il blob storico e aggiunge
+al test il profilo Loader con Timeline. La regressione continua a rilevare
+modificatori legacy reintrodotti o definizioni upstream perse.
 [Test](../tools/deploy/tests/test_extender_profile.py#L130) ·
 [Modificatore Beiyang](https://github.com/Dumcem/The-Grand-Combo/commit/f0570f759)
 
@@ -1362,13 +1356,117 @@ per capacità. La correzione motore adottata è riusabile da altre mod.
 Le correzioni generiche ai dati TGC
 andranno valutate separatamente prima di una candidatura a TGC upstream.
 
+## Riallineamento alla compatibilità adottata
+
+Il riesame del Task 12 prende come base TGC `8edbc2c41`, TGC upstream
+`85f173164` e Alice Dumcem `f126b642`. Il ramo Alice `tgc` a
+`f4df684f` aggiunge documentazione al codice adottato. Il tag
+`tgc-checkpoint-2026-12-02` resta il riferimento del runtime.
+[Policy del fork Alice](https://github.com/Dumcem/Project-Alice/blob/f4df684f672796403a90ff22057d79e705d8e5c8/docs/tgc_fork_maintenance.md) ·
+[Riferimento upstream TGC](upstream_delta_register.md)
+
+### Overlay Alice effettivo
+
+Il [manifest](../tools/deploy/alice_overlay.json) ha quattro sostituzioni
+con impronta e due aggiunte. Entrambi i cataloghi Alice applicano i medesimi
+carrier. Le impronte del core coincidono, la Timeline non sovrascrive queste
+sei voci e il confronto strutturale circoscrive i cambiamenti agli eventi
+sotto elencati. Il catalogo adatta anche `map/default.map` al percorso del
+profilo assemblato. Quella trasformazione serve al caricamento della mappa
+ed è indipendente dai workaround di gameplay.
+[Catalogo](../tools/deploy/components_alice.json) ·
+[Inventari di deployment](../tools/deploy/tests/test_alice_profile.py)
+
+| Voce | Esito e condizione di riesame |
+| --- | --- |
+| `events/CountryAid.txt` | La capacità di 12 opzioni del parser, della GUI e dell'IA Dumcem rende superflua la suddivisione per capienza. Le differenze strutturali sono i cinque menu di importo da 10 opzioni e le loro seconde pagine `100014–100018`. Candidata P3 alla rimozione. Verificare su importi, ordine, destinatario e `FROM`, pesi, rifiuto, scadenze e opzioni di salvataggi già aperte prima di adottare il file comune. |
+| `events/Canals Construction.txt` | Le differenze strutturali rimaste sono `36996` da 11 scelte e la pagina `37001`. Candidata P3 dopo Country Aid, con verifica propria di tutte le coppie di contributi, dei pesi, della scelta automatica e delle code del timer. Le correzioni comuni sul finanziamento, le due sponde, il flag di trattativa, l'autorità di chiusura e il timer `37002` hanno un requisito indipendente dalla paginazione. |
+| `localisation/tgc_alice_event_options.csv` | Le due chiavi etichettano le seconde pagine. Eliminare ciascuna chiave dopo la rimozione del suo ultimo chiamante e ritirare il file quando entrambe sono senza lettori. |
+| `events/GERFlavor.txt` | Necessario. Il solo delta è il predicato di fabbrica completata nel trigger di `200049`. |
+| `events/LiberalRevolutions.txt` | Necessario. Le sette sostituzioni in `10150` applicano lo stesso predicato nel trigger e negli effetti. |
+| `scripted triggers/tgc_state_has_completed_factory.txt` | Necessario per i due carrier. Il predicato risponde al requisito sulle fabbriche completate, compresi gli impianti chiusi e con filtro sul titolare. L'helper generico ripristinato dal motore conta anche i cantieri. Riesaminare solo con un predicato equivalente o una decisione sulla prima fabbrica in costruzione. |
+
+Per Country Aid e Chunnel le regressioni ordinarie devono prima confrontare il
+carrier con lo script comune e le due composizioni effettive. Valutare generazione
+e caricamento al checkpoint che rimuoverà le pagine se restano rischi per la
+capienza della finestra, le chiavi o gli eventi pendenti. Gli scenari del
+Task 11 riguardano il catalogo con paginazione. La mitigazione rimane utile
+su motori vincolati a otto opzioni. Una futura candidatura TGC a monte
+dipende dal target effettivo e da una decisione sulla stessa composizione.
+[OPTIONS_AID](#options_aid--opzioni-di-country-aid-oltre-il-limite) ·
+[OPTIONS_CANAL](#options_canal--opzioni-di-finanziamento-del-chunnel) ·
+[FACTORY_STATE](#factory_state--presenza-di-fabbriche-nello-stato)
+
+### Responsabilità tra TGC e Alice
+
+| Esito del riesame | Area e motivazione |
+| --- | --- |
+| Correzioni generiche TGC da mantenere | Unicità di Santa Anna, solvibilità e destinatari delle concessioni, contratto Beiyang e correzioni comuni del Chunnel. Tutelano le regole del mod su entrambi i target. Il [registro upstream](upstream_delta_register.md#contributi-presentati-e-candidature-residue) distingue le patch riutilizzabili dalle scelte specifiche del fork. |
+| Correzioni del motore da mantenere | Il checkpoint integra `limit_per_port`, presenza generica delle fabbriche, `sub_unit` navale, dispatch di battaglia e selezione navale IA costruibile. Mantenere nel motore i relativi contratti e test. Riesaminare la divergenza dopo accettazione o sostituzione upstream e qualifica di un checkpoint. [Contributi Alice](#alice-task-08-checkpoint) |
+| Mitigazioni ancora necessarie | L'IA nativa del checkpoint costruisce banche e università con precondizioni di tipo, policy e provincia. Conservare le due esclusioni `project_alice` negli eventi `6200/6201` per evitare un secondo percorso IA da script. In Loader valgono gli ingressi di `buildings_ai`. Conservare il ramo di Carrington in core e Loader, poiché `month` ha base diversa nei due motori. [Costruzione Alice](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/ai/ai_economy.cpp#L565-L590) · [Loader](deployment/script_extender_profile.md#dipendenze-e-contenuti) · [Carrington](#carrington_scheduling--annuncio-storico-del-settembre-1859) |
+| Mitigazioni superate localmente | Le guardie navali storiche sono già ritirate nei nove percorsi. Le seconde pagine sono superate per capienza ma la rimozione dei carrier è candidata alle condizioni sopra. Conservare il predicato funzionale sulle fabbriche. |
+| Mitigazioni ancora utili a monte | La #445 offre le guardie per il caso documentato di Alice ufficiale 1.3.0, indipendentemente da Dumcem. Riesaminare dopo una release rilevante per i target effettivi di TGC upstream che consegni le unità navali. [Concessioni navali](upstream_delta_register.md#sub_unit--concessioni-navali) |
+| Scelte del fork e adattamenti ereditati | Le rivoluzioni confessionali e la Timeline sono intenzionali. L'avviso Alice `54` è informativo. `playing_alice` modifica militanza e coscienza in core e Loader. Il motore legge i file Lua in `common`, compreso `zalice_tweaks.lua`. Rimuovere questi adattamenti modificherebbe il comportamento corrente. Le basi quantitative dei parametri Alice restano nel riesame di bilanciamento. [Caricamento dei define](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/gamestate/system_state.cpp#L2375-L2388) |
+| Equivalenti già recepiti | Le correzioni #428–442 e gli ID delle partizioni #427 hanno riscontri nel [registro hunk per hunk](upstream_delta_register.md#pr-428442-riconciliate-per-hunk). Mantenere solo eccezioni tracciate. `SUB_UNIT` e il nuovo dispatch sono già effettivi nel checkpoint adottato pur avendo PR aperte nel motore ufficiale. |
+| Evidenza ancora necessaria | Tempi di costruzione, modificatori navali/valori inerti, ripieghi storici di tecnologie e invenzioni e adattamenti pregressi come `db631a1b2` richiedono confronto per singolo consumatore. Le correzioni di coda e costruzione cambiano i presupposti dell'audit storico. Non ritirare valori o adattamenti condivisi sulla sola base dell'etichetta «compatibilità Alice». [Modello di bilanciamento](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values) |
+
+La scansione degli script effettivi trova sei letture di `project_alice`
+nei profili condivisi Victoria II e Alice. Due sono in
+`BanksAndUniversities.txt`, due nel calendario Carrington, una nell'avviso
+e una in `playing_alice`. Nei profili Loader restano le quattro letture
+negli ultimi tre casi, dai carrier `JANFlavor.txt` e
+`triggered_modifiers.txt`. Il flag resta un identificatore del motore.
+I test e le procedure devono selezionare contenuto e checkpoint adottati
+tramite i cataloghi e i riferimenti Git.
+
+Il deployer mantiene i sei profili, la Timeline opzionale, l'ownership,
+gli hash, lo stato transazionale e il rollback. La ricetta adottata dei
+Task 10C e 11 chiama il deployer nel guest con i nomi `core+alice` e
+`core+alice+1966`. Le modalità Alice versionate di `runtime_lab.py`
+usano ancora i nomi della ricetta 1.3.0. Valutare il riallineamento della
+ricetta al prossimo checkpoint di scenario con fixture di isolamento,
+cataloghi e ricevute. La verifica del Task 12 richiede solo i test dei profili.
+[Ricetta del laboratorio](deployment/runtime_lab_operations.md) ·
+[Garanzie del deployer](deployment/local_deployment.md)
+
+### Prossimi passi e verifiche residue
+
+L'ultimo checkpoint runtime è il [Task 11](#task-11--verifica-delle-vittorie-teocratiche-e-della-cattura-di-santa-anna),
+con TGC `0bf8f38b0` e Alice `f126b642`. Il Task 12 chiude Santa Anna,
+corregge il test Loader e aggiorna le istruzioni. Il suo diff locale riguarda
+test e documentazione, per cui le ricevute esistenti restano applicabili agli
+script invariati. Nessun aggiornamento delle installazioni operative fa parte
+di questo checkpoint. Il controllo in sola lettura del Task 12 trova ancora
+i venti filtri teocratici precedenti e l'evento `44840` senza guardia nella
+radice Steam, nelle due radici Loader e nei due profili Alice operativi.
+Il binario Alice operativo coincide con quello qualificato. Il prossimo
+deployment operativo deve quindi includere le due correzioni del Task 11.
+Scegliere allora i profili da aggiornare, esaminare il piano e conservare
+pacchetto qualificato e [rollback](#alice-task-09).
+
+**Verifiche Task 12.** Passano le 210 regressioni statiche TGC e la suite di
+deployment di 137 casi, con sei salti sulle funzioni di collegamento del
+filesystem. Il test Loader mirato passa e i conteggi delle guardie
+corrispondono all'inventario dei sei profili. La [PR #448](https://github.com/The-Grand-Combination/The-Grand-Combo/pull/448)
+è verificata staticamente da sola su `85f173164`. Il perimetro non ha
+richiesto scenari, build, prove di campagna, validator o audit 1966.
+
+| Priorità | Lavoro, dipendenze e condizione di ripresa |
+| --- | --- |
+| P2 · Diagnostica Timeline | Raggruppare le 34 firme di tecnologie e invenzioni dalle ricevute del Task 11 per causa, risolvere riferimenti e verificare definizioni e composizione con i controlli 1966 pertinenti. Livello 2 per diagnosi e fix. Accorpare il livello 3 sulla revisione che correggerà errori di generazione e caricamento. |
+| P2 · OOB e altri avvisi | Partire da [OOB_NO_POP](#oob_no_pop--reggimenti-privi-di-pop-soldato) e [OOB_OWNER](#oob_owner--provincia-dorigine-sotto-altro-proprietario). Verificare effettivi, reclutamento, proprietà e inventario avvisi del Task 11. Classificare gli altri avvisi per impatto osservabile. Livello 2 prima di valutare un nuovo scenario. |
+| P2 · Meccaniche navali, valori inerti e bilanciamento 1836–1966 | Riprendere [NAVAL_TIMING, NAVAL_AI e BALANCE](#questioni-rinviate) con la revisione delle assunzioni dell'auditor. Scegliere una famiglia e stabilire ruoli, finestre operative e misure di progressione, infrastrutture, logistica e portaerei prima della taratura. Confrontare i consumatori sui due target. Livello 2, poi eventuale livello 3 o 4 legato a un rischio dimostrato. |
+| P3 · Paginazione e procedure Alice | Applicare le condizioni per Country Aid, Chunnel e localizzazione qui sopra. Sfruttare un checkpoint previsto per verificare la ricetta del laboratorio. Rimuovere i carrier solo dopo aver verificato le regressioni di scope, sequenza e costi. |
+| P3 · Candidature upstream | Seguire le PR senza nuove proposte implicite. Dare precedenza ai fix minimi con contratto condiviso. I candidati con scelte di gameplay, campi inerti o salvataggi mantengono le dipendenze indicate nel [registro](upstream_delta_register.md#contributi-presentati-e-candidature-residue). Livello 1 per refusi isolati e livello 2 per correzioni scriptate, con l'eventuale verifica richiesta dal target upstream. |
+| P1 condizionale e ricerca rinviata | [CRASH_1949](#questioni-rinviate) richiede una fixture identificabile e un nuovo mandato. [SCENARIO_CHECKSUM](#scenario_checksum) si riprende se il checksum incide su una decisione concreta di compatibilità o multiplayer. Qualsiasi nuova prova di campagna segue il criterio più restrittivo del Project Hub. |
+
 ## Questioni rinviate
 
 | ID e area | Gravità, blocco e priorità | Evidenza, decisione aperta e condizione di riesame |
 | --- | --- | --- |
 | NAVAL_AI · portaerei e selezione AI | Alta condizionata allo scenario di ricerca · No · P2 · Rinviata | **Sorgenti**, Alice 1.3.0, criterio in entrambe le composizioni e concorrenza della portaerei nella Timeline. Per le nuove costruzioni Alice sceglie una classe per categoria usando lo scafo base e poi verifica il porto, senza un secondo candidato. Nello scenario con tutte le classi attive, scafo 65 perde contro 70 e 80 anche con porto 7. Il refit usa criteri diversi. La composizione delle flotte in partita e il confronto V2 restano aperti. Riesaminare nel workstream navale o quando cambia la selezione, con una decisione su varietà delle flotte e ruolo delle categorie. [Diagnostica AI](../TGC/docs/1966_balance_audit.md#alice-naval-ai-selection-diagnostics) |
 | NAVAL_TIMING · costruzione e logistica navale | Media · No · P2 · Rinviata | **Sorgenti**, Alice 1.3.0, entrambe. La curva provvisoria conserva il tempo base 90 e porta i tempi nazionali dei trasporti a 45/35 con tutti gli effetti diretti. Questi valori regolano l’approvvigionamento. La consegna dipende anche dalla soglia di 90 giorni dall’accodamento, dalla posizione e dalle merci. Su 3.04 è verificato il calcolo della durata programmata all'accodamento, con contributi nazionale e provinciale. Restano aperti i nomi script dei due slot nativi, l'avanzamento della coda, i tempi effettivi e la capacità produttiva. Riesaminare quando si calibra la progressione navale o cambia il consumatore Alice, mantenendo la positività e verificando la coda. [Curva provvisoria](../TGC/docs/1966_balance_audit.md#provisional-transport-production-curve) · [Accodamento 3.04](../TGC/docs/1966_balance_audit.md#victoria-ii-304-naval-construction-at-enqueue) · [Contratto Alice](../TGC/docs/1966_balance_audit.md#alice-130-naval-construction-and-scripted-grants) |
-| ALICE_REMAINING · compatibilità residua dei campi | Media · No · P2 · Aperta | **Sorgenti e Dati**, Alice 1.3.0, entrambe. Oltre ai campi già schedati in UNIT_STRENGTH e UNIT_WEIGHT, lo schema scarta silenziosamente `priority` in 21 unità core e 23 con Timeline, e `limit_per_port` in 10 e 12. Altri casi e limiti di rappresentazione sono nell’audit tecnico. Riesaminare durante il workstream unità/AI o quando cambiano parser e consumatori. Per limit_per_port è verificato il tetto nazionale nativo per classe calcolato dai porti idonei. In Alice il percorso di costruzione non applica il tetto. Le classi con valore positivo sono ironclad, battleship, dreadnought e aircraftcarrier (solo Timeline). Il campo `priority` governa almeno la precedenza dello sprite nella fusione delle definizioni 3.04. Il tetto di costruzione conta sia le navi delle flotte nazionali sia gli ordini navali in coda nelle province del paese. Restano da chiarire gli altri consumatori di `priority`. [Schema Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parser_defs.txt#L512-L542) · [Contratto applicato](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values) |
+| ALICE_REMAINING · compatibilità residua dei campi | Media · No · P2 · Aperta | L'audit storico 1.3.0 rilevava `priority` scartato in 21 unità core e 23 con Timeline, e `limit_per_port` in 10 e 12. Il checkpoint adottato applica il tetto nazionale per classe, calcolato dai porti idonei e confrontato con flotte e ordini in coda. Restano `priority`, almeno legato alla precedenza dello sprite in 3.04, UNIT_STRENGTH, UNIT_WEIGHT e gli altri campi da riesaminare per consumatore durante il lavoro unità/IA. Ricalibrare le proiezioni dell'audit sulla base verificata. [Schema storico](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parser_defs.txt#L512-L542) · [Contratto applicato](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values) |
 | BALANCE · bilanciamento 1836–1966 | Da stimare · No · P2 · Aperta | L'audit ora normalizza la disciplina terrestre e rispetta la precedenza adiacente degli ID di ricerca in Alice. Nessun valore di gioco è stato ritoccato. Le soglie legacy restano non validate. La collisione `social_psychology` ora segue la precedenza di Alice nella datazione applicata, con limite di ricerca 1910 per `scholarships`. Il prossimo punto di ripresa è definire ruoli e finestre operative misurabili per una sola famiglia, quindi confrontare requisiti, valori applicati e disponibilità effettiva. [Contratto legacy](../TGC/docs/1966_balance_audit.md#legacy-normative-contract) |
 | CRASH_1949 · stabilità di campagna | Alta · Condizionale · P1 · In attesa di evidenza | Il rapporto storico colloca l'arresto a fine aprile 1949. Il riesame statico di checkout, archivio sintetico e Hub non ha trovato una fixture identificabile o una data esatta negli script. Data approssimativa e sola etichetta di un evento non consentono attribuzione. Riprendere con motore, revisione, profilo e salvataggio o traccia a ridosso del giorno fatale. Nessuna campagna o prova live è stata avviata. |
 
@@ -1642,7 +1740,7 @@ ricostruisce il confronto su Victoria II 3.04 e documenta la correzione.
 
 In entrambi i profili scompaiono le due segnalazioni di registrazione di `44840` e le
 quattro sui successori. La regressione sintetica del motore copre il
-dispatch. La catena TGC in campagna resta da verificare. Spariscono i 57
+dispatch. La verifica della catena TGC si ferma prima della campagna. Spariscono i 57
 errori OOB della 1.3.0 e restano avvisi su effettivi e ricerca di POP
 soldato. Restano i 34 errori aggiuntivi della Timeline relativi a tecnologie
 e invenzioni. Il confronto include otto avvisi sul collegamento GFX dei terreni
@@ -1674,7 +1772,7 @@ Sono passati 15 casi navali e 11 casi dei profili Alice.
 | NAVAL_AI | La classe preferita può lasciare la coda vuota. | Nessun workaround TGC dedicato alla selezione. Il checkpoint seleziona un'alternativa costruibile. La composizione delle flotte resta una questione distinta. | Correzione del motore già in #2367. |
 | FACTORY_STATE | L'overlay evita il vero incondizionato del predicato generico. | Conservare il predicato a 35 tipi negli otto controlli per 10150 e 200049. Conta fabbriche completate anche chiuse e filtra per titolare. Il generico ripristinato considera anche i cantieri. Sostituirlo allargherebbe il requisito approvato. Le prestazioni complessive e le ragioni storiche della disattivazione restano aperte. | Valutare una patch solo se il progetto originale adotta il medesimo requisito e una composizione Alice equivalente. |
 | [SUB_*](#workaround-navali) | Alla qualifica del Task 09, le guardie proteggevano nove percorsi con 166 effetti navali per profilo. | I Task 10B e [10C](#sub-unit-task-10c) ripristinano tutti i percorsi con i controlli di solvibilità, destinatario e contratto. | Le guardie storiche sono nella #445. Il contratto Beiyang è un candidato separato. |
-| BATTLE_EVENT | La catena 44840–44844 manca di dispatch. | TGC ha il solo gancio originale e nessuna consegna sostitutiva. Il checkpoint ripristina il dispatch. Evitare un secondo ingresso che possa duplicare l'evento. Resta aperto il contratto della cattura durante una guerra con più avversari. | Correzione del motore già in #2366. Un eventuale intervento sulla cattura richiede una decisione separata. |
+| BATTLE_EVENT | La catena 44840–44844 manca di dispatch. | Dumcem ripristina il dispatch. TGC usa il solo gancio originale con guardia di unicità. Il Task 12 accetta le condizioni di cattura e le risposte pendenti attuali. | La #2366 riguarda il dispatch del motore. La guardia TGC è indipendente. |
 | OPTIONS_AID e OPTIONS_CANAL | L'overlay preserva le opzioni oltre le otto supportate. | Il checkpoint eredita il limite 12 da #2251. Le 10/11 scelte originali rientrano nel parser, mentre l'overlay conserva ancora la paginazione. I carrier sostituiscono il file e non duplicano gli eventi. Riesaminare la sola paginazione per capacità, mantenendo correzioni comuni del Chunnel e verificando scadenze, pesi IA, destinatari e timer. | Conservare la mitigazione per i target che ne hanno bisogno. Valutare un contributo se upstream adotta gli stessi profili. |
 
 <a id="scenario_checksum"></a>
@@ -1748,7 +1846,7 @@ collaudato la ricostruzione locale della fixture sintetica. Al Task 11 Windows S
 | SANDBOX_CONSOLE_DISCONNECT | **Aperta, non bloccante.** Il dialogo di riconnessione dopo alcune sessioni è attestato dalla segnalazione dell'utente. Nell'archivio locale dei Task 13–16, gli 11 `sandbox-after-stop.json` contengono un array vuoto e i corrispondenti controlli host hanno dato esito positivo. Dieci export ordinari sono verificati. La sessione 3.04 del Task 16 ha un arresto intenzionale documentato e un export parziale separato. Il Task 14 documenta anche una perdita della sola console durante un'esecuzione in cui il guest è rimasto attivo. Manca una correlazione fra il dialogo di fine sessione e lo stato di client e guest. Le ricette locali di chiusura dei Task 14 e 15 possono scambiare una risposta senza array per una lista vuota. Tutti gli undici output conservati contengono l'array. La [procedura di chiusura](deployment/runtime_lab_operations.md#verifica-della-chiusura-da-cli) ora esplicita il controllo e preserva i passaggi di export. Riesaminare se si recuperano ora UTC del dialogo, ID del guest, esito e ora di `stop`, lista e log client/guest della stessa sessione. |
 | DEPLOY_ALICE | Task 13 ha verificato la riapertura in partita di salvataggi sintetici in entrambe le composizioni di Alice 1.3.0 a `3c3be0d63`. Il primo ingresso Timeline si è bloccato e il secondo è riuscito. La causa del blocco e il guasto intermittente JIT Windows restano aperti. [Riscontro](deployment/runtime_lab_operations.md#riscontro-del-task-13) |
 | EVENT_REF, EVENT_MILITARY | Task 13 ha confermato l'assenza della firma di `4102182` e la permanenza di tutte le 16 firme del ramo inattivo in entrambe le composizioni. La disponibilità da console e la riapertura di salvataggi storici con eventi già pendenti restano da verificare se diventano requisiti. Le verifiche dei percorsi attivi sono nelle schede USS_VICTORY_SCOPE e MILITARY_HIRE_PAYMENT. [Confronto](event_orphan_review.md#confronto-diagnostico-alice-130) |
-| EVENT_ORPHAN, BATTLE_EVENT | Al Task 13 risultavano 45 firme EVENT_ORPHAN e le due firme di 44840. La correzione successiva di Indus ha evidenza statica. Dumcem include il dispatch. La [cattura di Santa Anna](#battle_event--catena-della-cattura-di-santa-anna) resta aperta, P1, per il contratto TGC e la consegna in campagna. [Condizioni di riesame](event_orphan_review.md#condizioni-per-un-eventuale-riesame-runtime) |
+| EVENT_ORPHAN, BATTLE_EVENT | Al Task 13 risultavano 45 firme EVENT_ORPHAN e le due firme di 44840. La correzione successiva di Indus ha evidenza statica. Dumcem include il dispatch. La [cattura di Santa Anna](#battle_event--catena-della-cattura-di-santa-anna) è chiusa con il contratto accettato e l'evidenza del Task 11. [Condizioni di riesame dei casi rimanenti](event_orphan_review.md#condizioni-per-un-eventuale-riesame-runtime) |
 | Yinxu | Task 16, riesame statico concluso. Alice 1.3.0 core conferma A e persistenza. Per B è verificata la sola richiesta pendente QNG con FROM RUS. In 3.04 core sono stati completati deployment e avvio. La campagna si è fermata per decisione progettuale prima della prova in partita. Nessun’altra prova live è necessaria o autorizzata. [Esito e fixture](event_orphan_review.md#yinxu--esito-del-task-16) |
 | TEMPERANCE | Gli ID 180–191 preservano i riferimenti. Il comportamento delle code storiche resta non osservato. Usare fixture già disponibili per analisi deterministica se sorge un requisito concreto di compatibilità. |
 | SONDERBUND | `bf55d38a2` preserva le risposte registrate in aggiunta alla guardia per destinatario. Alice 1.3.0 scrive il flag prima di accodare e ricontrolla il trigger al dispatch. Il singolo popup pendente non è interrogabile dal percorso esaminato. Un popup anteriore alle guardie può ricomparire. Il caso è accettato senza migrazione. La parità in partita resta non osservata. [Dispatch Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L200-L262) |

@@ -145,26 +145,25 @@ class ExtenderProfileTests(unittest.TestCase):
         # Upstream PR #436 corrected this comment after the Loader baseline.
         self.assertEqual(upstream.count(b"\n#Depracated\n"), 1)
         reviewed = upstream.replace(b"\n#Depracated\n", b"\n#Deprecated\n", 1)
+        # The Beiyang contract adds this shared modifier in fork commit f0570f759.
+        reviewed += b"\nbeiyang_fleet_under_construction = {\n\ticon = 20\n}\n"
 
-        manifest_path = "tools/deploy/extender_overlay.json"
-        manifest = json.loads((ROOT / manifest_path).read_bytes())
-        # Include the full overlay so the production selector can validate its pins.
-        relevant = {manifest_path, f"TGC/{path}"}
-        relevant.update(f"{root}/{name}" for root in ("TGC", EXTENDED.name)
-                        for name in (*manifest, path))
-        tracked = subprocess.check_output(
-            ["git", "ls-files", "-z", "--", *sorted(relevant)], cwd=ROOT
-        ).split(b"\0")
-        catalog = load_catalog(ROOT / "tools/deploy/components_extender.json")
-        # This test checks file selection. Link auditing is covered by deployment tests.
-        with patch("deploy_tgc.snapshot"):
-            extender = payload_sources(ROOT, catalog["components"][0],
-                                       [p.decode() for p in tracked if p], catalog)
+        # Both Loader selectors validate their manifests against the tracked inputs.
+        tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")[:-1]
         sources = {
             "core": ROOT / compose_runtime(ROOT, timeline_root=None).require(path),
             "core+1966": ROOT / compose_runtime(ROOT).require(path),
-            "core+extender": extender[path],
         }
+        # This test checks file selection. Link auditing is covered by deployment tests.
+        with patch("deploy_tgc.snapshot"):
+            for profile, catalog_file in (
+                ("core+extender", "components_extender.json"),
+                ("core+extender+1966", "components_extender_1966.json"),
+            ):
+                catalog = load_catalog(ROOT / "tools/deploy" / catalog_file)
+                component, = selected_components(catalog, profile, ())
+                files = payload_sources(ROOT, component, tracked, catalog)
+                sources[profile] = files[path]
         for profile, source in sources.items():
             with self.subTest(profile=profile):
                 self.assertEqual(source, CORE / path)
