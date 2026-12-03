@@ -176,7 +176,8 @@ class AliceProfileTests(unittest.TestCase):
             self.assertEqual(sum(node.key == "sub_unit" for node in walk(nodes(CORE / path))), count)
         for profile, files in self.inventories.items():
             with self.subTest(profile=profile):
-                for path in (*grant_counts, "decisions/China.txt"):
+                for path in (*grant_counts, "decisions/China.txt", "common/event_modifiers.txt",
+                             "localisation/00_events_0090000.csv"):
                     self.assertEqual(files[path], CORE / path)
 
     def test_amazon_region_has_unique_south_american_provinces_in_all_profiles(self):

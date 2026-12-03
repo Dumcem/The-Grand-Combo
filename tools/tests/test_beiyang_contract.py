@@ -162,6 +162,8 @@ class BeiyangContractTests(unittest.TestCase):
                 self.assertIn((1616,'naval_base','3'),m.other)
                 self.assertIn(('QNG','activate_technology','alphabetic_flag_signaling'),m.other)
                 self.assertTrue(all('beiyang_fleet_established' in m.flags[tag] for tag in ('CHI','KMT')))
+                m.modernize()
+                self.assertEqual(len(m.outbox), int(expected is not None))
         d=self.scripts.decision('China','establish_the_beiyang_fleet')
         original=[(k,[n for n in v if n[0]!='random_country'] if k=='effect' else v) for k,v in d]
         self.assertEqual(hashlib.sha256(json.dumps(original,separators=(',',':')).encode()).hexdigest(),
@@ -226,6 +228,9 @@ class BeiyangContractTests(unittest.TestCase):
                 m.option('99952','QNG')
                 m.option('99952','QNG','ENG')
                 m.option('99952','QNG','ENG')
+                if case == 'funds':
+                    m.balance['QNG'] = 150000
+                    m.option('99952','QNG','ENG')
                 self.assertEqual(m.moves,[('QNG',-80000),('ENG',50000)] if case=='ok' else [])
                 if case=='ok':
                     self.assertEqual((m.balance['QNG'],m.balance['ENG']),(0,50000))
