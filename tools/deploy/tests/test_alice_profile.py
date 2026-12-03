@@ -1,4 +1,4 @@
-"""Static contracts for Project Alice 1.3.0 and shared profile content."""
+"""Static contracts for Alice overlays and shared profile content."""
 from collections import Counter
 from datetime import date, timedelta
 from fractions import Fraction
@@ -164,6 +164,20 @@ class AliceProfileTests(unittest.TestCase):
             self.assertEqual(actual.keys(), baseline.keys() | {LOCALE_PATH, FACTORY_PATH})
             self.assertIn(f'../mod/{ALICE_PROFILES[alice]}/map/definition.csv'.encode(), actual["map/default.map"])
             self.assertEqual(actual["map/definition.csv"], baseline["map/definition.csv"])
+
+    def test_naval_grants_use_the_same_core_files_in_all_profiles(self):
+        grant_counts = {
+            "decisions/3_Clean-Up.txt": 59, "decisions/France.txt": 11,
+            "decisions/SWE.txt": 1, "decisions/UncivFlavor.txt": 2,
+            "events/China.txt": 7, "events/EIC.txt": 50,
+            "decisions/JAP.txt": 16, "decisions/RUS.txt": 20,
+        }
+        for path, count in grant_counts.items():
+            self.assertEqual(sum(node.key == "sub_unit" for node in walk(nodes(CORE / path))), count)
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                for path in (*grant_counts, "decisions/China.txt"):
+                    self.assertEqual(files[path], CORE / path)
 
     def test_amazon_region_has_unique_south_american_provinces_in_all_profiles(self):
         region_path = "map/region.txt"

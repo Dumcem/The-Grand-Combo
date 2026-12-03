@@ -574,7 +574,6 @@ political_decisions = {
 
 	ai_give_warships_steamer = {
 		potential = {
-			NOT = { has_global_flag = project_alice }
 			OR = {
 				is_greater_power = yes
 				tag = EIC
@@ -698,7 +697,6 @@ political_decisions = {
 					owner = {
 						ai = yes
 						NOT = {
-							has_global_flag = project_alice
 							has_country_modifier = ai_warships_cooldown
 						}
 						money = 25000
@@ -878,7 +876,6 @@ political_decisions = {
 
 	ai_give_warships_steamer_secondary_power = {
 		potential = {
-			NOT = { has_global_flag = project_alice }
 			is_secondary_power = yes
 			OR = {
 				AND = {
@@ -931,7 +928,6 @@ political_decisions = {
 					owner = {
 						ai = yes
 						NOT = {
-							has_global_flag = project_alice
 							has_country_modifier = ai_warships_cooldown
 						}
 						money = 3501

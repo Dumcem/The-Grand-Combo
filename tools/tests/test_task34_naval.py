@@ -1,4 +1,4 @@
-"""Regressions for the shared scripted guard and Alice 1.3.0 construction."""
+"""Regressions for shared naval purchases and historical construction rules."""
 import hashlib
 from itertools import product
 import json
@@ -21,10 +21,9 @@ TARGETS = {
     'ai_give_warships_steamer': (45, '9c6715a928ae733f3c945b498fa694d822ca7699147c3d87291a9a6eabc71eca'),
     'ai_give_warships_steamer_secondary_power': (14, '2aec8833483dfe00c8e05a9a6df82f2c73cecff23e55e441d16ef9a32ec22f09'),
 }
-GUARD_LINE = b'\t\t\tNOT = { has_global_flag = project_alice }\n'
 
 
-class ScriptedNavalGuard(unittest.TestCase):
+class ScriptedNavalPurchases(unittest.TestCase):
     def test_shared_effective_file(self):
         # Independent direct overlay check, and production inventory agreement.
         self.assertTrue((ROOT / 'TGC' / DECISION_PATH).is_file())
@@ -33,24 +32,19 @@ class ScriptedNavalGuard(unittest.TestCase):
             inventory = compose_runtime(ROOT, timeline_root=timeline)
             self.assertEqual(inventory.require(DECISION_PATH), 'TGC/' + DECISION_PATH)
 
-    def test_only_two_guards_and_original_decisions_preserved(self):
+    def test_original_purchases_preserved_with_execution_guards(self):
         raw = (ROOT / 'TGC' / DECISION_PATH).read_bytes().replace(b'\r\n', b'\n')
-        self.assertEqual(raw.count(GUARD_LINE), 2)
         definitions = independent.reference_tree(raw.decode('utf-8-sig'))[0][1]
         for name, (expected_ships, original_digest) in TARGETS.items():
             with self.subTest(name=name):
                 body, = [fields for k, fields, _, _ in definitions if k == name]
-                potential, = [fields for k, fields, _, _ in body if k == 'potential']
-                key, children, _, _ = potential[0]
-                self.assertEqual((key, [(k, v) for k, v, _, _ in children]),
-                                 ('NOT', [('has_global_flag', 'project_alice')]))
+                self.assertNotIn('has_global_flag', self.keys(body))
                 effect, = [fields for k, fields, _, _ in body if k == 'effect']
                 effect_keys = list(self.keys(effect))
                 self.assertEqual(effect_keys.count('sub_unit'), expected_ships)
                 self.assertIn('treasury', effect_keys)
                 self.assertIn('add_country_modifier', effect_keys)
                 # Fingerprints of the ordered original blocks at 158ab2d.
-                del potential[0]
                 allow, = [fields for k, fields, _, _ in body if k == 'allow']
                 allow[:] = [item for item in allow if item[0] != 'OR']
                 scope, = [fields for k, fields, _, _ in effect if k == 'any_owned']
@@ -58,18 +52,6 @@ class ScriptedNavalGuard(unittest.TestCase):
                 effect[:] = original
                 restored = json.dumps(self.shape(body), separators=(',', ':')).encode()
                 self.assertEqual(hashlib.sha256(restored).hexdigest(), original_digest)
-
-                flag_name = children[0][1]
-                # A conjunctive potential blocks entry to the entire effect.
-                # Pinned Alice evaluates the token true; canonical V2 has no flag.
-                for flags, original_potential, allowed in [
-                    ({}, False, False), ({}, True, True),
-                    ({'project_alice': True}, False, False),
-                    ({'project_alice': True}, True, False),
-                ]:
-                    guard_passes = not flags.get(flag_name, False)
-                    eligible_effects = effect_keys if all((guard_passes, original_potential)) else []
-                    self.assertEqual(eligible_effects, effect_keys if allowed else [])
 
     def test_package_guard_matches_sum_of_eligible_debits_at_both_checks(self):
         inventions = ('pre_dreadnought', 'ironclads', 'protected_cruisers',
@@ -84,6 +66,11 @@ class ScriptedNavalGuard(unittest.TestCase):
             self.assertEqual(scalar(limit, 'is_capital'), 'yes')
             owner = section(limit, 'owner')
             effects = section(apply, 'owner')
+            self.assertEqual(scalar(owner, 'ai'), 'yes')
+            self.assertEqual(scalar(section(owner, 'NOT'), 'has_country_modifier'),
+                             'ai_warships_cooldown')
+            for selector in (node for node in effects.children if node.key == 'random_owned'):
+                self.assertEqual(scalar(section(selector, 'limit'), 'controlled_by'), 'THIS')
             floor = int(scalar(allow, 'money'))
             selectors = [
                 (section(n, 'limit').children,
@@ -122,7 +109,7 @@ class ScriptedNavalGuard(unittest.TestCase):
 
     @staticmethod
     def shape(tree):
-        return [(key, ScriptedNavalGuard.shape(value) if isinstance(value, list) else value)
+        return [(key, ScriptedNavalPurchases.shape(value) if isinstance(value, list) else value)
                 for key, value, _, _ in tree]
 
     @staticmethod
@@ -130,7 +117,7 @@ class ScriptedNavalGuard(unittest.TestCase):
         for key, value, _, _ in tree:
             yield key
             if isinstance(value, list):
-                yield from ScriptedNavalGuard.keys(value)
+                yield from ScriptedNavalPurchases.keys(value)
 
 
 class NavalConstructionGates(unittest.TestCase):
