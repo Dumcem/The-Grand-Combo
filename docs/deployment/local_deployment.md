@@ -24,8 +24,8 @@ isolated, and migration preserves saves, backups and functionality.
 | `core+1966` | Victoria II 3.04 | **TGC - The Grand Combination** and **TGC Timeline 1966** |
 | `core+extender` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender** |
 | `core+extender+1966` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender + Timeline 1966** |
-| `core+alice` | Official Project Alice 1.3.0 or the adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice** |
-| `core+alice+1966` | Official Project Alice 1.3.0 or the adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice + Timeline 1966** |
+| `core+alice` | Adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice** |
+| `core+alice+1966` | Adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice + Timeline 1966** |
 
 `--optional ID` may be repeated for entries in the shared catalog. Each
 Loader profile publishes its own directory and descriptor as a single pair.
@@ -379,13 +379,12 @@ none of these writes.
 
 ## Project Alice and validation boundary
 
-Official Project Alice 1.3.0 is the minimum Alice compatibility target.
-`Dumcem/Project-Alice:tgc` is preferred once a checkpoint is explicitly
-qualified and adopted. The assembled Alice profiles are verified at the file
-level. Engine installation, scenario generation, mod activation and runtime
-compatibility are separate steps. See the [adoption record](../rebaseline_backlog.md#alice-task-09).
-Changes to the 1966 composition are checked with the validator, balance audit
-and drift checks in `AGENTS.md`. The Loader Timeline profile also checks its
+The supported Alice runtime is the explicitly qualified and adopted checkpoint
+of `Dumcem/Project-Alice:tgc`. Official Project Alice 1.3.0 is a historical
+reference for earlier deployments. The assembled Alice profiles are verified
+at the file level. Engine installation, scenario generation, mod activation
+and runtime compatibility are separate steps. See the [adoption record](../rebaseline_backlog.md#alice-task-09).
+The validation and drift triggers are defined in `AGENTS.md`. The Loader Timeline profile also checks its
 effective file inventory separately because the 1966 tools use the canonical
 core and Timeline descriptors.
 

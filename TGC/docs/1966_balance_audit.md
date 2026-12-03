@@ -631,9 +631,9 @@ delivery after enqueue remain unresolved. The scheduled-duration formula is
 traced for [3.04](#victoria-ii-304-naval-construction-at-enqueue). [Enqueue date](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/commands.cpp#L805-L809) ·
 [Delivery conditions](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/economy/economy.cpp#L4599-L4655)
 
-Core and Timeline select `TGC/decisions/3_Clean-Up.txt`. The decisions
+At the historical Alice 1.3.0 checkpoint, Core and Timeline selected `TGC/decisions/3_Clean-Up.txt`. The decisions
 `ai_give_warships_steamer` and `ai_give_warships_steamer_secondary_power`
-now each have `NOT = { has_global_flag = project_alice }` at the top level
+each had `NOT = { has_global_flag = project_alice }` at the top level
 of `potential`. Alice compiles the named trigger as always true, so the
 negation stops execution before the treasury and cooldown effects. All four
 Alice `sub_unit` handlers return without creating units. In canonical Victoria II,
@@ -647,7 +647,7 @@ fingerprints. This guard is a generic TGC upstream candidate.
 
 ### Additional scripted naval paths
 
-Core and Timeline select the same eight files with `sub_unit` effects.
+At the Task 35 checkpoint, Core and Timeline selected the same eight files with `sub_unit` effects.
 There are 166 calls in each composition, including 59 covered by Task 34.
 Task 35 guards the seven additional paths in Alice, bringing the total to nine
 protected paths. The original effects and their order are preserved for
@@ -679,8 +679,9 @@ their original text.
 Past transfers are left as recorded. These are static and source-level checks.
 [Queued event dispatch](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L474-L491)
 
-The adopted Dumcem checkpoint implements naval `sub_unit`. Both Alice engines
-still satisfy the same `project_alice` condition, so the existing protections
-also apply to Dumcem. The Task 10 review records the missing capability
-indicator, the recipient and payment risks for each path, and the conditions
-for reopening them. [Task 10 findings](../../docs/rebaseline_backlog.md#task-10--riesame-del-riconoscimento-e-dei-destinatari)
+Task 10B sets Victoria II 3.04 and the adopted Dumcem checkpoint as the
+supported runtimes. Eight paths use the shared naval effects on both engines,
+with recipient checks where ownership and control can diverge. Beiyang remains
+guarded on Dumcem pending a decision on the contract. The 1.3.0 mitigations
+above document the earlier compatibility policy and the relevant upstream
+evidence. [Task 10B results](../../docs/rebaseline_backlog.md#task-10b--ripristino-su-victoria-ii-304-e-alice-dumcem)

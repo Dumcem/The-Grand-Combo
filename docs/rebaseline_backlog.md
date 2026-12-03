@@ -4,7 +4,7 @@
 
 Durante la re-baseline, i difetti scoperti incidentalmente vengono registrati e classificati. Si interviene immediatamente soltanto quando compromettono il lavoro corrente, l’integrità della baseline o una verifica necessaria per procedere. Gli altri vengono rinviati al workstream appropriato.
 
-I target minimi di compatibilità sono **Victoria II 3.04** e **Project Alice ufficiale 1.3.0**. Il motore Alice preferenziale è [il checkpoint Dumcem adottato](#alice-task-09). «Entrambe» indica il core e il profilo core + Timeline. L’evidenza del triage storico proviene dal secondo profilo e descrive Alice 1.3.0. Per i file core condivisi, «entrambe» descrive la presenza dei dati. Frequenza ed esiti del core e parità con Victoria II richiedono riscontri specifici nelle singole voci. «Dati» indica una causa nei dati TGC, potenzialmente condivisa dai motori. «Motore» indica un limite verificato di Alice. «Misto» indica un’interazione fra i due.
+I target del fork sono **Victoria II 3.04** e [il checkpoint Alice Dumcem adottato](#alice-task-09), secondo [AGENTS.md](../AGENTS.md#project-alice-compatibility-policy). Alice ufficiale 1.3.0 è un riferimento storico e tecnico. «Entrambe» indica il core e il profilo core + Timeline. L’evidenza del triage storico proviene dal secondo profilo e descrive Alice 1.3.0. Per i file core condivisi, «entrambe» descrive la presenza dei dati. Frequenza ed esiti del core e parità con Victoria II richiedono riscontri specifici nelle singole voci. «Dati» indica una causa nei dati TGC, potenzialmente condivisa dai motori. «Motore» indica un limite verificato di Alice. «Misto» indica un’interazione fra i due.
 
 ## Criteri
 
@@ -74,7 +74,7 @@ nuova coda resta senza riscontro runtime.
 | 7 | [LTU](#ltu_core_cleanup--ordine-della-pulizia-sic-e-pap) e [FACTORY_STATE](#factory_state--presenza-di-fabbriche-nello-stato) consolidati. [NAVAL_TIMING e NAVAL_AI](#questioni-rinviate) richiedono obiettivi e confronti effettivi. |
 | 8 | [Intersezioni dei submod](deployment/local_deployment.md#optional-component-overlaps) inventariate. Il JIT e le prestazioni restano alle [verifiche runtime](#verifiche-runtime). |
 | 9–11 | I consumatori e i limiti sono nelle [schede unità e Marina](#ricerca-economia-e-unità) e in [ALICE_REMAINING](#questioni-rinviate). I valori ignorati non vanno spostati in uno scope più ampio senza provarne equivalenza e conseguenze. |
-| 12–13 | [Guardie SUB_*](#workaround-navali) e [riscontri OOB](#ordini-di-battaglia-e-storia). Controlli di cassa SUB_AI_AFFORDABILITY applicati all'ingresso e all'esecuzione. La consegna è disponibile su Dumcem. Resta l'adattamento per capacità. Gli eserciti condivisi di Baroda sono corretti. Per le altre esclusioni OOB servono riscontri storici mirati. |
+| 12–13 | [Guardie SUB_*](#workaround-navali) e [riscontri OOB](#ordini-di-battaglia-e-storia). Controlli di cassa SUB_AI_AFFORDABILITY applicati all'ingresso e all'esecuzione. Il ripristino successivo su Dumcem è registrato nel Task 10B. Gli eserciti condivisi di Baroda sono corretti. Per le altre esclusioni OOB servono riscontri storici mirati. |
 | 14 | [EVENT_ORPHAN](event_orphan_review.md#inventario). Unione polacca corretta. Ripristinate due descrizioni archeologiche presenti upstream. Gli ingressi dubbi e i segnaposto conservano le condizioni di riesame per ID. |
 | 15–17 | [BALANCE e CRASH_1949](#questioni-rinviate), [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna). Modello di audit aggiornato e dispatch adottato su Dumcem. Restano obiettivi numerici fondati su ruoli misurabili, il contratto della cattura e una fixture identificabile a ridosso dell'arresto. |
 
@@ -119,7 +119,7 @@ Il caricatore di Alice 1.3.0 cerca un POP soldato per ogni reggimento nazionale.
 
 Con i parametri TGC, Alice richiede almeno 1.000 soldati per singolo POP. Per un POP idoneo la capacità OOB è `floor(size / 2000) + 1`, al netto dei reggimenti e delle costruzioni già associati. La ricerca d’origine precede quella nelle altre province possedute. [POP del 1836](../TGC/history/pops/1836.1.1) · [Storie provinciali](../TGC/history/provinces) · [Parametri TGC](../TGC/common/defines.lua#L138) · [Ricerca OOB](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military_templates.hpp#L58-L74) · [Capacità](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L1264-L1277)
 
-**Confronto Alice.** Il target minimo **1.3.0** include già la ricerca alternativa e il controllo di capacità della PR #2082. Nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4` persistono soglia, controllo di capacità e rimozione dei reggimenti senza sorgente. Il codice prevede ancora **0/1 per LAN, 0/1 per MNC e 4/6 per BIK**. Le storie nazionali dei tre paesi puntano già ai rispettivi OOB, quindi il caricamento per direttiva introdotto da #2241 seleziona gli stessi file. Il fallimento della ricerca diventa un warning. La riduzione del numero di errori può avvenire senza recuperare alcun reparto. [PR #2082](https://github.com/schombert/Project-Alice/pull/2082/files) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Associazione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639) · [Rimozione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/gamestate/system_state.cpp#L3273-L3278)
+**Confronto Alice.** Alice ufficiale **1.3.0** include già la ricerca alternativa e il controllo di capacità della PR #2082. Nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4` persistono soglia, controllo di capacità e rimozione dei reggimenti senza sorgente. Il codice prevede ancora **0/1 per LAN, 0/1 per MNC e 4/6 per BIK**. Le storie nazionali dei tre paesi puntano già ai rispettivi OOB, quindi il caricamento per direttiva introdotto da #2241 seleziona gli stessi file. Il fallimento della ricerca diventa un warning. La riduzione del numero di errori può avvenire senza recuperare alcun reparto. [PR #2082](https://github.com/schombert/Project-Alice/pull/2082/files) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Associazione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639) · [Rimozione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/gamestate/system_state.cpp#L3273-L3278)
 
 **Victoria II 3.04 originale, caso Monaco.** L’analisi statica ha usato `v2game.exe`, SHA-256 `62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648`. Il caricatore crea la `Compagnie des Carabiniers` (tipo `guard`, `home = 3251`), applica il minimo e scarta il solo POP soldato disponibile, di dimensione 50. Inserisce comunque il reparto nella lista dell’armata senza sorgente. [OOB Monaco](../TGC/history/units/MNC_oob.txt#L9) · [POP Monaco](../TGC/history/pops/1836.1.1/ANewNation.txt#L18) · [Identificazione del binario 3.04](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/script-execution-boundaries.md)
 
@@ -142,7 +142,7 @@ Indirizzi virtuali per riprendere la verifica sullo stesso binario, con base `0x
 
 Ordini di battaglia e confini. Riesaminare quando si possono verificare proprietà, data e intenti dello schieramento. Il ripristino richiede di preservare il ruolo storico.
 
-**Alice dopo 1.3.0.** Il commit `9e662b23b8e17d016d7f0c3f48df436a8ddf5dca`, integrato con #2241, aggiunge la ricerca nelle province possedute dal paese dell’armata quando il proprietario di `home` è diverso, anche se la provincia è senza proprietario. Il warning di proprietà rimane. Lo stesso ramo è presente nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4`. La scheda resta aperta per i casi residui e per la compatibilità con il target minimo 1.3.0. [Release 1.3.0](https://github.com/schombert/Project-Alice/releases/tag/v1.3.0) · [Commit Alice](https://github.com/schombert/Project-Alice/commit/9e662b23b8e17d016d7f0c3f48df436a8ddf5dca) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Ramo in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639)
+**Alice dopo 1.3.0.** Il commit `9e662b23b8e17d016d7f0c3f48df436a8ddf5dca`, integrato con #2241, aggiunge la ricerca nelle province possedute dal paese dell’armata quando il proprietario di `home` è diverso, anche se la provincia è senza proprietario. Il warning di proprietà rimane. Lo stesso ramo è presente nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4`. La scheda resta aperta per i casi residui. La compatibilità con 1.3.0 apparteneva alla politica allora vigente. [Release 1.3.0](https://github.com/schombert/Project-Alice/releases/tag/v1.3.0) · [Commit Alice](https://github.com/schombert/Project-Alice/commit/9e662b23b8e17d016d7f0c3f48df436a8ddf5dca) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Ramo in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639)
 
 **Simulazione statica al 1° gennaio 1836.** Dei 78 casi storici, **64 recuperati e 14 ancora esclusi**. Gaza e Kazakhstan rappresentano i due casi senza capacità nazionale idonea. Negli altri dodici casi i posti sono già occupati. Nessuno dei sette OOB_NO_POP storici nei paesi sovrapposti viene recuperato. Tre reparti già conservati perdono la sorgente a Kokand, per un **guadagno netto di +61** e **284 → 345** reggimenti conservati nei 38 paesi esaminati. Il totale riguarda la simulazione del fallback nel campione. Il caricamento di una build completa di `main` resta senza verifica runtime. [Archivio dei Task 36, 37 e 45](#oob_no_pop--reggimenti-privi-di-pop-soldato) · [POP del 1836](../TGC/history/pops/1836.1.1) · [Storie provinciali](../TGC/history/provinces) · [Ricerca OOB](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/military/military_templates.hpp#L302-L316) · [Capacità per POP](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/military/military.cpp#L1373-L1384)
 
@@ -500,7 +500,7 @@ Le sei composizioni risolvono entrambi gli ID una sola volta dallo stesso `China
 - **Inattivi per scelta già attestata.** `2610`, `9000007–9000009`, `83`, `500002`, `500007`, `500131`, `500134` e `500201`. I due test amazzonici `8500/8501` sono riservati alla diagnostica, con uso effettivo da accertare.
 - **THE_AMAZON_FOREST.** Correzione geografica verificata staticamente. Il reset diagnostico `8501` resta aperto per `QQQ`, invocabilità e portata della rimozione di proprietà. [Evidenza e condizioni di riesame](event_orphan_review.md#the_amazon_forest-e-reset-diagnostico)
 - **Indus, ingresso e chiusura corretti staticamente.** La sovrapposizione del reticolo idrografico colloca Harappa in 1227, Lahore. La decisione diplomatica raggiunge `201080` sul proprietario corrente e le due opzioni rispondono al richiedente. Le guardie preservano la chiusura di `201086` anche con risposte pendenti. Rimangono da definire il comportamento AI, le richieste simultanee e i pagamenti in rapporto agli altri scavi. [Cartografia, scope e residui](event_orphan_review.md#indus-e-harappa)
-- **Limite di Alice ufficiale 1.3.0.** Il difetto di registrazione e dispatch di [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna) blocca `44841–44844` su questo target minimo. La consegna della catena TGC in 3.04 e su Dumcem resta da osservare.
+- **Limite di Alice ufficiale 1.3.0.** Il difetto di registrazione e dispatch di [BATTLE_EVENT](#battle_event--catena-della-cattura-di-santa-anna) blocca `44841–44844` sulla 1.3.0. La consegna della catena TGC in 3.04 e su Dumcem resta da osservare.
 - **Altri casi indeterminati.** 26 ID, per i quali manca un ingresso previsto verificabile o una decisione su destinatario, requisiti e conseguenze. Le prove di ripresa sono nell’[inventario](event_orphan_review.md#inventario). Per `500007` la correzione testuale locale di `068c8cabf` resta pertinente a un eventuale riuso; la PR #435 riguarda `203903`.
 
 **Traccia.** 0 errori e 48 warning storici, log 211–221, 236–251, 253–256, 273–288, 291. Il Task 13 riscontra 45 warning di questa coorte in ciascun profilo. L’[inventario](event_orphan_review.md#inventario) conserva la corrispondenza log–ID. [Confronto Task 13](event_orphan_review.md#confronto-diagnostico-alice-130)
@@ -825,7 +825,53 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 
 ## Workaround navali
 
-**Stato Mitigata · gravità Alta per pacchetti completi, Media per i soli rami navali · blocco No · P2 · evidenza Sorgenti e Dati.** Area eventi e decisioni navali, entrambe le composizioni. In Alice 1.3.0 i quattro handler di `sub_unit` non creano unità. Le guardie evitano costi o effetti accoppiati a una consegna impossibile. In Victoria II originale, con il flag `project_alice` assente, i percorsi sotto conservano gli effetti e l’ordine originali. Il confronto è statico. Il Task 36 verifica il caricamento dello scenario, mentre la consegna in partita resta da provare.
+### Task 10B — Ripristino su Victoria II 3.04 e Alice Dumcem
+
+**Otto percorsi riaperti · Beiyang ancora aperto · P2.** Il fork supporta
+Victoria II 3.04 e Dumcem `f126b642`. La decisione del Task 10B ritira
+l'indicatore proposto nel Task 10. Gli stessi script alimentano tutti i sei
+profili. I 166 effetti restano dichiarati, 159 nei rami riaperti e 7 in
+Beiyang. Le quantità contano le chiamate, anche nelle branche alternative.
+
+| Percorso | Victoria II 3.04 e Dumcem |
+| --- | --- |
+| SUB_AI_GP, SUB_AI_SP | Guardie Alice rimosse all'ingresso e nell'effetto. Restano controllo del porto, verifica cumulativa del saldo, controllo del cooldown prima dell'esecuzione e tutti i rami originali. Il cooldown GP di 545 giorni conserva il suo ordine. |
+| SUB_FRA | Un solo selettore originale per gli 11 trasporti e l'infamia −15. Il flag e gli eventi coloniali precedono la selezione del porto. |
+| SUB_SWE | Göteborg (329) deve essere posseduta e controllata dal decisore prima del pacchetto. Il controllo si ripete prima del prelievo POP, dell'incrociatore e del flag. |
+| SUB_FISH | Occorre almeno un porto posseduto e controllato anche al momento dell'effetto. I sorteggi 75% e 5% e la penalità POP si applicano ai porti dove avviene la requisizione. Costo 10.000, prestigio, tecnologia e cooldown condiviso di 3.650 giorni conservano gli effetti originari. |
+| SUB_EIC | Rilascio SRI e acquisizione da ENG in ordine originario. L'opzione, anche se pendente, concede 21 navi di linea, 19 commerce raider e 10 trasporti soltanto se Colombo (1321) risulta britannica e controllata da ENG dopo il trasferimento. |
+| SUB_JAP, SUB_RUS | Proprietà e controllo di Edo (1649) e San Pietroburgo (994) al momento dell'acquisto e dell'effetto. Costi, flotte IA e giocatore, tecnologie, benefici e decisioni indipendenti conservati. |
+| SUB_BEIYANG | Victoria II mantiene la catena originale e i relativi difetti. Dumcem mantiene la sola modernizzazione e protegge le opzioni contrattuali, comprese quelle pendenti. Per riaprire servono una scelta sul fornitore e sul pagamento unico, la condotta se Qing perde il controllo del porto durante i 730 giorni e il trattamento dei contratti già avviati. |
+
+Le condizioni territoriali sono correzioni generiche, tracciate separatamente
+dalla rimozione delle guardie Alice. Le protezioni storiche della 1.3.0
+restano documentate per eventuali contributi ai target di TGC upstream.
+[Registro upstream](upstream_delta_register.md#sub_unit--concessioni-navali)
+
+**Regressioni.** Passano i 207 test della suite statica TGC, inclusi i 15
+dei Task 34/35, e i 12 test dei profili che verificano anche il contenuto
+navale effettivo nei due Loader. Passano le 11 fixture Dumcem già compilate
+per `[scripted_navy],[tgc_format]` (437 asserzioni). Drift Core–Timeline in
+entrambe le direzioni rispetto a `739bcb895`, con zero FAIL o WARN. I due
+controlli 1966 dedicati non sono richiesti dagli script condivisi modificati.
+
+**Scenari Dumcem.** Verificati in Windows Sandbox dal deploy di `0b74f8668`
+con `plan → apply → verify` e il pacchetto completo del checkpoint `f126b642`.
+Generazione e caricamento fino alla finestra iniziale sono controlli separati
+dalla consegna delle flotte in campagna.
+
+| Profilo | Generazione e caricamento | Errori non fatali / avvisi | SHA-256 scenario 193 |
+| --- | --- | --- | --- |
+| `core+alice` | Riusciti | 20 / 320, come Task 09 | `315a8f42f31dea4800be095753992083323a435e46b419c38820e6e6b78be66c` |
+| `core+alice+1966` | Riusciti | 54 / 320, come Task 09 | `2f72a21ba3bd0b11b580c4425fd43f0aa91e590adbf4182020bbe9ebb32cd1a1` |
+
+L'unica differenza nei diagnostici di entrambi i profili è la riga di un
+avviso preesistente in `RUS.txt`, da 1991 a 1997. Ricevute e log sono nelle
+sessioni locali `task10b-dumcem-core` e `task10b-dumcem-1966` del laboratorio.
+
+### Quadro storico fino al Task 10
+
+In Alice 1.3.0 i quattro handler di `sub_unit` non creano unità. Le guardie evitavano costi o effetti accoppiati a una consegna impossibile. In Victoria II originale, con il flag `project_alice` assente, i percorsi sotto conservavano gli effetti e l’ordine originali. Il Task 36 verificò il caricamento dello scenario. La consegna in partita restava da provare.
 
 | ID e percorso | Chiamate | Disponibilità su Alice 1.3.0 | Victoria II e verifica specifica prima del ripristino |
 | --- | ---: | --- | --- |
@@ -851,7 +897,8 @@ territoriali e una finestra Beiyang già accodata può mostrare il testo.
 
 ### Task 10 — Riesame del riconoscimento e dei destinatari
 
-**Ripristino sospeso in attesa di una decisione sull'indicatore.** Al checkpoint
+**Esito storico, superato dalla decisione del Task 10B.** Evidenze conservate
+nel commit `739bcb895`. Al checkpoint
 TGC `32d828444`, gli script e le guardie sono identici nei sei profili. In
 Victoria II 3.04 rimane il comportamento originale con le correzioni di
 solvibilità. In Alice 1.3.0 rimangono esclusi acquisti senza consegna e relativi
@@ -878,7 +925,7 @@ una sostituzione del binario.
 [Overlay](deployment/local_deployment.md#project-alice-profiles) ·
 [PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
 
-**Decisione proposta.** Autorizzare un indicatore immutabile e circoscritto
+**Proposta del Task 10, ritirata dal Task 10B.** Autorizzare un indicatore immutabile e circoscritto
 nel motore, abbinato all'implementazione navale. Un candidato è riservare un
 token nuovo nel parser di `has_global_flag`, sul modello del riconoscimento
 della famiglia Alice. Il motore capace lo compila come costante senza scope
@@ -1197,7 +1244,7 @@ andranno valutate separatamente prima di una candidatura a TGC upstream.
 | BALANCE · bilanciamento 1836–1966 | Da stimare · No · P2 · Aperta | L'audit ora normalizza la disciplina terrestre e rispetta la precedenza adiacente degli ID di ricerca in Alice. Nessun valore di gioco è stato ritoccato. Le soglie legacy restano non validate. La collisione `social_psychology` ora segue la precedenza di Alice nella datazione applicata, con limite di ricerca 1910 per `scholarships`. Il prossimo punto di ripresa è definire ruoli e finestre operative misurabili per una sola famiglia, quindi confrontare requisiti, valori applicati e disponibilità effettiva. [Contratto legacy](../TGC/docs/1966_balance_audit.md#legacy-normative-contract) |
 | CRASH_1949 · stabilità di campagna | Alta · Condizionale · P1 · In attesa di evidenza | Il rapporto storico colloca l'arresto a fine aprile 1949. Il riesame statico di checkout, archivio sintetico e Hub non ha trovato una fixture identificabile o una data esatta negli script. Data approssimativa e sola etichetta di un evento non consentono attribuzione. Riprendere con motore, revisione, profilo e salvataggio o traccia a ridosso del giorno fatale. Nessuna campagna o prova live è stata avviata. |
 
-**NAVAL_TIMING · correzione inclusa in Dumcem.** La #2324 rimuove il minimo legato alla data di accodamento. Il tempo nazionale moltiplicato per il fattore globale regola l'approvvigionamento e i giorni di progresso necessari. Avanza la testa della coda se il porto è controllato. Servono giorni sufficienti e paniere completo. Il tempo richiesto può cambiare durante i lavori, a differenza del termine programmato all'accodamento in 3.04. Prima di ritarare i valori, verificare coda, carenze e curve sul checkpoint adottato e sui target minimi. [PR #2324](https://github.com/schombert/Project-Alice/pull/2324) · [Avanzamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/construction.cpp#L1182-L1259)
+**NAVAL_TIMING · correzione inclusa in Dumcem.** La #2324 rimuove il minimo legato alla data di accodamento. Il tempo nazionale moltiplicato per il fattore globale regola l'approvvigionamento e i giorni di progresso necessari. Avanza la testa della coda se il porto è controllato. Servono giorni sufficienti e paniere completo. Il tempo richiesto può cambiare durante i lavori, a differenza del termine programmato all'accodamento in 3.04. Prima di ritarare i valori, verificare coda, carenze e curve su Victoria II 3.04 e sul checkpoint adottato. [PR #2324](https://github.com/schombert/Project-Alice/pull/2324) · [Avanzamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/economy/construction.cpp#L1182-L1259)
 
 **NAVAL_AI · PR #2367.** Il Task 03B ha riallineato senza conflitti il
 selettore al `main` ufficiale `a3006d9e8d229dc52877a5dd76a6cfab230a745d` e ha
@@ -1366,10 +1413,10 @@ del ramo consolidato.
 
 <a id="alice-task-09"></a>
 
-**Task 09 · target minimo e motore preferenziale.** Victoria II 3.04 e
-Project Alice ufficiale 1.3.0 restano i riferimenti minimi. Il ramo
+**Task 09 · qualificazione del checkpoint.** All'epoca Victoria II 3.04 e
+Project Alice ufficiale 1.3.0 erano i riferimenti minimi. Il ramo
 [`Dumcem/Project-Alice:tgc`](https://github.com/Dumcem/Project-Alice/tree/tgc)
-è il motore preferenziale al checkpoint esplicitamente qualificato e adottato.
+è il motore Alice supportato dal Task 10B al checkpoint qualificato e adottato.
 Il checkpoint adottato `f126b642` usa i formati scenario 193 e save 47.
 Per i contributi e le sincronizzazioni si applica la
 [politica del fork Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md).
@@ -1497,7 +1544,7 @@ Sono passati 15 casi navali e 11 casi dei profili Alice.
 | `limit_per_port` | Il parser scarta il campo. | Il checkpoint applica i valori esistenti a costruzioni e coda. Nessuna mitigazione TGC diretta rilevata. Conservare le definizioni delle classi e il significato nativo dei limiti. | Correzione del motore già in #2363. |
 | NAVAL_AI | La classe preferita può lasciare la coda vuota. | Nessun workaround TGC dedicato alla selezione. Il checkpoint seleziona un'alternativa costruibile. La composizione delle flotte resta una questione distinta. | Correzione del motore già in #2367. |
 | FACTORY_STATE | L'overlay evita il vero incondizionato del predicato generico. | Conservare il predicato a 35 tipi negli otto controlli per 10150 e 200049. Conta fabbriche completate anche chiuse e filtra per titolare. Il generico ripristinato considera anche i cantieri. Sostituirlo allargherebbe il requisito approvato. Le prestazioni complessive e le ragioni storiche della disattivazione restano aperte. | Valutare una patch solo se il progetto originale adotta il medesimo requisito e una composizione Alice equivalente. |
-| [SUB_*](#workaround-navali) | Le guardie proteggono nove percorsi con 166 effetti navali per profilo. | Tutte interferiscono con la consegna ripristinata. GP, SP, SWE, FISH, JAP e RUS bloccano i pacchetti all'ingresso. FRA, BEIYANG ed EIC conservano gli altri effetti e saltano la parte navale o contrattuale. Riesaminare per capacità solo dopo regressioni su destinatario e controllore, costo, cooldown e opzioni già accodate. Mantenere i controlli di solvibilità di GP e SP. | Candidabile se upstream sostiene la 1.3.0. La protezione deve restare indipendente dal fork e conservare Victoria II. |
+| [SUB_*](#workaround-navali) | Alla qualifica del Task 09, le guardie proteggevano nove percorsi con 166 effetti navali per profilo. | Il [Task 10B](#task-10b--ripristino-su-victoria-ii-304-e-alice-dumcem) riapre otto percorsi con i controlli di solvibilità e dei destinatari. Mantiene la protezione del contratto Beiyang per un difetto di contenuto. | Le guardie storiche sono candidabili se upstream sostiene una versione Alice senza consegna navale. |
 | BATTLE_EVENT | La catena 44840–44844 manca di dispatch. | TGC ha il solo gancio originale e nessuna consegna sostitutiva. Il checkpoint ripristina il dispatch. Evitare un secondo ingresso che possa duplicare l'evento. Resta aperto il contratto della cattura durante una guerra con più avversari. | Correzione del motore già in #2366. Un eventuale intervento sulla cattura richiede una decisione separata. |
 | OPTIONS_AID e OPTIONS_CANAL | L'overlay preserva le opzioni oltre le otto supportate. | Il checkpoint eredita il limite 12 da #2251. Le 10/11 scelte originali rientrano nel parser, mentre l'overlay conserva ancora la paginazione. I carrier sostituiscono il file e non duplicano gli eventi. Riesaminare la sola paginazione per capacità, mantenendo correzioni comuni del Chunnel e verificando scadenze, pesi IA, destinatari e timer. | Conservare la mitigazione per i target che ne hanno bisogno. Valutare un contributo se upstream adotta gli stessi profili. |
 
@@ -1646,6 +1693,6 @@ La ricognizione tecnica del 29 novembre 2026 confronta Alice 1.3.0 con `main` a 
 
 1. Cercare la causa prima di assegnare un ID. Accorpare le occorrenze e i sintomi della stessa causa, mantenendo gli ID esistenti e i riferimenti agli eventuali gruppi storici. Conservare nei documenti tecnici la dimostrazione estesa, con un collegamento dal registro.
 2. Registrare l’osservazione, la composizione, il motore, le fonti, il grado di evidenza e la condizione di riesame. Indicare il workstream e l’attività concreta impedita quando cambia il blocco. Rivedere la priorità nel workstream alla luce di impatto, evidenza, portata, compatibilità e rischio.
-3. Una release stabile di Alice, una modifica del parser o del consumatore o il ritorno al workstream può avviare un riesame. Le versioni in sviluppo possono fornire evidenza. L'adozione di un nuovo checkpoint o la modifica dei target minimi richiede una decisione esplicita secondo [AGENTS.md](../AGENTS.md#project-alice-compatibility-policy).
-4. Per ritirare o adattare un workaround, verificare la nuova implementazione, confrontarla con il comportamento protetto e rieseguire le regressioni sui runtime pertinenti. Conservare la mitigazione dov'è necessaria a un target minimo e valutare un adattamento per capacità dove interferisce. Registrare la decisione e il commit dell’intervento controllato.
+3. Una release stabile di Alice, una modifica del parser o del consumatore o il ritorno al workstream può avviare un riesame. Le versioni in sviluppo possono fornire evidenza. L'adozione di un nuovo checkpoint o la modifica dei target supportati richiede una decisione esplicita secondo [AGENTS.md](../AGENTS.md#project-alice-compatibility-policy).
+4. Per ritirare o adattare un workaround, verificare la nuova implementazione, confrontarla con il comportamento protetto e rieseguire le regressioni sui runtime pertinenti. Conservare la mitigazione quando serve a un target del fork e riesaminare separatamente i requisiti di TGC upstream. Registrare la decisione e il commit dell’intervento controllato.
 5. Chiudere una voce con la prova della risoluzione o la decisione motivata, il perimetro verificato e i riferimenti pertinenti. La mitigazione mantiene la voce aperta al riesame. Un candidato upstream conserva la propria evidenza nel fork e segue la politica di [AGENTS.md](../AGENTS.md).

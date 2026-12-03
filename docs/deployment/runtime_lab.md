@@ -39,7 +39,8 @@ o la modifica di Steam richiedono le rispettive autorizzazioni.
 
 | Radice nel guest | Profili | Materiale richiesto |
 | --- | --- | --- |
-| `C:\TGC-Lab\Games\Shared` | `core`, `core+1966` | Victoria II 3.04 x86 e dati base Heart of Darkness. Per Alice 1.3.0, launcher, varianti CPU, DLL e `assets` della release accanto a `v2game.exe`. [Release](https://github.com/schombert/Project-Alice/releases/tag/v1.3.0) · [Istruzioni 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/docs/user_guide.md) |
+| `C:\TGC-Lab\Games\Shared` | `core`, `core+1966` | Victoria II 3.04 x86 e dati base Heart of Darkness. |
+| `C:\TGC-Lab\Games\Shared` (copia isolata per sessione) | `core+alice`, `core+alice+1966` | Dati base Heart of Darkness e pacchetto completo del checkpoint Dumcem adottato, con launcher, DLL, asset e binding Lua verificati. [Checkpoint e pacchetto](../rebaseline_backlog.md#alice-task-09) |
 | `C:\TGC-Lab\Games\Loader` | `core+extender` | 3.04 x86, bundle Loader 3.0.0 verificato con entrambi i plugin, due INI completi e copia scrivibile dei plugin in quella radice. |
 | `C:\TGC-Lab\Games\Loader1966` | `core+extender+1966` | Stessi prerequisiti e copie indipendenti dei plugin. [Bundle 3.0.0](https://github.com/The-Grand-Combination/The-Grand-Loader/releases/tag/3.0.0) · [Configurazione Loader](script_extender_profile.md#dipendenze-e-contenuti) |
 
@@ -131,11 +132,10 @@ if ((Get-FileHash "$evidence\host-before.json").Hash -ne
 3. Preparare la fixture. Per Alice rigenerare dal deployment verificato, nel
    working directory della copia di gioco. Usare una selezione osservata nel
    launcher oppure `-modsMask <mask> -outputScenario <nome.bin> -autoBuild`
-   dopo aver verificato i nomi dei descrittori di quella radice. Alice 1.3.0
-   cerca una sottostringa sensibile alle maiuscole nel nome e include le
-   dipendenze. Con la composizione canonica, verificare che
-   `TGC - The Grand Combination` selezioni soltanto il core e che
-   `TGC Timeline 1966` selezioni la Timeline con il core caricato prima.
+   dopo aver verificato i nomi dei descrittori di quella radice. Per Dumcem
+   usare `TGC - Project Alice` o `TGC - Project Alice + Timeline 1966`, con il
+   solo profilo interessato nella copia isolata. La maschera del Core è anche
+   una sottostringa del nome Timeline.
    Usare un nome scenario nuovo per ciascun profilo. Archiviare ogni
    `scenario_errors.txt` del laboratorio prima della build successiva,
    affinché l'assenza di diagnostica nuova sia osservabile. Il launcher può
