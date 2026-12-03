@@ -32,9 +32,9 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Retain mitigations required by a minimum compatibility target. Verify whether each mitigation blocks a restored capability or changes the intended behavior, and use the smallest justified adaptation to preserve the intended behavior on all targets.
 - A construct being accepted by the Project Alice parser is not sufficient evidence of compatibility. Check whether relevant fields and mechanics are actually implemented and used by Alice; recognized-but-discarded fields must not be relied upon for gameplay behavior under Alice.
 - When Project Alice does not implement a Victoria II mechanic used by the mod, either provide an Alice-compatible equivalent when practical or explicitly document the remaining behavioral divergence. Do not silently treat ignored behavior as equivalent.
-- Address confirmed defects at the layer where they originate. For defects attributable to Project Alice, review relevant issues, pull requests, commits, and source changes after the adopted baseline. Record fixes already merged into development, their expected effect on the mod, the evidence and remaining limits, and the condition for reassessment.
+- Address confirmed defects at the layer where they originate. For defects attributable to Project Alice, review relevant issues, pull requests, commits, and source changes against the affected compatibility target or adopted checkpoint. Record fixes already merged into development, their expected effect on the mod, the evidence and remaining limits, and the condition for reassessment.
 - Explicitly assess whether contributing to Project Alice would be preferable to a mod workaround. Consider benefits for this and other mods, scope, complexity, regressions, maintainability, verification, and related work already underway. Keep any mod workaround proportionate and reversible, and document the conditions for its removal.
-- Obtain explicit authorization before adopting another engine baseline, modifying the engine, creating a fork, preparing an external patch for application or submission, or opening an external issue or pull request. Investigation, documentation, and an assessment of a possible contribution do not authorize those actions.
+- Obtain explicit authorization before adopting a different engine checkpoint or changing a minimum compatibility target, modifying the engine, creating a fork, preparing an external patch for application or submission, or opening an external issue or pull request. Investigation, documentation, and an assessment of a possible contribution do not authorize those actions.
 - Compatibility means that the mod remains valid and functionally coherent on the supported runtimes. Intentional engine differences can produce different simulation results.
 - Changes affecting engine compatibility must include the applicable Project Alice static/scenario validation when such validation is available. Compatibility regressions are treated as implementation regressions, not optional follow-up work.
 - After upstream TGC synchronization, consider Project Alice compatibility as part of the mandatory regression review together with core/1966 synchronization.
@@ -48,7 +48,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Fixes, refactoring, balance changes, and new mechanics may intentionally invalidate older savegames when justified by the long-term quality and maintainability of the mod. Avoid unnecessary incompatibilities, but do not distort development priorities to prevent them.
 - Players wishing to continue an existing campaign may retain and use the corresponding older mod version rather than expecting to migrate their savegame to every subsequent release.
 - When a change is known to invalidate older savegames, document that consequence where relevant. Historical savegames may still be used for debugging or regression analysis without implying an obligation to maintain their compatibility.
-- This policy concerns compatibility across mod revisions and does not weaken the separate requirement to support both the original Victoria II engine and the adopted Project Alice baseline.
+- This policy concerns compatibility across mod revisions. Apply the Project Alice compatibility policy above independently.
 
 ## External engine research references
 
@@ -65,6 +65,11 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - When source changes must be exercised or validated in a runtime, deploy the intended repository state through the deployment tool first so the live installation corresponds to the source under review.
 - When Project Alice scenario validation is required after relevant deployed changes, generate or regenerate the Alice scenario from that verified live deployment rather than relying on a scenario built from an older live state.
 
+## Runtime verification policy
+
+- Follow the binding rule for live tests in the Project Hub. Prefer source review, static analysis, deterministic regressions, fixtures and documentation. Before any live campaign test on Victoria II or Project Alice, record the concrete question those methods cannot answer and why running the engine in a campaign is necessary. Limit indispensable runs to the profiles, interactions and repetitions needed to answer it.
+- Scenario generation and loading are separate checks. Run them when required by the technical policies above.
+
 ## Re-baseline verification policy — temporary
 
 - The general technical and balance re-baseline continues. Use [the backlog](docs/rebaseline_backlog.md) for open technical work and [the upstream delta register](docs/upstream_delta_register.md) for the synchronization baseline.
@@ -72,7 +77,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - During the re-baseline, validate the implementation from first principles where practical. Do not preserve a previous conclusion solely because it is already implemented, documented, tested, or reported as passing.
 - Audit the audit tooling itself. Review validator and audit code, parsing assumptions, rulesets, coverage, thresholds, reference values, balance targets, and other parameters used to decide whether content is valid or plausible.
 - A validator passing is meaningful only after the relevant validator logic and its reference assumptions have themselves been reviewed to an appropriate level of confidence.
-- Reassess historical fixes individually. Confirm the underlying defect, the correctness and completeness of the fix, cross-file consequences, and compatibility with both supported runtime targets before treating the fix as trusted baseline.
+- Reassess historical fixes individually. Confirm the underlying defect, the correctness and completeness of the fix, cross-file consequences, and compatibility under the Project Alice compatibility policy before treating the fix as trusted baseline.
 - Use current project capabilities and evidence to improve or replace earlier methods where they are incomplete, weakly justified, or obsolete. The purpose of the re-baseline is to reconstruct confidence from the foundations rather than inherit it.
 - This policy is scoped to the current re-baseline phase. When the re-baseline is formally completed, review this section as part of the closing checkpoint: remove phase-specific instructions and retain or reformulate only principles that remain useful for normal ongoing development.
 
@@ -82,7 +87,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Keep fork differences only as intentional, justified fixes, improvements, extensions, compatibility adaptations, or approved customizations. A gameplay change or an existing fork difference alone does not justify excluding upstream behavior.
 - Resolve conflicts from the upstream implementation and reapply justified fork changes. Preserve verified fork fixes and upstream improvements, including in files Git combines automatically.
 - Trace intentional differences from upstream commit and behavior through the fork change, its rationale, and its verification. Demonstrate actual incompatibilities and address them where practical.
-- Preserve Victoria II and the supported Project Alice baseline unless an explicit project decision changes that policy.
+- Apply the Project Alice compatibility policy above during upstream synchronization.
 - Record the synchronized revision and active exceptions in [the upstream delta register](docs/upstream_delta_register.md). Record enduring evidence from closed checkpoints in [the reconciliation history](docs/upstream_reconciliation.md).
 
 ## Upstream contribution policy
@@ -99,6 +104,12 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 ## Instruction lifecycle policy
 
 - Keep persistent agent instructions limited to rules that still affect future work. Phase-specific policies must be clearly identifiable and reviewed when their phase closes; remove obsolete instructions instead of allowing AGENTS.md to accumulate historical workflow.
+
+## Closeout and handover
+
+- Make completed repository changes traceable to a Git revision. Check the working tree for unintended pending changes and, when publication is authorized, verify that the intended remote ref matches the local revision.
+- Preserve the evidence needed to reproduce results and prevent regressions. Record unresolved defects and incidental findings in the appropriate technical documentation with their severity, evidence, impact on ongoing work and conditions for reassessment. State which relevant checks were skipped and the limits of the conclusions.
+- Apply the Shared Workspace operating rules on work artifacts and cleanup. Scale these checks and the handover record to the scope and impact of the work.
 
 ## Validation trigger policy
 Run validation from repository root only when the current task includes:
