@@ -842,14 +842,102 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 
 Origine delle guardie nei commit [3dadb6622](https://github.com/Dumcem/The-Grand-Combo/commit/3dadb66229261876b8b5eba463f52d8e21d9d9fe), [7696c503a](https://github.com/Dumcem/The-Grand-Combo/commit/7696c503a9a984aa6e48a6b02ebfa4a8f9418613) e [8ccb9326d](https://github.com/Dumcem/The-Grand-Combo/commit/8ccb9326db0bbeef603b17405a9bf84e6e2abe7b). Il contratto e la distinzione fra guardie d’ingresso e guardie nelle opzioni sono descritti nell’[audit tecnico](../TGC/docs/1966_balance_audit.md#alice-130-naval-construction-and-scripted-grants). [Handler Alice 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L4365-L4380)
 
-**Condizione comune di riesame per ogni percorso.** Il ripristino di `sub_unit` in Dumcem consente un adattamento per capacità. Le guardie restano necessarie su Alice ufficiale 1.3.0. Verificare quantità, tipi, provincia, proprietario, controllore al momento della consegna, scope, fallimenti parziali ed eventi già in coda. Confrontare i rami V2 con i blocchi pre-guardia e ripetere le regressioni dei [Task 34](../tools/tests/test_task34_naval.py) e [Task 35](../tools/tests/test_task35_sub_unit.py) in entrambe le composizioni, con controlli drift e validator/auditor dove richiesti da [AGENTS.md](../AGENTS.md). Dopo deployment controllato, rigenerare e caricare gli scenari sulle versioni Alice pertinenti. Verificare la semantica dei percorsi secondo la politica sulle [prove runtime](../AGENTS.md#runtime-verification-policy). L'adattamento richiede una decisione esplicita per ciascun ramo.
-
 **Controllo delle code.** Nei sei inventari i percorsi condividono gli script
 core. Per Beiyang e EIC, nella 1.3.0 anche una definizione raggiunta da
 un evento pendente valuta il limite dello scope provincia prima dei suoi
 effetti. Il ramo navale resta escluso. EIC conserva i due effetti
 territoriali e una finestra Beiyang già accodata può mostrare il testo.
 [Compilazione scope](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/effect_parsing.cpp#L1367-L1383) · [Esecuzione](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L1332-L1344)
+
+### Task 10 — Riesame del riconoscimento e dei destinatari
+
+**Ripristino sospeso in attesa di una decisione sull'indicatore.** Al checkpoint
+TGC `32d828444`, gli script e le guardie sono identici nei sei profili. In
+Victoria II 3.04 rimane il comportamento originale con le correzioni di
+solvibilità. In Alice 1.3.0 rimangono esclusi acquisti senza consegna e relativi
+cooldown. Dumcem `f126b642` implementa la consegna, ma applica ancora le stesse
+guardie di Alice ufficiale. In entrambi gli Alice rimangono colonialismo e
+infamia francesi, modernizzazione Beiyang, trasferimenti di Ceylon, ricerca
+ordinaria, Line of Advantage e riforma autonoma dell'esercito russo.
+[Checkpoint Dumcem](https://github.com/Dumcem/Project-Alice/tree/tgc-checkpoint-2026-12-02)
+
+I due compilatori trasformano `has_global_flag = project_alice` nella stessa
+costante. Gli altri nomi consultano bit allocati durante la compilazione,
+inizializzati a zero, modificabili dagli effetti e presenti nel salvataggio.
+Gli scripted trigger Alice usano il medesimo stato. Le game rule rappresentano
+impostazioni modificabili. L'inventario del parser e il ripristino in #2365
+non espongono un predicato per la consegna navale. Anche una sonda con
+`sub_unit` creerebbe entità in campagna e richiederebbe inizializzazione e
+invalidazione affidabili a ogni ricarica. L'overlay attuale è identico nei due
+motori per ciascuna composizione. Un profilo o un flag di deployment senza
+legame verificato con il motore all'avvio potrebbe autorizzare addebiti dopo
+una sostituzione del binario.
+[Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L3107-L3115) ·
+[Parser Dumcem](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/trigger_parsing.hpp#L3135-L3143) ·
+[Serializzazione 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/serialization.cpp#L711-L719) ·
+[Overlay](deployment/local_deployment.md#project-alice-profiles) ·
+[PR #2365](https://github.com/schombert/Project-Alice/pull/2365)
+
+**Decisione proposta.** Autorizzare un indicatore immutabile e circoscritto
+nel motore, abbinato all'implementazione navale. Un candidato è riservare un
+token nuovo nel parser di `has_global_flag`, sul modello del riconoscimento
+della famiglia Alice. Il motore capace lo compila come costante senza scope
+nazionale o provinciale. Su 1.3.0 lo stesso testo è un flag ordinario che TGC
+deve lasciare assente, senza inizializzazione o effetti che lo scrivano. La
+regressione deve dimostrare questa invariante su avvio, salvataggi ammessi e
+opzioni accodate. Occorrono inoltre il controllo della valutazione compilata,
+la rigenerazione delle cache e la qualificazione del checkpoint. L'alternativa
+è un overlay minimo vincolato a un runtime verificato anche all'avvio, con
+modifica al contratto del deployer e al controllo di integrità del payload.
+Quest'ultima introduce più accoppiamento operativo per la stessa guardia.
+
+| Percorso | Esito del riesame e condizione per riaprire |
+| --- | --- |
+| SUB_AI_GP | Riapribile per capacità. Nove selettori richiedono un porto controllato da `THIS`. Preservare i rami cumulativi, i controlli di solvibilità all'ingresso e nell'effetto e i 545 giorni. Il cooldown precede i selettori e può essere applicato se nessuno trova un porto. È un caso limite preesistente del corpo della decisione. |
+| SUB_AI_SP | Riapribile per capacità. I cinque selettori richiedono `controlled_by = THIS`. Addebiti e cooldown delle singole branche (720, 545 o 1.095 giorni dove previsti) dipendono dal porto selezionato. Il ramo commerce raider non imposta un cooldown proprio. Conservare le due verifiche di saldo e il controllo del cooldown in esecuzione. |
+| SUB_FRA | Riapribile per capacità. Il porto originale è posseduto, controllato dal decisore, non coloniale e non d'oltremare, con proprietario IA. Conservare un solo ramo di infamia −15 e i due gruppi di eventi coloniali in ordine, con il flag una tantum. Aggiungere solo gli 11 trasporti al ramo capace. |
+| SUB_SWE | Göteborg (329) deve essere posseduta, ma può essere occupata. Il decisore preleva dai propri POP (`money = -0.1`, in Alice un delta additivo ai risparmi con minimo zero) e imposta il proprio flag mentre il controllore riceve l'incrociatore. Prima di riaprire scegliere fra il contratto letterale e il rinvio dell'intero pacchetto quando il decisore non controlla il porto. |
+| SUB_FISH | I porti sono posseduti, senza filtro di controllo, e la decisione richiede la guerra. Costo, penalità e cooldown si applicano al decisore; ciascun porto può assegnare fregata (75%) e nave di linea (5%) all'occupante. Escludere porti occupati cambierebbe l'insieme dei sorteggi e delle penalità locali. Occorre stabilire se ritardare il pacchetto o come trattare i porti occupati. |
+| SUB_BEIYANG | La modernizzazione è indipendente. Il percorso estero può invitare più grandi potenze fra ENG, GER e GCF: l'idoneità di uno nell'`allow` non filtra gli inviti agli altri. `99951` accredita ogni fornitore che accetta e accoda `99952` per QNG a 5 giorni. Dumcem deduplica le code con stesso evento, paese e data, senza impedire l'accredito del fornitore. Accettazioni in giorni diversi possono produrre più addebiti. `99952` addebita 80.000 senza ricontrollare saldo o contratto e accoda `99953` a 730 giorni. Quest'ultimo consegna sette corazzate al controllore di 1569, che può essere cambiato. Gli ingressi diretti o pendenti aggirano la decisione e non verificano uno stato contrattuale. Occorre definire unicità del contratto, destinatario, sorte dei pagamenti parziali e condotta in caso di porto perso. |
+| SUB_EIC | `9990013` rilascia SRI, fa ereditare SRI a ENG e poi legge il controllore di Colombo (1321). In Dumcem una cessione effettiva assegna anche il controllo a ENG. Se Colombo era già di ENG e occupata, o era di un terzo non coinvolto nelle cessioni, il ramo può assegnare le navi all'occupante. Le 50 chiamate sono 21 navi di linea, 19 commerce raider e 10 trasporti a vapore, a prescindere dai commenti 20/20. Conservare gli effetti territoriali e decidere se la consegna debba richiedere il controllo britannico. |
+| SUB_JAP | Il Giappone paga 80.000. Due corazzate sono comuni e il ramo IA aggiunge sei corazzate e otto trasporti, tecnologie e il ripristino del livello portuale a Edo. Il pacchetto comune contiene ricerca, prestigio, relazione con ENG e riduzione delle basi nella regione. Edo (1649) può essere occupata o perduta, senza impedire l'addebito. Stabilire se rimandare il pacchetto quando Edo non è sotto controllo giapponese. Line of Advantage resta indipendente. |
+| SUB_RUS | Il ramo IA paga 100.000 per otto corazzate e otto trasporti, con tecnologie e servizio obbligatorio. Il ramo giocatore paga 150.000 per quattro corazzate e due tecnologie. Il requisito comune di pace non garantisce proprietà o controllo di San Pietroburgo (994). Stabilire se rimandare il pacchetto in assenza del controllo del decisore. La riforma dell'esercito resta autonoma. |
+
+Per i rami a porto fisso, un controllo riapplicato prima dell'addebito,
+oppure dopo gli effetti territoriali di EIC, conserva `current` e ritarda o
+esclude la consegna quando manca il destinatario previsto. Una concessione
+esplicita cambia invece chi riceve le navi nella provincia contesa. Per
+Beiyang serve una scelta separata anche sulla riserva di fondi e sul rinvio,
+annullamento o rimborso dopo i 730 giorni. In Dumcem una provincia senza
+controllore nazionale valido non produce una nave. L'esito nativo in questo
+caso resta aperto dal Task 04B. [Consegna Dumcem](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/scripting/effects.cpp#L4424-L4451) ·
+[Cambio del proprietario](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/provinces/province.cpp#L1505-L1509) ·
+[Deduplicazione](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/scripting/events.cpp#L478-L490)
+
+**Verifiche.** L'inventario dei decision/event file dei sei profili conferma
+166 chiamate in otto file identici al core e la stessa decisione iniziale
+Beiyang. Passano 15 test dei Task 34/35, 11 dei profili e 11 fixture
+`[scripted_navy],[tgc_format]` (437 asserzioni) sul binario Release già
+qualificato. Drift in entrambe le direzioni rispetto a `HEAD`, senza FAIL o
+WARN. Le regressioni restano quelle del contratto attuale. Al ripristino
+verificare separatamente il predicato, i blocchi originali su 3.04, gli
+effetti assenti su 1.3.0 e ciascuna transizione di controllo, saldo e coda sui
+rami abilitati. Poiché i dati runtime non cambiano, valgono le precedenti
+evidenze di caricamento. La validità e il bilanciamento dell'estensione 1966
+restano fuori da questo riesame degli script condivisi. Un futuro adattamento
+richiede scenari rigenerati e caricati dai deployment verificati sui due
+Alice nel laboratorio. Le fixture del motore non certificano la consegna
+delle nove catene in campagna.
+
+**Upstream.** I controlli di solvibilità GP/SP sono candidati TGC autonomi
+e meritano una proposta minima al riesame, insieme alle correzioni dei
+destinatari o del contratto Beiyang una volta concordato il comportamento.
+Le mitigazioni Alice 1.3.0 meritano una proposta separata se TGC upstream
+sostiene quella versione. Un overlay vincolato al pacchetto Dumcem rimane
+locale. Per Alice ha senso proporre il singolo indicatore insieme al supporto
+navale, previo allineamento con #2365 e approvazione separata. Il suo valore
+è consentire alle mod di distinguere una consegna effettiva da un effetto
+riconosciuto dal parser e privo di implementazione.
 
 **SUB_AI_AFFORDABILITY · Approvata e verificata staticamente.** Le due
 decisioni richiedono il saldo per l'intero pacchetto compatibile con

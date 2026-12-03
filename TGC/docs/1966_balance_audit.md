@@ -678,3 +678,9 @@ ownership of the delivery province. Existing queued events can still display
 their original text.
 Past transfers are left as recorded. These are static and source-level checks.
 [Queued event dispatch](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L474-L491)
+
+The adopted Dumcem checkpoint implements naval `sub_unit`. Both Alice engines
+still satisfy the same `project_alice` condition, so the existing protections
+also apply to Dumcem. The Task 10 review records the missing capability
+indicator, the recipient and payment risks for each path, and the conditions
+for reopening them. [Task 10 findings](../../docs/rebaseline_backlog.md#task-10--riesame-del-riconoscimento-e-dei-destinatari)
