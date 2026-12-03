@@ -493,7 +493,7 @@ catholic_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800041
 	}
 }
@@ -638,7 +638,7 @@ protestant_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800042
 	}
 }
@@ -783,7 +783,7 @@ mormon_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800043
 	}
 }
@@ -928,7 +928,7 @@ orthodox_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800044
 	}
 }
@@ -1073,7 +1073,7 @@ coptic_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800045
 	}
 }
@@ -1218,7 +1218,7 @@ sunni_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800046
 	}
 }
@@ -1363,7 +1363,7 @@ shiite_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800047
 	}
 }
@@ -1508,7 +1508,7 @@ ibadi_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800048
 	}
 }
@@ -1653,7 +1653,7 @@ druze_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800049
 	}
 }
@@ -1798,7 +1798,7 @@ bektashi_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800079
 	}
 }
@@ -1943,7 +1943,7 @@ jewish_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800057
 	}
 }
@@ -2088,7 +2088,7 @@ yazidi_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800058
 	}
 }
@@ -2233,7 +2233,7 @@ mahayana_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800059
 	}
 }
@@ -2378,7 +2378,7 @@ gelugpa_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800166
 	}
 }
@@ -2523,7 +2523,7 @@ theravada_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800167
 	}
 }
@@ -2668,7 +2668,7 @@ hindu_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800168
 	}
 }
@@ -2813,7 +2813,7 @@ shinto_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800169
 	}
 }
@@ -2958,7 +2958,7 @@ sikh_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800170
 	}
 }
@@ -3103,7 +3103,7 @@ confucian_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800099
 	}
 }
@@ -3248,7 +3248,7 @@ animist_theocratic_rebels = {
 		political_reform = underground_parties
 		prestige_factor = -0.25
 		plurality = -10
-		any_pop = { limit = { agree_with_ruling_party = yes } militancy = -4 }
+		any_pop = { limit = { agree_with_ruling_party = 0.5 } militancy = -4 }
 		country_event = 800171
 	}
 }
