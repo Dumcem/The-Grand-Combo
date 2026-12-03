@@ -1265,19 +1265,117 @@ dei dati e il rifiuto delle versioni incompatibili. Il checkpoint usa
 scenario **193** e save **47**. La build locale Release SSE include launcher,
 asset e librerie runtime e si trova nel pacchetto
 `2026-12-02-f126b642-win64-sse` con `BUILD.json` e `SHA256SUMS.txt`.
+Il Task 09 ha rilevato che questo primo pacchetto ometteva i binding
+generati in `assets/lua/engine`. Per la qualifica runtime usare il
+[pacchetto ripristinato](#alice-task-09).
 La [politica permanente del fork](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md)
 disciplina contributi, monitoraggio delle PR, sincronizzazioni e autonomia
 del ramo consolidato.
 
-**Adozione.** La baseline di TGC resta Victoria II 3.04 e Project Alice 1.3.0.
-Per valutare il nuovo checkpoint, rigenerare e validare gli scenari core
-e core+1966 dal deployment verificato. Verificare i comportamenti protetti
-prima di considerare il ritiro delle guardie e degli overlay. L'adozione
-richiede una decisione esplicita. Per FACTORY_STATE restano aperte le
-prestazioni complessive e le eventuali ulteriori motivazioni storiche
-della disattivazione. Le fixture sintetiche documentano gli scope di
-BATTLE_EVENT e le regole navali verificate. Gli esiti delle campagne
-restano da accertare. CANAL_CONTROL è chiusa. SCENARIO_CHECKSUM è rinviato.
+<a id="alice-task-09"></a>
+
+**Task 09 · target minimo e motore preferenziale.** Victoria II 3.04 e
+Project Alice ufficiale 1.3.0 restano i riferimenti minimi. Il ramo
+[`Dumcem/Project-Alice:tgc`](https://github.com/Dumcem/Project-Alice/tree/tgc)
+è il motore preferenziale al checkpoint esplicitamente qualificato e adottato.
+Il candidato è `f126b642` (scenario 193 e save 47). Per i contributi e le
+sincronizzazioni si applica la [politica del fork Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md).
+
+**Adozione operativa bloccata dalla radice condivisa.** Il manifesto
+dell'installazione e le 438 impronte del payload confermano Alice ufficiale
+1.3.0 nella radice di gioco Steam `steamapps/common/Victoria 2`. La verifica
+del deployment Victoria II `core+1966` in quella radice riesce sulla revisione
+`608d1867d`. Il deployer rifiuta i piani `core+alice` e
+`core+alice+1966` sulla stessa radice per la presenza delle coppie gestite
+di Victoria II. L'installazione operativa resta quella ufficiale; la scelta
+di un target conforme richiede una decisione sulla configurazione locale.
+I [profili Alice](deployment/local_deployment.md#project-alice-profiles)
+condividono una radice dedicata.
+
+Il launcher del checkpoint prova ancora `Alice512.exe` e `AliceSSE.exe`
+in alcuni percorsi. Un aggiornamento deve mettere da parte le vecchie
+varianti, per evitare che vengano avviate con scenari 193. Il pacchetto
+del checkpoint fornisce la build Release SSE come `Alice.exe`. Il percorso
+multiplayer chiede `AliceSSE.exe` e richiede un nome di eseguibile verificato
+prima dell'uso. Le verifiche del Task 09 riguardano il caricamento locale.
+[Selezione degli eseguibili nel launcher](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/launcher/launcher_main_win.cpp#L244-L333)
+
+**Pacchetto runtime corretto.** Il launcher del primo pacchetto si
+arrestava in `custom_ffi.lua` con `ffi` non inizializzato. CMake genera i
+binding Lua nel checkout sotto `assets/lua/engine`. L'assemblato distribuiva
+solo gli asset copiati nella directory del launcher. Il pacchetto locale
+`2026-12-03-f126b642-win64-sse-runtime` integra i 141 file Lua già prodotti
+dalla stessa compilazione. Mantiene i binari originali e registra 713 file
+con SHA-256 nel nuovo manifesto. [Generazione CMake](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/CMakeLists.txt#L630-L639)
+
+**Validazione nel laboratorio Windows.** Entrambi i profili Alice hanno
+superato `plan → apply → verify` da `ee133e0d`. In ogni guest gli stessi
+file TGC verificati hanno alimentato la generazione con il launcher
+ufficiale e quella con Dumcem. Gli scenari incorporano la radice base
+e la directory della composizione prevista. Dumcem ha caricato entrambi
+gli scenari 193 con la finestra iniziale responsiva e uscita 0. Le prove
+si sono fermate prima dell'ingresso in campagna. Il formato save 47 è
+attestato dal checkpoint e dalle regressioni sintetiche del Task 08.
+
+| Profilo | Alice 1.3.0, errori non fatali / avvisi | Dumcem, errori non fatali / avvisi | SHA-256 scenario Dumcem |
+| --- | --- | --- | --- |
+| `core+alice` | 57 / 295 | 20 / 320 | `e6a7b46c60f3c3619b72be5b5e64022eed9161da352b3e4b00a838a9b059ed4e` |
+| `core+alice+1966` | 91 / 295 | 54 / 320 | `6e773d169130566b7654a70d57f4e76924c59fe97e9432ad177cef6159690092` |
+
+I manifest dei deployment sono `78c93c5bf9429f06256ef3e8fa2f27d1e96873293515416162996a6872b030c3`
+per Core e `fdcc792e3832e83cf371abf679577487e32e793b6cf59ba4b9febf716527dbbd`
+per Timeline. Le ricevute e i log sono archiviati come `task09-dumcem-core-retry2`
+e `task09-dumcem-1966` nel [laboratorio](deployment/runtime_lab_operations.md).
+Le generazioni riuscite riusano la configurazione offline con vGPU del
+Task 16. Il guest senza vGPU si era fermato su `WGL_ARB_create_context`.
+Alla chiusura di entrambe le sessioni risultano invariati 105 ambiti host
+protetti e coincidono le impronte del supplemento Lua.
+
+**Lettura della diagnostica.** I 20 errori nuovi in ciascun profilo riguardano
+`agree_with_ruling_party = yes` negli effetti dei ribelli. Lo schema di
+Alice tipizza il parametro come numero in entrambe le versioni. Il parser
+1.3.0 ignorava le lettere e restituiva zero. Il parser della base ufficiale
+`a3006d9e` segnala il token invalido e il chiamante conserva zero come
+ripiego. È un problema di dati e di contratto dello script, reso visibile
+dal parser più rigoroso. La soglia voluta e la semantica Victoria II 3.04
+restano da verificare prima di cambiare i dati. [Script TGC](../TGC/common/rebel_types.txt#L496) · [Parser 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/float_from_chars.cpp#L30-L67) · [Parser upstream del checkpoint](https://github.com/schombert/Project-Alice/blob/a3006d9e8d229dc52877a5dd76a6cfab230a745d/src/parsing/float_from_chars.cpp#L30-L67)
+
+In entrambi i profili scompaiono le due segnalazioni di registrazione di `44840` e le
+quattro sui successori. La regressione sintetica del motore copre il
+dispatch. La catena TGC in campagna resta da verificare. Spariscono i 57
+errori OOB della 1.3.0 e restano avvisi su effettivi e ricerca di POP
+soldato. Restano i 34 errori aggiuntivi della Timeline relativi a tecnologie
+e invenzioni. Il confronto include otto avvisi sul collegamento GFX dei terreni
+e un avviso sulla relazione `-400` di `PRG_oob.txt`. Il motore limita la
+relazione all'intervallo da −200 a 200.
+
+Il validator 1966 supera i controlli del manifesto. L'audit riporta
+0 FAIL, 1.828 WARN e 2.972 INFO. Le proiezioni di motore dell'audit
+restano riferite alla 1.3.0 e le soglie numeriche rimangono prive di
+validazione normativa.
+
+**Ripristino.** L'installazione attuale e i dati utente sono rimasti in
+sede, quindi il Task 09 non ha una sostituzione da annullare. Per una futura
+adozione registrare hash e copie di eseguibili, librerie, asset e manifesto
+Alice prima del cambio. Conservare la cache ufficiale e i salvataggi nel
+loro formato. Tenere separati gli scenari 193 e gli eventuali save 47, con
+una copia dei dati utente necessaria al ripristino. Per annullare il cambio
+ripristinare i file Alice e la cache della versione precedente, verificare
+le impronte e usare il rollback del deployer per eventuali transazioni TGC
+dello stesso intervento. [Procedura di rollback TGC](deployment/local_deployment.md#rollback-and-interrupted-publication)
+
+**Interferenze dei workaround.** Le verifiche di sorgente hanno incluso
+`test_task34_naval`, `test_task35_sub_unit` e `test_alice_profile`.
+Sono passati 15 casi navali e 11 casi dei profili Alice.
+
+| Area | Alice ufficiale 1.3.0 | Interferenza e condizione di riesame per Dumcem | TGC upstream |
+| --- | --- | --- | --- |
+| `limit_per_port` | Il parser scarta il campo. | Il checkpoint applica i valori esistenti a costruzioni e coda. Nessuna mitigazione TGC diretta rilevata. Conservare le definizioni delle classi e il significato nativo dei limiti. | Correzione del motore già in #2363. |
+| NAVAL_AI | La classe preferita può lasciare la coda vuota. | Nessun workaround TGC dedicato alla selezione. Il checkpoint seleziona un'alternativa costruibile. La composizione delle flotte resta una questione distinta. | Correzione del motore già in #2367. |
+| FACTORY_STATE | L'overlay evita il vero incondizionato del predicato generico. | Conservare il predicato a 35 tipi negli otto controlli per 10150 e 200049. Conta fabbriche completate anche chiuse e filtra per titolare. Il generico ripristinato considera anche i cantieri. Sostituirlo allargherebbe il requisito approvato. Le prestazioni complessive e le ragioni storiche della disattivazione restano aperte. | Valutare una patch solo se il progetto originale adotta il medesimo requisito e una composizione Alice equivalente. |
+| [SUB_*](#workaround-navali) | Le guardie proteggono nove percorsi con 166 effetti navali per profilo. | Tutte interferiscono con la consegna ripristinata. GP, SP, SWE, FISH, JAP e RUS bloccano i pacchetti all'ingresso. FRA, BEIYANG ed EIC conservano gli altri effetti e saltano la parte navale o contrattuale. Riesaminare per capacità solo dopo regressioni su destinatario e controllore, costo, cooldown e opzioni già accodate. Mantenere i controlli di solvibilità di GP e SP. | Candidabile se upstream sostiene la 1.3.0. La protezione deve restare indipendente dal fork e conservare Victoria II. |
+| BATTLE_EVENT | La catena 44840–44844 manca di dispatch. | TGC ha il solo gancio originale e nessuna consegna sostitutiva. Il checkpoint ripristina il dispatch. Evitare un secondo ingresso che possa duplicare l'evento. Resta aperto il contratto della cattura durante una guerra con più avversari. | Correzione del motore già in #2366. Un eventuale intervento sulla cattura richiede una decisione separata. |
+| OPTIONS_AID e OPTIONS_CANAL | L'overlay preserva le opzioni oltre le otto supportate. | Il checkpoint eredita il limite 12 da #2251. Le 10/11 scelte originali rientrano nel parser, mentre l'overlay conserva ancora la paginazione. I carrier sostituiscono il file e non duplicano gli eventi. Riesaminare la sola paginazione per capacità, mantenendo correzioni comuni del Chunnel e verificando scadenze, pesi IA, destinatari e timer. | Conservare la mitigazione per i target che ne hanno bisogno. Valutare un contributo se upstream adotta gli stessi profili. |
 
 <a id="scenario_checksum"></a>
 

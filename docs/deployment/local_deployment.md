@@ -22,8 +22,8 @@ isolated, and migration preserves saves, backups and functionality.
 | `core+1966` | Victoria II 3.04 | **TGC - The Grand Combination** and **TGC Timeline 1966** |
 | `core+extender` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender** |
 | `core+extender+1966` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender + Timeline 1966** |
-| `core+alice` | Project Alice 1.3.0 | **TGC - Project Alice** |
-| `core+alice+1966` | Project Alice 1.3.0 | **TGC - Project Alice + Timeline 1966** |
+| `core+alice` | Official Project Alice 1.3.0 or the adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice** |
+| `core+alice+1966` | Official Project Alice 1.3.0 or the adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice + Timeline 1966** |
 
 `--optional ID` may be repeated for entries in the shared catalog. Each
 Loader profile publishes its own directory and descriptor as a single pair.
@@ -84,12 +84,16 @@ targeted by three Cherkasy renaming rules.
 
 ### Project Alice profiles
 
-Use a Victoria II game-data root prepared for Alice 1.3.0 that is separate
-from the four Victoria II deployment profiles. Both Alice profiles can use
-the same dedicated root. Pass `--profile core+alice` or
+Use a Victoria II game-data root prepared for the selected Alice engine. The
+root must be separate from the targets of the four Victoria II deployment
+profiles. Both Alice profiles can use the same dedicated root. Pass
+`--profile core+alice` or
 `--profile core+alice+1966` to `plan`, `apply`, `verify` and `rollback`.
 Select the single corresponding entry in the Alice launcher. The 1966 entry
-already includes the canonical Timeline.
+already includes the canonical Timeline. The launcher's `-modsMask` matches
+substrings. With both entries installed, the Core name also matches the
+Timeline entry. Select Core explicitly in the launcher or use an isolated
+target with just the intended profile for automated generation.
 
 The deployer assembles core, the selected Timeline and the Alice event overlay
 before staging. It generates one descriptor per profile from `TGC.mod` with
@@ -373,9 +377,11 @@ none of these writes.
 
 ## Project Alice and validation boundary
 
-Project Alice 1.3.0 remains the supported baseline. The assembled Alice
-profiles are verified at the file level. The tool does not locate or install
-Alice, rebuild scenarios, activate mods or verify runtime compatibility.
+Official Project Alice 1.3.0 is the minimum Alice compatibility target.
+`Dumcem/Project-Alice:tgc` is preferred once a checkpoint is explicitly
+qualified and adopted. The assembled Alice profiles are verified at the file
+level. Engine installation, scenario generation, mod activation and runtime
+compatibility are separate steps. See the [adoption record](../rebaseline_backlog.md#alice-task-09).
 Changes to the 1966 composition are checked with the validator, balance audit
 and drift checks in `AGENTS.md`. The Loader Timeline profile also checks its
 effective file inventory separately because the 1966 tools use the canonical
@@ -390,7 +396,7 @@ recorded manifest. Runtime checks need an observable session and an isolated
 or recoverable user-data area. See the [Windows runtime lab](runtime_lab.md)
 for the isolation boundary, evidence capture and checkpoint procedure.
 
-On Windows, Alice 1.3.0 can write to Documents and local AppData.
+On Windows, Alice can write to Documents and local AppData.
 `-outputScenario` changes the scenario name only. Before generating scenarios,
 verify the isolation or recovery of all write locations, including the
 diagnostic file. Generate from the verified live deployment.

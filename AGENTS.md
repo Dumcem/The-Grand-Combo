@@ -25,20 +25,20 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 
 ## Project Alice compatibility policy
 
-- Project Alice is an officially supported runtime target alongside the original Victoria II engine (`v2game.exe`). Changes must not knowingly break either supported engine unless an explicit project decision changes this policy.
-- The Project Alice compatibility baseline is the latest stable version that has been explicitly audited and adopted by the project. The current baseline is Project Alice 1.3.0. A newer Project Alice release does not automatically replace the baseline: review relevant changes and compatibility before adopting it.
-- `Dumcem/Project-Alice`, branch `tgc`, is the independent Project Alice variant maintained for TGC. Validated fixes can be kept there independently of their upstream PR status. Adopting a checkpoint from this branch as the supported baseline requires an explicit project decision.
-- When implementing or reviewing changes to scripts, triggers/effects, defines, technologies, inventions, units, buildings, economy, AI, GUI/GFX, mod loading, or other engine-facing data, explicitly consider behavior under both Victoria II and the supported Project Alice baseline.
-- Prefer constructs that behave correctly under both engines. When the engines require different behavior, use an intentional engine-specific path where possible, such as `has_global_flag = project_alice` or Alice-specific configuration, rather than degrading one engine silently.
+- The minimum compatibility targets are Victoria II 3.04 (`v2game.exe`) and official Project Alice 1.3.0. Changing either minimum requires an explicit project decision and relevant compatibility checks.
+- `Dumcem/Project-Alice:tgc` is the preferred Alice engine for TGC development and personal use at the latest explicitly qualified and adopted checkpoint. It follows the fork's upstream-first maintenance policy and can retain validated fixes independently of their upstream PR status. Operational adoption of a fork checkpoint leaves the minimum compatibility targets in effect.
+- When implementing or reviewing changes to scripts, triggers/effects, defines, technologies, inventions, units, buildings, economy, AI, GUI/GFX, mod loading, or other engine-facing data, consider both minimum targets and the adopted preferred Alice checkpoint.
+- Prefer constructs shared by the supported runtimes. If behavior must differ, first consider existing deployment overlays or configuration. Use a scoped capability check when required and technically justified. `has_global_flag = project_alice` identifies the engine family and is insufficient to distinguish official Alice from the TGC fork.
+- Retain mitigations required by a minimum compatibility target. Verify whether each mitigation blocks a restored capability or changes the intended behavior, and use the smallest justified adaptation to preserve the intended behavior on all targets.
 - A construct being accepted by the Project Alice parser is not sufficient evidence of compatibility. Check whether relevant fields and mechanics are actually implemented and used by Alice; recognized-but-discarded fields must not be relied upon for gameplay behavior under Alice.
 - When Project Alice does not implement a Victoria II mechanic used by the mod, either provide an Alice-compatible equivalent when practical or explicitly document the remaining behavioral divergence. Do not silently treat ignored behavior as equivalent.
 - Address confirmed defects at the layer where they originate. For defects attributable to Project Alice, review relevant issues, pull requests, commits, and source changes after the adopted baseline. Record fixes already merged into development, their expected effect on the mod, the evidence and remaining limits, and the condition for reassessment.
 - Explicitly assess whether contributing to Project Alice would be preferable to a mod workaround. Consider benefits for this and other mods, scope, complexity, regressions, maintainability, verification, and related work already underway. Keep any mod workaround proportionate and reversible, and document the conditions for its removal.
 - Obtain explicit authorization before adopting another engine baseline, modifying the engine, creating a fork, preparing an external patch for application or submission, or opening an external issue or pull request. Investigation, documentation, and an assessment of a possible contribution do not authorize those actions.
-- Compatibility means that the mod remains valid and functionally coherent on both supported engines. It does not require identical simulation results where Project Alice intentionally implements systems differently from Victoria II.
+- Compatibility means that the mod remains valid and functionally coherent on the supported runtimes. Intentional engine differences can produce different simulation results.
 - Changes affecting engine compatibility must include the applicable Project Alice static/scenario validation when such validation is available. Compatibility regressions are treated as implementation regressions, not optional follow-up work.
 - After upstream TGC synchronization, consider Project Alice compatibility as part of the mandatory regression review together with core/1966 synchronization.
-- If preserving both engines would require a substantive gameplay or design compromise, do not choose one silently: report the conflict and obtain a project decision before proceeding.
+- If preserving the supported runtimes requires a substantive gameplay or design compromise, report the conflict and obtain a project decision before proceeding.
 
 ## Savegame compatibility policy
 
@@ -93,6 +93,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - For each plausible candidate, explicitly assess whether preparing an upstream pull request is worthwhile, briefly stating the recommendation and any reasons to defer or decline. Assessment alone does not authorize creating or submitting an upstream pull request; obtain explicit user approval first.
 - Previously implemented generic fixes must be re-evaluated during the re-baseline before being proposed upstream; prior implementation alone is not evidence that the fix is correct.
 - Prepare upstream contributions as minimal, clean patches separated from fork-specific customization whenever practical.
+- Keep TGC and Project Alice contributions independently applicable. A mitigation can benefit upstream TGC while the preferred Alice fork has an engine fix. Generic TGC contributions must work without the Alice fork. Follow submitted PRs for both projects during normal work.
 - Upstream review or acceptance must not block continued use of a validated fix in this fork. If upstream later implements the same fix independently, compare the implementations deliberately rather than merging or duplicating them blindly.
 
 ## Instruction lifecycle policy
