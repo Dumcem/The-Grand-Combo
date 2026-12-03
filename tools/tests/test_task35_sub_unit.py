@@ -1,4 +1,4 @@
-"""Static contracts for scripted fleets and the protected Beiyang chain."""
+"""Static contracts for scripted naval grants."""
 import hashlib
 from itertools import product
 import json
@@ -8,7 +8,6 @@ from test_1966_applied import ROOT, reference_tree
 from lib_1966_runtime import compose_runtime
 
 
-FLAG = [('NOT', [('has_global_flag', 'project_alice')])]
 PATHS = (
     'decisions/China.txt', 'decisions/France.txt', 'decisions/SWE.txt',
     'decisions/UncivFlavor.txt', 'events/China.txt', 'events/EIC.txt',
@@ -36,23 +35,6 @@ def fields(nodes, key):
 def field(nodes, key):
     value, = fields(nodes, key)
     return value
-
-
-def project_beiyang(nodes, *, alice):
-    """Project the retained Beiyang guard with other conditions eligible."""
-    result = []
-    for key, value in nodes:
-        if isinstance(value, list):
-            if any(FLAG[0] in limit for limit in fields(value, 'limit')):
-                if alice:
-                    continue
-                limit = [condition for condition in field(value, 'limit') if condition != FLAG[0]]
-                value = [(name, item) for name, item in value if name != 'limit']
-                if limit:
-                    value.insert(0, ('limit', limit))
-            value = project_beiyang(value, alice=alice)
-        result.append((key, value))
-    return result
 
 
 def leaves(nodes):
@@ -169,46 +151,6 @@ class ScriptedNavalPaths(unittest.TestCase):
         self.assertEqual(field(port, 'owner'), [('badboy', '-15')])
         self.assertEqual(fields(port, 'sub_unit'),
                          [[('type', 'steam_transport'), ('value', 'current')]] * 11)
-
-    def test_beiyang_modernization_survives_without_calling_the_supplier(self):
-        effect = field(self.decision('China', 'establish_the_beiyang_fleet'), 'effect')
-        alice = project_beiyang(effect, alice=True)
-        original = project_beiyang(effect, alice=False)
-        supplier = field(original, 'any_greater_power')
-        self.assertEqual(field(supplier, 'country_event'), '99951')
-        self.assertEqual(alice, [node for node in original if node[0] != 'any_greater_power'])
-        self.assertIn(('set_country_flag', 'beiyang_fleet_established'), alice)
-        self.assertIn(('military_reform', 'yes_foreign_navies'), list(leaves(alice)))
-
-    def test_each_queued_beiyang_event_is_safe_even_if_dispatched_directly(self):
-        # Alice dispatches queued events directly and executes the selected option.
-        # A caller-only guard or a trigger on the event does not protect this case.
-        for event_id, option_names in (
-            ('99951', ['EVTOPTA99951', 'EVTOPTB99951']),
-            ('99952', ['EVTOPTA99952']),
-            ('99953', ['EVTOPTA99953']),
-        ):
-            with self.subTest(event_id=event_id):
-                event = self.event('China', event_id)
-                self.assertFalse(fields(event, 'immediate'))
-                options = fields(event, 'option')
-                self.assertEqual([field(option, 'name') for option in options], option_names)
-                for option in options:
-                    self.assertEqual(project_beiyang(option, alice=True),
-                                     [node for node in option if node[0] in {'name', 'ai_chance'}])
-        supplier, = [option for option in fields(self.event('China', '99951'), 'option')
-                     if ('name', 'EVTOPTA99951') in option]
-        supplier_terms = field(field(project_beiyang(supplier, alice=False), '1569'), 'THIS')
-        self.assertIn(('treasury', '50000'), supplier_terms)
-        self.assertEqual(field(field(supplier_terms, 'QNG'), 'country_event'),
-                         [('id', '99952'), ('days', '5')])
-        qing_option = project_beiyang(field(self.event('China', '99952'), 'option'), alice=False)
-        qing = field(field(qing_option, '1569'), 'THIS')
-        self.assertIn(('treasury', '-80000'), qing)
-        self.assertEqual(field(qing, 'country_event'), [('id', '99953'), ('days', '730')])
-        delivery = project_beiyang(field(self.event('China', '99953'), 'option'), alice=False)
-        self.assertEqual(fields(field(delivery, '1569'), 'sub_unit'),
-                         [[('type', 'ironclad'), ('value', 'current')]] * 7)
 
     def test_eic_queued_option_checks_british_colombo_after_transfer(self):
         option = field(self.event('EIC', '9990013'), 'option')

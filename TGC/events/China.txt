@@ -8054,7 +8054,6 @@ country_event = {
 			limit = {
 				is_capital = yes
 				owner = {
-					NOT = { has_global_flag = project_alice }
 					has_country_flag = beiyang_contract_supplier
 					FROM = { tag = QNG exists = yes has_country_flag = beiyang_contract_requested }
 				}
@@ -8097,7 +8096,6 @@ country_event = {
 			limit = {
 				is_capital = yes
 				owner = {
-					NOT = { has_global_flag = project_alice }
 					has_country_flag = beiyang_contract_supplier
 					FROM = { tag = QNG exists = yes has_country_flag = beiyang_contract_requested }
 				}
@@ -8127,7 +8125,6 @@ country_event = {
 			limit = {
 				is_capital = yes
 				owner = {
-					NOT = { has_global_flag = project_alice }
 					tag = QNG
 					exists = yes
 					has_country_flag = beiyang_contract_accepted
@@ -8174,7 +8171,6 @@ country_event = {
 
 	# A paid fleet waits for a controlled port without scheduling retries.
 	trigger = {
-		NOT = { has_global_flag = project_alice }
 		tag = QNG
 		exists = yes
 		has_country_flag = beiyang_contract_paid
@@ -8189,7 +8185,6 @@ country_event = {
 				port = yes
 				controlled_by = THIS
 				owner = {
-					NOT = { has_global_flag = project_alice }
 					tag = QNG
 					exists = yes
 					has_country_flag = beiyang_contract_paid

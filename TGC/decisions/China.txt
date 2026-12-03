@@ -2234,7 +2234,6 @@ political_decisions = {
 			}
 			random_country = {
 				limit = {
-					NOT = { has_global_flag = project_alice }
 					THIS = {
 						tag = QNG
 						NOT = { has_country_flag = beiyang_fleet_established }
