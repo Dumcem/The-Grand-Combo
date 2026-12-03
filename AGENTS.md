@@ -90,7 +90,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 
 ## Narrative localization policy
 
-- For local fixes and upstream contributions, preserve existing narrative localization and its authorial tone. Change wording only as needed for factual and functional consistency. Preserve immersive prose unless the task explicitly calls for a technical description. Independent editorial improvements require their own justification and authorization. Add localization where genuinely new content needs it.
+- For local fixes and upstream contributions, preserve existing narrative localization and its authorial tone. Change wording only as needed for factual and functional consistency. Unambiguous typos and spelling, grammar, or punctuation errors in text already being edited may be corrected without separate authorization. Standalone editorial, stylistic, or narrative rewrites require their own justification and authorization. Preserve immersive prose unless the task explicitly calls for a technical description. Add localization where genuinely new content needs it.
 
 ## Upstream contribution policy
 
