@@ -88,6 +88,10 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 - Apply the Project Alice compatibility policy above during upstream synchronization.
 - Record the synchronized revision and active exceptions in [the upstream delta register](docs/upstream_delta_register.md). Record enduring evidence from closed checkpoints in [the reconciliation history](docs/upstream_reconciliation.md).
 
+## Narrative localization policy
+
+- For local fixes and upstream contributions, preserve existing narrative localization and its authorial tone. Change wording only as needed for factual and functional consistency. Preserve immersive prose unless the task explicitly calls for a technical description. Independent editorial improvements require their own justification and authorization. Add localization where genuinely new content needs it.
+
 ## Upstream contribution policy
 
 - Confirmed bugs should be fixed and validated in this fork without waiting for acceptance by the original/upstream TGC project.
