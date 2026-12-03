@@ -1278,19 +1278,49 @@ del ramo consolidato.
 Project Alice ufficiale 1.3.0 restano i riferimenti minimi. Il ramo
 [`Dumcem/Project-Alice:tgc`](https://github.com/Dumcem/Project-Alice/tree/tgc)
 è il motore preferenziale al checkpoint esplicitamente qualificato e adottato.
-Il candidato è `f126b642` (scenario 193 e save 47). Per i contributi e le
-sincronizzazioni si applica la [politica del fork Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md).
+Il checkpoint adottato `f126b642` usa i formati scenario 193 e save 47.
+Per i contributi e le sincronizzazioni si applica la
+[politica del fork Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md).
 
-**Adozione operativa bloccata dalla radice condivisa.** Il manifesto
-dell'installazione e le 438 impronte del payload confermano Alice ufficiale
-1.3.0 nella radice di gioco Steam `steamapps/common/Victoria 2`. La verifica
-del deployment Victoria II `core+1966` in quella radice riesce sulla revisione
-`608d1867d`. Il deployer rifiuta i piani `core+alice` e
-`core+alice+1966` sulla stessa radice per la presenza delle coppie gestite
-di Victoria II. L'installazione operativa resta quella ufficiale; la scelta
-di un target conforme richiede una decisione sulla configurazione locale.
-I [profili Alice](deployment/local_deployment.md#project-alice-profiles)
-condividono una radice dedicata.
+**Adozione operativa · Task 09B.** Dal 3 dicembre 2026 il checkpoint
+Dumcem `f126b642` (tag `tgc-checkpoint-2026-12-02`) è il motore Alice
+normalmente utilizzato. La radice è
+`%USERPROFILE%/Games/Victoria2-TGC-Alice`, accanto alle radici Loader,
+con i soli dati base copiati da Steam e il pacchetto runtime corretto.
+Il collegamento **Project Alice - TGC** nel menu Start avvia il launcher
+con quella directory di lavoro. Steam conserva il deployment Victoria II
+`core+1966` a `608d1867d` e resta separata dai profili Alice.
+
+Il deployer ha pubblicato `core+alice` e `core+alice+1966` da `d9a919060`
+con due cicli `plan → apply → verify`. Core è stato generato prima di
+aggiungere Timeline per evitare la selezione ambigua con `-modsMask`.
+Entrambi gli scenari 193 sono stati caricati fino alla finestra iniziale
+responsiva con ambedue i profili presenti. I conteggi coincidono con il
+Task 09 e provengono da una nuova generazione sulla radice operativa.
+Cambiano solo i riferimenti di riga per i tre avvisi sui canali.
+
+| Profilo | Errori non fatali / avvisi | Scenario operativo | SHA-256 |
+| --- | ---: | --- | --- |
+| `core+alice` | 20 / 320 | `TGC-Dumcem-Core-193.bin` | `e7b0a63b5c359c0e7a03d1d15e7795f1c82730fb9ed82222cb35c35fcf2b38cf` |
+| `core+alice+1966` | 54 / 320 | `TGC-Dumcem-Timeline1966-193.bin` | `05b1dc8b4a476a96303f2632aa83b20273b9e377621e0f10035b189b67a82083` |
+
+I 713 file del pacchetto, compresi i 141 binding Lua, sono stati verificati
+prima della copia e nella radice operativa. I binari ufficiali sono stati
+tolti dalla radice Steam dopo aver verificato il backup e l'avvio di Dumcem.
+DLL e asset residui della 1.3.0 restano in Steam per evitare modifiche a
+componenti condivisi. Il confronto integrale di Steam e Loader ha rilevato
+solo la rimozione dei cinque eseguibili Alice in Steam. Nei dati Alice sono
+cambiate le cache degli scenari. I caricamenti hanno aggiunto due directory
+vuote per i salvataggi e nuove righe al log di console, preservandone il
+contenuto precedente. Salvataggi e configurazioni personali sono identici.
+Nello stato del deployer sono stati aggiunti solo i registri delle due
+transazioni per la nuova radice.
+
+Per gli aggiornamenti TGC, eseguire `plan → apply → verify` nella radice
+Alice per ciascun profilo interessato e rigenerare lo scenario dal deployment
+verificato. Per un aggiornamento del motore, qualificare esplicitamente il
+nuovo checkpoint, verificare il pacchetto completo e rigenerare gli scenari
+con la composizione prevista. [Checklist del pacchetto Windows](https://github.com/Dumcem/Project-Alice/blob/faae1ad76f29508eac6f9c8e85e85db43a7435ab/docs/tgc_fork_maintenance.md#windows-runtime-packages)
 
 Il launcher del checkpoint prova ancora `Alice512.exe` e `AliceSSE.exe`
 in alcuni percorsi. Un aggiornamento deve mettere da parte le vecchie
@@ -1354,15 +1384,15 @@ Il validator 1966 supera i controlli del manifesto. L'audit riporta
 restano riferite alla 1.3.0 e le soglie numeriche rimangono prive di
 validazione normativa.
 
-**Ripristino.** L'installazione attuale e i dati utente sono rimasti in
-sede, quindi il Task 09 non ha una sostituzione da annullare. Per una futura
-adozione registrare hash e copie di eseguibili, librerie, asset e manifesto
-Alice prima del cambio. Conservare la cache ufficiale e i salvataggi nel
-loro formato. Tenere separati gli scenari 193 e gli eventuali save 47, con
-una copia dei dati utente necessaria al ripristino. Per annullare il cambio
-ripristinare i file Alice e la cache della versione precedente, verificare
-le impronte e usare il rollback del deployer per eventuali transazioni TGC
-dello stesso intervento. [Procedura di rollback TGC](deployment/local_deployment.md#rollback-and-interrupted-publication)
+**Ripristino operativo.** Il backup `task09b-official-1.3.0` nell'archivio
+locale `ProjectAliceInstallations` contiene il manifesto d'installazione,
+le 438 impronte del payload ufficiale e la copia delle cache 183. Conservare
+i salvataggi nel formato originale. A motori chiusi, per tornare alla
+configurazione precedente disattivare il collegamento Dumcem, mettere da
+parte le due cache 193, ripristinare i cinque eseguibili ufficiali e le
+cache 183 dal backup e verificarne le impronte. Il deployer gestisce
+l'eventuale rollback delle due transazioni TGC nella radice dedicata.
+[Procedura di rollback TGC](deployment/local_deployment.md#rollback-and-interrupted-publication)
 
 **Interferenze dei workaround.** Le verifiche di sorgente hanno incluso
 `test_task34_naval`, `test_task35_sub_unit` e `test_alice_profile`.

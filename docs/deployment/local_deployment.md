@@ -10,9 +10,11 @@ the production target. Never use the Steam installation as a working copy.
 Keep all supported configurations usable with the fewest installations that
 preserve compatibility, stability, data isolation and recovery. The current
 layout uses Steam for TGC core and Timeline 1966, two dedicated game roots
-for the Loader profiles, and a separate target for the two assembled Project
-Alice 1.3.0 profiles. Reassess the need for separate roots when the mod,
-Loader or deployment tooling changes. Consolidate only after demonstrating
+for the Loader profiles, and one dedicated root shared by both assembled
+Alice profiles. The adopted checkpoint and rollback record are in the
+[Alice adoption record](../rebaseline_backlog.md#alice-task-09).
+Reassess the need for separate roots when the mod, Loader or deployment
+tooling changes. Consolidate only after demonstrating
 that every profile still works, writable generated files and caches remain
 isolated, and migration preserves saves, backups and functionality.
 
