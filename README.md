@@ -234,7 +234,7 @@ Honorable mentions and ex-Developers:
 
 The optional Timeline extends the campaign to **1 January 1966**. Enable both
 `TGC - The Grand Combination` and `TGC Timeline 1966` to play it. The
-[Timeline manifest](TGC_Timeline_1966/docs/manifest_1966_timeline.md) describes
+[`TGC_Timeline_1966/docs/manifest_1966_timeline.md`](TGC_Timeline_1966/docs/manifest_1966_timeline.md) describes
 its files, dependency on core and full overrides.
 
 The tree contains 300 technology entries across five branches, 25 areas and
