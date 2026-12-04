@@ -20,5 +20,6 @@ army = {
 	regiment = {
 		name= "1. Brigada de Infanteria"
 		type = infantry
+		home = 2299
 	}
 }
