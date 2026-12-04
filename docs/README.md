@@ -35,12 +35,12 @@ in [AGENTS.md](../AGENTS.md) e i comandi del [validator](../TGC/docs/1966_extens
 
 - [Deployment locale](deployment/local_deployment.md) — profili supportati, pubblicazione, verifica e recupero.
 - [Profilo The Grand Loader](deployment/script_extender_profile.md) — composizione, dipendenze e limiti dei profili con Script Extender.
-- [Laboratorio runtime Windows](deployment/runtime_lab.md) — isolamento e ammissione. [Comandi e archivio permanente](deployment/runtime_lab_operations.md) — ricostruzione, cache e risultati locali.
+- [Laboratorio runtime Windows](deployment/runtime_lab.md) — isolamento e ammissione. [Procedure e riuso delle fixture](deployment/runtime_lab_operations.md) · [Matrice delle qualifiche](deployment/runtime_lab_matrix.md).
 
 ## Re-baseline e questioni aperte
 
 - [Registro della re-baseline](rebaseline_backlog.md) — questioni tecniche, stato delle verifiche e condizioni di riesame.
-- [Compatibilità adottata e prossimi passi](rebaseline_backlog.md#riallineamento-alla-compatibilità-adottata) — overlay effettivi, responsabilità tra mod e motore e condizioni per riprendere le verifiche.
+- [Compatibilità TGC](rebaseline_backlog.md#riallineamento-alla-compatibilità-adottata) — overlay e mitigazioni. [Manutenzione del fork Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md) — checkpoint, contratti del motore e contributi upstream.
 - [Riesame EVENT_ORPHAN](event_orphan_review.md) — inventario dei 48 ID storici, registrazione nei motori e casi runtime pendenti.
 
 ## Sincronizzazione upstream

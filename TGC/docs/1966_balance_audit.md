@@ -448,7 +448,7 @@ This untimed model allows optional acquisition steps; it does not simulate month
 ordering, random outcomes, research duration, campaign horizon or country history.
 V2 executable behavior is not established by these Alice sources. No runtime data,
 scenario, transport curve or legacy numeric threshold is changed by this repair.
-The generic diagnostic repair is a candidate upstream tooling contribution.
+[Upstream scope of the generic diagnostic repair](../../docs/upstream_delta_register.md#contributi-presentati-e-candidature-residue)
 
 Independent temporal regressions in `tools/tests/test_1966_temporal.py` reproduce
 the old failure, compare small generated graphs to a separate sequence oracle,
@@ -459,7 +459,7 @@ the 0.07 bound is re-derived from the actual files.
 
 ## Alice naval AI selection diagnostics
 
-Pinned evidence, rechecked at v1.3.0:
+The diagnostic models historical Alice 1.3.0 and uses this pinned evidence:
 
 - [ai.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/ai/ai.cpp),
   `build_ships`, `update_ships`, `will_upgrade_ships`.
@@ -499,7 +499,11 @@ Possible workarounds remain design questions: tuning hull/gun changes combat and
 can conflict between the two selection paths; adding another big_ship cannot
 create an independent carrier allocation; scripted grants require independently
 verified engine effects and may bypass industrial construction. None is applied.
-V2 AI behavior is not inferred from these Alice functions.
+V2 AI behavior is not inferred from these Alice functions. The adopted Dumcem
+checkpoint has a buildable-class fallback and enforces the per-class port
+limit. The diagnostic still projects the historical selection rule. Refit,
+fleet composition and carrier roles retain separate evidence needs.
+[Adopted consumer and open questions](../../docs/rebaseline_backlog.md#naval_ai--selezione-refit-e-ruolo-delle-portaerei)
 
 ## Effective campaign horizon
 
@@ -640,18 +644,17 @@ Alice `sub_unit` handlers return without creating units. In canonical Victoria I
 the ordinary global flag is absent and the guard preserves the original
 eligibility. The independent regression verifies all 14 original branches and
 59 calls by comparing the ordered decision blocks to their pre-change
-fingerprints. This guard is a generic TGC upstream candidate.
+fingerprints. The 1.3.0 guard is included in the [upstream mitigation proposal](../../docs/upstream_delta_register.md#sub_unit--concessioni-navali).
 [Trigger parser](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L3107-L3115) ·
 [Trigger evaluation](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/triggers.cpp#L3804-L3807) ·
 [Unit effects](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L4365-L4380)
 
 ### Additional scripted naval paths
 
-At the Task 35 checkpoint, Core and Timeline selected the same eight files with `sub_unit` effects.
+In the historical 1.3.0 compatibility configuration, Core and Timeline selected the same eight files with `sub_unit` effects.
 There are 166 calls in each composition, including 59 covered by Task 34.
-Task 35 guards the seven additional paths in Alice, bringing the total to nine
-protected paths. The original effects and their order are preserved for
-canonical Victoria II.
+The 1.3.0 mitigation guarded the seven additional paths, bringing the total
+to nine. The original effects and their order were preserved in Victoria II.
 
 | Effective core source | Decision or event | Calls | Alice 1.3.0 |
 |---|---|---:|---|
@@ -663,13 +666,13 @@ canonical Victoria II.
 | `decisions/China.txt`, `events/China.txt` | Beiyang chain ending in `99953` | 7 | Keeps modernization and skips the foreign contract, including the supplier's 50,000 receipt and Qing's 80,000 charge. |
 | `events/EIC.txt` | `9990013` | 50 | Keeps the transfer of Ceylon and skips the fleet. |
 
-The approved trade-off is that Alice 1.3.0 loses both the Japanese and Russian
+The historical mitigation excluded both the Japanese and Russian
 naval packages, including their technology, port, diplomatic and reform
 effects where applicable. A guard in each decision's `potential` excludes
 the paid package as a whole. Ordinary research, Japan's Line of Advantage
 and the separate Russian army reform remain available on their own terms.
 
-With the corrected scripts loaded, Beiyang options also skip the contract
+With the historical guards loaded, Beiyang options also skipped the contract
 effects when dispatched from an existing queue. Alice calls queued national
 events directly, so the guards sit in the options as well as in the inviting
 decision. The options use the fixed delivery province for the guard and
@@ -679,11 +682,58 @@ their original text.
 Past transfers are left as recorded. These are static and source-level checks.
 [Queued event dispatch](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L474-L491)
 
-All nine paths use the shared naval effects on Victoria II 3.04 and the
-adopted Dumcem checkpoint after Task 10C. The Beiyang purchase settles
-once for one supplier, then delivers all seven ironclads in a port Qing
-owns and controls. The construction modifier prevents premature delivery.
-A paid fleet waits for a port through the regular event trigger without
-further payments or queued retries. The 1.3.0 mitigations above document
-the earlier compatibility policy and the upstream evidence.
-[Current contract and verification](../../docs/rebaseline_backlog.md#sub-unit-task-10c)
+All nine paths are active on Victoria II 3.04 and the adopted Dumcem
+checkpoint. The six deployment profiles select the same eight source files and
+166 calls. Each call uses `province = current`, which grants the ship to the
+province's controller at effect time. The construction queue, goods, budget
+and ordinary construction limits do not gate the scripted award. Subsequent
+construction counts the new vessel toward class limits. On Alice this interaction
+was verified with composed fixtures. On 3.04 the native count includes the ship,
+while the immediate cache update remains unverified. Explicit `THIS`, `FROM`
+and numeric destinations grant to the primary nation and select a province by
+the respective scope or literal ID. The 3.04 executable trace identifies
+parser `0x00886DB0` and executor `0x00886410`. Alice treats invalid IDs and
+a missing national controller as no-ops.
+[3.04 evidence](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/rebaseline_backlog.md#task-10--riesame-del-riconoscimento-e-dei-destinatari) ·
+[Alice implementation and fixture scope](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#scripted-naval-grants)
+
+| Path | Calls | Contract on both supported targets |
+| --- | ---: | --- |
+| SUB_AI_GP, SUB_AI_SP | 45, 14 | Retain port control, cumulative solvency and execution-time rechecks before effects. The main cumulative GP thresholds are 28,500 and 43,500, and the SP thresholds are 3,750 and 4,250. Preserve branch order and cooldowns. |
+| SUB_FRA | 11 | Colonial effects and flag precede the single eligible port selection, which grants transports and applies −15 infamy. |
+| SUB_SWE | 1 | Göteborg (329) must be owned and controlled before the package and effect, including the POP levy and flag. |
+| SUB_FISH | 2 | Require an owned and controlled port at execution. The 75% and 5% draws and POP effects are local to the selected ports. The 10,000 charge and shared 3,650-day cooldown retain their original scope. |
+| SUB_EIC | 50 | Release SRI and transfer to ENG before granting the fleet, and grant only when ENG then owns and controls Colombo (1321). The fleet contains 21 ships of the line, 19 commerce raiders and 10 transports. |
+| SUB_JAP, SUB_RUS | 16, 20 | Require ownership and control of Edo (1649) or St. Petersburg (994) before purchase and grant. Ordinary research and the independent Japanese and Russian decisions keep their own rules. |
+| SUB_BEIYANG | 7 | Use the one-supplier contract below. |
+
+### Beiyang fleet contract
+
+Modernization proceeds with its existing research, infrastructure and
+political effects. The separate invitation selects at most one existing great
+power from ENG, GER and GCF with the technology and at peace with Qing.
+
+| Transition | Required state and effects |
+| --- | --- |
+| Invitation | Mark Qing's request and the supplier before queuing `99951`. An answer must match both flags and the sender. A refusal clears the request with its existing prestige and relations effects. |
+| Acceptance | Recheck eligibility, consume the request, mark acceptance and call `99952` after five days with the selected supplier as sender. |
+| Settlement | `99952` consumes acceptance, rechecks existence, sender, eligibility and Qing's balance, and then debits Qing 80,000 and credits the supplier 50,000 in one option. Duplicate or invalid settlements cannot move money. |
+| Construction and delivery | A paid contract waits through the 730-day modifier. After expiry, periodic `99953` requires an owned and controlled Qing port. Its immediate effect rechecks the state and prefers Weihaiwei when eligible, otherwise another eligible port. All seven ironclads arrive in one province and the paid state is consumed. |
+
+Port loss delays delivery without new payments or queued retries. If Qing
+disappears permanently, there is no reassignment or refund. Existing popups
+without the new contract state cannot settle or deliver. The old modernization
+flag remains meaningful. The date is a minimum, because the engines run
+periodic event checks. Dumcem processes autonomous events in blocks over a
+32-day cycle. [Decision](../decisions/China.txt#L2202) ·
+[Event chain](../events/China.txt#L8043) ·
+[Modifier expiry](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/gamestate/modifiers.cpp#L958-L970)
+
+Deterministic regressions exercise solvency, recipient control, duplicate
+options, supplier changes, port loss, Qing disappearance and the construction
+term. Both modified Alice compositions generated and loaded at TGC
+`9ece62837` on `f126b642`. Delivery in a live campaign was outside that
+check. Historical 1.3.0 safeguards remain relevant to the upstream proposal.
+[Regression entry point](../../tools/deploy/tests/test_alice_profile.py) ·
+[Qualification and receipts](../../docs/deployment/runtime_lab_matrix.md#qualifiche-completate) ·
+[Upstream provenance](../../docs/upstream_delta_register.md#sub_unit--concessioni-navali)

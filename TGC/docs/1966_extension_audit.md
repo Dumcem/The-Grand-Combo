@@ -6,11 +6,13 @@ Use the [validator and drift reference](1966_extension_validator.md) for the
 structural guarantees and their declared scope.
 
 The [balance auditor reference](1966_balance_audit.md) explains which findings
-come from raw script, which use the applied subset verified for Project Alice
-1.3.0, and where Victoria II semantics still need evidence. Numerical bands
-remain provisional. A successful static run establishes the checks performed
-for the selected composition. Gameplay balance, runtime stability and
-functional compatibility on each engine require separate evidence.
+come from raw script and which rely on consumers verified for historical
+Project Alice 1.3.0. The fork supports Victoria II 3.04 and the
+[adopted Dumcem checkpoint](../../docs/rebaseline_backlog.md#alice-task-09).
+Engine-specific projections need review against those consumers. The 300
+technology entries establish structural coverage, while numerical bands remain
+provisional. Functional behavior, gameplay balance and runtime stability each
+require their own evidence.
 
 See the [re-baseline backlog](../../docs/rebaseline_backlog.md) for open
 runtime, compatibility and balance questions.

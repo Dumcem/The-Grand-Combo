@@ -11,8 +11,8 @@ Keep all supported configurations usable with the fewest installations that
 preserve compatibility, stability, data isolation and recovery. The current
 layout uses Steam for TGC core and Timeline 1966, two dedicated game roots
 for the Loader profiles, and one dedicated root shared by both assembled
-Alice profiles. The adopted checkpoint and rollback record are in the
-[Alice adoption record](../rebaseline_backlog.md#alice-task-09).
+Alice profiles. The [operational record](#operational-installations) lists
+the revisions installed in those roots.
 Reassess the need for separate roots when the mod, Loader or deployment
 tooling changes. Consolidate only after demonstrating
 that every profile still works, writable generated files and caches remain
@@ -86,7 +86,11 @@ targeted by three Cherkasy renaming rules.
 
 ### Project Alice profiles
 
-Use a Victoria II game-data root prepared for the selected Alice engine. The
+Use a Victoria II game-data root prepared with the verified Windows runtime
+package for the adopted checkpoint `f126b642cff401e229765c1f29486eaa3ba0e616`
+(`tgc-checkpoint-2026-12-02`). The
+[engine package documentation](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages)
+describes the package identity and required assets. The
 root must be separate from the targets of the four Victoria II deployment
 profiles. Both Alice profiles can use the same dedicated root. Pass
 `--profile core+alice` or
@@ -110,9 +114,58 @@ The Alice factory trigger covers completed factories, including closed ones,
 in the owner's part of a state. When a factory type changes in either profile,
 update the shared predicate and run the Alice profile tests.
 
-The legacy Performance Addon is retired. Its historical deployment records
-remain recoverable through the digest-specific catalog described under
-[local state](#transaction-manifests-and-local-state).
+### Operational installations
+
+The local deployer state records the following installed TGC revisions. In
+the Alice root the hashes of `Alice.exe` and `launch_alice.exe` match the
+qualified Release SSE package. The **Project Alice - TGC** Start menu
+shortcut uses that dedicated working directory.
+
+| Target | Installed profiles | Recorded TGC revision |
+| --- | --- | --- |
+| Victoria II Steam | `core+1966` | `608d1867d429004d9e1acae98c67ecf7de6757d4` |
+| Dedicated Loader roots | `core+extender` and `core+extender+1966`, one per root | `608d1867d429004d9e1acae98c67ecf7de6757d4` |
+| Dedicated Alice root | `core+alice` and `core+alice+1966` | `d9a91906042061e26b73b70c2ec26fcf80296347` |
+
+A read-only inspection found the twenty old theocratic rebel filters and
+the version of event `44840` without its uniqueness guard in all five
+effective component directories. A future authorized TGC deployment should
+include both fixes. Choose the affected profiles, review their plans and
+retain the package and current rollback. The state record and spot checks
+are evidence of those files and revisions. Use `verify` to validate all
+managed bytes for a deployment. See the [scenario qualification](runtime_lab_matrix.md#alice-dumcem)
+for the tested repository revision.
+
+The Alice cutover verified both assembled deployments and generated and
+loaded the operational scenarios `TGC-Dumcem-Core-193.bin` and
+`TGC-Dumcem-Timeline1966-193.bin` to a responsive initial window. These
+scenarios precede the theocratic fix. They recorded 20 and 54 nonfatal
+errors respectively, with 320 warnings in each profile. The cutover
+receipts under `Task09B` include the deployment plans, manifests, individual
+generation and loading records, and before/after hashes. The corresponding
+scenario SHA-256 values are
+`e7b0a63b5c359c0e7a03d1d15e7795f1c82730fb9ed82222cb35c35fcf2b38cf` for Core
+and `05b1dc8b4a476a96303f2632aa83b20273b9e377621e0f10035b189b67a82083` for Timeline.
+[Cutover evidence](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/rebaseline_backlog.md#alice-task-09)
+
+For TGC updates use `plan → apply → verify` for each selected profile and
+generate a fresh Alice scenario from the verified deployment. An engine
+update first requires explicit checkpoint adoption and verification of
+the full package. When replacing binaries, account for the launcher's
+`Alice512.exe` and `AliceSSE.exe` fallbacks so an older variant cannot
+open a newer scenario. The Release SSE package installs its main engine
+as `Alice.exe`. The multiplayer path asks for `AliceSSE.exe` and needs
+separate verification before use. [Launcher source at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/launcher/launcher_main_win.cpp#L244-L333)
+
+The historical 1.3.0 configuration can be restored using
+`ProjectAliceInstallations/task09b-official-1.3.0`, which preserves the
+installation manifest, 438 payload hashes, the five old executables and
+the format-183 scenario cache. With the engines closed and explicit
+authorization for restoration, disable the Dumcem shortcut, set aside the
+format-193 cache files, restore the official binaries and format-183 cache
+from backup and verify the hashes. Preserve saves in their original
+format. Recover managed TGC pairs separately with the
+[transaction rollback](#rollback-and-interrupted-publication).
 
 ## Target configuration and commands
 
@@ -146,14 +199,18 @@ entries, old/new fingerprints and blockers. Exit 0 means prerequisites passed;
 adoption may still be required. Exit 2 means diagnostic output with blockers
 (including dirty Git). Exit 1 means an error, including untrusted metadata.
 
-For a future real deployment, save a plan outside the repository and game:
+For a future real deployment, save a plan outside the repository and game.
+Use the same target, profile and state root for each command.
 
 ```powershell
-python -B tools/deploy/deploy_tgc.py plan --game-root "$gameRoot" --profile 'core+1966' |
+$target = @('--game-root', $gameRoot, '--profile', 'core+1966')
+python -B tools/deploy/deploy_tgc.py plan @target |
     Set-Content -Encoding utf8 "$env:TEMP\tgc-plan.json"
-python -B tools/deploy/deploy_tgc.py apply --game-root "$gameRoot" --plan-file "$env:TEMP\tgc-plan.json"
-python -B tools/deploy/deploy_tgc.py verify --game-root "$gameRoot"
-python -B tools/deploy/deploy_tgc.py rollback --game-root "$gameRoot" --transaction-id '<32-hex-ID>'
+# Review the plan before applying.
+python -B tools/deploy/deploy_tgc.py apply @target --plan-file "$env:TEMP\tgc-plan.json"
+python -B tools/deploy/deploy_tgc.py verify @target
+# To undo a selected transaction when needed
+python -B tools/deploy/deploy_tgc.py rollback @target --transaction-id '<32-hex-ID>'
 ```
 
 UTF-8 JSON with a BOM from Windows PowerShell 5.1 is accepted. A saved plan
@@ -174,7 +231,7 @@ Known directory names do not establish ownership. Existing unowned selected
 pairs are marked `adoption_required`; applying them requires deliberate adoption:
 
 ```powershell
-python -B tools/deploy/deploy_tgc.py apply --game-root "$gameRoot" --plan-file "$env:TEMP\tgc-plan.json" --adopt-existing
+python -B tools/deploy/deploy_tgc.py apply @target --plan-file "$env:TEMP\tgc-plan.json" --adopt-existing
 ```
 
 This backs up complete previous selected pairs, including stale files, local
@@ -210,8 +267,8 @@ digest/policy, old/new snapshots, previous state and adoption intent. The plan
 fingerprint and previous-state digest are checked again. Operational paths are
 rebuilt from the configured target, validated transaction ID and catalog.
 Historical verification and recovery require the exact catalog digest from the
-record. For the Task 58 retirement, the tool can reconstruct the previous
-shared catalog during record validation and still requires its exact digest.
+record. For the retired Performance Addon, the tool can reconstruct the
+previous shared catalog during validation when its digest matches the record.
 New plans always use the current catalog. Future catalog changes require a
 review of the historical records they affect.
 
@@ -352,8 +409,8 @@ are checked again before publication and staging hashes are verified. Free
 space is checked by a conservative estimate, not reserved with an OS quota.
 
 Apply checks active game/launcher processes with Windows tasklist, including
-`Alice512.exe` and `AliceSSE.exe`, runtime variants that the Project Alice 1.3.0
-launcher can actually start, and selected live files with exclusive DELETE-access
+`Alice512.exe` and `AliceSSE.exe`, runtime variants the adopted launcher
+can start, and selected live files with exclusive DELETE-access
 handles. Process inspection failure is
 refused. A unique temporary probe checks write/rename capability only in the
 tool workspace and is removed before the transaction. Windows directory ACL
@@ -379,11 +436,9 @@ none of these writes.
 
 ## Project Alice and validation boundary
 
-The supported Alice runtime is the explicitly qualified and adopted checkpoint
-of `Dumcem/Project-Alice:tgc`. Official Project Alice 1.3.0 is a historical
-reference for earlier deployments. The assembled Alice profiles are verified
-at the file level. Engine installation, scenario generation, mod activation
-and runtime compatibility are separate steps. See the [adoption record](../rebaseline_backlog.md#alice-task-09).
+Deployment verification covers the assembled files. Engine installation,
+scenario generation, mod activation and runtime compatibility are separate
+steps. See the [qualification matrix](runtime_lab_matrix.md#qualifiche-completate).
 Follow the [verification policy](../../AGENTS.md#runtime-verification-policy) when choosing runtime checks.
 The [1966 validation triggers](../../AGENTS.md#validation-trigger-policy) and [drift policy](../../AGENTS.md#tgc-core--1966-timeline-submod-synchronization) apply separately. The Loader Timeline profile also checks its
 effective file inventory separately because the 1966 tools use the canonical
@@ -392,7 +447,9 @@ core and Timeline descriptors.
 ## Recording deployment evidence
 
 Keep the deployment source revision and profile with the receipt and manifest.
-Record runtime observations separately in the [re-baseline backlog](../rebaseline_backlog.md#verifiche-runtime).
+Record runtime observations separately with the
+[lab evidence](runtime_lab_matrix.md). Track open verification questions
+in the [re-baseline backlog](../rebaseline_backlog.md#verifiche-runtime).
 A verified transaction establishes the managed installation state for its
 recorded manifest. Runtime checks need an observable session and an isolated
 or recoverable user-data area. See the [Windows runtime lab](runtime_lab.md)

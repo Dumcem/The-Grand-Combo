@@ -116,12 +116,15 @@ dedicato. Per il ritiro del vecchio addon e le verifiche su configurazioni
 precedenti, vedere le [evidenze storiche](../upstream_reconciliation.md).
 [Opzioni del Performance Patch](https://github.com/The-Grand-Combination/The-Grand-Loader/blob/3.0.0/docs/README.md)
 
-Il profilo condiviso continua a usare `core` o `core+1966` su Victoria II
-originale o Project Alice 1.3.0. Per tornare al condiviso, chiudere la sessione
-dedicata, avviare dall'installazione condivisa senza Loader e selezionare
-TGC con la Timeline solo se desiderata. Aprire un salvataggio del profilo
-condiviso. Trattati, indici dei CB, modifiche territoriali, stato economico e
-flag possono rendere incompatibile un salvataggio passato per l'Extender.
+Per tornare a Victoria II 3.04 senza Loader, chiudere la sessione dedicata
+e avviare dalla radice condivisa con `core` o `core+1966`, selezionando
+la Timeline solo se desiderata. Per passare ad Alice, usare la radice
+dedicata al checkpoint Dumcem adottato e selezionare il singolo
+profilo assemblato `core+alice` o `core+alice+1966`.
+Ripartire da un salvataggio del motore e del profilo di destinazione.
+Trattati, indici dei CB, modifiche territoriali, stato economico e flag
+possono rendere incompatibile un salvataggio usato con l'Extender.
+[Profili e selezione](local_deployment.md#profiles-and-runtime-policy)
 
 ## Contratti dei consumatori
 
@@ -201,5 +204,6 @@ riguardano i contenuti TGC. Il bundle e i salvataggi hanno un ciclo separato.
 Verificare il log dei plugin e la separazione dei file generati. Per il
 multiplayer allineare build, contenuti e INI dei partecipanti.
 
-Il [backlog](../rebaseline_backlog.md#verifiche-runtime) indica che cosa è
-stato osservato e quali comportamenti richiedono ancora una verifica.
+La [matrice](runtime_lab_matrix.md#victoria-ii-e-loader) registra le
+qualifiche. Il [backlog](../rebaseline_backlog.md#verifiche-runtime)
+contiene le verifiche funzionali ancora aperte.

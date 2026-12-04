@@ -1,6 +1,6 @@
 # TGC Timeline 1966 submod manifest
 
-`TGC_Timeline_1966/` is the stable runtime submod that extends
+`TGC_Timeline_1966/` is the optional runtime submod that extends
 `TGC - The Grand Combination` to an end date of `1966.1.1`. The base `TGC/`
 mod remains the non-1966 core layer; the extended timeline is active only when
 the launcher enables both `TGC - The Grand Combination` and
@@ -19,7 +19,9 @@ the launcher enables both `TGC - The Grand Combination` and
 
 - **Technologies:** five full technology branch files in `technologies/`
   (`army`, `navy`, `commerce`, `culture`, `industry`). Each branch keeps the
-  existing TGC tree and extends its five areas to twelve tiers, ending in 1966.
+  existing TGC tree and extends its five areas to twelve tiers, for 300
+  technology entries. The [verification guide](../../TGC/docs/1966_extension_audit.md)
+  describes the evidence needed for functional compatibility and balance.
 - **Inventions:** five additive `NEW_*_inventions.txt` files provide late
   1966-layer inventions. `inventions/navy_inventions.txt` is a carrier override
   for base navy inventions that need submarine-specific 1966 effects.

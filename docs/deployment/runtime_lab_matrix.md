@@ -1,81 +1,194 @@
 # Matrice delle verifiche runtime
 
-La suite completa di deployment simulato del checkpoint precedente è stata
-interrotta. La pipeline con `Select-Object -Last 26` tratteneva l'avanzamento
-fino alla fine. I poll vuoti non identificano un test bloccato e
-l'interruzione non ha prodotto un traceback. Dopo la ripresa da
-`5d2f2dfec` sono stati eseguiti in modalità verbosa e senza pipeline
-cinque test mirati, tutti superati. Coprono pubblicazione, verifica e
-rollback di entrambe le composizioni Alice, ciclo Extender + Timeline,
-stabilità del digest, recupero dopo rinomina del descrittore e rifiuto di
-sorgenti obsolete o collisioni. La suite completa resta senza esito.
+[Confine e ammissione](runtime_lab.md) · [Operazioni e archivio](runtime_lab_operations.md) · [Questioni aperte](../rebaseline_backlog.md#verifiche-runtime)
 
-[Procedura del laboratorio](runtime_lab.md) · [Qualifica Victoria II 3.04](runtime_lab_operations.md#task-14--victoria-ii-304-x86) · [Backlog](../rebaseline_backlog.md#verifiche-runtime)
+La matrice identifica le verifiche riutilizzabili, il loro perimetro e le
+ricevute. I target supportati sono Victoria II 3.04 e il checkpoint adottato
+di Dumcem. Le qualifiche valgono per motore, composizione e revisione
+indicati. Lo stato delle copie in uso è nel
+[registro del deployment operativo](local_deployment.md#operational-installations).
 
 ## Fixture condivise
 
 | Fixture | Preparazione e riuso |
 | --- | --- |
-| Nuova partita | Inizio 1836 in pausa. Una base per motore e profilo, con scenario Alice rigenerato dopo il deploy. Riferimento per confronti che richiedono una nuova partita. |
-| Victoria II 3.04, Task 14 | Salvataggi sintetici dell'Impero russo separati per composizione e riaperti nel motore originale. I manifest delle fixture fissano eseguibile, revisione, profilo e hash del salvataggio. [Procedura e prove](runtime_lab_operations.md#task-14--victoria-ii-304-x86) |
-| Grand Loader 3.0.0, Task 15 | Fixture distinte `t15-loader-core-01` (`AKGB`) e `t15-loader-1966-01` (`FNKX`). Entrambe riaperte in Russia al 3 gennaio 1836, ciascuna con il proprio profilo. [Procedura e prove](runtime_lab_operations.md#task-15--qualifica-dei-profili-grand-loader) |
-| Eventi pendenti | Derivazioni dalla base con un evento realmente accodato o un popup aperto nel punto richiesto. Conservare una copia prima dell'accodamento, una in attesa e una dopo la risposta. Usare per Temperance, Sonderbund e Gold Rush. Una prova forzata da console può diagnosticare gli effetti di una scelta, mentre la prova di dispatch richiede il percorso effettivo. |
-| Territorio e diplomazia | Derivazioni dalla base con proprietà divisa, soggetti e sfere controllabili, mappa e tag annotati. Serve per Yinxu, Petrograd, Gold Rush e Anatolia, con condizioni specifiche per ciascun caso. |
-| Guerra e pace | Base con due guerre e registrazione di belligeranti, leader, province e pace bilaterale/generale. Derivare una battaglia TEX/MEX e copie per USS e Loader senza condividere flag già consumati. |
-| Economia | Checkpoint gemelli a parità di POP, cassa, data, prezzi, velocità e servizi attivi. Riutilizzabili tra ingaggio e Loader con le rispettive condizioni. |
+| Nuova partita | Inizio 1836 in pausa. Una base per motore e profilo, con scenario Alice ottenuto dal deployment verificato. |
+| Salvataggi sintetici esistenti | Le fixture identificate nelle qualifiche includono ricetta, data, revisione, manifest e impronte. Lavorare su una copia. |
+| Eventi pendenti | Derivazioni con un evento effettivamente accodato o un popup aperto. Conservare una copia prima dell'accodamento, una in attesa e una dopo la risposta. La console può aiutare a diagnosticare gli effetti di una scelta. Per verificare il dispatch usare il percorso effettivo. |
+| Territorio e diplomazia | Proprietà divisa, soggetti e sfere controllabili, con mappa e tag annotati. Per Yinxu, Petrograd, Gold Rush e Anatolia preservare le precondizioni del caso. |
+| Guerra e pace | Due guerre con belligeranti, leader, province e pace bilaterale o generale registrati. Derivare copie distinte per TEX/MEX, USS e Loader, con flag iniziali idonei. |
+| Economia | Checkpoint gemelli a parità di POP, cassa, data, prezzi, velocità e servizi attivi. Per ingaggio e Loader fissare le condizioni di addebito e registrare i valori osservati. |
 
-Per un esperimento autorizzato, riusare una fixture compatibile o prepararla nel laboratorio. Conservare motore, profilo, revisione,
-checksum e SHA-256 assieme alla ricetta. Le copie diagnostiche di vecchi
-salvataggi sono facoltative e richiedono provenienza e scenario compatibile
-documentati. Il risultato storico vale per la fixture effettivamente provata.
+Le copie diagnostiche di salvataggi storici sono facoltative e richiedono
+provenienza e, per Alice, scenario compatibile. Applicare i
+[controlli di identità e riuso](runtime_lab_operations.md#riuso-delle-fixture-e-cache-storica-alice-130).
 
 ## Criterio di necessità delle prove live
 
-Una prova live è eccezionale. È giustificata solo se una domanda tecnica concreta resta irrisolta dopo l'analisi del codice, della documentazione, dei sorgenti disponibili dei motori e dei test deterministici. Completezza, prudenza, copertura sistematica e conferma generica sono motivi insufficienti.
-
-Prima di autorizzarla, registrare:
-
-1. La domanda concreta ancora senza risposta.
-2. Le verifiche statiche e deterministiche già esaurite e il loro esito.
-3. Perché solo l'esecuzione del motore può rispondere.
-4. La decisione tecnica che dipende dall'esito.
-5. L'esperimento minimo sufficiente, con il solo motore, profilo e stato iniziale pertinenti.
-
-Se manca uno di questi elementi, la prova resta sospesa e si esplicita il limite dell'evidenza. Una voce aperta indica una questione da riesaminare. Le ricette storiche documentano le condizioni delle osservazioni, senza creare una coda di esecuzioni. Restano applicabili i controlli statici, la validazione di scenario, i validator, gli audit e le regressioni deterministiche previsti da [AGENTS.md](../../AGENTS.md).
+Seguire la [politica di verifica](../../AGENTS.md#runtime-verification-policy)
+e il vincolo sulle campagne nel Project Hub. Prima di ogni prova live,
+registrare la domanda tecnica, le verifiche statiche e deterministiche
+già esaurite, perché occorre il motore, la decisione che dipende dall'esito
+e la prova minima per profili e interazioni. Se manca un presupposto,
+lasciare la prova sospesa e registrare il limite dell'evidenza.
 
 ## Qualifiche completate
 
-V2 indica Victoria II 3.04 x86. La baseline Alice è 1.3.0. Le qualifiche valgono per le revisioni e le composizioni documentate.
+### Victoria II e Loader
 
-| Caso | Motore e profilo | Evidenza |
-| --- | --- | --- |
-| DEPLOY_STEAM | V2, `core` e `core+1966`, copia autorizzata fuori da `steamapps` | Task 14 a `3c3be0d63`. Riapertura dell'Impero russo al 3 gennaio in entrambi i profili con rendering WARP. Log, schermate e fixture separate. [Riscontro](runtime_lab_operations.md#task-14--victoria-ii-304-x86) |
-| DEPLOY_LOADER | V2, `core+extender` e `core+extender+1966` | Task 15 completato a `3c3be0d63`. Avvio in finestra, inizializzazione dei plugin, avanzamento, salvataggio e riapertura verificati per entrambi. Cache e CB privati, 105 ambiti host invariati per profilo. [Risultati](runtime_lab_operations.md#task-15--qualifica-dei-profili-grand-loader) |
-| DEPLOY_ALICE | Alice, `core` e `core+1966` | Task 13 ha riaperto la fixture `core` del Task 12 e un nuovo salvataggio. Ha generato `core+1966`, aperto e avanzato la partita al secondo tentativo e riaperto il salvataggio. Il blocco del primo ingresso Timeline resta con causa indeterminata. [Riscontro](runtime_lab_operations.md#riscontro-del-task-13) |
-| [EVENT_ORPHAN](../event_orphan_review.md#confronto-diagnostico-alice-130) | Alice, due profili condivisi | Confronto Task 13 completato in entrambi i profili. Stesse 45 firme storiche e sole assenze Yinxu nella coorte. Confermate 16 firme EVENT_MILITARY, due firme 44840 e assenza della firma USS. |
+Le quattro qualifiche usano i file TGC da `3c3be0d63138e3c9ddaef5ca3d2d04a40d3e98c3`,
+Victoria II 3.04 x86 e guest distinti con WARP, vGPU disattivata e rete
+offline. Hanno verificato il deployment, l'avvio in finestra, l'avanzamento
+dell'Impero russo al 3 gennaio 1836, il salvataggio e la riapertura in un
+nuovo processo. I due profili Loader includono il bundle 3.0.0, l'avvio
+di entrambi i plugin e la generazione di CB e cache nei percorsi privati.
+I controlli hanno trovato invariati i 105 ambiti host osservati per sessione.
+
+| Profilo | Checksum in avvio | Fixture | Ricevuta in `sessions/<id>/runtime-summary.json` |
+| --- | --- | --- | --- |
+| `core` | `GBPA` | `fixtures/v2-304-warp-core-t14` | `t14-v2-warp-core` |
+| `core+1966` | `GFVE` | `fixtures/v2-304-warp-1966-t14` | `t14-v2-warp-1966` |
+| `core+extender` | `AKGB` | `fixtures/t15-loader-core-01` | `t15-loader-core-01` |
+| `core+extender+1966` | `FNKX` | `fixtures/t15-loader-1966-01` | `t15-loader-1966-01` |
+
+I manifest delle fixture fissano le impronte dei salvataggi. I quattro
+file sono stati riusati per il [riesame del reggimento monegasco](../rebaseline_backlog.md#oob_no_pop--reggimenti-privi-di-pop-soldato).
+
+Per riprodurre le condizioni storiche, gli input nativi usano il bundle
+in `baselines/alice-130-t12` con i supplementi
+`baselines/victoria2-304-x86` e `baselines/victoria2-304-x86-frontend`,
+ciascuno con manifest. Per Loader usare anche
+`baselines/victoria2-loader-300-t15/manifest.json` e lo ZIP verificato in
+`sessions/task15/`. Le ricette e gli indici sono in
+`sessions/task14/recipe`, `sessions/task14/summary.json`,
+`sessions/task15/ricetta.md` e `sessions/task15/summary.json`.
+Le prove native iniziali `t14-v2-core` e `t14-v2-1966` avevano la GPU
+host esposta. I relativi log e fixture sono evidenza separata.
+[Identità degli input e riscontri 3.04](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab_operations.md#task-14--victoria-ii-304-x86) ·
+[Riscontri Loader](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab_operations.md#task-15--qualifica-dei-profili-grand-loader)
+
+#### Avvio Loader
+
+Un avvio storico ha prodotto `CFileException` quando `userdir.txt`
+terminava con CRLF. L'avvio è riuscito dopo la rimozione dei due byte.
+Il [generatore corrente](../../tools/deploy/runtime_lab.py) prepara il
+file senza terminatore. Il log host attesta anche un rifiuto
+`CreateProcess` con errore 5, seguito dal recupero in un tentativo
+distinto. L'attribuzione alla notifica Bitdefender e l'eventuale falso
+positivo richiedono il record del prodotto, con ora, modulo, azione e
+processo. Conservare log e ricevuta in caso di ricorrenza. La qualifica
+in finestra lascia aperto il crash storico a schermo intero qualora si
+ripresenti in finestra o lo schermo intero diventi un requisito.
+[Riscontro del rifiuto e diagnosi](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab_operations.md#diagnosi-e-avviso-bitdefender)
+
+### Alice Dumcem
+
+Checkpoint `f126b642cff401e229765c1f29486eaa3ba0e616`, pacchetto completo
+Windows Release SSE, scenario 193 e save 47. Identità e controlli del
+pacchetto sono nella
+[documentazione del motore](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages).
+La qualifica TGC di riferimento è `0bf8f38b0bcca7507979974436d2decd11251dff`.
+Per entrambi i profili l'export conserva ricevute distinte per il deploy,
+per lo scenario generato e per il caricamento fino alla finestra iniziale
+responsiva, con uscita 0. Le prove si sono fermate prima dell'ingresso in
+campagna. Il formato save 47 è coperto dalle fixture sintetiche del
+motore. La qualifica ha usato il confine offline con vGPU ammesso.
+
+| Profilo | Generazione / caricamento | Errori non fatali / avvisi | Sessione e SHA-256 dello scenario |
+| --- | --- | ---: | --- |
+| `core+alice` | Riuscita / riuscito | 0 / 320 | `task11-dumcem-core` · `452ce531e9af0b89a888df565ee0d1acc3e20f5f967f5cdc2b3d61e61540a123` |
+| `core+alice+1966` | Riuscita / riuscito | 34 / 320 | `task11-dumcem-1966` · `7ce6cfa327c5d9cbec379dbc583ad10e1875b05df2b515aa6a3797bcaffd608f` |
+
+In `transfer/<id>/outbox/<id>/`, `deployment.json` riporta il manifest
+del deploy. I digest sono
+`00a21ba365bb69d19dc3fe90656cde0ec28d4d2470d0f4837d63c2b394f50cd0`
+per Core e
+`4a8779f1dacde27e7337c50d6e00a9dc7441fbf6259f7f8750c50ccef2049f1c`
+per Timeline. Le ricevute `dumcem-scenario.json` e `dumcem-load.json`
+distinguono le fasi. I controlli host e la configurazione sono in
+`sessions/<id>/`. Nelle due outbox i 13 file rimasti per profilo
+corrispondono alle rispettive impronte di export. Lo scenario binario
+indicato da ciascun export è assente da tali outbox. I due export
+conservano evidenza di generazione e caricamento, con riuso del
+binario subordinato al recupero di una copia che corrisponda
+all'impronta. Se serve un nuovo scenario, generarlo da un
+deployment verificato e qualificare a parte il caricamento richiesto.
+La riproduzione storica usa
+`baselines/alice-dumcem-t09-packed` con `payload-identity.json` e,
+in `transfer/<id>/request/`, la ricetta locale, il bundle delta
+e la sua impronta. La ricetta convalida sia l'archivio di input sia
+l'albero estratto. Il confronto con `task10c-dumcem-core` e
+`task10c-dumcem-1966` rimuove esattamente i venti errori dei filtri
+teocratici per profilo, a parità delle altre firme. Restano 34 errori
+di tecnologie e invenzioni Timeline. [Diagnostica aperta](../rebaseline_backlog.md#riallineamento-alla-compatibilità-adottata)
+
+La qualifica iniziale a TGC `ee133e0d` ha registrato il confronto con
+1.3.0 a parità di payload verificato in
+`sessions/task09-dumcem-core-retry2/raw` e
+`sessions/task09-dumcem-1966/raw`. Per recuperare i confronti e gli
+hash intermedi, usare le evidenze immutabili della
+[qualifica del pacchetto](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/rebaseline_backlog.md#alice-task-09)
+e delle [iterazioni sulle concessioni navali](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/rebaseline_backlog.md#workaround-navali).
+Nelle iterazioni a `0b74f8668` e `9ece62837`, i prefissi di sessione
+sono rispettivamente `task10b-dumcem-` e `task10c-dumcem-`.
+
+### Alice 1.3.0 storica
+
+La qualifica storica a TGC `3c3be0d63` usava i descrittori condivisi
+`core` e `core+1966`, il motore 1.3.0 AVX2 e lo scenario 183.
+Le fixture `fixtures/alice-130-core-t13` e
+`fixtures/alice-130-1966-t13` contengono identità e manifest.
+`sessions/t12-alice-core` documenta la generazione, il primo salvataggio
+e il supplemento Visual C++ x64 `alice-130-t12-vc-runtime`. Il launcher
+richiede il supplemento nei guest dove `LLVM-C.dll` trova dipendenze
+mancanti (uscita `0xC0000135`).
+
+`sessions/t13-alice-core` attesta il riuso dello scenario e la riapertura
+dei salvataggi russi del 1º e 6 gennaio 1836. `sessions/t13-alice-1966`
+attesta la generazione e la riapertura del salvataggio dell'8 gennaio.
+Nella Timeline il primo ingresso si è bloccato e il secondo, con lo
+stesso scenario, è riuscito. La causa del blocco resta indeterminata.
+L'archivio include `raw/first-entry-stall.json` e le schermate.
+Le osservazioni in campagna si riferiscono a 1.3.0.
+[Identità, chiavi cache e ricette](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab_operations.md#riscontro-del-task-13) ·
+[Confronto EVENT_ORPHAN](../event_orphan_review.md#confronto-diagnostico-alice-130)
+
+## Isolamento qualificato
+
+Le prove sintetiche con `admission-t12-v1`, in
+`sessions/t12-ammissione-01` e `sessions/t12-ammissione-02`, attestano
+rifiuto delle scritture sugli ingressi, ricostruzione delle sentinelle,
+console osservata, 103 ambiti host invariati ed export verificati.
+`admission-summary.json` della seconda sessione concilia cinque esiti
+grezzi `false` per sessione con gli errori effettivi di accesso negato
+e le impronte immutate. Per l'impostazione grafica conta l'adattatore
+effettivamente esposto, perché le configurazioni iniziali usavano il
+tag `VGpu` con casing errato. La prova infrastrutturale precedente
+`sessions/task10` conserva la transazione sintetica e il rollback
+verificato. `sessions/t11-orchestration` documenta il ciclo da bundle
+su una copia sacrificabile. [Riscontri immutabili dell'ammissione](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab_operations.md#riscontro-del-task-12) ·
+[Ricevute della qualifica iniziale](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/deployment/runtime_lab.md#riscontro-del-task-10)
 
 ## Casi per cui basta il lavoro statico o deterministico
 
-| Caso | Riesame ed evidenza |
-| --- | --- |
-| [Yinxu](../event_orphan_review.md#yinxu--esito-del-task-16) | Riesame statico concluso. Alice core conferma concessione e persistenza, con richiesta del ramo B accodata al destinatario corretto. La copertura runtime resta parziale. Nessuna ulteriore prova è necessaria o autorizzata. La domanda residua su `FROM` nel 3.04 è conservata nel riesame. |
-| TEMPERANCE | Confrontare registrazione e conservazione degli ID 180–191 e usare fixture già disponibili per leggere ID, scadenza, destinatario e checksum, se pertinenti. Il comportamento di eventi già accodati in salvataggi storici resta non osservato. Vale il best effort per quei salvataggi. |
-| SONDERBUND | Tracciare guardie e risposte per destinatario nel codice e nella coda Alice. La possibile ricomparsa di un popup anteriore alle guardie è accettata senza migrazione. La parità di dispatch nei due motori rimane non osservata. |
-| [PETROGRAD](../upstream_delta_register.md#petrograd--decisioni-e-rinomine-della-provincia-994) | Tracciare i due primi usi di 994, i beneficiari, le guardie e le rinomine periodiche per proprietà, vassallaggio e flag. La persistenza in partita resta non osservata. |
-| [USS_VICTORY_SCOPE](../rebaseline_backlog.md#uss_victory_scope--spartizione-dopo-la-vittoria-uss) | La spartizione è legata all'obiettivo specifico. La verifica statica distingue l'immediato sincrono su 3.04 e la coda Alice, che deve esaurirsi prima di UIL. |
-| [CARRINGTON](../rebaseline_backlog.md#carrington_scheduling--annuncio-storico-del-settembre-1859) | I due calendari convergono a settembre 1859. Il modificatore è applicato prima di scegliere la grande potenza che riceve la notizia. La regressione copre assenza di candidati, tecnologie tardive e flag storico. |
-| [FACTORY_STATE](../rebaseline_backlog.md#factory_state--presenza-di-fabbriche-nello-stato) | Il consumatore per tipo rileva fabbriche costruite nello stato del proprietario nelle due composizioni Alice. Il cantiere della prima fabbrica continua a distinguere i due motori per decisione di progetto. |
-| [MILITARY_HIRE_PAYMENT](../rebaseline_backlog.md#military_hire_payment--addebito-e-idoneità-nel-reclutamento-attivo) | L'ordine addebito–convalida è verificabile nel codice. Usare casi deterministici per soglie di cassa, seed, cambio di proprietario e cooldown. Il comportamento in partita resta non misurato. |
+I contratti e le condizioni di riesame per
+[Yinxu](../event_orphan_review.md#yinxu--esito-del-task-16),
+[Petrograd](../upstream_delta_register.md#petrograd--decisioni-e-rinomine-della-provincia-994),
+[spartizione USS](../rebaseline_backlog.md#uss_victory_scope--spartizione-dopo-la-vittoria-uss),
+[Carrington](../rebaseline_backlog.md#carrington_scheduling--annuncio-storico-del-settembre-1859),
+[fabbriche](../rebaseline_backlog.md#factory_state--presenza-di-fabbriche-nello-stato)
+e [ingaggio militare](../rebaseline_backlog.md#military_hire_payment--addebito-e-idoneità-nel-reclutamento-attivo)
+sono nelle rispettive schede. Per Temperance e Sonderbund, il riuso
+di fixture con eventi pendenti dipende da un requisito concreto sui
+salvataggi storici. Il riesame parte da ID, coda, destinatario e guardie.
+[Questioni runtime e condizioni](../rebaseline_backlog.md#verifiche-runtime)
 
 ## Incertezze potenzialmente dipendenti dal motore
 
-Questi casi restano sospesi per la parte live. Le domande indicano dove cercare evidenza prima di applicare il criterio di necessità.
-
-| Caso | Domanda residua e verifica preliminare |
-| --- | --- |
-| GOLD RUSH | Il cambio di proprietario di 104 tra accodamento e scelta altera lo scope effettivo di `99903` in 3.04? Prima confrontare sorgenti, guardie, flag e storico di esecuzione con casi deterministici, usando le fixture disponibili se pertinenti. |
-| [ANATOLIA](../rebaseline_backlog.md#anatolia--perimetro-di-500291-e-verifiche-runtime) | Il binario 3.04 conferma l'aggiornamento della proprietà durante `500291`. Resta aperto il momento della riassegnazione della capitale russa. Le decisioni sul vassallaggio e su 500294 sono registrate nel backlog. |
-| LOADER_TREATY | Quale clausola è rimasta inapplicata nel caso ottomano e quale stato la rende inapplicabile? Confrontare prima codice del consumatore e tracce archiviate. Resta separata la domanda sul costo effettivo di `acquire_province`. |
-| LOADER_ECONOMY | Un hook applica il valore netto per strato previsto quando si sommano modificatori nazionali e provinciali, anche alla soglia 1990? Tracciare prima formule e hook. Isolare staticamente gli effetti di 53 da quelli del tick ordinario. |
-| LOADER_PEACE | I sorgenti distinguono firma, pace bilaterale e chiusura generale. Resta da stabilire se 3.04 riesegue gli effetti di `96021` già consegnato senza rivalutare i trigger. [Contratto](script_extender_profile.md#contratti-dei-consumatori) |
-| PERFORMANCE / JIT Alice | Per il JIT, esaminare prima log, dump disponibili, binario, variante CPU e dipendenze per attribuire la rilocazione. Per le prestazioni, un confronto sarà valutabile solo se serve a una decisione concreta e le misure esistenti sono insufficienti. [Evidenza storica](../upstream_reconciliation.md#evidenza-runtime-e-di-recupero) |
+Il cambio di proprietario nel [Gold Rush](../upstream_delta_register.md#gold-rush--california-e-flag-persistenti),
+la capitale russa in [Anatolia](../rebaseline_backlog.md#anatolia--perimetro-di-500291-e-verifiche-runtime),
+i [consumatori Loader](script_extender_profile.md#contratti-dei-consumatori)
+e le [incertezze Windows/JIT](../rebaseline_backlog.md#verifiche-runtime)
+conservano domande aperte. Usare prima sorgenti, tracce, regressioni
+e fixture disponibili. La decisione su una nuova prova segue il
+criterio di necessità.

@@ -1,102 +1,96 @@
 # Laboratorio runtime Windows
 
-Il laboratorio conserva su disco locale procedure, input ed evidenze. Windows
-Sandbox è la modalità operativa qualificata per l'isolamento con sentinelle
-su Windows 11 Pro, con Protected Client attivo e vGPU disattivata.
-Ogni sessione può essere chiusa e ricostruita dagli input verificati. Il
-deployer resta l'unico strumento di pubblicazione dei contenuti TGC.
-[Comandi e archivio permanente](runtime_lab_operations.md) · [Ammissione Task 12](runtime_lab_operations.md#riscontro-del-task-12) · [Qualificazione Alice Task 13](runtime_lab_operations.md#riscontro-del-task-13) · [Matrice runtime](runtime_lab_matrix.md)
+Il laboratorio riproduce deployment e verifiche in copie isolate
+ricostruibili. La modalità qualificata è Windows Sandbox con Protected
+Client, rete e reindirizzamenti disabilitati. Qualificare la configurazione
+grafica richiesta da ciascun motore.
+[Operazioni e archivio](runtime_lab_operations.md) · [Matrice, fixture e ricevute](runtime_lab_matrix.md)
 
 ## Confine di isolamento
 
 | Soluzione | Condizioni e limiti |
 | --- | --- |
-| Windows Sandbox | Inclusa in Windows 11 Pro. Ricostruzione da input immutabili. Rete e reindirizzamenti disabilitati, con cartelle dedicate per input in sola lettura e uscita. Occorrono verifica effettiva dei mount, avvio legittimo offline e prova grafica per ciascun motore. [Requisiti](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-install) |
-| VM Windows con checkpoint | Ripiego se esiste già un guest autorizzato a tempo indeterminato con risorse disponibili. Il checkpoint ripristina filesystem, profilo e registro del guest. Verificare console, grafica e diritti d'uso del guest. [Checkpoint Windows](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints) |
-| Account Windows standard dedicato | Ripiego se già autorizzato e accessibile. Richiede sessione interattiva, Documenti e AppData indipendenti e prova che il token non possa scrivere nelle destinazioni personali né nelle copie di gioco esistenti. Condivide servizi, registro di macchina e aree pubbliche scrivibili. Il ripristino deve includere tutte le scritture nel profilo e nelle radici rilevate. |
-| `userdir.txt`, variabili d'ambiente, `-outputScenario`, VSS | Utili per singoli percorsi, nomi o recupero. L'isolamento richiede un confine verificabile per tutte le scritture. VSS sul volume host con dati personali non offre un ripristino mirato del laboratorio. |
+| Windows Sandbox | Guest ricostruito da input immutabili, esposti in sola lettura. Una directory di uscita dedicata riceve l'export. Qualificare mount, console, grafica e avvio legittimo offline. |
+| VM Windows con checkpoint | Ripiego con guest già autorizzato e risorse disponibili. Il checkpoint ripristina filesystem, profilo e registro del guest. Verificare console, grafica e diritti d'uso. [Checkpoint Windows](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints) |
+| Account Windows standard dedicato | Ripiego se già autorizzato e accessibile. Richiede sessione interattiva, Documenti e AppData indipendenti e dimostrazione che il token non scriva nelle destinazioni personali o di gioco operative. Comprende aree pubbliche scrivibili e servizi e registro di macchina condivisi. Considerare tutte le scritture nel ripristino. |
 
-Durante le prove tenere il guest offline, senza dischi host, clipboard
-condivisa, reindirizzamenti delle periferiche o account cloud. La Sandbox
-espone soltanto gli input dedicati in lettura e una cartella di uscita
-esclusiva della sessione. Qualificare entrambe le modalità prima di esporre
-una baseline di motore. Per una VM con checkpoint usare supporti dedicati
-agli input e alle evidenze e scollegarli durante la prova. L'host conserva
-log di sistema, file di virtualizzazione, risorse condivise di calcolo ed
-export deliberati. L'archivio deve rimanere ricostruibile con risorse già
-disponibili e senza licenze aggiuntive o versioni di valutazione.
+Tenere il guest offline, senza dischi host, clipboard condivisa,
+reindirizzamento delle periferiche o account cloud. In una VM con
+checkpoint usare supporti dedicati agli input e alle evidenze e
+scollegarli durante la prova. L'host conserva log di sistema, file
+di virtualizzazione, risorse condivise di calcolo ed export deliberati.
+`userdir.txt`, variabili d'ambiente e `-outputScenario` controllano
+singole destinazioni o nomi. L'isolamento richiede un confine verificabile
+per tutte le scritture. VSS sul volume host con dati personali non offre
+un ripristino mirato del laboratorio.
 
 ## Radici e prerequisiti
 
-Usare un checkout Git canonico pulito nel guest, con Python 3.11+ e Git. Le
-radici di gioco, del checkout e di stato devono essere disgiunte. Lavorare fuori
-da `steamapps`. Preparare copie ordinarie da componenti legittimamente
-disponibili e autorizzati, prive di salvataggi, profili, cache, stati o
-collegamenti alle installazioni esistenti. Se mancano guest Windows, diritti
-d'uso, runtime di sistema, supporto grafico o un avvio legittimo offline,
-registrare il blocco del profilo interessato. L'installazione di prerequisiti
-o la modifica di Steam richiedono le rispettive autorizzazioni.
+Usare un checkout Git canonico pulito nel guest, con Python 3.11+ e Git.
+Separare le radici di gioco, checkout e stato. Lavorare fuori da
+`steamapps`. Preparare copie ordinarie prive di salvataggi, cache
+e collegamenti alle installazioni operative. Un guest autorizzato,
+diritti d'uso, runtime di sistema, supporto grafico e avvio legittimo
+offline sono prerequisiti del profilo.
+[Preparazione degli input](runtime_lab_operations.md#preparazione-di-una-baseline-motore)
 
-| Radice nel guest | Profili | Materiale richiesto |
+| Radice guest | Profili | Materiale |
 | --- | --- | --- |
 | `C:\TGC-Lab\Games\Shared` | `core`, `core+1966` | Victoria II 3.04 x86 e dati base Heart of Darkness. |
-| `C:\TGC-Lab\Games\Shared` (copia isolata per sessione) | `core+alice`, `core+alice+1966` | Dati base Heart of Darkness e pacchetto completo del checkpoint Dumcem adottato, con launcher, DLL, asset e binding Lua verificati. [Checkpoint e pacchetto](../rebaseline_backlog.md#alice-task-09) |
-| `C:\TGC-Lab\Games\Loader` | `core+extender` | 3.04 x86, bundle Loader 3.0.0 verificato con entrambi i plugin, due INI completi e copia scrivibile dei plugin in quella radice. |
-| `C:\TGC-Lab\Games\Loader1966` | `core+extender+1966` | Stessi prerequisiti e copie indipendenti dei plugin. [Bundle 3.0.0](https://github.com/The-Grand-Combination/The-Grand-Loader/releases/tag/3.0.0) · [Configurazione Loader](script_extender_profile.md#dipendenze-e-contenuti) |
+| Copia di gioco dedicata al singolo profilo Alice | `core+alice`, `core+alice+1966` | Dati Heart of Darkness e pacchetto completo del checkpoint Dumcem adottato. [Procedura Dumcem](runtime_lab_operations.md#alice-dumcem) |
+| `C:\TGC-Lab\Games\Loader` | `core+extender` | 3.04 x86, bundle Loader 3.0.0 con entrambi i plugin e gli INI completi. |
+| `C:\TGC-Lab\Games\Loader1966` | `core+extender+1966` | Gli stessi prerequisiti, con copie scrivibili e indipendenti dei plugin. [Dipendenze Loader](script_extender_profile.md#dipendenze-e-contenuti) |
 
-Assegnare a ciascuna radice il proprio `--state-root`, ad esempio
-`C:\TGC-Lab\State\Shared`. Il deployer usa sia
-`--state-root\targets\<id>` sia `<game-root>\.tgc-deploy`. Aprire uno
-stato nuovo. Le ricevute precedenti sono vincolate alla loro radice e
-appartengono al contesto in cui sono state create. Conservare risultati e
-manifest in `C:\TGC-Lab\Runs\<id>`, fuori dagli alberi sotto osservazione.
-Ricostruire la sessione o ripartire dal checkpoint pulito tra i profili
-condivisi, che possono scrivere negli stessi percorsi utente nel guest.
+Assegnare a ogni radice uno stato nuovo con `--state-root`.
+Il deployer usa sia `<state-root>\targets\<id>` sia
+`<game-root>\.tgc-deploy`. Le ricevute sono vincolate alla radice
+che le ha create. Conservare manifest e prove fuori dagli alberi
+osservati. Usare un guest nuovo o ripartire dal checkpoint pulito
+tra profili che usano gli stessi percorsi utente.
 
 ## Ammissione al primo avvio
 
-1. Registrare identità e SID della sessione, Documenti, AppData Roaming e Local,
-   cartella temporanea, directory corrente, volumi visibili e reindirizzamenti.
-   Nel guest verificare che le destinazioni personali host siano irraggiungibili.
-   Con il ripiego ad account verificare in sola lettura le ACL effettive,
-   comprese aree pubbliche, cartelle padre e destinazioni raggiungibili per alias.
-   Se il confine rimane incerto, sospendere l'avvio.
-2. Con strumenti già autorizzati, eseguire una prova di scrittura sintetica nel
-   guest e osservare i percorsi assoluti. Provare creazione, rename e rimozione
-   sotto Documenti, AppData, TEMP, gioco, dati utente, plugin e stato. Verificare
-   poi una ricostruzione della Sandbox o un ripristino del checkpoint su questi dati. Prima di avviare un motore
-   confermare il desktop osservabile e un tracciamento di filesystem, registro
-   e processi figli (per esempio Process Monitor nel guest). Registrare
-   eventuali limiti della cattura. [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
-3. Inventariare prima e dopo le destinazioni protette dell'host. Includere
-   libreria e manifest Steam del gioco, radici Loader, profili Paradox e Alice
-   sotto Documenti, AppData e VirtualStore pertinenti, dati del deployer e
-   eventuali radici reindirizzate. Per il confronto delle directory esplicite
-   usare, da host, il comando di sola lettura riportato sotto. Conservare
-   eventuali eventi di scrittura e i due inventari fuori dagli alberi
-   controllati. Confrontare anche le scritture transitorie e il registro
-   tramite tracciamento quando pertinenti.
-4. Durante il primo avvio autorizzato tracciare launcher, motore e figli,
-   partendo prima della creazione dei processi e finendo dopo la loro uscita.
-   Annotare per file riusciti e tentati identità, processo, operazione e
-   destinazione risolta. Controllare salvataggi e impostazioni di Victoria II
-   sotto Documenti o `userdir.txt` e le sottocartelle dei descrittori. Cercare
-   `map/cache`, `gfx/flags`, `logs`, `settings.txt`, screenshot, crash dump,
-   VirtualStore e TEMP. Per Alice controllare `Documents\Project Alice`
-   (in particolare `scenarios`, `saved games`, impostazioni e dump) e Local
-   AppData `Project Alice\scenario_errors.txt`. Per Loader verificare
-   `the_grand_loader.log`, `mod\script_extender\common\se_cb_types.generated.txt`,
-   INI e output di entrambi i plugin per ogni radice. Aggiungere al perimetro
-   le scritture scoperte e interrompere la prova se viola il confine.
-   [Known Folder nel sorgente Alice 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/filesystem/simple_fs_win.cpp#L422-L531)
+1. Registrare identità e SID della sessione, Documenti, AppData Roaming
+   e Local, TEMP, directory corrente, volumi e reindirizzamenti.
+   Nel guest verificare che le destinazioni personali host siano
+   irraggiungibili. Con il ripiego ad account dedicato verificare in
+   sola lettura le ACL effettive, comprese le aree pubbliche, le
+   cartelle padre e le destinazioni risolte tramite alias.
+2. In una [prova sintetica](runtime_lab_operations.md#preparazione-di-windows-sandbox),
+   osservare creazione, modifica, rinomina e rimozione nelle Known Folders
+   del guest, nella radice di gioco e nei percorsi di dati utente,
+   plugin e stato. Verificare l'esito anche dopo la ricostruzione o il
+   ripristino. Prima dell'avvio del motore confermare il desktop
+   osservabile e la possibilità di tracciare filesystem, registro e
+   processi figli. Registrare eventuali limiti di cattura.
+   [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
+3. Inventariare prima e dopo libreria e manifest Steam del gioco,
+   radici Loader, profili Paradox e Alice, AppData e VirtualStore
+   pertinenti, dati del deployer e destinazioni reindirizzate.
+   Conservare inventari ed eventi osservati fuori dagli alberi
+   controllati.
+4. Durante il primo avvio autorizzato, tracciare launcher, motore e
+   figli da prima della creazione a dopo l'uscita. Registrare
+   identità, processo, operazione e destinazione risolta per
+   scritture riuscite e tentate. Verificare salvataggi, impostazioni,
+   `map/cache`, `gfx/flags`, log, screenshot, dump, VirtualStore e
+   TEMP. Alice usa `Documents\Project Alice` per dati utente
+   e Local AppData per `Project Alice\scenario_errors.txt`. Con
+   Loader verificare `the_grand_loader.log`,
+   `mod\script_extender\common\se_cb_types.generated.txt`, INI e
+   output di entrambi i plugin in ogni radice. Aggiungere i percorsi
+   scoperti al perimetro e interrompere in caso di violazione.
+   [Known Folders nel checkpoint adottato](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/filesystem/simple_fs_win.cpp)
 
-Il confronto dei file copre percorsi, assenze, directory vuote, dimensioni
-e SHA-256 dei file ordinari. Il comando si ferma su reparse point, errori di
-lettura e collisioni di nomi. Per reindirizzamenti legittimi inventariare
-la destinazione effettiva come radice esplicita e registrare la relazione.
-Questa lettura non certifica ACL, timestamp, stream NTFS alternativi,
-registro o scritture transitorie e non è atomica. Servono sessioni quiete,
-stesso elenco di percorsi e tracciamento per l'attribuzione.
+Per confronti mirati, `snapshot_runtime_paths.py` accetta etichette e
+percorsi espliciti. Registra percorsi, assenze, directory vuote,
+dimensioni e SHA-256 dei file ordinari. Si ferma per reparse point,
+errori di lettura e collisioni di nomi. Inventariare eventuali
+destinazioni reindirizzate come radici esplicite. Usare sessioni
+quiete e lo stesso elenco di percorsi nei due snapshot. Il
+confronto non è atomico e non misura ACL, timestamp, stream NTFS
+alternativi, registro o scritture transitorie. Per attribuirli usare
+una traccia quando pertinente.
 
 ```powershell
 $observed = @(
@@ -105,100 +99,54 @@ $observed = @(
 )
 python -B tools/deploy/snapshot_runtime_paths.py @observed > "$evidence\host-before.json"
 if ($LASTEXITCODE) { throw 'Baseline incompleta' }
-# Ripetere dopo la sessione con gli stessi argomenti, salvando host-after.json.
+# Dopo la chiusura del guest
+python -B tools/deploy/snapshot_runtime_paths.py @observed > "$evidence\host-after.json"
+if ($LASTEXITCODE) { throw 'Verifica incompleta' }
 if ((Get-FileHash "$evidence\host-before.json").Hash -ne
     (Get-FileHash "$evidence\host-after.json").Hash) { throw 'Impronte host diverse' }
 ```
 
 ## Ciclo per una sessione
 
-1. Scegliere revisione Git, profilo, motore, fixture e un ID di sessione.
-   Con tutti i motori chiusi, partire dagli input immutabili verificati o dal
-   checkpoint pulito. Usare una copia della fixture associata a motore, profilo e
-   checksum. Tenere l'originale della fixture immutabile.
-2. Eseguire i comandi seguenti nel guest. Rivedere il piano e il suo target
-   prima di `apply`. Registrare ciascun exit code e fermarsi al primo errore.
-   Per recovery seguire la [guida del deployer](local_deployment.md).
+1. Scegliere un ID nuovo, revisione, profilo, motore e fixture. Partire
+   da input verificati o da un checkpoint pulito, con motori chiusi.
+   Conservare intatta la fixture originale.
+2. Seguire le [operazioni del laboratorio](runtime_lab_operations.md#sessione-motore-e-riuso).
+   Per il deploy esplicito nella copia guest usare il deployer nel
+   checkout del commit da verificare. Impostare `$game`, `$state`,
+   `$profile` e la directory delle evidenze `$evidence` della sessione.
 
    ```powershell
    $target = @('--game-root', $game, '--state-root', $state, '--profile', $profile)
    python -B tools/deploy/deploy_tgc.py plan @target |
        Set-Content -LiteralPath "$evidence\plan.json" -Encoding utf8
-   # Dopo aver esaminato il piano e controllato eventuali blocker.
+   if ($LASTEXITCODE) { throw 'Piano bloccato o non disponibile' }
+   # Eseguire i passi seguenti dopo aver esaminato il piano.
    python -B tools/deploy/deploy_tgc.py apply @target --plan-file "$evidence\plan.json" > "$evidence\apply.json"
+   if ($LASTEXITCODE) { throw 'Deployment interrotto' }
    python -B tools/deploy/deploy_tgc.py verify @target > "$evidence\verify.json"
+   if ($LASTEXITCODE) { throw 'Deployment non verificato' }
    ```
 
-3. Preparare la fixture. Per Alice rigenerare dal deployment verificato, nel
-   working directory della copia di gioco. Usare una selezione osservata nel
-   launcher oppure `-modsMask <mask> -outputScenario <nome.bin> -autoBuild`
-   dopo aver verificato i nomi dei descrittori di quella radice. Per Dumcem
-   usare `TGC - Project Alice` o `TGC - Project Alice + Timeline 1966`, con il
-   solo profilo interessato nella copia isolata. La maschera del Core è anche
-   una sottostringa del nome Timeline.
-   Usare un nome scenario nuovo per ciascun profilo. Archiviare ogni
-   `scenario_errors.txt` del laboratorio prima della build successiva,
-   affinché l'assenza di diagnostica nuova sia osservabile. Il launcher può
-   aprire un editor come processo figlio in presenza di errori. Registrare
-   percorso, dimensione, SHA-256 e checksum mostrato al caricamento.
-   La CLI headless è utile quando osservabile entro un tempo definito.
-   Menu, avanzamento e ricarica richiedono osservazioni coerenti con il caso.
-   [Selezione e generazione nel launcher 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/launcher/launcher_main_win.cpp#L1147-L1184) · [Scrittura scenario e diagnostica](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/launcher/launcher_main_win.cpp#L122-L173)
-4. Eseguire le azioni della [matrice](runtime_lab_matrix.md) e raccogliere
-   prova visiva, log, differenze di stato, errori e codici d'uscita. Registrare
-   almeno data UTC, operatore, commit, Windows guest, versione e SHA-256
-   del binario effettivamente eseguito, hash di launcher, plugin e INI se
-   pertinenti, profilo e descrittori, ID della transazione, scenario e
-   checksum, fixture e sua impronta, azione, esito e riferimenti ai file.
-   Usare `pass`, `fail`, `blocked` o `not-run` per ciascuna prova.
-5. Confrontare l'host e il guest con le rispettive baseline. Esportare
-   l'evidenza e chiudere la Sandbox, oppure fermare la VM e ripristinare il
-   checkpoint pulito. Conservare il checkpoint della prova solo quando serve.
-   Verificare il ripristino con sentinelle modificate, aggiunte e rimosse.
-   Il rollback del deployer riguarda le coppie gestite. Il checkpoint
-   recupera anche profilo, cache, output plugin e altri dati del guest.
+   Per il recovery seguire la [guida del deployer](local_deployment.md#rollback-and-interrupted-publication).
+3. Raccogliere prova visiva, log, differenze di stato ed exit code in
+   funzione della domanda e della [matrice](runtime_lab_matrix.md).
+   Registrare data UTC, revisione, Windows guest, versione e hash del
+   binario eseguito, hash di launcher, plugin e INI quando pertinenti,
+   profilo, descrittori, transazione, scenario e checksum, fixture e
+   sua impronta, azione, esito e riferimenti probatori. Usare `pass`,
+   `fail`, `blocked` o `not-run` per ciascuna prova. Per Alice registrare
+   separatamente generazione e caricamento.
+4. Esportare con i motori chiusi e terminare il guest, quindi confrontare
+   gli inventari host. Per una VM ripristinare il checkpoint pulito.
+   Verificare la ricostruzione o il ripristino con sentinelle modificate,
+   aggiunte e rimosse. Il rollback del deployer copre le coppie
+   gestite. Il ripristino del guest copre anche profilo, cache, output
+   plugin e altri dati.
 
 Binari di gioco, DLL esterne, scenari, salvataggi, log e configurazioni
 locali restano fuori dal repository.
 
-## Riscontro del Task 10
+<a id="riscontro-del-task-10"></a>
 
-Il 20 novembre 2026, `origin/master` e la working copy di partenza
-corrispondevano a `37000ca00a535f69c443a4916a89ab1bcd213cb9`.
-L'host esaminato era Windows 11 Pro x64, build 26300.9974, con 28 processori
-logici, circa 64 GiB di RAM e 376 GiB liberi sul volume di lavoro.
-L'hypervisor era rilevato e i servizi `vmcompute` e `hns` erano attivi.
-La sessione non esponeva una VM Windows con checkpoint o Windows Sandbox
-utilizzabile. I due account candidati appartenevano a Codex, con profili
-presenti e senza sessione attiva. L'enumerazione della GUI host era
-disponibile. Mancavano una console guest e una traccia di scrittura del guest.
-
-L'inventario ha identificato la radice Steam condivisa di Victoria II e
-Alice, due radici Loader con `userdir.txt`, DLL e INI distinti per radice,
-otto scenari Alice esistenti, diagnostica Alice in Local AppData e tre
-target nello stato locale del deployer. Il file di rilascio locale dichiara
-Alice 1.3.0. Gli eseguibili e i plugin sono stati identificati con SHA-256.
-Gli archivi originali non sono stati individuati nei percorsi esaminati.
-Il banner storico Loader `1.1.0` coincide con il bootstrapper del tag del
-bundle `3.0.0`. Nei log compaiono Script Extender `0.1.0` e Performance
-Patch `1.0.0`. In AppContainer il percorso Local AppData appariva
-reindirizzato, mentre il profilo Windows ordinario risolveva Documenti e
-AppData nelle proprie cartelle. Le impronte dei percorsi personali sono
-state calcolate sul profilo ordinario. In AppContainer anche l'enumerazione
-`tasklist` falliva e l'area TEMP della prima prova è stata dismessa alla
-chiusura della sessione. Il ciclo completo ha usato una radice TEMP
-persistente nella sessione ordinaria, con il controllo `tasklist` nativo.
-[Bootstrapper](https://github.com/The-Grand-Combination/The-Grand-Loader/blob/3.0.0/launcher/CMakeLists.txt#L1-L4) · [Asset Loader](https://github.com/The-Grand-Combination/The-Grand-Loader/releases/expanded_assets/3.0.0) · [Asset Alice](https://github.com/schombert/Project-Alice/releases/expanded_assets/v1.3.0)
-
-| Verifica | Esito |
-| --- | --- |
-| Pubblicazione sacrificabile | `plan → apply → verify` con deployer invariato, profilo `core+1966`, sorgente `18bbd5bb819d9ef1ae5c997f3c88c6f48a70510f`, sentinella sintetica come marker di installazione. 16.539 file verificati. Transazione `ac2262c3d1c5441f815008b9d5948375`, digest manifest `7ca39341ae76303482df594366427047d60da27456ccf211e7057cec06a5c47b`. |
-| Ripristino sacrificabile | `rolled-back` con ripristino della coppia TGC preesistente nella fixture, rimozione della coppia Timeline aggiunta e conservazione del file estraneo. Un secondo confronto ha confermato il ripristino del salvataggio sintetico e la scomparsa della cache aggiunta. Impronta della baseline della fixture: `ACC06D444CFCED1160F4927ABC9A483EB974016465E8C6F4317F363A3457E2E3`. |
-| Percorsi personali | Prima e dopo la prova, inventari identici su 103 percorsi etichettati e 10.704 record di file, comprese le cartelle dati Paradox e Alice, le copie dei plugin, le cache selezionate e i metadati locali del deployer. Il confronto di contenuto vale per i percorsi osservati. |
-| Tooling | Suite del deployer 117 eseguiti, 6 saltati, nessun errore. Ripetizione in sessione ordinaria dei sei casi saltati. Quattro passati (hardlink e junction), due saltati per assenza del privilegio symlink. Il controllo delle impronte rileva una sostituzione a parità di dimensione, registra directory vuote e assenze, e rifiuta etichette duplicate. |
-| Motori | Bloccato prima dell'avvio. Servono un guest Windows autorizzato e ripristinabile, oppure un account di prova già autorizzato con confine dimostrabile, e strumenti di osservazione nella relativa sessione. Il materiale legittimo per quel guest, eventuali prerequisiti e l'avvio offline vanno verificati prima di avviare ciascun profilo. |
-
-Le prove infrastrutturali sono attribuite alla fixture sintetica. Gli otto
-scenari esistenti sono stati osservati durante l'inventario. La rigenerazione
-di core e Timeline, il confronto delle 48 firme, Yinxu, Temperance e
-Sonderbund attendono un ambiente ammesso alla prova.
+[Qualifica dell'isolamento e prova di rollback sintetico](runtime_lab_matrix.md#isolamento-qualificato)

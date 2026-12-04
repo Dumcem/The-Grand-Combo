@@ -111,8 +111,11 @@ Choose checks that provide the most confidence for the time, resources and quota
 - Keep TGC and Project Alice contributions independently applicable. A mitigation can benefit upstream TGC while the preferred Alice fork has an engine fix. Generic TGC contributions must work without the Alice fork. Follow submitted PRs for both projects during normal work.
 - Upstream review or acceptance must not block continued use of a validated fix in this fork. If upstream later implements the same fix independently, compare the implementations deliberately rather than merging or duplicating them blindly.
 
-## Instruction lifecycle policy
+## Instruction and documentation lifecycle
 
+<a name="instruction-lifecycle-policy"></a>
+
+- Keep current documentation focused on applicable state, contracts, procedures, and decisions. Update information in place, remove superseded statements, and avoid duplication. Preserve historical evidence when it supports reproducibility, regression prevention, synchronization, or an unresolved decision. Use Git history for superseded material when sufficient.
 - Keep persistent agent instructions limited to rules that still affect future work. Phase-specific policies must be clearly identifiable and reviewed when their phase closes; remove obsolete instructions instead of allowing AGENTS.md to accumulate historical workflow.
 
 ## Closeout and handover

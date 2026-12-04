@@ -228,31 +228,21 @@ Honorable mentions and ex-Developers:
 * LouisTheFly
 * anzu-3278
 
-## TGC Timeline 1966 submod — status snapshot
+<a name="tgc-timeline-1966-submod--status-snapshot"></a>
 
-The **01/01/1966** extended timeline is now packaged as the separate
-`TGC Timeline 1966` submod (`TGC_Timeline_1966/` plus
-`TGC_Timeline_1966.mod`). The base `TGC/` mod no longer carries the 1966
-runtime files by default; to play the extended timeline, enable both:
+## TGC Timeline 1966 submod
 
-1. `TGC - The Grand Combination`
-2. `TGC Timeline 1966`
+The optional Timeline extends the campaign to **1 January 1966**. Enable both
+`TGC - The Grand Combination` and `TGC Timeline 1966` to play it. The
+[Timeline manifest](TGC_Timeline_1966/docs/manifest_1966_timeline.md) describes
+its files, dependency on core and full overrides.
 
-Current branch state for the submod:
+The tree contains 300 technology entries across five branches, 25 areas and
+12 tiers per area. This is structural coverage. The
+[verification guide](TGC/docs/1966_extension_audit.md) describes the separate
+checks for localisation, functional compatibility and balance. The numerical
+bands in the audit are provisional, and runtime diagnostics and balance work
+remain in the [re-baseline backlog](docs/rebaseline_backlog.md).
 
-- End date / end-game decision / backend year label alignment is implemented in
-  `TGC_Timeline_1966/`.
-- Tech tree extension is complete at full-tree scope across **all 25 technology
-  sub-branches**: **5/5 branches**, **25/25 areas**, **12/12 tiers per area**.
-- Late-tier tech and tracked inventions are enforced by submod-aware validator
-  localisation coverage checks.
-- The balance audit reads the timeline runtime from the submod and reports
-  normative diagnostics; WARN entries are playtest/tuning guidance, not automatic
-  blockers.
-- CI runs both 1966 submod drift directions with `--fail-on-warn`, so possible
-  core/submod sync drift after upstream syncs blocks until reviewed and ported,
-  removed, or intentionally accounted for.
-
-For the submod manifest and final validation plan, see:
-`TGC_Timeline_1966/docs/manifest_1966_timeline.md` and
-`TGC/docs/1966_extension_audit.md`.
+For the fork's supported Victoria II 3.04 and Project Alice profiles, see the
+[technical documentation](docs/README.md).
