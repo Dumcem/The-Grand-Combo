@@ -34,6 +34,27 @@ Nel master del fork è rimossa la storia di CIV, UCV, VLP, VNG, VNS e VOP rispet
 
 ## Eccezioni di contenuto e condizioni di riesame
 
+### SPU — Sorgente iniziale della 1. Brigada de Infanteria
+
+Il commit [`a3ee8e6a9`](https://github.com/Dumcem/The-Grand-Combo/commit/a3ee8e6a9df8317c189bd6f9c4e31ae3f2fe113a)
+aggiunge `home = 2299` alla brigata e conserva `location = 2295` a Lima.
+Nei salvataggi sintetici del 3 gennaio 1836, le fixture
+`v2-304-warp-core-t14`, `v2-304-warp-1966-t14`, `t15-loader-core-01`
+e `t15-loader-1966-01` associano tutte il reparto al POP soldato
+peruviano cattolico 21131, di 2.800, ad Ayacucho. È un riscontro del
+comportamento di gioco. La provenienza storica del reparto richiede
+fonti proprie. [Dato OOB](../TGC/history/units/SPU_oob.txt#L23) · [Fixture 3.04 e Loader](deployment/runtime_lab_matrix.md#victoria-ii-e-loader)
+
+Il candidato Alice genera la stessa associazione in via ordinaria nel
+profilo Core. Il file OOB è condiviso con Timeline e Loader, senza
+override, e gli input pertinenti di Timeline sono equivalenti.
+La correzione è candidabile a TGC originale come modifica autonoma al
+singolo dato. Prima di prepararla, verificare che l'omissione persista
+sul riferimento upstream scelto e che la composizione di destinazione
+usi la stessa storia provinciale e POP. Riesaminare il dato se emergono
+fonti storiche pertinenti o divergenze nelle composizioni.
+[Qualifica Alice](deployment/runtime_lab_matrix.md#candidato-ordini-di-battaglia) · [File upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/blob/master/TGC/history/units/SPU_oob.txt)
+
 - **Campagne migratorie.** Il fork conserva i lettori riallineati in `6f9be981d` che upstream ha commentato in [`da591f8a0`](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/da591f8a050da7995d3a57e887c259de58ba0cd5), con motivazione non documentata. Il menu 70 controlla `more_colonial_settlement` (+0,1 al calcolo coloniale) e `less_emigration` (−0,5 al calcolo di emigrazione). Direct Immigration sostituisce `pop_types.txt` e usa gli stessi modificatori.
 - **Addebiti delle campagne.** Il menu, Direct Immigration e gli scout di Apocalypse abilitano subito `override_campaigns`. L'evento 52 lo ricostruisce ogni 30 giorni dai servizi attivi, anche in un salvataggio con flag spento quando è in corso la catena degli aggiornatori. Le disattivazioni interrompono subito gli addebiti del singolo servizio. L'evento 53 resta l'unico addebito periodico e applica per campagna `add_tax_relative_income = -0.2` al paese umano, verificando il singolo servizio e gli edifici richiesti da Direct Immigration. Il testo indica circa il 10% del massimo gettito mensile e `tax_efficiency` è commentato nei modificatori. Preservare il legame menu–effetto in attesa di misurare spesa e direzione degli effetti sui due target, a parità di popolazione e destinazioni, anche quando mancano destinazioni idonee. Un ritiro va coordinato con menu, addebiti, salvataggi e overlay. [Contratti Loader](deployment/script_extender_profile.md#contratti-dei-consumatori) · [Contratto storico dei consumatori Alice](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/upstream_delta_register.md#eccezioni-di-contenuto-e-condizioni-di-riesame)
 - **BRZ 8502/8503.** Mantenere l'esclusione delle due definizioni upstream a invocazione esplicita, senza chiamanti ordinari né guardia sul paese. Il debug 8500 è indipendente. Riesaminare soltanto con un ingresso concreto e una decisione sulla progressione brasiliana e sugli effetti per paese e POP. [Inventario](event_orphan_review.md#inventario) · [Analisi storica delle definizioni escluse](https://github.com/Dumcem/The-Grand-Combo/blob/b6184ce94ba5b6564ea498709eadf44d404773ee/docs/rebaseline_backlog.md#event_orphan--eventi-definiti-senza-ingresso-verificato)

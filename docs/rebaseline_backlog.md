@@ -6,7 +6,7 @@ La re-baseline di contenuti, strumenti di verifica e bilanciamento 1836–1966 �
 
 | Priorità | Lavoro e condizione di ripresa |
 | --- | --- |
-| P1 nell'ambito storia e ordini di battaglia | Riprodurre il censimento di [OOB_NO_POP](#oob_no_pop--reggimenti-privi-di-pop-soldato) e [OOB_OWNER](#oob_owner--provincia-dorigine-sotto-altro-proprietario) sul checkpoint adottato. Confrontare reparti, reclutamento e proprietà prima di cambiare POP, storia o capacità. |
+| Ordini di battaglia · censimento concluso | [Esito sul candidato](#ordini-di-battaglia-e-storia). Riprendere per una decisione di adozione o una regressione concreta sulle sorgenti, sulle composizioni o sul contratto del motore. |
 | P2 · Diagnostica Timeline e altri avvisi Alice | Raggruppare le 34 firme Timeline di tecnologie e invenzioni e classificare gli avvisi per impatto. Partire dalle ricevute di [generazione e caricamento](deployment/runtime_lab_matrix.md#qualifiche-completate). Applicare le regressioni ordinarie e i controlli 1966 pertinenti quando si interviene sulle sorgenti, poi accorpare uno scenario se resta un rischio concreto. |
 | P2 · Contenuti e bilanciamento | Riprendere per meccanica, dagli ingressi storici ed eventi fino a edifici, economia, localizzazione e GUI/GFX. Per [BALANCE](#balance--bilanciamento-18361966), selezionare una famiglia, stabilire ruoli e finestre misurabili, ricontrollare modello e consumatori prima della taratura. |
 | P3 · Overlay e laboratorio Alice | [Country Aid](#options_aid--opzioni-di-country-aid-oltre-il-limite) e [Chunnel](#options_canal--opzioni-di-finanziamento-del-chunnel) hanno regressioni distinte. Accorpare [l'allineamento della ricetta](#runtime_lab_alice) al prossimo checkpoint di scenario pertinente. |
@@ -23,79 +23,66 @@ Il [riferimento storico TGC](https://github.com/Dumcem/The-Grand-Combo/blob/b618
 
 ## Ordini di battaglia e storia
 
-Il checkpoint Dumcem carica gli OOB anche dalle direttive delle storie nazionali e cerca un POP alternativo nel paese dell'armata anche con `home` di altro proprietario. Rimuove prima della serializzazione i reggimenti ancora privi di sorgente. I 135 casi storici di Alice 1.3.0 sono 57 OOB_NO_POP e 78 OOB_OWNER. OOB_SEARCH include i 57 tentativi falliti di OOB_NO_POP. Il calo di severità da errore ad avviso nel checkpoint adottato va verificato sugli effettivi. [Fallback adottato](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/parsers_declarations.cpp) · [Caricamento e rimozione](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/gamestate/system_state.cpp)
+**Censimento concluso sul candidato.** Il Core verificato conserva tutte le
+1.322 dichiarazioni nazionali, 75 in più del checkpoint Dumcem adottato.
+Conserva anche le 36 associazioni ribelli e le 1.247 sorgenti ordinarie
+originarie. Il dato SPU porta le assegnazioni ordinarie a 1.248. Le altre
+74 sono eccezionali, di cui 61 sotto soglia e 13 oltre capacità, con 14
+fallback territoriali. Le eccezioni interessano 46 paesi, 26 dei quali
+erano privi di reparti nazionali nella baseline ordinaria. Nessuna
+esclusione nazionale residua nel binario Core. [Verifica Core e identità del candidato](deployment/runtime_lab_matrix.md#candidato-ordini-di-battaglia)
+
+**Runtime operativo e riesame.** Il checkpoint `f126b642` resta adottato e
+le correzioni del motore verificate appartengono al candidato. Per
+renderle operative serve una decisione di adozione. Gli autori definiscono
+organici e bilanciamento iniziali. Il motore conserva reparti con una
+sorgente nazionale valida e segnala i POP fragili o sovraccarichi.
+Reclutamento, rinforzi e perdite continuano a seguire le regole ordinarie.
+Il risultato riguarda i record serializzati, con caricamento verificato
+fino alla finestra iniziale. Il censimento in memoria, le campagne e il
+bilanciamento generale sono fuori dalla qualifica. Timeline è coperta
+dall'equivalenza degli input pertinenti. Riesaminare in caso di regressioni
+nelle associazioni POP, incompatibilità di profilo, cambiamenti del
+contratto upstream o nuove fonti storiche sui singoli reparti.
+
+Su Alice ufficiale 1.3.0 il triage al 1836 documenta 135 esclusioni
+storiche, 57 OOB_NO_POP e 78 OOB_OWNER. Il checkpoint Dumcem usa anche le
+direttive OOB delle storie nazionali e cerca una sorgente nell'intero
+paese dell'armata anche per un'origine estera. Richiede capacità ordinaria
+e rimuove i reggimenti ancora privi di sorgente. Il candidato conserva
+queste assegnazioni ordinarie e applica le eccezioni solo agli OOB
+iniziali. [Fallback adottato](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/parsers_declarations.cpp) · [Contratto del candidato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#historical-order-of-battle-preservation)
 
 ### OOB_NO_POP — Reggimenti privi di POP soldato
 
-**A · Alta · P1 · Sorgenti · Misto · Entrambe.** Su Alice 1.3.0 erano esclusi 57 reggimenti senza sorgente. Sul checkpoint adottato va confermato il totale effettivo, partendo dalle stesse firme e dai casi LAN, MNC e BIK. I 57 warning corrispondenti sono in OOB_SEARCH e rappresentano gli stessi reggimenti.
+I 57 reparti esclusi in 1.3.0 restano assenti sul checkpoint adottato.
+Tutte le origini sono nazionali e contengono POP soldati. In 37 casi
+nessun POP nazionale raggiunge il minimo individuale di 1.000, in otto
+l'origine è sotto soglia e la capacità altrove è esaurita, in dodici
+anche i posti dei POP sopra soglia sono già occupati. Il candidato
+recupera tutti e 57 con sorgenti valide. La brigata SPU è un caso
+separato di direttiva mancante, corretto nei dati TGC.
+[Parametri TGC](../TGC/common/defines.lua#L138) · [Correzione SPU](upstream_delta_register.md#spu--sorgente-iniziale-della-1-brigada-de-infanteria)
 
-**Classificazione statica al 1° gennaio 1836.** Le 57 esclusioni sono riprodotte con i dati TGC. Tutte le origini `home` appartengono al paese dell’OOB e contengono POP soldati. Per queste esclusioni la ricostruzione non rileva errori di parsing, POP mancanti o proprietà iniziali incompatibili.
-
-| Gruppo | Reggimenti | Causa |
-| --- | ---: | --- |
-| A | 37 | Nessun POP soldato nelle province possedute raggiunge individualmente il minimo. |
-| B | 8 | I POP soldati dell’origine sono sotto soglia e i posti disponibili altrove sono già occupati. |
-| C | 12 | Almeno un POP soldato dell’origine raggiunge il minimo, ma i posti disponibili nell’intero paese sono già occupati. |
-
-Con i parametri TGC, Alice richiede almeno 1.000 soldati per singolo POP. Per un POP idoneo la capacità OOB è `floor(size / 2000) + 1`, al netto dei reggimenti e delle costruzioni già associati. La ricerca d’origine precede quella nelle altre province possedute. [POP del 1836](../TGC/history/pops/1836.1.1) · [Storie provinciali](../TGC/history/provinces) · [Parametri TGC](../TGC/common/defines.lua#L138) · [Ricerca OOB](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military_templates.hpp#L58-L74) · [Capacità](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military.cpp#L1264-L1277)
-
-**Confronto Alice.** Alice ufficiale **1.3.0** include già la ricerca alternativa e il controllo di capacità della PR #2082. Nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4` persistono soglia, controllo di capacità e rimozione dei reggimenti senza sorgente. Il codice prevede ancora **0/1 per LAN, 0/1 per MNC e 4/6 per BIK**. Le storie nazionali dei tre paesi puntano già ai rispettivi OOB, quindi il caricamento per direttiva introdotto da #2241 seleziona gli stessi file. Il fallimento della ricerca diventa un warning. La riduzione del numero di errori può avvenire senza recuperare alcun reparto. [PR #2082](https://github.com/schombert/Project-Alice/pull/2082/files) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Associazione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639) · [Rimozione in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/gamestate/system_state.cpp#L3273-L3278)
-
-**Victoria II 3.04 originale, caso Monaco.** L’analisi statica ha usato `v2game.exe`, SHA-256 `62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648`. Il caricatore crea la `Compagnie des Carabiniers` (tipo `guard`, `home = 3251`), applica il minimo e scarta il solo POP soldato disponibile, di dimensione 50. Inserisce comunque il reparto nella lista dell’armata senza sorgente. [OOB Monaco](../TGC/history/units/MNC_oob.txt#L9) · [POP Monaco](../TGC/history/pops/1836.1.1/ANewNation.txt#L18) · [Identificazione del binario 3.04](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/script-execution-boundaries.md)
-
-Indirizzi virtuali per riprendere la verifica sullo stesso binario, con base `0x00400000`.
-
-- `0x005BE630` cerca il POP sorgente. Il ramo `0x005BE9BA–0x005BEA4F` tratta il fallimento dell’associazione.
-- `0x005C6F90` chiama `0x005CB1D0`, che inserisce il reparto nella lista dell’armata.
-- `0x00662010` include la finalizzazione delle formazioni. Il ciclo a `0x00662AE9–0x00662B37` percorre la lista dei reggimenti senza leggere il campo sorgente. La richiesta di transizione alla sessione avviene a `0x0066908A`, prima di ulteriori chiamate. [Finalizzazione](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/loading-initialization.md) · [Confine della sessione giocabile](https://github.com/maxioten/Victoria2-Reverse-Engineering/blob/main/Engine/native-ui-and-frontend.md)
-- `0x0068A900` può distaccare e distruggere un reggimento tramite il suo distruttore virtuale. `0x0068AA10` può distaccare e distruggere i reparti durante la distruzione di un’armata. La traccia non collega queste procedure all’assenza di sorgente di Monaco durante l’avvio. Le chiamate indirette irrisolte lasciano aperte cancellazione e riassegnazione.
-
-**Riscontro in quattro salvataggi sintetici.** I salvataggi del 3 gennaio 1836 al checkpoint `3c3be0d63` conservano il reparto monegasco associato al POP soldato di dimensione 50 in 3251. L'ID POP 4 di tipo 46 risolve univocamente nei dati delle quattro fixture. Gli hash coincidono con i manifest dei Task 14 e 15. L'esito dimostra che il reparto è presente nello stato giocabile salvato e che l'assenza iniziale di sorgente non vale necessariamente dopo l'avvio. Il momento della riassegnazione prima del 3 gennaio resta indeterminato. Il riscontro riguarda Monaco e non si estende ai 57 casi. Restano aperte l'attribuzione delle esclusioni Alice e la verifica storica dei casi distinti. [Fixture 3.04](deployment/runtime_lab_operations.md#controllo-della-configurazione-grafica) · [Fixture Loader](deployment/runtime_lab_operations.md#risultati-loader)
-
-**Riuso delle evidenze.** Il catalogo in [Provenienza](#provenienza-della-diagnostica-alice) risolve ciascun caso per file OOB e riga di `home`. In `task45-checkpoint/new-scenario-errors.txt` a `cebfc8c9` coincidono le firme dei 57 errori OOB_NO_POP, dei 78 avvisi OOB_OWNER e dei 140 avvisi OOB_SEARCH.
-
-**Traccia.** 57 errori e 0 warning. Log 145–201. [Ordini di battaglia](../TGC/history/units), 39 file · [AGC_oob.txt](../TGC/history/units/AGC_oob.txt#L7) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L2484-L2513) · [Alice · system_state.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp#L3510-L3517)
+In Victoria II 3.04, la Compagnie des Carabiniers di Monaco è presente
+nelle quattro fixture del 3 gennaio con un POP soldato da 50 a 3251.
+La traccia nativa documenta l'inserimento iniziale in armata senza
+sorgente. Il momento della successiva associazione resta indeterminato.
+Il caso è un riscontro circoscritto, senza dipendenza da parità completa
+fra i motori. [Traccia e indirizzi della verifica 3.04](https://github.com/Dumcem/The-Grand-Combo/blob/5213a74a20f2f13f06c0810829d968fc3eca2cd8/docs/rebaseline_backlog.md#oob_no_pop--reggimenti-privi-di-pop-soldato) · [Fixture 3.04 e Loader](deployment/runtime_lab_matrix.md#victoria-ii-e-loader)
 
 ### OOB_OWNER — Provincia d’origine sotto altro proprietario
 
-**A · Alta · P1 · Sorgenti · Misto · Entrambe.** Su Alice 1.3.0 erano esclusi 78 reggimenti distinti da OOB_NO_POP. Il fallback è adottato. Resta aperto il censimento di recuperi e spiazzamenti.
-
-Ordini di battaglia e confini. Riesaminare quando si possono verificare proprietà, data e intenti dello schieramento. Il ripristino richiede di preservare il ruolo storico.
-
-**Alice dopo 1.3.0.** Il commit `9e662b23b8e17d016d7f0c3f48df436a8ddf5dca`, integrato con #2241, aggiunge la ricerca nelle province possedute dal paese dell’armata quando il proprietario di `home` è diverso, anche se la provincia è senza proprietario. Il warning di proprietà rimane. Lo stesso ramo è presente nel `main` esaminato a `42adaf79c0115e261a87fa5f08e2dff28ad24bc4`. La scheda resta aperta per i casi residui. [Release 1.3.0](https://github.com/schombert/Project-Alice/releases/tag/v1.3.0) · [Commit Alice](https://github.com/schombert/Project-Alice/commit/9e662b23b8e17d016d7f0c3f48df436a8ddf5dca) · [PR #2241](https://github.com/schombert/Project-Alice/pull/2241/files) · [Ramo in main](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/parsing/parsers_declarations.cpp#L2581-L2639)
-
-**Simulazione statica al 1° gennaio 1836.** Dei 78 casi storici, **64 recuperati e 14 ancora esclusi**. Gaza e Kazakhstan rappresentano i due casi senza capacità nazionale idonea. Negli altri dodici casi i posti sono già occupati. Nessuno dei sette OOB_NO_POP storici nei paesi sovrapposti viene recuperato. Tre reparti già conservati perdono la sorgente a Kokand, per un **guadagno netto di +61** e **284 → 345** reggimenti conservati nei 38 paesi esaminati. Il totale riguarda la simulazione del fallback nel campione. Il censimento dei reparti conservati e della sorgente associata nel checkpoint adottato resta da fare. [Archivio dei Task 36, 37 e 45](#oob_no_pop--reggimenti-privi-di-pop-soldato) · [POP del 1836](../TGC/history/pops/1836.1.1) · [Storie provinciali](../TGC/history/provinces) · [Ricerca OOB](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/military/military_templates.hpp#L302-L316) · [Capacità per POP](https://github.com/schombert/Project-Alice/blob/42adaf79c0115e261a87fa5f08e2dff28ad24bc4/src/military/military.cpp#L1373-L1384)
-
-La simulazione segue l’ordine dei reggimenti nei file OOB e scala i posti dei singoli POP dopo ogni assegnazione. Con il fallback, a parità di capacità nazionale e sequenza OOB, l’ordine di iterazione delle province può cambiare il POP associato lasciando invariato l’insieme dei reparti conservati. I log storici identificano i reggimenti per file e riga di `home`. L’identità del POP scelto resta da osservare dove l’ordine effettivo incide.
-
-**Esclusioni residue nella simulazione.** Le righe `home` si riferiscono al file `TGC/history/units/<TAG>_oob.txt`. Le colonne delle righe sono in ordine corrispondente.
-
-| TAG | Righe `home` | Righe Task 36 | Causa nel fallback |
-| --- | --- | --- | --- |
-| CHH | 12, 17 | 323, 324 | Posti già occupati |
-| GAZ | 45 | 357 | Zero posti nazionali idonei |
-| GRE | 72 | 367 | Posti già occupati |
-| HDJ | 26 | 371 | Posti già occupati |
-| KAG | 20 | 380 | Posti già occupati |
-| KAL | 29, 34, 39, 44, 49, 54 | 381–386 | Posti già occupati |
-| KAZ | 7 | 387 | Zero posti nazionali idonei |
-| LUA | 12 | 404 | Posti già occupati |
-
-I **64 recuperi** corrispondono a tutte le altre righe della Traccia OOB_OWNER qui sotto. Nel catalogo Task 37, filtrare `gruppo = OOB_OWNER` e sottrarre le 14 `riga_log` della tabella. Le colonne `file` e `riga_file` identificano ogni recupero. I tre reparti spiazzati a Kokand appartengono allo schieramento già conservato in 1.3.0 e sono censiti separatamente.
-
-**Kokand.** Il fallback recupera i quattro irregolari alle righe 10, 15, 20 e 41. I primi sei reparti occupano tutti i posti disponibili. Perdono la sorgente la 6th Brigade e la 7th Brigade (`irregular`, `home = 1203`, righe 46 e 51) e la 2nd Brigade della seconda armata (`cavalry`, `home = 1195`, riga 57). Nella simulazione il totale passa da cinque a sei. [OOB Kokand](../TGC/history/units/KOK_oob.txt#L5)
-
-**Interpretazione storica di Kokand.** Le fonti rendono plausibili forze miste e forme diverse di reclutamento. Non attestano la numerazione o gli effettivi dei singoli reparti TGC e non dimostrano che la composizione simulata sia più fedele. Le origini da Bishkek e Naryn rimangono plausibili: la presenza e il controllo militari nella regione possono divergere dalla sovranità provinciale rappresentata nel gioco. Conservare i dati TGC finché emergano riscontri più precisi sul reclutamento e sullo schieramento dei reparti al 1836. [Khanato di Kokand, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/kokand-khanate/)
-
-**Gaza e Kazakhstan.** Sono i due casi già contati fra i 14 esclusi senza recupero. Gaza ha **zero posti POP idonei**. `Maputo Warriors` ha origine a `2049`, sotto proprietà e controllo `POR`, e l’armata è schierata a `2050`. I quattro irregolari con origine in territorio `GAZ` sono già censiti in [OOB_NO_POP](#oob_no_pop--reggimenti-privi-di-pop-soldato), log 160–163. Il massimo nazionale è 400 per POP soldato. A `2049` anche i POP da 400 e 250 sono sotto soglia. La presenza militare e tributaria di Gaza nella regione della baia non stabilisce la sovranità sull’intera provincia né la provenienza di questo reparto nel 1836. [OOB Gaza](../TGC/history/units/GAZ_oob.txt#L45) · [Storia di 2049](<../TGC/history/provinces/africa/2049 - Maputo.txt>) · [POP del Mozambico](../TGC/history/pops/1836.1.1/Mozambique.txt#L20) · [Ricerca sulla presenza di Gaza nella regione](https://newcontree.org.za/index.php/nc/article/view/247/986)
-
-Kazakhstan ha **zero posti POP idonei**, con un POP soldato da 200 in ciascuna delle due province possedute, `1187` e `2606`. `Juz Cavalry` ha `home = 1185` e l’armata ha `location = 1185` già nell’import upstream `4e64f2e8f`, con la provincia allora assegnata a `KAZ`. I due riferimenti precedono il cambio di etichetta della mappa del 2020. Il bersaglio geografico è il poligono dello Shu descritto in [PROVINCE_NAMES](#province_names--denominazioni-provinciali-divergenti-per-lo-stesso-id). Il nome storico del file `Yasi` da solo non documenta uno schieramento a Turkestan. A `cf7ac8cf52` il proprietario e il controllore sono `XIN`, con l’OOB ancora puntato allo stesso ID. Anche il POP soldato di `1185` conta 200. Il disallineamento tra OOB e proprietà è confermato, mentre origine, schieramento e proprietà storicamente appropriati restano da dimostrare. [OOB Kazakhstan](../TGC/history/units/KAZ_oob.txt#L1) · [POP del Kazakhstan](../TGC/history/pops/1836.1.1/Kazakhstan.txt#L260) · [OOB nell’import upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/blob/4e64f2e8fe55cef405118ca904bbb2f89b5bc47e/The-Grand-Combo/TGC/history/units/KAZ_oob.txt) · [Proprietà XIN in upstream](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/cf7ac8cf525415b240820306adcb41fbfec4b2e3)
-
-**Riscontro 3.04.** Nelle quattro fixture sintetiche del 3 gennaio, `Maputo Warriors` è associato al POP soldato 19629, di dimensione 400, nella provincia GAZ 2051. `Juz Cavalry` è associata al POP soldato 16796, di dimensione 200, nella provincia KAZ 1187. I due reparti sono presenti anche nei profili Loader. L'associazione finale usa quindi una provincia diversa da `home`, senza dimostrare il passaggio all'avvio che l'ha prodotta. Conservare proprietà, POP e schieramenti finché emergano riscontri sull'origine storica e un ripristino coerente in Alice. [Provenienza delle fixture](#oob_no_pop--reggimenti-privi-di-pop-soldato)
-
-**Traccia.** 0 errori e 78 warning. Log 292–296, 300–301, 303, 306, 312–315, 323–324, 329, 334–341, 357, 367, 370–372, 375–376, 378–387, 394–398, 404, 406–411, 413–414, 419, 430–431, 433–436, 439–446, 459–461, 464–466, 487, 509. [Ordini di battaglia](../TGC/history/units), 38 file · [ABA_oob.txt](../TGC/history/units/ABA_oob.txt#L20) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L2484-L2499) · [Alice · system_state.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp#L3510-L3517)
-
-**Alice dopo 1.3.0 · correzione inclusa in Dumcem.** Il codice upstream conserva il fallback per origini sotto altro proprietario e carica anche gli OOB dalle direttive delle storie paese per il rispettivo titolare. Restano obbligatori POP idonei e posti liberi. Il Task 09 registra la scomparsa degli errori OOB della 1.3.0. Al riesame dei singoli casi restano da confrontare schema 1836, reparti recuperati e spiazzati, file dedicati e riferimenti condivisi. Forzare reparti senza POP o oltre capacità richiede un contratto su rinforzi e perdite. [Caricamento](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/gamestate/system_state.cpp#L3183-L3204) · [Fallback](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/parsing/parsers_declarations.cpp#L2581-L2639) · [Rimozione](https://github.com/schombert/Project-Alice/blob/ed7941d246198687d44ac07d4770eedfd2daecdf/src/gamestate/system_state.cpp#L3275-L3280)
+Dei 78 casi storici 1.3.0, nel confronto con il checkpoint adottato
+risultano recuperati 64. **61 derivano dal fallback del motore e tre
+dalla correzione TGC dell'OOB condiviso di Baroda.** I 14 casi residui
+sono CHH (2), GAZ (1), GRE (1), HDJ (1), KAG (1), KAL (6), KAZ (1) e LUA
+(1). Separatamente, la competizione per i posti del fallback spiazza a
+Kokand la 6th Brigade, la 7th Brigade e la 2nd Brigade della seconda
+armata, già conservate in 1.3.0. Il Core candidato recupera i 14 residui
+e i tre reparti di Kokand. Le origini storiche controverse restano
+questioni di dati da riesaminare con fonti specifiche.
+[Righe storiche e casi territoriali](https://github.com/Dumcem/The-Grand-Combo/blob/5213a74a20f2f13f06c0810829d968fc3eca2cd8/docs/rebaseline_backlog.md#oob_owner--provincia-dorigine-sotto-altro-proprietario) · [OOB Kokand](../TGC/history/units/KOK_oob.txt) · [Baroda](#oob_shared_baroda--eserciti-iniziali-ricavati-da-un-oob-condiviso)
 
 ### OOB_SHARED_BARODA — Eserciti iniziali ricavati da un OOB condiviso
 
@@ -103,11 +90,26 @@ Kazakhstan ha **zero posti POP idonei**, con un POP soldato da 200 in ciascuna d
 
 ### OOB_SEARCH — Ricerca in un’altra provincia
 
-**D · Media · P2 · Sorgenti · Motore · Entrambe.** Nella diagnostica 1.3.0, 140 avvisi precedono la ricerca. In 83 casi Alice associa un POP altrove e in 57 ricade in OOB_NO_POP. Il cambio di sorgente può incidere sui rinforzi.
+La ricerca alternativa è funzionale. In 1.3.0, 83 dei 140 tentativi
+diagnosticati associano un POP in un'altra provincia. Gli altri 57
+coincidono con OOB_NO_POP. Il checkpoint adottato mantiene la ricerca
+ordinaria. Il candidato la conserva e usa anche un fallback nazionale
+per gli OOB eccezionali. In 3.04, la 2. Taxiarchia Pezikou con
+`home = 836` usa il POP 11530 in 834 nelle quattro fixture del 3
+gennaio. Riesaminare la ricerca solo per regressioni di eleggibilità,
+integrità dei legami o precedenza delle sorgenti.
+[Log e riscontro 3.04](https://github.com/Dumcem/The-Grand-Combo/blob/5213a74a20f2f13f06c0810829d968fc3eca2cd8/docs/rebaseline_backlog.md#oob_search--ricerca-in-unaltra-provincia) · [Diff Alice](https://github.com/schombert/Project-Alice/commit/9e662b23b8e17d016d7f0c3f48df436a8ddf5dca)
 
-**Confronto dei log e dei salvataggi.** I 57 fallimenti dei 140 tentativi storici sono già rappresentati in OOB_NO_POP. Dopo la 1.3.0, `9e662b2` emette OOB_SEARCH soltanto dopo un’assegnazione alternativa riuscita nel ramo con `home` posseduta. In 3.04, `2. Taxiarchia Pezikou` (log 362, `home = 836`) compare nei quattro salvataggi sintetici del 3 gennaio con il POP soldato 11530, di dimensione 2.100, nella provincia greca 834. La ricerca di una provincia alternativa è quindi osservabile anche in 3.04. Le priorità dei due motori e gli altri casi restano distinti. [Diff Alice](https://github.com/schombert/Project-Alice/commit/9e662b23b8e17d016d7f0c3f48df436a8ddf5dca) · [Provenienza delle fixture](#oob_no_pop--reggimenti-privi-di-pop-soldato)
-
-**Traccia.** 0 errori e 140 warning. Log 297–299, 302, 304–305, 307–311, 316–322, 325–328, 330–333, 342–356, 358–366, 368–369, 373–374, 377, 388–393, 399–403, 405, 412, 415–418, 420–429, 432, 437–438, 447–458, 462–463, 467–476, 478, 480–486, 488–508, 510–511. [Ordini di battaglia](../TGC/history/units), 70 file · [AFG_oob.txt](../TGC/history/units/AFG_oob.txt#L74) · [Alice · parsers_declarations.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parsers_declarations.cpp#L2495-L2513) · [Alice · military_templates.hpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/military/military_templates.hpp#L58-L74)
+L'area di lavoro del progetto conserva il censimento di confronto
+`OOB-01/censimento-oob-01.json` (SHA-256
+`85328d4d979580a63e9c1c5c2facc54dd560287367ceda9001077c08d432330e`),
+il modello `OOB-02/risultati-modello.json` (SHA-256
+`e47601a57d68a4be0d41ed3994374ddc565f4059d30b3161934d9362ef31a9f7`)
+e il confronto per reparto `OOB-06/censimento-serializzato.json`
+(SHA-256 `4dad6e6a5ef4498bec7850688957eb1219bdde35189b75bfba892fce272244db`).
+In `OOB-06/` sono conservati anche gli ingressi del replay, gli script
+di riproduzione, la provenienza del pacchetto e i log di build e test.
+[Archivio del binario e delle ricevute](deployment/runtime_lab_matrix.md#candidato-ordini-di-battaglia)
 
 ### KENESARY_TITLE — Titolo di Kenesary nell’OOB del 1836
 

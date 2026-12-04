@@ -132,6 +132,42 @@ e delle [iterazioni sulle concessioni navali](https://github.com/Dumcem/The-Gran
 Nelle iterazioni a `0b74f8668` e `9ece62837`, i prefissi di sessione
 sono rispettivamente `task10b-dumcem-` e `task10c-dumcem-`.
 
+#### Candidato ordini di battaglia
+
+La sessione isolata `oob06-dumcem-core` ha verificato il solo profilo
+`core+alice` con il motore [`452ce45c7eded34af972192c5fc56a497e9e0da9`](https://github.com/Dumcem/Project-Alice/commit/452ce45c7eded34af972192c5fc56a497e9e0da9)
+e i dati [`a3ee8e6a9df8317c189bd6f9c4e31ae3f2fe113a`](https://github.com/Dumcem/The-Grand-Combo/commit/a3ee8e6a9df8317c189bd6f9c4e31ae3f2fe113a).
+Il pacchetto Windows Release SSE è identificato dal manifest SHA-256
+`2c38986c12564c25604f331cf7ab8b33de9ab092083a9e848c9030f9daeb3a47`.
+Il checkpoint operativo resta `f126b642`. [Provenienza e inventario del candidato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#verified-historical-oob-candidate)
+
+| Fase | Esito |
+| --- | --- |
+| Deployment | `plan`, `apply` e `verify` riusciti, 16.429 file. Digest della ricevuta `5c5be47a036c4a7600eb9c6cb3e8a4e2b9f78836a3f6d880e28a51490890f8cd`. |
+| Generazione | Descrittore Core `TGCAlice`, scenario **193**, formato save del motore **47**. Zero errori e 320 avvisi. Le 74 diagnostiche di esclusione della qualifica adottata sono sostituite da 74 diagnostiche OOB attese. Le altre firme coincidono con `task11-dumcem-core`. |
+| Record serializzati | 1.322 reggimenti nazionali, 36 associazioni ribelli e 1.247 sorgenti ordinarie originarie preservate. Nessuna esclusione nazionale residua o sorgente difforme. |
+| Caricamento | Lo stesso binario ha raggiunto la finestra iniziale con due risposte consecutive. Non è stato eseguito un censimento diretto dello stato in memoria dopo il caricamento. |
+| Chiusura e host | Guest chiuso, lista Sandbox vuota. Nessuna variazione nei 105 ambiti protetti, inclusi gli ingressi in sola lettura. |
+
+Lo scenario `dumcem-scenario.bin` ha SHA-256
+`7270e0713b7f854580afa80fff9355ef40c3ededca2de1935c14de96ec9a8844`
+e checksum interno
+`f53c8403530b39ce4d839e4b8a90b4333c3fc5f35fd5dba19014c6229f7151c7`.
+Nell'archivio locale del laboratorio, `sessions/oob06-dumcem-core/raw/`
+conserva il binario, `plan.json`, `apply.json`, `verify.json`,
+`scenario-parameters.json`, `dumcem-scenario_errors.txt`,
+`dumcem-scenario.json`, `dumcem-load.json` e `export-sha256.json`.
+Il digest dell'archivio verificato di 19 file è
+`66a436285379b166f836afa66e2450078d2ebd3bbbfccb3bd18daebffb3824bd`.
+La directory della sessione conserva configurazione, avvio, chiusura e
+controlli host. La ricetta, il bundle dati e il pacchetto verificato sono
+in `transfer/oob06-dumcem-core/request/`.
+
+L'equivalenza degli input OOB pertinenti e delle assegnazioni nelle fixture
+precedenti sostiene l'applicabilità a Timeline. Con il candidato è stato
+generato solo Core. La verifica si ferma alla finestra iniziale e non
+qualifica campagne o bilanciamento. [Censimento e condizioni di riesame](../rebaseline_backlog.md#ordini-di-battaglia-e-storia)
+
 ### Alice 1.3.0 storica
 
 La qualifica storica a TGC `3c3be0d63` usava i descrittori condivisi
