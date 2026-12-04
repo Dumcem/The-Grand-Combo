@@ -1475,7 +1475,7 @@ richiesto scenari, build, prove di campagna, validator o audit 1966.
 **NAVAL_AI · PR #2367.** Il Task 03B ha riallineato senza conflitti il
 selettore al `main` ufficiale `a3006d9e8d229dc52877a5dd76a6cfab230a745d` e ha
 aggiunto una regressione sul superamento della capacità di rifornimento navale.
-La patch pubblicata punta a `4e58db274eb71e9d099039c1f68a60d64a781a7e`. Il `main`
+La revisione pubblicata al Task 03B era `4e58db274eb71e9d099039c1f68a60d64a781a7e`. Il `main`
 lascia la coda vuota se la classe preferita richiede un porto di livello 2 e
 l'unico porto è di livello 1, anche con un'alternativa sbloccata e costruibile.
 La patch seleziona una classe per categoria e per ciclo, per scafo base e ID a
@@ -1502,15 +1502,64 @@ e contabilizzazione degli ordini effettivi. Il tetto per classe resta
 distinto dalla penalità globale. La composizione usa scenario 192 e save 45.
 [PR #2363](https://github.com/schombert/Project-Alice/pull/2363)
 
-Alla verifica del Task 03B, il 2 dicembre 2026, la PR era Draft e risultava integrabile
-sulla base verificata. Build Matrix e Build AppImage sono in `action_required`
-in attesa di autorizzazione, con zero job avviati. Su questo commit la CI
-ufficiale non ha ancora compilato, eseguito test o prodotto pacchetti.
+Build Matrix e Build AppImage hanno superato le verifiche ufficiali su
+`4e58db27` dopo la pubblicazione.
 [Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/46922543863)
 · [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/46922544463)
 
+<a id="alice-naval-ai-review-2367"></a>
+
+**Follow-up della review del 4 dicembre 2026.** La PR #2367 è aperta, con
+review `COMMENTED`. La revisione pubblicata
+[`c8e7acdb`](https://github.com/Dumcem/Project-Alice/commit/c8e7acdb3001ad2f99a335b74b36624d381c6bb3)
+prova prima la miglior classe sbloccata e cerca il ripiego in modo
+incrementale. La graduatoria conserva scafo base e ID più basso a parità.
+Il riepilogo raccoglie anche il costo di rifornimento minimo delle classi
+sbloccate. L'ammissibilità per il budget della classe selezionata resta
+distinta dalla costruibilità.
+[Risposta nel thread](https://github.com/schombert/Project-Alice/pull/2367#discussion_r4796862252)
+
+Al primo ripiego che li richiede, il selettore calcola i livelli massimi
+delle basi costiere possedute e controllate, per tutti i porti e per quelli
+domestici. Li riusa fino alla fine del ciclo di quella nazione. L'attivazione,
+la proprietà, il controllo e la capitale sono riletti a ogni ciclo. Il
+predicato legge anche gli ordini accodati durante il ciclo e, con #2363, lo
+spazio residuo per classe. Una cache duratura della classe vincente avrebbe
+bisogno di invalidazioni anche per scenari, caricamenti, effetti scriptati e
+scadenza del disarmo. Il riepilogo usa solo dati correnti e memoria locale.
+
+Il selettore elimina vettori e ordinamenti delle classi e conserva
+l'ordinamento dei porti. Con tre classi in ordine crescente di scafo e 24
+porti, il modello conta 1→1 chiamate al predicato se la preferita può usare il
+primo porto, 49→25 se due classi richiedono basi troppo avanzate, 72→24 se
+tutte richiedono basi troppo avanzate e 25→26 se la preferita è a tetto e il
+miglior ripiego è esaminato dopo un'alternativa costruibile. Nei casi di
+ripiego il riepilogo può richiedere una lettura dei livelli dei 24 porti.
+Con tutte le classi a tetto il limite resta 72 chiamate. Su MSVC il precedente
+ordinamento di tre classi usa da due a cinque confronti di scafo secondo
+l'ordine degli ID. Il percorso della preferita ne usa due. Sono conteggi di
+operazioni, senza misure dei tempi di esecuzione.
+
+Su Windows x64, MSVC 2022 e Ninja compilano `Alice`, `AliceIncremental`
+e `tests_project` in Debug e Release SSE. In ciascun profilo autonomo
+passano 11 casi Catch2 con 184 asserzioni e 20 CTest. Le fixture nuove
+confrontano 24 permutazioni di ID con il selettore ordinato e rieseguono
+il ciclo dopo cambi di attivazione, base navale, controllo, capitale e
+proprietà. La composizione isolata Release SSE applica il selettore a
+`64237f52`, che include #2363 a `1fd89dc0`, e supera 10 casi Catch2 con
+168 asserzioni e 10 CTest. Il merge
+[`0deda14d`](https://github.com/Dumcem/Project-Alice/commit/0deda14dfe3a87d0ea725d5d86e756c87c3d61c1)
+sul ramo consolidato `tgc` supera in entrambi i profili 48 casi Catch2 con
+1.376 asserzioni e 48 CTest, comprese le interazioni tra le cinque
+correzioni del motore. I formati scenario/save restano quelli delle basi
+verificate. Le verifiche si limitano a build e fixture deterministiche.
+Alla pubblicazione, la CI ufficiale su `c8e7acdb` richiede autorizzazione.
+[Build Matrix](https://github.com/schombert/Project-Alice/actions/runs/47290657581)
+· [Build AppImage](https://github.com/schombert/Project-Alice/actions/runs/47290657566)
+
 Il ripiego su una classe costruibile è incluso nel
-[checkpoint Dumcem adottato](#alice-task-09). Varietà delle flotte,
+[checkpoint Dumcem adottato `f126b642`](#alice-task-09) nella revisione
+originaria. Varietà delle flotte,
 ruolo delle portaerei, bilanciamento navale e confronto con Victoria II
 restano aperti.
 

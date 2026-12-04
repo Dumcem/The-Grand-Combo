@@ -148,6 +148,9 @@ Il 3 dicembre 2026 le PR TGC #444–448 e le PR Alice #2363–2367 risultano
 aperte e Ready for review. Nessuna è integrata nelle basi upstream qui
 registrate. Le cinque correzioni del motore sono già effettive nel
 [checkpoint adottato](rebaseline_backlog.md#alice-task-08-checkpoint).
+Il 4 dicembre il ramo della #2367 e il ramo Alice `tgc` hanno ricevuto
+l'ottimizzazione del selettore navale. Il checkpoint operativo resta
+`f126b642`. [Provenienza, verifiche e stato della review](rebaseline_backlog.md#alice-naval-ai-review-2367)
 Per TGC #444–447 valgono i riscontri delle [concessioni navali](#sub_unit--concessioni-navali).
 Seguire le PR nel normale lavoro. I casi #428–442, la fascia dei pagamenti
 dei vassalli #421 e gli ID delle partizioni #427 hanno già una soluzione
