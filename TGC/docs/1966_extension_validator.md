@@ -130,9 +130,11 @@ fallback are not certified. Localisation/tier/cleanup checks remain manifest
 scoped: broadening target validation does not claim broad localisation coverage.
 
 The validator reports physical unit-modifier limitations by property for the
-selected `--profile`. The default `alice-adopted` is Dumcem `f126b642`.
-`alice-candidate` identifies local 02.07–02.10 work on `fcf827ca`, pending
-integrated qualification. `alice_1.3.0` keeps the historical reference.
+selected `--profile`. The default `alice-adopted` identifies Dumcem
+`8c207d3f`, qualified in 02.12. `alice-f126b642` preserves the previous
+checkpoint. `alice_1.3.0` keeps the official historical reference.
+`alice-candidate` is a command-line alias for `alice-adopted` and
+reproduces the 02.12 capabilities under the current report identity.
 `victoria_ii` inventories the scoped 3.04 native evidence and leaves the general
 numeric schema unresolved. Structural PASS concerns the declared static
 checks. See the [auditor contracts](1966_balance_audit.md#raw-values-versus-engine-applied-values)
@@ -248,13 +250,13 @@ All profiles cover the same 300 technologies and 230 scoped inventions.
 | 02.06 reference | PASS | 31 | 0 / 1807 / 2972 |
 | Victoria II 3.04 | PASS | 0 in verified narrow scope | 0 / 1693 / 2848 |
 | Alice 1.3.0 historical | PASS | 30 | 0 / 1806 / 2974 |
-| Dumcem adopted | PASS | 30 | 0 / 1794 / 2986 |
-| Dumcem candidate | PASS | 22 | 0 / 1763 / 2987 |
+| Dumcem previous checkpoint (alice-f126b642) | PASS | 30 | 0 / 1794 / 2986 |
+| Dumcem adopted (8c207d3f) | PASS | 22 | 0 / 1763 / 2987 |
 
 The former nested `supertankers` assignment accounts for one removed property
-warning. The historical and adopted validators find 22 organisation conversions,
+warning. The historical and previous-checkpoint validators find 22 organisation conversions,
 four unsupported supply groups and four unsupported strength modifiers.
-The candidate retains the 22 conversions. Audit adoption also moves 12 unit
+The adopted profile retains the 22 conversions. Audit adoption also moves 12 unit
 `limit_per_port` findings from WARN to INFO. The candidate removes 23 ignored
 base maximums and the eight unsupported research modifiers from WARN. The two
 national attrition inventories and the candidate strength contract add INFO.

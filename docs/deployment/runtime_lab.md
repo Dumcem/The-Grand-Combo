@@ -80,7 +80,7 @@ tra profili che usano gli stessi percorsi utente.
    `mod\script_extender\common\se_cb_types.generated.txt`, INI e
    output di entrambi i plugin in ogni radice. Aggiungere i percorsi
    scoperti al perimetro e interrompere in caso di violazione.
-   [Known Folders nel checkpoint adottato](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/filesystem/simple_fs_win.cpp)
+   [Known Folders nel checkpoint storico](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/filesystem/simple_fs_win.cpp)
 
 Per confronti mirati, `snapshot_runtime_paths.py` accetta etichette e
 percorsi espliciti. Registra percorsi, assenze, directory vuote,

@@ -12,7 +12,7 @@ import re
 import struct
 
 from lib_1966_parser import ScriptError, member, scalar, parse_file, read_text
-from lib_1966_semantics import ADOPTED, ALICE, ALICE_PROFILES, CANDIDATE
+from lib_1966_semantics import ADOPTED, ALICE, ALICE_PROFILES, PREVIOUS
 
 
 def alice_research_atom(node, definitions):
@@ -340,13 +340,13 @@ def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shor
             level = base(u, 'min_port_level')
             if level is None or not any(p >= level for p in ports) or (overseas and not units[u]['can_build_overseas']):
                 return False
-            if engine in {ADOPTED, CANDIDATE}:
+            if engine in {PREVIOUS, ADOPTED}:
                 limit = projections[u]['stats'].get('limit_per_port', {}).get('baseline')
                 ceiling = naval_port_ceiling(limit, level, ports)
                 return ceiling is None or class_counts.get(u, 0) < ceiling
             return True
         locally_buildable = [u for u in candidates if can_build(u)]
-        if locally_buildable and engine in {ADOPTED, CANDIDATE}:
+        if locally_buildable and engine in {PREVIOUS, ADOPTED}:
             eligible_hull = max(base(u, 'hull') for u in locally_buildable)
             selected_buildable = [u for u in locally_buildable if base(u, 'hull') == eligible_hull]
         else:
@@ -376,7 +376,7 @@ def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shor
             'refit_candidates': refit, 'refit_unverified': [u for u in candidates
                 if u not in scores and not units[u].get('primary_culture') and u not in shortages],
             'assumed_shortages': sorted(shortages),
-            'port_fallback': engine in {ADOPTED, CANDIDATE}, 'actual_execution': 'unverified',
+            'port_fallback': engine in {PREVIOUS, ADOPTED}, 'actual_execution': 'unverified',
             'refit_result': 'type replaced; strength=0.01; repair and fleet composition not simulated'}
     return rows
 

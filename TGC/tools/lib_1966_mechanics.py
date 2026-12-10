@@ -8,7 +8,7 @@ All at https://github.com/schombert/Project-Alice/tree/v1.3.0/src .
 """
 from lib_1966_parser import member, scalar, integer, number, parse_file, unique_definitions
 from lib_1966_semantics import (
-    ADOPTED, ALICE, CANDIDATE, V2, effect_body, research_supply_entries,
+    ADOPTED, ALICE, PREVIOUS, V2, effect_body, research_supply_entries,
 )
 from lib_1966_functional import alice_research_atom, technology_predecessors
 
@@ -67,7 +67,7 @@ def report_national_attrition(composition, inventory, engine, rep):
             if not node.is_group and node.operator == '=']
     total = sum(row['value'] for row in rows)
     # Native evidence establishes the multiplier in the range of these contents.
-    factor = {CANDIDATE: max(0., 1. + total), V2: 1. + total, ADOPTED: 1.}.get(engine)
+    factor = {ADOPTED: max(0., 1. + total), V2: 1. + total, PREVIOUS: 1.}.get(engine)
     factor_label = f'{factor:.6g}' if factor is not None else 'unverified'
     without_td22 = sum(row['value'] for row in rows if row['owner'] != ('invention', 'supertankers'))
     rep.add('INFO', f'{composition}: national naval_attrition declared={total:.6g}; '
@@ -76,7 +76,7 @@ def report_national_attrition(composition, inventory, engine, rep):
             code='national_naval_attrition', category='mechanics', engine=engine,
             evidence='native_3.04_geographic_consumer' if engine == V2 else 'selected_Alice_geographic_consumer',
             data={'declared_total': total, 'without_supertankers': without_td22, 'geographic_factor': factor,
-                  'consumer_applies': engine in {CANDIDATE, V2} if factor is not None else None,
+                  'consumer_applies': engine in {ADOPTED, V2} if factor is not None else None,
                   'shortage_factor': 1. if factor is not None else None, 'assignments': rows})
 
 
@@ -142,7 +142,7 @@ def report_consumers(units: dict, projections: dict, rep, dependencies=None, eng
                 code='consumer_factors', category='mechanics', engine=engine, unit=unit,
                 evidence='pinned_consumer_formula', uncertainty='no full battle or placement simulation', data=scenarios)
         for stat, q in sorted(qs.items()):
-            if stat == 'max_strength' and engine == CANDIDATE and 'declared_baseline' in q:
+            if stat == 'max_strength' and engine == ADOPTED and 'declared_baseline' in q:
                 declared_min = q['declared_baseline'] + sum(min(0, x['value']) for x in q['assignments'])
                 if declared_min < 1:
                     rep.add('WARN', f'{unit}: declared max_strength can fall below 1 in the relaxed subset; '
@@ -306,7 +306,7 @@ def report_availability(inventory, units, projections, files, timing, rep, engin
         if raw is not None and float(raw)!=required:
             rep.add('WARN',f'{unit}: raw port token {raw} is parsed as integer {required}; V2 unverified.',
                     code='port_integer_conversion',category='engine_semantics',engine=engine,unit=unit,stat='min_port_level')
-        if engine in {ADOPTED, CANDIDATE}:
+        if engine in {PREVIOUS, ADOPTED}:
             limit = projections[unit]['stats'].get('limit_per_port', {}).get('baseline')
             rep.add('INFO', f'{unit}: national class ceiling per eligible owned port={limit}; '
                     'existing ships and queued orders consume the ceiling. Site control is checked separately.',

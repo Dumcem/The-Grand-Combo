@@ -28,11 +28,11 @@ WARN/INFO return 0. Optional `--core-root` and `--timeline-root` select relative
 repository directories with matching adjacent `.mod` descriptors. The tool does
 not inspect the live installation, launcher, scenarios or saves.
 
-The default `--profile alice-adopted` uses Dumcem `f126b642`. The selectable
-profiles also include `alice_1.3.0` for the historical reference,
-`victoria_ii` for scoped Victoria II Steam 3.04 evidence, and
-`alice-candidate` for local work 02.07–02.10 on `fcf827ca`. The candidate
-has formats scenario 195 and save 47 and awaits integrated qualification.
+The default `--profile alice-adopted` uses Dumcem `8c207d3f`, qualified in
+02.12, with scenario format 195 and save format 47. The selectable profiles
+include `alice-f126b642` for the previous checkpoint, `alice_1.3.0` for the
+official historical reference and `victoria_ii` for scoped Steam 3.04 evidence.
+The historical command spelling `alice-candidate` aliases `alice-adopted`.
 Text and JSON reports identify the selection. The V2 selection retains the
 source-based checks and labels the Alice-only horizon comparison explicitly.
 
@@ -122,7 +122,7 @@ schema. Alice evidence must not be copied to V2.
 - [Directory loading](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp).
 
 `max_strength` and `limit_per_port` are discarded in historical Alice 1.3.0.
-The adopted profile applies `limit_per_port`. The candidate also applies
+Both Dumcem checkpoints apply `limit_per_port`. The adopted one also applies
 base and research `max_strength`. The schema distinguishes base
 properties from technology/invention modifiers. `defense` canonicalizes to
 `defence` for Alice/raw inventory only, while preserving the spelling and V2 gap.
@@ -153,7 +153,7 @@ non-assignment effect/modifier operators and malformed known numeric values
 stop structural analysis. Repeated nonnumeric base properties remain outside
 the verified contract. Unsupported grouped
 `supply_cost` modifier groups are preserved as explicit limitations in the
-historical and adopted Alice profiles. The candidate parses their commodity
+historical and previous Alice profiles. The candidate parses their commodity
 entries and reports them through the separate supply basket projection. The reader remains a
 structural subset, not the whole engine grammar. Required Lua/GUI patterns in the
 validator remain targeted checks, not full parsers for those languages.
@@ -236,7 +236,7 @@ least one listed good is present; production mapping means a recipe exists.
 Neither proves economic availability or adequate quantities.
 
 The conditional supply index uses the effective basket in each scenario and
-configured base prices. In the adopted and candidate profiles, nominal quantity
+configured base prices. In the previous and adopted profiles, nominal quantity
 per commodity equals basket amount times `max(0.01, national + unit consumption)`
 times relative strength. Black-flagged regiments receive no supply in this
 consumer. The report assumes national modifier zero, full relative strength and
@@ -274,8 +274,8 @@ hull or gun power fields, and the tool has no current-unit or battle outcomes.
 
 The nominal direct totals are −0.30 in Core, −0.40 in Timeline without TD22
 and −0.45 with `supertankers`. The native 3.04 consumer applies those totals to
-the geographic component. The adopted Alice consumer ignores the field.
-Candidate 02.10 applies `max(0, 1 + total)` to the geographic component, yielding
+the geographic component. The previous Alice consumer ignores the field.
+The adopted checkpoint applies `max(0, 1 + total)` to the geographic component, yielding
 0.55 with all Timeline assignments. The `supply_range` distance test and damage
 from insufficient supply have separate inputs. No profile projects the original
 nested TD22 assignment as ship attrition. [Provenance and native evidence](../../docs/rebaseline_backlog.md#reconciliation-timeline-0211)
@@ -527,7 +527,7 @@ can separately exclude refit candidates. Actual construction also needs ownershi
 control, disarmament checks, goods, capacity, budget and available queues.
 
 The historical profile ranks by **base hull** in each category and then checks
-ports, with no fallback. In the adopted and candidate profiles, the ranking
+ports, with no fallback. In the previous and adopted profiles, the ranking
 selects the highest base hull compatible with the assumed site and national
 class ceiling. The scenario assumes there is room in the fleet budget and does
 not predict additional orders after selection. Equal hull candidates remain a set here:

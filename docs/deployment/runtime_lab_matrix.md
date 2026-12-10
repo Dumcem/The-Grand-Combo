@@ -83,7 +83,7 @@ ripresenti in finestra o lo schermo intero diventi un requisito.
 
 ### Alice Dumcem
 
-Checkpoint `f126b642cff401e229765c1f29486eaa3ba0e616`, pacchetto completo
+Checkpoint precedente `f126b642cff401e229765c1f29486eaa3ba0e616`, pacchetto completo
 Windows Release SSE, scenario 193 e save 47. Identità e controlli del
 pacchetto sono nella
 [documentazione del motore](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages).
@@ -169,6 +169,10 @@ generato solo Core. La verifica si ferma alla finestra iniziale e non
 qualifica campagne o bilanciamento. [Censimento e condizioni di riesame](../rebaseline_backlog.md#ordini-di-battaglia-e-storia)
 
 #### Candidato Timeline 02.12
+
+Checkpoint adottato localmente il 10 dicembre 2026 come
+`tgc-checkpoint-2026-12-10`. Le sessioni documentano gli input 02.12.
+La distribuzione operativa e la pubblicazione restano distinte.
 
 I due profili sono stati verificati con TGC `34641595232275acaaf3c0d7a8a47a61ebcfae4d`
 e Alice `8c207d3fb611f2feab76f079c339b78b63d86ced`, su riferimenti Git locali di qualifica.

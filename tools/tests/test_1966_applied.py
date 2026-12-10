@@ -86,7 +86,8 @@ class AppliedFixtures(unittest.TestCase):
         q = s.project_unit(data, xs)['stats']
         self.assertEqual(q['fire_range']['final'], 2.5)
         self.assertEqual(q['hull']['final'], 13)
-        self.assertEqual(q['max_strength']['status'], 'ignored')
+        self.assertEqual(q['max_strength']['final'], 100.)
+        self.assertEqual(s.project_unit(data, xs, s.PREVIOUS)['stats']['max_strength']['status'], 'ignored')
         self.assertEqual(s.project_unit(data, xs, s.V2)['stats'], {})
         self.assertEqual(s.property_evidence('colonial_points', '5', 'modifier', s.ALICE).status, 'unsupported')
 

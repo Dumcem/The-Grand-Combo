@@ -371,6 +371,14 @@ class ReconciledProfiles(unittest.TestCase):
         from lib_1966_functional import naval_port_ceiling
 
         self.assertEqual(semantics.property_evidence('limit_per_port', '2', 'base', semantics.ADOPTED).value, 2)
+        self.assertEqual(semantics.property_evidence('max_strength', '123', 'base', semantics.PREVIOUS).status, 'ignored')
+        self.assertEqual(semantics.property_evidence('max_strength', '123', 'base', semantics.ADOPTED).value, 123)
+        import argparse
+        parser = argparse.ArgumentParser()
+        semantics.add_profile_argument(parser)
+        self.assertEqual(parser.parse_args([]).profile, semantics.ADOPTED)
+        self.assertEqual(parser.parse_args(['--profile', 'alice-candidate']).profile, semantics.ADOPTED)
+        self.assertEqual(parser.parse_args(['--profile', 'alice-f126b642']).profile, semantics.PREVIOUS)
         self.assertEqual(semantics.property_evidence('limit_per_port', '2', 'base', semantics.ALICE).status, 'ignored')
         self.assertEqual(naval_port_ceiling(2, 4, [1, 4, 5]), 4)
         self.assertEqual(naval_port_ceiling(0, 4, [4]), 0)
@@ -399,7 +407,7 @@ class ReconciledProfiles(unittest.TestCase):
 
     def test_candidate_uses_the_effective_script_values_and_prices(self):
         process = subprocess.run(
-            [sys.executable, '-B', 'TGC/tools/audit_1966_balance.py', '--json', '--profile', semantics.CANDIDATE],
+            [sys.executable, '-B', 'TGC/tools/audit_1966_balance.py', '--json', '--profile', semantics.ADOPTED],
             cwd=ROOT, capture_output=True, text=True,
         )
         self.assertEqual(process.returncode, 0, process.stderr or process.stdout[:1000])

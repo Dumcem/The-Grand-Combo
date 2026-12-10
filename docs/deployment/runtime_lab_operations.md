@@ -204,7 +204,7 @@ effettivo e la sua identità separatamente.
    preservare la diagnostica precedente e conservare `scenario_errors.txt`,
    hash, versione dello scenario e gli eventuali bookmark generati.
    Verificare la selezione delle radici prima di attribuire i diagnostici
-   al profilo. [Launcher al checkpoint](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/launcher/launcher_main_win.cpp)
+   al profilo. [Launcher della ricetta storica `f126b642`](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/launcher/launcher_main_win.cpp)
 3. Registrare generazione e caricamento separatamente. La qualifica
    del checkpoint usava una finestra iniziale responsiva e uscita 0.
    Un errore `WGL_ARB_create_context` ha richiesto la configurazione

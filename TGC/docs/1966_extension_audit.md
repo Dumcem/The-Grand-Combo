@@ -7,9 +7,9 @@ structural guarantees and their declared scope.
 
 The [balance auditor reference](1966_balance_audit.md) explains which findings
 come from raw script and which rely on engine-specific consumers. The fork
-supports Victoria II 3.04 and the [adopted Dumcem checkpoint](../../docs/rebaseline_backlog.md#alice-task-09).
-The auditor also exposes the historical Alice 1.3.0 and local 02.07–02.10 candidate
-profiles. [Candidate qualification remains open](../../docs/rebaseline_backlog.md#reconciliation-timeline-0211). The 300
+supports Victoria II 3.04 and the [adopted Dumcem checkpoint](../../docs/deployment/runtime_lab_matrix.md#candidato-timeline-0212).
+The auditor also exposes Alice 1.3.0 and the previous Dumcem checkpoint
+`f126b642` as historical profiles. The 300
 technology entries establish structural coverage, while numerical bands remain
 provisional. Functional behavior, gameplay balance and runtime stability each
 require their own evidence.

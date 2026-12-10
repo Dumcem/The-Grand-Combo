@@ -15,7 +15,7 @@ from lib_1966_parser import (
     scalar, unique_definitions, walk, read_json,
 )
 from lib_1966_semantics import (
-    CANDIDATE, PROFILES, add_profile_argument, canonical_stat, effect_body,
+    ADOPTED, PROFILES, add_profile_argument, canonical_stat, effect_body,
     numeric_modifier_entries, report_modifier_semantics,
 )
 from lib_1966_diagnostics import Reporter
@@ -208,7 +208,7 @@ def _run() -> int:
     semantic_rep = Reporter()
     if not failures:
         goods = set()
-        if args.profile == CANDIDATE:
+        if args.profile == ADOPTED:
             for category in parse_file(inventory.require('common/goods.txt')).definitions:
                 goods.update(unique_definitions(category.children))
         report_modifier_semantics(unit_target_files, unit_keys, semantic_rep, args.profile, goods)

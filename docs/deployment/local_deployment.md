@@ -87,8 +87,9 @@ targeted by three Cherkasy renaming rules.
 ### Project Alice profiles
 
 Use a Victoria II game-data root prepared with the verified Windows runtime
-package for the adopted checkpoint `f126b642cff401e229765c1f29486eaa3ba0e616`
-(`tgc-checkpoint-2026-12-02`). The
+package for the adopted checkpoint `8c207d3fb611f2feab76f079c339b78b63d86ced`
+(`tgc-checkpoint-2026-12-10`, adopted locally on 10 December 2026). The operational
+root still uses `f126b642`. The
 [engine package documentation](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages)
 describes the package identity and required assets. The
 root must be separate from the targets of the four Victoria II deployment
@@ -113,6 +114,26 @@ also checks the canonical Timeline override list used by the Extender build.
 The Alice factory trigger covers completed factories, including closed ones,
 in the owner's part of a state. When a factory type changes in either profile,
 update the shared predicate and run the Alice profile tests.
+
+### Scenario compatibility and rollback
+
+The adopted engine requires scenario format 195. Format 193 caches are
+incompatible. Both checkpoints use save format 47. A save also needs the
+matching scenario checksum, so retain the matching engine, TGC data and
+scenario for any campaign that must remain playable. Preserve installed
+files and caches until a separate deployment is authorized.
+
+For rollback retain engine `f126b642cff401e229765c1f29486eaa3ba0e616`,
+tag `tgc-checkpoint-2026-12-02`, package
+`2026-12-03-f126b642-win64-sse-runtime` and manifest SHA-256
+`aacceac94667d84a04947111bab63a46c00d1ec51637ff87cbd1fd6bd9722598`.
+The historical qualification used TGC
+`0bf8f38b0bcca7507979974436d2decd11251dff`. The operational revision and
+scenario identities are recorded below. The historical qualification
+exports retain the receipts but lack the two scenario binaries. Reuse an
+existing scenario only when its engine version, deployed inputs and
+checksum match. Otherwise, generate and verify a new scenario from
+authorized inputs. [Scenario evidence](runtime_lab_matrix.md#alice-dumcem)
 
 ### Operational installations
 

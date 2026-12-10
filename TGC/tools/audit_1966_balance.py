@@ -24,7 +24,7 @@ from lib_1966_mechanics import (
 from lib_1966_functional import ResearchDependencies, alice_research_atom, report_functional
 from lib_1966_runtime import compose_runtime, unit_definitions
 from lib_1966_semantics import (
-    ADOPTED, ALICE, ALICE_PROFILES, CANDIDATE, PROFILES, V2, add_profile_argument, BASE_KNOWN, canonical_stat, effect_body,
+    ADOPTED, ALICE, ALICE_PROFILES, PROFILES, V2, add_profile_argument, BASE_KNOWN, canonical_stat, effect_body,
     named_entries, numeric_modifier_entries, property_evidence, projected_stat, project_unit, VARIABLE, report_modifier_semantics,
 )
 
@@ -616,7 +616,7 @@ def _run() -> int:
     inferred_years = build_year_inference(scan_files)
     alice_years = build_year_inference(scan_files, engine=engine if engine in ALICE_PROFILES else ADOPTED)
     report_modifier_semantics(scan_files, discovered_units, rep, engine, goods_costs)
-    baskets = research_basket_inventory(scan_files, unit_inputs, goods_costs) if engine == CANDIDATE else {}
+    baskets = research_basket_inventory(scan_files, unit_inputs, goods_costs) if engine == ADOPTED else {}
     direct_blocks = sum(e.source == "direct" for e in inferred_years.values())
     bound_blocks = sum(e.source == "availability_bound" for e in inferred_years.values())
     unknown_blocks = len(inferred_years) - direct_blocks - bound_blocks
@@ -787,7 +787,7 @@ def _run() -> int:
                                   naval_construction_projections(inventory, effective_units, alice_years, engine), rep, engine)
     report_national_attrition('core', core_inventory, engine, rep)
     report_national_attrition('core + Timeline', inventory, engine, rep)
-    if engine == CANDIDATE:
+    if engine == ADOPTED:
         rep.add('INFO', 'Candidate max_strength: declared base plus active per-class and domain research; '
                 'effective floor=1 after summation. A changed maximum preserves current absolute points up to the new cap. '
                 'Combat damage uses standard points; attrition and recovery remain percentages. '

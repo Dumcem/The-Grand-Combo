@@ -12,19 +12,20 @@ from lib_1966_parser import Node, ScriptError, number
 
 ALICE = 'alice_1.3.0'
 ADOPTED = 'alice-adopted'
-CANDIDATE = 'alice-candidate'
+PREVIOUS = 'alice-f126b642'
 V2 = 'victoria_ii'
-ALICE_PROFILES = (ALICE, ADOPTED, CANDIDATE)
+ALICE_PROFILES = (ALICE, PREVIOUS, ADOPTED)
 PROFILES = {
     V2: 'Victoria II Steam 3.04',
     ALICE: 'Project Alice 1.3.0 (historical reference)',
-    ADOPTED: 'Dumcem Project Alice f126b642 (adopted)',
-    CANDIDATE: 'Dumcem Project Alice fcf827ca + local 02.07–02.10 (unqualified candidate)',
+    PREVIOUS: 'Dumcem Project Alice f126b642 (previous checkpoint)',
+    ADOPTED: 'Dumcem Project Alice 8c207d3f (adopted, qualified in 02.12)',
 }
 
 
 def add_profile_argument(parser):
     parser.add_argument('--profile', choices=PROFILES, default=ADOPTED,
+                        type=lambda name: ADOPTED if name == 'alice-candidate' else name,
                         help='semantic profile (default: %(default)s); no engine is run')
 
 VARIABLE = frozenset('default_organisation maximum_speed build_time supply_consumption attack defence support siege hull gun_power torpedo_attack reconnaissance fire_range maneuver evasion discipline'.split())
@@ -57,12 +58,12 @@ def property_evidence(key: str, raw: str, context: str, engine: str) -> Property
     key = canonical_stat(key)
     if engine == V2:
         return PropertyEvidence('unverified', None, None, 'V2 script application/type not established by Alice sources')
-    if key == 'max_strength' and engine == CANDIDATE:
+    if key == 'max_strength' and engine == ADOPTED:
         value = fixed_decimal(raw, -2147483.648, 2147483.647, upper_inclusive=True)
         if value is None:
             return PropertyEvidence('invalid', 'real', None, 'outside candidate max_strength source format')
         return PropertyEvidence('applied', 'real', value, 'candidate maximum in standard points')
-    port_cap = key == 'limit_per_port' and context == 'base' and engine in {ADOPTED, CANDIDATE}
+    port_cap = key == 'limit_per_port' and context == 'base' and engine in {PREVIOUS, ADOPTED}
     if context == 'base' and key in BASE_IGNORED and not port_cap:
         return PropertyEvidence('ignored', None, None, 'recognized then discarded by Alice unit-definition parser')
     if (context == 'modifier' and key not in VARIABLE) or (context == 'base' and key not in BASE_KNOWN):
@@ -192,16 +193,16 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ADOPTED) -> 
         raise ValueError('unknown engine')
     keys = {applied_stat(s, domain) for s in VARIABLE}
     keys.update(data['raw_stats'])
-    if engine == CANDIDATE:
+    if engine == ADOPTED:
         keys.add('max_strength')
-    if engine in {ADOPTED, CANDIDATE} and domain == 'naval':
+    if engine in {PREVIOUS, ADOPTED} and domain == 'naval':
         keys.add('limit_per_port')
     bases = {}
     base_shadowed = {}
     nodes = data.get('numeric_properties', list(data['property_nodes'].values()))
     for node in nodes:
         if canonical_stat(node.key) not in data['raw_stats'] and not (
-                engine == CANDIDATE and canonical_stat(node.key) == 'max_strength'):
+                engine == ADOPTED and canonical_stat(node.key) == 'max_strength'):
             continue
         key = applied_stat(node.key, domain)
         if key in bases:
@@ -235,10 +236,10 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ADOPTED) -> 
         if b is None:
             # Only variable members have verified zero defaults here.
             b = {'value': 0., 'status': 'applied', 'source': 'engine zero default'} if key in {applied_stat(s, domain) for s in VARIABLE} else {'value': None, 'status': 'unverified', 'source': None}
-            if key == 'max_strength' and engine == CANDIDATE:
+            if key == 'max_strength' and engine == ADOPTED:
                 b = {'value': 3.0 if domain == 'land' else 100.0,
                      'status': 'applied', 'source': 'engine domain default'}
-            if key == 'limit_per_port' and engine in {ADOPTED, CANDIDATE}:
+            if key == 'limit_per_port' and engine in {PREVIOUS, ADOPTED}:
                 b = {'value': -1.0, 'status': 'applied', 'source': 'engine unlimited default'}
         if key == 'discipline' and domain == 'land' and b['status'] == 'applied' and b['value'] <= 0:
             # Alice's unit_definition::finish normalizes land discipline before modifiers.
@@ -251,7 +252,7 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ADOPTED) -> 
                       'baseline_origin': b, 'base_superseded': base_shadowed.get(key, []),
                       'assignments': included, 'superseded': shadowed.get(key, []),
                       'excluded': len(omitted), 'excluded_assignments': omitted}
-    if engine == CANDIDATE:
+    if engine == ADOPTED:
         strength = stats['max_strength']
         if strength['final'] is not None:
             declared = strength['baseline']
@@ -297,7 +298,7 @@ def report_modifier_semantics(files, known_units, rep, engine=ALICE, goods=()):
                     continue
                 for node, key, value in numeric_modifier_entries(scope):
                     count += 1
-                    if engine == CANDIDATE and key == 'supply_cost':
+                    if engine == ADOPTED and key == 'supply_cost':
                         research_supply_entries(node, goods)
                         continue
                     if engine == V2 and key != 'naval_attrition':

@@ -2,6 +2,12 @@
 
 Il riferimento integrato di `The-Grand-Combination/The-Grand-Combo:master` è [`85f173164`](https://github.com/The-Grand-Combination/The-Grand-Combo/commit/85f173164fe2ef635c78eac48880d79fcaa9ebd7), confermato sul remoto il 4 dicembre 2026. È il secondo genitore del [merge `45726ad5`](https://github.com/Dumcem/The-Grand-Combo/commit/45726ad530e2e1362742c711f8c63c49f0ad10c5), raggiungibile da `Dumcem/The-Grand-Combo:master`. La [riconciliazione](upstream_reconciliation.md) conserva le risoluzioni e le prove dei merge. Le verifiche ancora da fare e le loro priorità sono nel [backlog](rebaseline_backlog.md).
 
+**Adozione 02.14.** La base riconciliata resta `85f173164`. Il remoto upstream
+`efb081dd9` aggiunge la correzione #443 per le unità fantasma in
+`TGC/events/JANFlavor.txt`, fuori dalle correzioni 02.12. Alice upstream
+`b12907f5` aggiorna tooltip e descrizioni di governo. Nessuno dei due delta
+sostituisce le correzioni della qualifica. [Checkpoint e matrice](deployment/runtime_lab_matrix.md#candidato-timeline-0212)
+
 ## Differenze correnti
 
 | Gruppo | Differenza da preservare e condizioni di riesame |
