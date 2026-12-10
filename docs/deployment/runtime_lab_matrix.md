@@ -170,9 +170,11 @@ qualifica campagne o bilanciamento. [Censimento e condizioni di riesame](../reba
 
 #### Candidato Timeline 02.12
 
-Checkpoint adottato localmente il 10 dicembre 2026 come
-`tgc-checkpoint-2026-12-10`. Le sessioni documentano gli input 02.12.
-La distribuzione operativa e la pubblicazione restano distinte.
+Checkpoint adottato il 10 dicembre 2026 come `tgc-checkpoint-2026-12-10`.
+Il tag identifica Alice `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49`. Il riferimento TGC equivalente è
+`7276026ca9f25f612253df70adacccb4ed331749`. Entrambi conservano i Git tree delle revisioni 02.12
+riportate sotto. Manifest, binari e ricevute mantengono gli SHA originali.
+Il deployment operativo resta separato.
 
 I due profili sono stati verificati con TGC `34641595232275acaaf3c0d7a8a47a61ebcfae4d`
 e Alice `8c207d3fb611f2feab76f079c339b78b63d86ced`, su riferimenti Git locali di qualifica.

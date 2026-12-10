@@ -28,7 +28,7 @@ WARN/INFO return 0. Optional `--core-root` and `--timeline-root` select relative
 repository directories with matching adjacent `.mod` descriptors. The tool does
 not inspect the live installation, launcher, scenarios or saves.
 
-The default `--profile alice-adopted` uses Dumcem `8c207d3f`, qualified in
+The default `--profile alice-adopted` uses Dumcem `2937c716`, qualified in
 02.12, with scenario format 195 and save format 47. The selectable profiles
 include `alice-f126b642` for the previous checkpoint, `alice_1.3.0` for the
 official historical reference and `victoria_ii` for scoped Steam 3.04 evidence.

@@ -87,8 +87,9 @@ targeted by three Cherkasy renaming rules.
 ### Project Alice profiles
 
 Use a Victoria II game-data root prepared with the verified Windows runtime
-package for the adopted checkpoint `8c207d3fb611f2feab76f079c339b78b63d86ced`
-(`tgc-checkpoint-2026-12-10`, adopted locally on 10 December 2026). The operational
+package for the adopted checkpoint `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49`
+(`tgc-checkpoint-2026-12-10`, adopted on 10 December 2026). The package manifest
+retains the original build revision `8c207d3fb611f2feab76f079c339b78b63d86ced`, with the same Git tree. The operational
 root still uses `f126b642`. The
 [engine package documentation](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages)
 describes the package identity and required assets. The

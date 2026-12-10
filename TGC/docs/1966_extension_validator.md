@@ -131,7 +131,7 @@ scoped: broadening target validation does not claim broad localisation coverage.
 
 The validator reports physical unit-modifier limitations by property for the
 selected `--profile`. The default `alice-adopted` identifies Dumcem
-`8c207d3f`, qualified in 02.12. `alice-f126b642` preserves the previous
+`2937c716`, qualified in 02.12. `alice-f126b642` preserves the previous
 checkpoint. `alice_1.3.0` keeps the official historical reference.
 `alice-candidate` is a command-line alias for `alice-adopted` and
 reproduces the 02.12 capabilities under the current report identity.
@@ -251,7 +251,7 @@ All profiles cover the same 300 technologies and 230 scoped inventions.
 | Victoria II 3.04 | PASS | 0 in verified narrow scope | 0 / 1693 / 2848 |
 | Alice 1.3.0 historical | PASS | 30 | 0 / 1806 / 2974 |
 | Dumcem previous checkpoint (alice-f126b642) | PASS | 30 | 0 / 1794 / 2986 |
-| Dumcem adopted (8c207d3f) | PASS | 22 | 0 / 1763 / 2987 |
+| Dumcem adopted (2937c716) | PASS | 22 | 0 / 1763 / 2987 |
 
 The former nested `supertankers` assignment accounts for one removed property
 warning. The historical and previous-checkpoint validators find 22 organisation conversions,
