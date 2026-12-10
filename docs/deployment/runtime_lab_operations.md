@@ -105,7 +105,10 @@ siano già documentati i diritti d'uso.
 1. Generare la configurazione con `sandbox-config`, ID di baseline e
    sessione, commit, motore e selezione. Acquisire
    `host-check --phase before`, aprire la Sandbox e ripetere i controlli
-   di ammissione applicabili. Per una configurazione con vGPU abilitata,
+   di ammissione applicabili. Con la CLI, dopo `wsb start` collegare
+   `wsb connect --id <id>` usando l'ID restituito. Il guest elencato può
+   essere ancora privo di sessione utente e in attesa del LogonCommand.
+   Per una configurazione con vGPU abilitata,
    qualificare separatamente il confine e verificare l'adattatore
    effettivamente esposto nel guest.
 2. Dalla console guest, dopo avere osservato il confine, salvare

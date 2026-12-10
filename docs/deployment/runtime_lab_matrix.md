@@ -168,6 +168,54 @@ precedenti sostiene l'applicabilità a Timeline. Con il candidato è stato
 generato solo Core. La verifica si ferma alla finestra iniziale e non
 qualifica campagne o bilanciamento. [Censimento e condizioni di riesame](../rebaseline_backlog.md#ordini-di-battaglia-e-storia)
 
+#### Candidato Timeline 02.12
+
+I due profili sono stati verificati con TGC `34641595232275acaaf3c0d7a8a47a61ebcfae4d`
+e Alice `8c207d3fb611f2feab76f079c339b78b63d86ced`, su riferimenti Git locali di qualifica.
+Pacchetto Release SSE x64, 713 file, 141 binding Lua, manifest SHA-256
+`edcd6fe525bca6c6e622669fe2b92fb7df8171ef8469b50dad1fcd6448a1f811`. Formato scenario osservato 195.
+Il contratto save 47 è verificato dalle fixture del motore.
+
+| Profilo | Sessione | Errori / avvisi | Generazione / caricamento |
+| --- | --- | ---: | --- |
+| `core+alice` | `tgc0212-core` | 0 / 320 | riuscita / riuscito |
+| `core+alice+1966` | `tgc0212-timeline` | 0 / 320 | riuscita / riuscito |
+
+- `tgc0212-core`. Digest deploy `5c5be47a036c4a7600eb9c6cb3e8a4e2b9f78836a3f6d880e28a51490890f8cd`.
+  SHA-256 scenario `2958b20efd1bbd8ee2c3e566451a3aa516777f437d13cefb020631fad95840dc`.
+  Checksum scenario `719a304dcbb68442b50a62dcc57a4c3b75630a49b467216f9ff7a12a908c4a45`.
+  Digest archivio `0e2273fc6932b1553abb1a542d6920dbde311b49c6561b29e5047ad743f053cb`.
+- `tgc0212-timeline`. Digest deploy `c1ec5b9d142b1ff32958b3ce3d39191ab1fb4863acb4f214d4e2287da0b295e7`.
+  SHA-256 scenario `fbff8ef7ffef8c0bcc52f0487e2fb16623264a8f2f1f5e51d0b946022cf935e5`.
+  Checksum scenario `183fb64a308df253d78aba5d6e98b27091a8ac55e43616756aa860e94ee3688a`.
+  Digest archivio `26c089618f6fc18c63b904cfc8a64c0fea224f1d2059f8363aff48847008b3d4`.
+
+Le ricevute `plan.json`, `apply.json` e `verify.json`,
+`dumcem-scenario.json` e `dumcem-load.json` sono archiviate, con log
+grezzi, scenario, parametri, manifest e `deployed-functional-inputs.json`,
+sotto `sessions/<sessione>/raw` nel laboratorio. Per ciascun caricamento
+il binario e il checksum coincidono con la generazione. La finestra
+iniziale ha risposto due volte e il motore è uscito con codice 0.
+Il confine offline con Protected Client e vGPU è stato verificato in
+due guest distinti. Dopo ogni chiusura i 105 ambiti protetti
+coincidono con il controllo iniziale, inclusi i due mount in sola lettura.
+
+In Timeline sono scomparse tutte le 34 firme originarie. Gli avvisi dei
+due profili coincidono individualmente con `oob06-dumcem-core` una volta
+uniformata la radice del profilo nei due messaggi che riportano un percorso.
+Rispetto alle qualifiche adottate, 74 diagnostici storici di esclusione
+sono sostituiti dai 74 diagnostici attesi per le sorgenti OOB.
+I controlli si fermano alla finestra iniziale.
+
+I dati distribuiti confermano le dieci assegnazioni 02.06, TD22, i panieri
+con automobili e carburante e la progressione della portaerei da 123 a
+156. Le fixture sul motore candidato coprono applicazione, rimozione,
+forza corrente, danno, recupero, mantenimento e ricostruzione dai dati
+attivi. La fixture integrativa di attrito riproduce 0,70 in Core e 0,55 in
+Timeline e verifica il contributo indipendente della scarsa fornitura.
+Risultati e provenienza sono in `02.12` nell'area di lavoro del progetto.
+[Stato di consolidamento](../rebaseline_backlog.md#reconciliation-timeline-0211)
+
 ### Alice 1.3.0 storica
 
 La qualifica storica a TGC `3c3be0d63` usava i descrittori condivisi
