@@ -124,8 +124,8 @@ supertankers = {
     effect = {
         navy_base = {
             default_organisation = 2
-            naval_attrition = -0.05
         }
+        naval_attrition = -0.05
     }
 }
 
@@ -164,7 +164,6 @@ fleet_signal_standardization = {
     effect = {
         navy_base = {
             default_organisation = 1
-            blockade_efficiency = 0.02
         }
     }
 }
@@ -248,7 +247,6 @@ fleet_aircraft_carriers = {
             supply_consumption = 0.1
             default_organisation = 3
             max_strength = 7
-            weighted_value = 7.0
         }
     }
 }
@@ -283,7 +281,6 @@ supercarriers = {
             supply_consumption = 0.2
             default_organisation = 4
             max_strength = 10
-            weighted_value = 10.0
         }
     }
 }
@@ -317,7 +314,6 @@ advanced_supercarriers = {
             supply_consumption = 0.2
             default_organisation = 4
             max_strength = 8
-            weighted_value = 8.0
         }
     }
 }
@@ -351,7 +347,6 @@ monstrous_supercarriers = {
             supply_consumption = 0.2
             default_organisation = 3
             max_strength = 8
-            weighted_value = 7.0
         }
     }
 }
@@ -688,7 +683,6 @@ maritime_aerial_coordination = {
 	effect = {
 			aircraftcarrier = { gun_power = 1 }
 		commerce_raider = { hull = 1 }
-		blockade_efficiency = 0.05
 	}
 }
 
@@ -705,7 +699,6 @@ real_time_fleet_tracking = {
 	effect = {
 			aircraftcarrier = { reconnaissance = 1 }
 		cruiser = { maximum_speed = 1 }
-		blockade_efficiency = 0.05
 	}
 }
 
@@ -736,7 +729,6 @@ automated_convoy_routing = {
 		}
 	}
 	effect = {
-		blockade_efficiency = 0.05
 		cruiser = { maximum_speed = 1 }
 		submarine = { reconnaissance = 1 }
 	}

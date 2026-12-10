@@ -24,6 +24,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
+from lib_1966_parser import ScriptError, parse_script, unique_definitions
+
 DEFAULT_CORE_ROOT = "TGC"
 DEFAULT_TIMELINE_ROOT = "TGC_Timeline_1966"
 MANIFEST_PATH = Path("TGC_Timeline_1966/docs/manifest_1966_timeline.md")
@@ -58,6 +60,8 @@ TIMELINE_HINT_RE = re.compile(
     r"The World in 1966|NEW_[a-z]+_inventions",
     re.IGNORECASE,
 )
+
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 
 NOISE_RE = re.compile(r"^[\s{}\[\](),;]*$|^\s*#")
 
@@ -102,7 +106,8 @@ def read_text_lines(path: Path) -> list[str]:
     data = path.read_bytes()
     # Victoria 2 mod files in this repo are mostly ASCII/Windows-1252 compatible;
     # latin-1 keeps the check lossless enough for line comparison without writes.
-    return data.decode("latin-1").splitlines()
+    # Git hunk line numbers count LF, including in files containing CP1252 0x85.
+    return data.decode("latin-1").replace("\r\n", "\n").removesuffix("\n").split("\n")
 
 
 def parse_manifest_override_paths(manifest: Path, timeline_root: str, core_root: str) -> set[str]:
@@ -140,34 +145,97 @@ def shared_text_paths(core_root: Path, timeline_root: Path) -> set[str]:
     }
 
 
-def changed_lines_since(base_ref: str, path: Path) -> tuple[list[str], list[str], str | None]:
+def changed_lines_since(base_ref: str, path: Path) -> tuple[list[tuple[int, str]], list[tuple[int, str]], str | None]:
     """Return substantive added and removed lines in Git hunks."""
     result = run_git(["diff", "--no-ext-diff", "--no-textconv", "--no-color",
                       "--text", "--unified=0", base_ref, "--", str(path)])
     if result.returncode != 0:
         return [], [], result.stderr.strip() or "git diff failed"
 
-    added: list[str] = []
-    removed: list[str] = []
-    in_hunk = False
+    added, removed = [], []
+    old_line = new_line = None
     for line in result.stdout.split("\n"):
-        if line.startswith("@@ "):
-            in_hunk = True
-        if not in_hunk or not line.startswith(("+", "-")):
+        hunk = HUNK_RE.match(line)
+        if hunk:
+            old_line, new_line = map(int, hunk.groups())
+            continue
+        if old_line is None or not line:
             continue
         text = line[1:]
-        if is_substantive(text):
-            (added if line.startswith("+") else removed).append(text)
+        if line[0] == "+":
+            if is_substantive(text):
+                added.append((new_line, text))
+            new_line += 1
+        elif line[0] == "-":
+            if is_substantive(text):
+                removed.append((old_line, text))
+            old_line += 1
+        elif line[0] == " ":
+            old_line += 1
+            new_line += 1
     return added, removed, None
 
 
-def retained_deletions(relpath, removed, added, source_lines, peer_lines):
+def definitions_by_path(paths):
+    return {path: unique_definitions(parse_script(text, file=str(path)).definitions)
+            for path, text in paths.items()}
+
+
+def definition_lines(definitions, lines):
+    return {key: lines[node.start.line - 1:node.end.line] for key, node in definitions.items()}
+
+
+def definition_owners(definitions):
+    owners = {}
+    for key, node in definitions.items():
+        for line in range(node.start.line, node.end.line + 1):
+            owners[line] = key if line not in owners else None
+    return owners
+
+
+def reverse_definition_context(relpath, core_root, timeline_path, base_ref, current_lines):
+    """Use definition identity in root inventories. Fall back on incomplete evidence."""
+    folder = Path(relpath).parent
+    if folder.as_posix() not in {"technologies", "inventions"}:
+        return None
+    baseline = run_git(["show", f"{base_ref}:{timeline_path.as_posix()}"])
+    old_core = run_git(["ls-tree", "-r", "--name-only", base_ref, "--", (core_root / folder).as_posix()])
+    if baseline.returncode or old_core.returncode:
+        return None
+    try:
+        old, new = definitions_by_path({
+            "old Timeline": baseline.stdout, "Timeline": "\n".join(current_lines)
+        }).values()
+        core_definitions = definitions_by_path({
+            path: path.read_bytes().decode("latin-1") for path in (core_root / folder).glob("*.txt")
+        })
+        core_lines = {}
+        for path, definitions in core_definitions.items():
+            for key, lines in definition_lines(definitions, read_text_lines(path)).items():
+                if key in core_lines:
+                    return None
+                core_lines[key] = lines
+        old_core_keys = set()
+        for path in old_core.stdout.splitlines():
+            if Path(path).suffix != ".txt" or Path(path).parent != core_root / folder:
+                continue
+            original = run_git(["show", f"{base_ref}:{path}"])
+            if original.returncode:
+                return None
+            old_core_keys.update(unique_definitions(parse_script(original.stdout, file=path).definitions))
+    except (OSError, ScriptError):
+        return None
+    exclusive = old.keys() - core_lines.keys() - old_core_keys
+    return exclusive, definition_owners(old), definition_owners(new), core_lines, definition_lines(new, current_lines)
+
+
+def retained_deletions(relpath, removed, added, source_lines, peer_lines, *, use_hints=True):
     """Flag net generic deletions whose line still has excess copies in the peer."""
     deleted = Counter(map(normalize_line, removed)) - Counter(map(normalize_line, added))
     source_counts = Counter(map(normalize_line, source_lines))
     peer_counts = Counter(map(normalize_line, peer_lines))
     retained = [line for line in deleted if peer_counts[line] > source_counts[line]
-                and not is_timeline_line(line)]
+                and not (use_hints and is_timeline_line(line))]
     if not retained:
         return []
     return [Diagnostic("WARN", relpath,
@@ -220,6 +288,8 @@ def check_one_forward(relpath: str, core_root: Path, timeline_root: Path, base_r
         diagnostics.append(Diagnostic("FAIL", relpath, error))
         return diagnostics
 
+    added_lines = [line for _, line in added_lines]
+    removed_lines = [line for _, line in removed_lines]
     diagnostics.extend(retained_deletions(relpath, removed_lines, added_lines, core_lines, timeline_lines))
     missing_from_timeline = []
     timeline_expected = []
@@ -325,17 +395,38 @@ def check_one_reverse(relpath: str, core_root: Path, timeline_root: Path, base_r
     timeline_lines = read_text_lines(timeline_path)
     core_norm_set = {normalize_line(line) for line in core_lines if is_substantive(line)}
 
-    diagnostics.extend(retained_deletions(relpath, removed_lines, added_lines, timeline_lines, core_lines))
-    generic_only = []
-    timeline_expected = []
-    for line in added_lines:
-        norm = normalize_line(line)
-        if not norm or norm in core_norm_set:
-            continue
-        if is_timeline_line(line):
-            timeline_expected.append(line)
-        else:
-            generic_only.append(line)
+    context = reverse_definition_context(relpath, core_root, timeline_path, base_ref, timeline_lines) if added_lines or removed_lines else None
+    if (added_lines or removed_lines) and Path(relpath).parent.as_posix() in {"technologies", "inventions"} and context is None:
+        diagnostics.append(Diagnostic("WARN", relpath,
+                                      "definition context unavailable; inspect changed lines manually"))
+    generic_only, timeline_expected = [], []
+    additions, removals = {}, {}
+    exclusive, old_owners, new_owners, core_defs, timeline_defs = context or (set(), {}, {}, {}, {})
+    scoped = 0
+    for changed, owners, by_owner in ((added_lines, new_owners, additions),
+                                      (removed_lines, old_owners, removals)):
+        for position, line in changed:
+            owner = owners.get(position)
+            if owner in exclusive:
+                scoped += 1
+                continue
+            by_owner.setdefault(owner if owner in core_defs else None, []).append(line)
+    if scoped:
+        diagnostics.append(Diagnostic("INFO", relpath,
+                                      f"{scoped} changed line(s) in existing Timeline-exclusive definitions",
+                                      sorted((set(old_owners.get(i) for i, _ in removed_lines) |
+                                              set(new_owners.get(i) for i, _ in added_lines)) & exclusive)))
+    for owner in sorted(additions.keys() | removals.keys(), key=lambda key: key or ""):
+        peer = core_defs[owner] if owner is not None else core_lines
+        source = timeline_defs.get(owner, []) if owner is not None else timeline_lines
+        added = additions.get(owner, [])
+        diagnostics.extend(retained_deletions(relpath, removals.get(owner, []), added, source, peer,
+                                               use_hints=owner is None))
+        peer_normal = {normalize_line(line) for line in peer} if owner is not None else core_norm_set
+        for line in added:
+            if normalize_line(line) in peer_normal:
+                continue
+            (timeline_expected if owner is None and is_timeline_line(line) else generic_only).append(line)
 
     if generic_only:
         diagnostics.append(

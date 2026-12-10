@@ -170,7 +170,7 @@ class NavalConstructionGates(unittest.TestCase):
 
 class NavalConstructionAudit(unittest.TestCase):
     def test_json_matches_independent_roster_and_times(self):
-        result = subprocess.run([sys.executable, '-B', 'TGC/tools/audit_1966_balance.py', '--json'],
+        result = subprocess.run([sys.executable, '-B', 'TGC/tools/audit_1966_balance.py', '--json', '--profile', 'alice_1.3.0'],
                                 cwd=ROOT, capture_output=True, check=True)
         rows = [row for row in json.loads(result.stdout) if row['code'] == 'alice_naval_construction']
         for layer, composition in [('TGC', 'core'), ('TGC_Timeline_1966', 'core + Timeline')]:

@@ -149,6 +149,18 @@ class NavalAIFixtures(unittest.TestCase):
                [('carrier',65,21,7),('battleship',70,50,4),('dreadnought',80,60,5)]}
         return {k:v[0] for k,v in pairs.items()},{k:v[1] for k,v in pairs.items()}
 
+    def test_adopted_fallback_obeys_exact_class_ceiling(self):
+        from lib_1966_semantics import ADOPTED
+
+        units, projections = self.fixture()
+        projections['dreadnought']['stats']['limit_per_port'] = {'baseline': 1.}
+        scenario = naval_ai_scenario(units, projections, set(units), [7],
+                                     engine=ADOPTED, class_counts={'dreadnought': 1})['big_ship']
+        self.assertEqual(scenario['selected_buildable'], ['battleship'])
+        self.assertNotIn('dreadnought', scenario['locally_buildable'])
+        self.assertTrue(scenario['port_fallback'])
+        self.assertEqual(scenario['refit_candidates'], ['dreadnought'])
+
     def test_unlock_local_buildability_and_choice_are_distinct(self):
         units,p=self.fixture()
         self.assertEqual(naval_ai_scenario(units,p,set(),[7]),{})

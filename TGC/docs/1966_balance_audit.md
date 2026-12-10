@@ -15,6 +15,7 @@ From repository root (Python 3.11+; standard library only):
 ```bash
 python -B TGC/tools/validate_1966_extension.py
 python -B TGC/tools/audit_1966_balance.py --summary
+python -B TGC/tools/audit_1966_balance.py --profile alice-candidate --summary
 python -B TGC/tools/audit_1966_balance.py
 python -B TGC/tools/audit_1966_balance.py --json
 python -B -m unittest discover -s tools/tests -v
@@ -26,6 +27,14 @@ to stdout, including on input failure; it creates no report file. FAIL returns 1
 WARN/INFO return 0. Optional `--core-root` and `--timeline-root` select relative
 repository directories with matching adjacent `.mod` descriptors. The tool does
 not inspect the live installation, launcher, scenarios or saves.
+
+The default `--profile alice-adopted` uses Dumcem `f126b642`. The selectable
+profiles also include `alice_1.3.0` for the historical reference,
+`victoria_ii` for scoped Victoria II Steam 3.04 evidence, and
+`alice-candidate` for local work 02.07–02.10 on `fcf827ca`. The candidate
+has formats scenario 195 and save 47 and awaits integrated qualification.
+Text and JSON reports identify the selection. The V2 selection retains the
+source-based checks and labels the Alice-only horizon comparison explicitly.
 
 ## Architecture and source contract
 
@@ -87,15 +96,15 @@ There are two distinct numerical views:
    Existing rule comparisons retain this meaning and are tagged `raw_script` /
    `unvalidated_rule`. They are neither shared-engine progression nor confirmed
    gameplay defects. The final sum is not promised acquisition by 1966.
-2. **Alice 1.3.0 applied additive subset**: only properties supported in that
-   context contribute, with verified integer parsing. Base fields ignored by Alice
+2. **Selected Alice applied subset**: only properties supported in that
+   profile contribute, with verified integer parsing. Base fields ignored by Alice
    have no effective baseline/final. Unsupported or unverified contributions are
    excluded and counted. Milestone envelopes are computed on this subset too.
    Real arithmetic approximates engine float32; this is not a battle simulation.
 
 Victoria II's script types, aliases and exact application remain **UNVERIFIED**
-where independent evidence is absent. The program produces no invented V2 numeric
-projection. The HoD manual supports the qualitative roles of recon, siege, naval
+where independent evidence is absent. The numeric V2 projections are confined to independently documented consumers,
+including the national geographic attrition factor at the script's values. The HoD manual supports the qualitative roles of recon, siege, naval
 range/evasion/torpedoes and bases/supply; it does not establish the complete script
 schema. Alice evidence must not be copied to V2.
 
@@ -112,8 +121,9 @@ schema. Alice evidence must not be copied to V2.
 - [Technology scheduling](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/cultures_parsing.cpp).
 - [Directory loading](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/gamestate/system_state.cpp).
 
-`max_strength` and `limit_per_port` are discarded in Alice unit definitions;
-`max_strength` is not an applied unit modifier. The schema distinguishes base
+`max_strength` and `limit_per_port` are discarded in historical Alice 1.3.0.
+The adopted profile applies `limit_per_port`. The candidate also applies
+base and research `max_strength`. The schema distinguishes base
 properties from technology/invention modifiers. `defense` canonicalizes to
 `defence` for Alice/raw inventory only, while preserving the spelling and V2 gap.
 Numeric occurrences are retained in physical source order. Alice's generated
@@ -142,9 +152,9 @@ Free entries in definition/effect/modifier bodies, duplicate effect groups,
 non-assignment effect/modifier operators and malformed known numeric values
 stop structural analysis. Repeated nonnumeric base properties remain outside
 the verified contract. Unsupported grouped
-properties such as a modifier `supply_cost` are preserved as explicit limitations,
-not converted into scalar effects and not declared invalid game data merely
-because they are outside this auditor's verified contract. The reader remains a
+`supply_cost` modifier groups are preserved as explicit limitations in the
+historical and adopted Alice profiles. The candidate parses their commodity
+entries and reports them through the separate supply basket projection. The reader remains a
 structural subset, not the whole engine grammar. Required Lua/GUI patterns in the
 validator remain targeted checks, not full parsers for those languages.
 
@@ -225,12 +235,50 @@ only these legacy indices, explicitly unvalidated. The key-goods check means at
 least one listed good is present; production mapping means a recipe exists.
 Neither proves economic availability or adequate quantities.
 
-A separate Alice conditional supply index multiplies the supply basket index by
-the applied supply-consumption baseline or all-effects multiplier. Assumptions:
-base prices, national supply modifier zero, full strength and unit demand only.
-Actual demand also depends on country modifiers (including the engine floor),
-land strength, prices, availability, budget and operating conditions. The new
-quantity is **never** compared with old economic bands. It is not runtime spending.
+The conditional supply index uses the effective basket in each scenario and
+configured base prices. In the adopted and candidate profiles, nominal quantity
+per commodity equals basket amount times `max(0.01, national + unit consumption)`
+times relative strength. Black-flagged regiments receive no supply in this
+consumer. The report assumes national modifier zero, full relative strength and
+no black flag. The historical profile retains its original linear index.
+
+The candidate inventory preserves declared per-commodity contributions from
+technology and invention, including unit-specific, `army_base` and `navy_base`
+scopes. Select active definitions for one country and unit type, sum each
+commodity with the base basket, then floor it at zero. The audit compares the
+base and all-active scenarios and includes newly added commodities in valuation.
+Supply index JSON includes both baskets, physical origins, multipliers, nominal
+needs and prices through the computed indices. Current market conditions,
+delivery and purchases remain unobserved, and the legacy index bands apply
+only to the unchanged legacy measures.
+
+### Candidate maximum strength
+
+For each country and type, the candidate sums the base and active unit/domain
+research. Without an explicit base it uses 3 for land and 100 for naval units.
+The effective maximum has a floor of 1 after the full sum. The declared sum
+remains available to diagnose floor activation and reconstruct or remove the
+contributions. The model preserves both values and clamps milestone bounds
+after aggregation. The aircraft carrier progression is 123 + 7 + 10 + 8 + 8,
+or 156 with all four inventions active.
+
+The runtime stores relative strength. Changing the cap conserves absolute
+current points up to the new cap. The authorized candidate applies combat
+damage in standard points, so a full-strength unit at 156 taking 20 points of
+damage keeps 136. Attrition and recovery use percentages. Offensive efficiency
+and upkeep use relative strength. These are candidate decisions where native
+3.04 evidence was incomplete. A maximum-strength change does not change the
+hull or gun power fields, and the tool has no current-unit or battle outcomes.
+
+### National naval attrition
+
+The nominal direct totals are −0.30 in Core, −0.40 in Timeline without TD22
+and −0.45 with `supertankers`. The native 3.04 consumer applies those totals to
+the geographic component. The adopted Alice consumer ignores the field.
+Candidate 02.10 applies `max(0, 1 + total)` to the geographic component, yielding
+0.55 with all Timeline assignments. The `supply_range` distance test and damage
+from insufficient supply have separate inputs. No profile projects the original
+nested TD22 assignment as ship attrition. [Provenance and native evidence](../../docs/rebaseline_backlog.md#reconciliation-timeline-0211)
 
 ## Evidence dimensions and diagnostics
 
@@ -459,7 +507,7 @@ the 0.07 bound is re-derived from the actual files.
 
 ## Alice naval AI selection diagnostics
 
-The diagnostic models historical Alice 1.3.0 and uses this pinned evidence:
+The historical profile uses this pinned evidence:
 
 - [ai.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/ai/ai.cpp),
   `build_ships`, `update_ships`, `will_upgrade_ships`.
@@ -478,9 +526,11 @@ inferred. No shortages are assumed in these scenarios; supplied known shortages
 can separately exclude refit candidates. Actual construction also needs ownership,
 control, disarmament checks, goods, capacity, budget and available queues.
 
-New construction chooses one unit per transport/light_ship/big_ship category by
-**base hull**, then checks ports. There is no runner-up fallback when the selected
-unit cannot use the available ports. Equal hull candidates remain a set here:
+The historical profile ranks by **base hull** in each category and then checks
+ports, with no fallback. In the adopted and candidate profiles, the ranking
+selects the highest base hull compatible with the assumed site and national
+class ceiling. The scenario assumes there is room in the fleet budget and does
+not predict additional orders after selection. Equal hull candidates remain a set here:
 engine unit-ID ordering is outside the repository-order contract. Carrier hull 65
 loses to battleship 70 and dreadnought 80 even at port 7. This is a conditional
 selection result, not a claim that no nation ever builds carriers.
@@ -499,10 +549,8 @@ Possible workarounds remain design questions: tuning hull/gun changes combat and
 can conflict between the two selection paths; adding another big_ship cannot
 create an independent carrier allocation; scripted grants require independently
 verified engine effects and may bypass industrial construction. None is applied.
-V2 AI behavior is not inferred from these Alice functions. The adopted Dumcem
-checkpoint has a buildable-class fallback and enforces the per-class port
-limit. The diagnostic still projects the historical selection rule. Refit,
-fleet composition and carrier roles retain separate evidence needs.
+The diagnostic covers the selected Alice rules under explicit assumptions.
+Refit, fleet composition, carrier roles and V2 AI retain separate evidence needs.
 [Adopted consumer and open questions](../../docs/rebaseline_backlog.md#naval_ai--selezione-refit-e-ruolo-delle-portaerei)
 
 ## Effective campaign horizon
@@ -595,7 +643,13 @@ enqueue. The mapping from the two modifier slots to script keywords,
 subsequent queue progression, supply delays and actual delivery remain
 outside this trace.
 
-### Alice 1.3.0 naval construction and scripted grants
+### Alice naval construction and scripted grants
+
+The adopted and candidate projections use current national build time times
+the global multiplier for nominal procurement and required progress days.
+The old calendar floor from enqueue belongs to the historical profile.
+Completion still depends on control, the queue, materials and actual progress.
+[Adopted construction consumers](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/economy/construction.cpp)
 
 The audit emits an `alice_naval_construction` INFO row for each effective naval
 class in core and in core + Timeline. Each row uses the selected unit definition,

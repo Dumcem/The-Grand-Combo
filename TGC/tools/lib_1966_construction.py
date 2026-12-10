@@ -1,4 +1,4 @@
-"""Naval construction contract for Project Alice v1.3.0, ordinary play.
+"""Evidence-scoped naval construction timings for Project Alice, ordinary play.
 
 Sources: gamestate/commands.cpp (enqueue), economy/construction.cpp (demand
 and progress), economy/economy.cpp (resolve_constructions), parsing/defines.cpp
@@ -52,8 +52,10 @@ def delivery_gates(base_days, *, queue_position=None, age_days=None, materials_c
     }
 
 
-def procurement_scenario(national_days, multiplier) -> dict:
-    nominal = national_days * multiplier if national_days is not None else None
+def procurement_scenario(national_days, multiplier, *, engine=ALICE) -> dict:
+    nominal = None
+    if national_days is not None:
+        nominal = national_days * multiplier if engine == ALICE else int(max(1, national_days) * multiplier)
     return {
         'national_build_time_days': national_days,
         'procurement_time_factor_days': nominal,
@@ -61,28 +63,32 @@ def procurement_scenario(national_days, multiplier) -> dict:
     }
 
 
-def report_naval_construction(composition, inventory, projections, rep) -> None:
+def report_naval_construction(composition, inventory, projections, rep, engine=ALICE) -> None:
     multiplier, origins = naval_time_multiplier(inventory)
     for unit, projection in sorted(projections.items()):
         time = projection['stats']['build_time']
         base = time['baseline']
         national = time['final'] if time['status'] == 'applied' else None
         scenarios = {
-            'unmodified': procurement_scenario(base, multiplier),
-            'all_direct_effects': procurement_scenario(national, multiplier),
+            'unmodified': procurement_scenario(base, multiplier, engine=engine),
+            'all_direct_effects': procurement_scenario(national, multiplier, engine=engine),
         }
         applied = scenarios['all_direct_effects']
         rate = applied['theoretical_required_basket_fraction_per_day']
         rate_text = f'{rate:.6g}' if rate is not None else 'unresolved'
+        floor = base if engine == ALICE else None
+        delivery = (f'earliest calendar eligibility={floor} days since enqueue' if engine == ALICE else
+                    f'progress requirement={applied["procurement_time_factor_days"]} days at these stats')
         rep.add('INFO',
                 f'{composition} {unit}: base build_time={base}; national build_time with all direct effects={national}; '
                 f'procurement factor={applied["procurement_time_factor_days"]} days ({rate_text} of required basket/day at most); '
-                f'earliest calendar eligibility={base} days since enqueue. '
+                f'{delivery}. '
                 'Queue position, age, materials and economic completion unobserved.',
-                code='alice_naval_construction', category='mechanics', engine=ALICE, unit=unit, stat='build_time',
+                code='alice_naval_construction', category='mechanics', engine=engine, unit=unit, stat='build_time',
                 source=time['baseline_origin']['source'], evidence='pinned_naval_construction_consumers',
                 uncertainty='conditional national stats; budget, prices, supply and queue state unobserved',
                 data={'composition': composition, 'base_build_time_days': base,
-                      'delivery_calendar_floor_days_since_enqueue': base,
+                      'delivery_calendar_floor_days_since_enqueue': floor,
                       'global_naval_time_multiplier': multiplier, 'multiplier_origins': origins,
-                      'procurement_scenarios': scenarios, 'observed_state': delivery_gates(base)})
+                      'procurement_scenarios': scenarios, 'observed_state': delivery_gates(floor) if engine == ALICE else
+                      {'at_queue_head': None, 'progress_days': None, 'materials_complete': None}})

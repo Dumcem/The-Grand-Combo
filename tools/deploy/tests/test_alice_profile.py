@@ -165,6 +165,21 @@ class AliceProfileTests(unittest.TestCase):
             self.assertIn(f'../mod/{ALICE_PROFILES[alice]}/map/definition.csv'.encode(), actual["map/default.map"])
             self.assertEqual(actual["map/definition.csv"], baseline["map/definition.csv"])
 
+    def test_supertankers_compensation_is_present_only_in_timeline_profiles(self):
+        path = "inventions/NEW_navy_inventions.txt"
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                if "1966" not in profile:
+                    self.assertNotIn(path, files)
+                    continue
+                self.assertEqual(files[path], ROOT / "TGC_Timeline_1966" / path)
+                invention, = [node for node in nodes(files[path]) if node.key == "supertankers"]
+                self.assertEqual(scalar(child(invention, "limit"), "sealift_doctrine"), "1")
+                effect = child(invention, "effect")
+                self.assertEqual(scalar(effect, "naval_attrition"), "-0.05")
+                self.assertEqual(scalar(child(effect, "navy_base"), "default_organisation"), "2")
+                self.assertIsNone(scalar(child(effect, "navy_base"), "naval_attrition"))
+
     def test_naval_grants_use_the_same_core_files_in_all_profiles(self):
         grant_counts = {
             "decisions/3_Clean-Up.txt": 59, "decisions/France.txt": 11,

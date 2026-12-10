@@ -363,3 +363,73 @@ raise SystemExit(a.main())'''
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ReconciledProfiles(unittest.TestCase):
+    def test_candidate_research_and_effective_unit_values(self):
+        import lib_1966_mechanics as mechanics
+        from lib_1966_functional import naval_port_ceiling
+
+        self.assertEqual(semantics.property_evidence('limit_per_port', '2', 'base', semantics.ADOPTED).value, 2)
+        self.assertEqual(semantics.property_evidence('limit_per_port', '2', 'base', semantics.ALICE).status, 'ignored')
+        self.assertEqual(naval_port_ceiling(2, 4, [1, 4, 5]), 4)
+        self.assertEqual(naval_port_ceiling(0, 4, [4]), 0)
+        self.assertIsNone(naval_port_ceiling(-1, 4, []))
+
+        active = {('technology', 'mobility'), ('invention', 'refuelling')}
+        rows = [
+            {'owner': ('technology', 'mobility'), 'commodity': 'fuel', 'value': -5.},
+            {'owner': ('invention', 'refuelling'), 'commodity': 'fuel', 'value': 4.},
+            {'owner': ('technology', 'mobility'), 'commodity': 'automobiles', 'value': 1.},
+            {'owner': ('technology', 'later'), 'commodity': 'fuel', 'value': 9.},
+        ]
+        basket = mechanics.effective_basket({'fuel': 2., 'ammunition': 3.}, rows, active)
+        self.assertEqual(basket, {'fuel': 1., 'ammunition': 3., 'automobiles': 1.})
+        self.assertEqual(mechanics.effective_basket({'fuel': 2.}, rows, {('technology', 'mobility')}),
+                         {'automobiles': 1.})
+        self.assertEqual(mechanics.nominal_supply(basket, 2., national=-1., strength_fraction=.5),
+                         {'fuel': .5, 'ammunition': 1.5, 'automobiles': .5})
+        self.assertEqual(mechanics.nominal_supply(basket, -1.)['fuel'], .01)
+        self.assertEqual(mechanics.nominal_supply(basket, 2., black_flag=True)['fuel'], 0.)
+
+        rows = [{'kind': 'technology', 'invention': 'mobility', 'value': -12.},
+                {'kind': 'invention', 'invention': 'refuelling', 'value': 10.}]
+        self.assertEqual(semantics.strength_capacity(3., rows, active), (1., 1.))
+        self.assertEqual(semantics.strength_capacity(3., rows, {('technology', 'mobility')}), (-9., 1.))
+
+    def test_candidate_uses_the_effective_script_values_and_prices(self):
+        process = subprocess.run(
+            [sys.executable, '-B', 'TGC/tools/audit_1966_balance.py', '--json', '--profile', semantics.CANDIDATE],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        self.assertEqual(process.returncode, 0, process.stderr or process.stdout[:1000])
+        rows = json.loads(process.stdout)
+        carrier, = [d['data'] for d in rows if d['code'] == 'engine_projection'
+                    and d['unit'] == 'aircraftcarrier' and d['stat'] == 'max_strength']
+        self.assertEqual((carrier['baseline'], carrier['final']), (123., 156.))
+        self.assertEqual(sorted(x['value'] for x in carrier['assignments']), [7., 8., 8., 10.])
+
+        logistics = {d['unit']: d['data'] for d in rows if d['code'] == 'conditional_supply_index'
+                     and d['data']['research_contributions']}
+        self.assertEqual(set(logistics), {'infantry', 'guard', 'engineer', 'irregular'})
+        for row in logistics.values():
+            self.assertEqual(row['all_active_basket']['fuel'], row['base_basket'].get('fuel', 0.) + .10)
+            self.assertEqual(row['all_active_basket']['automobiles'], row['base_basket'].get('automobiles', 0.) + .05)
+            self.assertGreater(row['all_active_price_index'], 0.)
+            self.assertIsNone(row['actual_purchases'])
+
+        core, timeline = [d['data'] for d in rows if d['code'] == 'national_naval_attrition']
+        self.assertAlmostEqual(core['declared_total'], -.30)
+        self.assertAlmostEqual(timeline['without_supertankers'], -.40)
+        self.assertAlmostEqual(timeline['declared_total'], -.45)
+        self.assertAlmostEqual(timeline['geographic_factor'], .55)
+        self.assertEqual(timeline['shortage_factor'], 1.)
+        transport, = [d['data'] for d in rows if d['code'] == 'alice_naval_construction'
+                      and d['unit'] == 'steam_transport' and d['data']['composition'] == 'core + Timeline']
+        self.assertIsNone(transport['delivery_calendar_floor_days_since_enqueue'])
+        self.assertEqual(transport['procurement_scenarios']['all_direct_effects']['procurement_time_factor_days'], 35)
+
+        prices = a.parse_goods_costs('TGC/common/goods.txt')
+        for row in logistics.values():
+            expected = sum(prices[good] * amount for good, amount in row['all_active_nominal_needs'].items())
+            self.assertAlmostEqual(row['all_active_price_index'], expected)

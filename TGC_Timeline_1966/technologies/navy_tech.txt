@@ -3581,8 +3581,6 @@
 
 		navy_base = {
 			default_organisation = 5
-			naval_organisation = 0.05
-			blockade_efficiency = 0.05
 		}
 
 			ai_chance = {
@@ -3627,7 +3625,6 @@
 
 		navy_base = {
 			default_organisation = 5
-			naval_organisation = 0.05
 			maximum_speed = 0.5
 		}
 
@@ -3668,8 +3665,6 @@
 
 		navy_base = {
 			default_organisation = 5
-			naval_organisation = 0.05
-			blockade_efficiency = 0.05
 		}
 
 			ai_chance = {
@@ -3708,7 +3703,6 @@
 		cost = 56000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
 
 		ai_chance = {
 			factor = 1.1
@@ -3726,7 +3720,11 @@
 		cost = 68000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
+		cruiser = { supply_consumption = -0.05 }
+		battleship = { supply_consumption = -0.05 }
+		dreadnought = { supply_consumption = -0.05 }
+		aircraftcarrier = { supply_consumption = -0.05 }
+		steam_transport = { supply_consumption = -0.05 }
 
 		ai_chance = {
 			factor = 1.1
@@ -3744,7 +3742,6 @@
 		cost = 76000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
 
 		ai_chance = {
 			factor = 1.1
@@ -3816,7 +3813,6 @@
 		cost = 56000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
 
 		ai_chance = {
 			factor = 1.1
@@ -3834,7 +3830,9 @@
 		cost = 68000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
+		cruiser = { hull = 2 }
+		battleship = { hull = 2 }
+		dreadnought = { hull = 2 }
 
 		ai_chance = {
 			factor = 1.1
@@ -3852,7 +3850,6 @@
 		cost = 76000
 		unciv_military = yes
 
-		navy_base = { naval_organisation = 0.02 }
 
 		ai_chance = {
 			factor = 1.1

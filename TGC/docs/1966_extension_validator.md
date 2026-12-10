@@ -129,12 +129,15 @@ path. Optional mods, actual launcher state, saves and any unprovided vanilla
 fallback are not certified. Localisation/tier/cleanup checks remain manifest
 scoped: broadening target validation does not claim broad localisation coverage.
 
-The validator prints a count of physical-property Alice semantic limitations and
-explicitly leaves Victoria II script semantics unverified. A structural PASS does
-not certify engine application. The balance auditor supplies source-specific
-findings and applied-subset projections; see `1966_balance_audit.md`. In
-particular, ignored `max_strength`/`limit_per_port`, unsupported modifiers and
-integer-prefix organisation conversion are not treated as common engine behavior.
+The validator reports physical unit-modifier limitations by property for the
+selected `--profile`. The default `alice-adopted` is Dumcem `f126b642`.
+`alice-candidate` identifies local 02.07–02.10 work on `fcf827ca`, pending
+integrated qualification. `alice_1.3.0` keeps the historical reference.
+`victoria_ii` inventories the scoped 3.04 native evidence and leaves the general
+numeric schema unresolved. Structural PASS concerns the declared static
+checks. See the [auditor contracts](1966_balance_audit.md#raw-values-versus-engine-applied-values)
+for the applied subsets and remaining evidence gaps.
+
 JSON configuration rejects duplicate keys and non-finite constants. Numeric rule
 schema checks in the auditor are integrity checks, not normative validation.
 
@@ -187,10 +190,17 @@ check:
 python TGC/tools/check_1966_submod_drift.py --reverse
 ```
 
-Reverse mode compares changed submod hunks against core and warns when a submod
-change looks like a generic bugfix, typo/encoding cleanup, UI fix, or other
-non-timeline edit that is not present in `TGC/`. Non-timeline changes found only
-in the submod must be ported to core or removed from the submod.
+Reverse mode compares changed submod hunks against Core. For shared
+technology and invention files it parses top-level definitions and uses the old
+and new line positions from Git. A definition present in the baseline Timeline
+qualifies as exclusive only if its identifier is absent from both Core inventories,
+including siblings in the same directory. The tool reports those changes as INFO.
+For shared definitions it compares within the identified counterpart, so a
+matching line elsewhere cannot hide a change. Unresolved structural context in
+a changed shared file produces a WARN. Other files retain the existing line
+checks and carrier handling. Review generic drift against the corresponding
+definitions before porting it.
+
 
 By default both directions compare changed hunks against `HEAD`, which is useful
 while reviewing local edits. For already-committed branch work, pass the branch
@@ -215,3 +225,55 @@ a core/submod sync block the workflow until the hunk is ported to the appropriat
 counterpart, removed from the wrong side, or the checker/rules are intentionally
 adapted. Local runs without `--fail-on-warn` keep WARN diagnostics non-blocking
 for review.
+
+
+## 02.11 reconciliation
+
+Reproduce the two Alice semantic checks and both drift directions from the
+repository root.
+
+```bash
+python -B TGC/tools/validate_1966_extension.py
+python -B TGC/tools/audit_1966_balance.py --summary
+python -B TGC/tools/validate_1966_extension.py --profile alice-candidate
+python -B TGC/tools/audit_1966_balance.py --profile alice-candidate --summary
+python -B TGC/tools/check_1966_submod_drift.py --fail-on-warn
+python -B TGC/tools/check_1966_submod_drift.py --reverse --fail-on-warn
+```
+
+All profiles cover the same 300 technologies and 230 scoped inventions.
+
+| Profile | Validator | Physical findings | Audit FAIL / WARN / INFO |
+| --- | --- | ---: | ---: |
+| 02.06 reference | PASS | 31 | 0 / 1807 / 2972 |
+| Victoria II 3.04 | PASS | 0 in verified narrow scope | 0 / 1693 / 2848 |
+| Alice 1.3.0 historical | PASS | 30 | 0 / 1806 / 2974 |
+| Dumcem adopted | PASS | 30 | 0 / 1794 / 2986 |
+| Dumcem candidate | PASS | 22 | 0 / 1763 / 2987 |
+
+The former nested `supertankers` assignment accounts for one removed property
+warning. The historical and adopted validators find 22 organisation conversions,
+four unsupported supply groups and four unsupported strength modifiers.
+The candidate retains the 22 conversions. Audit adoption also moves 12 unit
+`limit_per_port` findings from WARN to INFO. The candidate removes 23 ignored
+base maximums and the eight unsupported research modifiers from WARN. The two
+national attrition inventories and the candidate strength contract add INFO.
+The V2 profile omits Alice-only findings. The static property counts are
+separate from scenario log signatures and silent handling of base fields.
+
+Priority groups retain 120 evidence gaps and 156 unvalidated numeric-rule
+groups in each profile. Both Dumcem profiles retain the 55 horizon warnings
+and the legacy warning for the dreadnought consumption reduction. The
+suggested playtest list remains informational and points to aircraft carrier
+build time, organisation, gun power, speed and supply consumption.
+
+Both drift directions report zero FAIL and zero WARN. Reverse drift previously
+reported one WARN for seven generic-looking additions in two Timeline-only
+technologies. The regression fixture also checks edits and removals in shared
+definitions, same-line matches elsewhere, historical Core identity and a carrier.
+The 133 Timeline tool tests, eight naval construction tests, and 14 composition
+checks passed. The six deployment compositions were built as read-only source
+inventories. Only the three Timeline profiles contain the new `supertankers`
+effect. The separate deployment-tool suite ran 138 fixture cases with no
+failures and six platform-dependent filesystem link cases skipped.
+See the [backlog qualification criteria](../../docs/rebaseline_backlog.md#reconciliation-timeline-0211).

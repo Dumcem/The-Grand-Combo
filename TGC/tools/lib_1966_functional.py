@@ -12,7 +12,7 @@ import re
 import struct
 
 from lib_1966_parser import ScriptError, member, scalar, parse_file, read_text
-from lib_1966_semantics import ALICE
+from lib_1966_semantics import ADOPTED, ALICE, ALICE_PROFILES, CANDIDATE
 
 
 def alice_research_atom(node, definitions):
@@ -307,7 +307,14 @@ class ResearchDependencies:
                     witness=witness)
 
 
-def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shortages=()):
+def naval_port_ceiling(limit_per_port, minimum, owned_ports):
+    """Finite national ceiling by class. None represents unlimited orders."""
+    if limit_per_port is None or limit_per_port < 0:
+        return None
+    return limit_per_port * sum(level >= minimum for level in owned_ports) if minimum >= 0 else 0
+
+
+def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shortages=(), engine=ALICE, class_counts=None):
     """Given unlocks/ports, isolate selection from actual AI execution.
 
     Ties stay sets: the repository inventory does not establish engine unit-ID
@@ -315,6 +322,7 @@ def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shor
     default get_best_* calls do. Fleet budgets, ownership/control, disarmament,
     war, AI control, current queues and damage fractions are external conditions.
     """
+    class_counts = class_counts or {}
     unlocked = {u for u, d in units.items() if d['unit_domain'] == 'naval' and (d['active'] or u in active)}
     rows = {}
     for category in ['transport', 'light_ship', 'big_ship']:
@@ -330,7 +338,19 @@ def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shor
         build = [u for u in candidates if base(u, 'hull') == maximum]
         def can_build(u):
             level = base(u, 'min_port_level')
-            return level is not None and any(p >= level for p in ports) and (not overseas or units[u]['can_build_overseas'])
+            if level is None or not any(p >= level for p in ports) or (overseas and not units[u]['can_build_overseas']):
+                return False
+            if engine in {ADOPTED, CANDIDATE}:
+                limit = projections[u]['stats'].get('limit_per_port', {}).get('baseline')
+                ceiling = naval_port_ceiling(limit, level, ports)
+                return ceiling is None or class_counts.get(u, 0) < ceiling
+            return True
+        locally_buildable = [u for u in candidates if can_build(u)]
+        if locally_buildable and engine in {ADOPTED, CANDIDATE}:
+            eligible_hull = max(base(u, 'hull') for u in locally_buildable)
+            selected_buildable = [u for u in locally_buildable if base(u, 'hull') == eligible_hull]
+        else:
+            selected_buildable = [u for u in build if u in locally_buildable]
         fields = {'big_ship': ['gun_power', 'hull', 'torpedo_attack'],
                   'light_ship': ['maximum_speed', 'gun_power', 'hull'],
                   'transport': ['maximum_speed', 'hull', 'gun_power']}[category]
@@ -349,14 +369,14 @@ def naval_ai_scenario(units, projections, active, ports, *, overseas=False, shor
         refit = sorted(u for u, score in scores.items() if score == max(scores.values())) if scores else []
         rows[category] = {'status': 'conditional_scenario', 'unlocked': candidates,
             'base_hull_scores': {u: base(u, 'hull') for u in candidates},
-            'locally_buildable': [u for u in candidates if can_build(u)],
-            'new_build_candidates': build, 'selected_buildable': [u for u in build if can_build(u)],
+            'locally_buildable': locally_buildable,
+            'new_build_candidates': build, 'selected_buildable': selected_buildable,
             'penalized_by_base_hull': [u for u in candidates if u not in build],
             'refit_score_fields': fields, 'refit_scores': scores,
             'refit_candidates': refit, 'refit_unverified': [u for u in candidates
                 if u not in scores and not units[u].get('primary_culture') and u not in shortages],
             'assumed_shortages': sorted(shortages),
-            'port_fallback': False, 'actual_execution': 'unverified',
+            'port_fallback': engine in {ADOPTED, CANDIDATE}, 'actual_execution': 'unverified',
             'refit_result': 'type replaced; strength=0.01; repair and fleet composition not simulated'}
     return rows
 
@@ -399,30 +419,31 @@ def horizon_inventory(dependencies, timing, end):
     return rows
 
 
-def report_functional(inventory, units, projections, files, timing, dependencies, rep):
+def report_functional(inventory, units, projections, files, timing, dependencies, rep, engine=ALICE):
     naval = {u for u, d in units.items() if d['unit_domain'] == 'naval'}
     # All-unlocked is an explicit stress scenario, not a dated nation or forecast.
-    if naval:
+    if naval and engine in ALICE_PROFILES:
         levels = sorted({int(projections[u]['stats']['min_port_level']['baseline']) for u in naval
                          if projections[u]['stats']['min_port_level']['baseline'] is not None} | {0})
         for level in levels:
-            scenario = naval_ai_scenario(units, projections, naval, [level])
+            scenario = naval_ai_scenario(units, projections, naval, [level], engine=engine)
             rep.add('INFO', f'Alice naval AI: all-unlocked scenario, domestic port={level}; '
                 'unlock, local eligibility, new-build choice and refit choice remain separate; '
-                'no shortages assumed; actual execution unverified.',
-                code='naval_ai_selection', category='mechanics', engine=ALICE, cause='naval_ai_selection',
+                'no shortages, existing ships or queues assumed; actual execution unverified.',
+                code='naval_ai_selection', category='mechanics', engine=engine, cause='naval_ai_selection',
                 evidence='pinned_ai_and_military_consumers', data={'port_level': level, 'categories': scenario},
                 uncertainty='no country/fleet/market or engine-ID tie ordering simulated; V2 unverified')
+    horizon_engine = engine if engine in ALICE_PROFILES else ADOPTED
     end = campaign_end(inventory)
     rows = horizon_inventory(dependencies, timing, end)
     rep.add('INFO', f'Campaign horizon={end}; nominal tree inclusion is not ordinary acquisition or use. '
         f'Status counts={dict(sorted(Counter(r["status"] for r in rows).items()))}; '
         'end-day inclusion/continue-playing cannot supply research, discovery and operational time before the boundary.',
-        code='campaign_horizon', category='availability', engine=ALICE, evidence='effective_end_date_and_research_gates',
+        code='campaign_horizon', category='availability', engine=horizon_engine, evidence='effective_end_date_and_research_gates',
         data={'end_date': end.isoformat() if end else None, 'definitions': rows})
     for row in rows:
         if row['status'] == 'no_ordinary_use_window':
             rep.add('WARN', f'{row["kind"]} {row["owner"]}: necessary reference {row["necessary_reference_year"]} '
                 f'has no ordinary use window before {end}; not a guarantee of non-acquisition through grants/history.',
-                code='horizon_no_use_window', category='availability', engine=ALICE, source=row['source'],
+                code='horizon_no_use_window', category='availability', engine=horizon_engine, source=row['source'],
                 cause='campaign_horizon', evidence='necessary_research_bound', data=row)

@@ -1,4 +1,4 @@
-"""Evidence-scoped engine contracts; absence of V2 evidence is NOT incompatibility.
+"""Evidence-scoped unit contracts for the selected runtime.
 
 Pinned evidence: https://github.com/schombert/Project-Alice/blob/v1.3.0/
 src/parsing/parser_defs.txt (unit_definition, unit_modifier_body), parsers.cpp
@@ -11,7 +11,22 @@ import re
 from lib_1966_parser import Node, ScriptError, number
 
 ALICE = 'alice_1.3.0'
+ADOPTED = 'alice-adopted'
+CANDIDATE = 'alice-candidate'
 V2 = 'victoria_ii'
+ALICE_PROFILES = (ALICE, ADOPTED, CANDIDATE)
+PROFILES = {
+    V2: 'Victoria II Steam 3.04',
+    ALICE: 'Project Alice 1.3.0 (historical reference)',
+    ADOPTED: 'Dumcem Project Alice f126b642 (adopted)',
+    CANDIDATE: 'Dumcem Project Alice fcf827ca + local 02.07–02.10 (unqualified candidate)',
+}
+
+
+def add_profile_argument(parser):
+    parser.add_argument('--profile', choices=PROFILES, default=ADOPTED,
+                        help='semantic profile (default: %(default)s); no engine is run')
+
 VARIABLE = frozenset('default_organisation maximum_speed build_time supply_consumption attack defence support siege hull gun_power torpedo_attack reconnaissance fire_range maneuver evasion discipline'.split())
 BASE_INTEGER = frozenset('build_time default_organisation colonial_points min_port_level supply_consumption_score icon naval_icon'.split())
 BASE_IGNORED = frozenset('max_strength limit_per_port weighted_value priority move_sound select_sound floating_flag sprite sprite_mount sprite_mount_attach_node sprite_override transport sail'.split())
@@ -37,18 +52,24 @@ def canonical_stat(key: str) -> str:
 
 
 def property_evidence(key: str, raw: str, context: str, engine: str) -> PropertyEvidence:
-    if context not in {'base', 'modifier'} or engine not in {ALICE, V2}:
+    if context not in {'base', 'modifier'} or engine not in PROFILES:
         raise ValueError('unknown semantic context/engine')
     key = canonical_stat(key)
     if engine == V2:
         return PropertyEvidence('unverified', None, None, 'V2 script application/type not established by Alice sources')
-    if context == 'base' and key in BASE_IGNORED:
+    if key == 'max_strength' and engine == CANDIDATE:
+        value = fixed_decimal(raw, -2147483.648, 2147483.647, upper_inclusive=True)
+        if value is None:
+            return PropertyEvidence('invalid', 'real', None, 'outside candidate max_strength source format')
+        return PropertyEvidence('applied', 'real', value, 'candidate maximum in standard points')
+    port_cap = key == 'limit_per_port' and context == 'base' and engine in {ADOPTED, CANDIDATE}
+    if context == 'base' and key in BASE_IGNORED and not port_cap:
         return PropertyEvidence('ignored', None, None, 'recognized then discarded by Alice unit-definition parser')
     if (context == 'modifier' and key not in VARIABLE) or (context == 'base' and key not in BASE_KNOWN):
         return PropertyEvidence('unsupported', None, None, 'not an applied property in the pinned Alice context')
     if context == 'base' and key in BASE_FLAGS | BASE_TEXT | BASE_GROUPS:
         return PropertyEvidence('non_numeric', None, None, 'outside numeric progression')
-    is_int = key in (BASE_INTEGER if context == 'base' else {'build_time', 'default_organisation'})
+    is_int = port_cap or key in (BASE_INTEGER if context == 'base' else {'build_time', 'default_organisation'})
     if is_int:
         # std::from_chars(int) consumes the signed integer prefix. Alice checks
         # invalid_argument, not full consumption: 2.5 -> 2; .5/+2 are invalid.
@@ -67,6 +88,29 @@ def property_evidence(key: str, raw: str, context: str, engine: str) -> Property
     if abs(value) > 3.4028234663852886e38:
         return PropertyEvidence('unverified', 'real', None, 'outside finite float32 representation')
     return PropertyEvidence('applied', 'real', value, 'applied additive statistic; real-number approximation of engine float32')
+
+
+def fixed_decimal(raw, lower, upper, *, upper_inclusive=False):
+    if not re.fullmatch(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)', raw):
+        return None
+    value = float(raw)
+    if lower <= value < upper or upper_inclusive and value == upper:
+        return value
+    return None
+
+
+def research_supply_entries(node, goods):
+    if not node.is_group or node.operator != '=':
+        raise ScriptError(f'{node.start}: expected research supply_cost group')
+    rows = []
+    for good in node.children:
+        value = (fixed_decimal(good.value, -(2**48), 2**48)
+                 if good.key in goods and not good.is_group and good.operator == '=' else None)
+        if value is None:
+            raise ScriptError(f'{good.start}: invalid research supply quantity or commodity {good.key!r}')
+        if value:
+            rows.append({'commodity': good.key, 'value': value, 'raw': good.value, 'source': str(good.start)})
+    return rows
 
 
 def named_entries(node: Node) -> None:
@@ -125,7 +169,14 @@ def applied_stat(key: str, domain: str) -> str:
     return key
 
 
-def project_unit(data: dict, assignments: list[dict], engine: str = ALICE) -> dict:
+def strength_capacity(base, assignments, active):
+    """Candidate capacity for one type and one explicit set of active research."""
+    declared = base + sum(row['value'] for row in assignments
+                          if active is None or (row['kind'], row['invention']) in active)
+    return declared, max(1., declared)
+
+
+def project_unit(data: dict, assignments: list[dict], engine: str = ADOPTED) -> dict:
     """Fold parser members first, then add distinct modifier bodies.
 
     RAW inventory is unchanged. Every applied, overwritten or excluded occurrence
@@ -137,20 +188,25 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ALICE) -> di
     domain = data['unit_domain']
     if engine == V2:
         return {'engine': engine, 'stats': {}, 'status': 'unverified'}
-    if engine != ALICE:
+    if engine not in ALICE_PROFILES:
         raise ValueError('unknown engine')
     keys = {applied_stat(s, domain) for s in VARIABLE}
     keys.update(data['raw_stats'])
+    if engine == CANDIDATE:
+        keys.add('max_strength')
+    if engine in {ADOPTED, CANDIDATE} and domain == 'naval':
+        keys.add('limit_per_port')
     bases = {}
     base_shadowed = {}
     nodes = data.get('numeric_properties', list(data['property_nodes'].values()))
     for node in nodes:
-        if node.is_group or canonical_stat(node.key) not in data['raw_stats']:
+        if canonical_stat(node.key) not in data['raw_stats'] and not (
+                engine == CANDIDATE and canonical_stat(node.key) == 'max_strength'):
             continue
         key = applied_stat(node.key, domain)
         if key in bases:
             base_shadowed.setdefault(key, []).append(bases[key])
-        e = property_evidence(node.key, node.value, 'base', ALICE)
+        e = property_evidence(node.key, '' if node.is_group else node.value, 'base', engine)
         bases[key] = {'raw_stat': node.key, 'raw_value': node.value,
                       'source': str(node.start), 'value': e.value, 'status': e.status}
 
@@ -165,7 +221,7 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ALICE) -> di
     selected, shadowed, excluded = {}, {}, {}
     for (_, key), occurrences in groups.items():
         last = occurrences[-1]
-        e = property_evidence(last.get('raw_stat', last['stat']), last['raw_value'], 'modifier', ALICE)
+        e = property_evidence(last.get('raw_stat', last['stat']), last['raw_value'], 'modifier', engine)
         winner = dict(last, source=f"{last['source_file']}:{last['line']}:{last['column']}",
                       applied_stat=key, value=e.value, status=e.status)
         shadowed.setdefault(key, []).extend(dict(x, applied_stat=key) for x in occurrences[:-1])
@@ -179,6 +235,11 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ALICE) -> di
         if b is None:
             # Only variable members have verified zero defaults here.
             b = {'value': 0., 'status': 'applied', 'source': 'engine zero default'} if key in {applied_stat(s, domain) for s in VARIABLE} else {'value': None, 'status': 'unverified', 'source': None}
+            if key == 'max_strength' and engine == CANDIDATE:
+                b = {'value': 3.0 if domain == 'land' else 100.0,
+                     'status': 'applied', 'source': 'engine domain default'}
+            if key == 'limit_per_port' and engine in {ADOPTED, CANDIDATE}:
+                b = {'value': -1.0, 'status': 'applied', 'source': 'engine unlimited default'}
         if key == 'discipline' and domain == 'land' and b['status'] == 'applied' and b['value'] <= 0:
             # Alice's unit_definition::finish normalizes land discipline before modifiers.
             b = dict(b, value=1.0, normalization='land base discipline at or below zero becomes 1')
@@ -190,6 +251,14 @@ def project_unit(data: dict, assignments: list[dict], engine: str = ALICE) -> di
                       'baseline_origin': b, 'base_superseded': base_shadowed.get(key, []),
                       'assignments': included, 'superseded': shadowed.get(key, []),
                       'excluded': len(omitted), 'excluded_assignments': omitted}
+    if engine == CANDIDATE:
+        strength = stats['max_strength']
+        if strength['final'] is not None:
+            declared = strength['baseline']
+            rows = strength['assignments']
+            total, capacity = strength_capacity(declared, rows, active=None)
+            strength.update(declared_baseline=declared, declared_final=total,
+                            baseline=max(1., declared), final=capacity)
     return {'engine': engine, 'stats': stats, 'status': 'static_conditional_projection'}
 
 
@@ -210,7 +279,7 @@ def projected_stat(raw: str, stat: str, assignments: list[dict], engine: str) ->
             'final': base.value + sum(x['value'] for x in included), 'assignments': included, 'excluded': excluded}
 
 
-def report_modifier_semantics(files, known_units, rep):
+def report_modifier_semantics(files, known_units, rep, engine=ALICE, goods=()):
     """One finding per physical property, before global expansion; all properties
     are inspected, including those outside the normative catalog."""
     from lib_1966_parser import parse_file, unique_definitions
@@ -228,20 +297,25 @@ def report_modifier_semantics(files, known_units, rep):
                     continue
                 for node, key, value in numeric_modifier_entries(scope):
                     count += 1
-                    e = property_evidence(node.key, node.value if not node.is_group else '', 'modifier', ALICE)
+                    if engine == CANDIDATE and key == 'supply_cost':
+                        research_supply_entries(node, goods)
+                        continue
+                    if engine == V2 and key != 'naval_attrition':
+                        continue
+                    e = property_evidence(node.key, node.value if not node.is_group else '', 'modifier', engine)
                     if node.keyword != key:
                         rep.add('INFO', f'{node.key} -> {key}: alias verified for Alice only; raw spelling retained',
                                 code='confirmed_alias', category='engine_semantics', unit=scope.key if scope.key in known_units else None, scope=scope.key, stat=key,
-                                source=str(node.start), engine=ALICE, evidence='pinned_engine_schema', uncertainty='V2 alias unverified')
+                                source=str(node.start), engine=engine, evidence='pinned_engine_schema', uncertainty='V2 alias unverified')
                     if e.status != 'applied' or (value is not None and e.value != value):
-                        rep.add('WARN', f'{scope.key} {key}: raw={node.value if not node.is_group else "group (preserved, not scalar)"}; Alice={e.value}; {e.status}: {e.note}',
-                                code='modifier_semantics', category='engine_semantics', engine=ALICE,
+                        rep.add('WARN', f'{scope.key} {key}: raw={node.value if not node.is_group else "group (preserved, not scalar)"}; {engine}={e.value}; {e.status}: {e.note}',
+                                code='modifier_semantics', category='engine_semantics', engine=engine,
                                 source=str(node.start), unit=scope.key if scope.key in known_units else None, scope=scope.key, stat=key, evidence='pinned_engine_source',
-                                uncertainty='V2 unverified; not a shared runtime effect', cause=key)
+                                uncertainty='selected profile evidence only; see scoped native findings', cause=key)
         if contextual:
             rep.add('INFO', f'Non-unit fields/scopes inventoried, not added to unit stats: {", ".join(sorted(contextual))}',
                     code='context_effects', category='source_scope', source=file,
                     evidence='structural_inventory', uncertainty='national/production/metadata semantics outside additive model', cause='conditional_runtime')
     rep.add('INFO', f'Inspected {count} physical unit-modifier properties; unsupported/unmodelled properties are not promoted to applied common progression.',
-            code='semantic_inventory', category='engine_semantics', engine=ALICE)
+            code='semantic_inventory', category='engine_semantics', engine=engine)
     return count

@@ -6,9 +6,78 @@ can_start_research/can_start_naval_unit_construction; culture.cpp tech effects;
 parsers_declarations.cpp technology_contents/invention_contents any_value.
 All at https://github.com/schombert/Project-Alice/tree/v1.3.0/src .
 """
-from lib_1966_parser import member, scalar, integer, parse_file, unique_definitions
-from lib_1966_semantics import ALICE, effect_body
+from lib_1966_parser import member, scalar, integer, number, parse_file, unique_definitions
+from lib_1966_semantics import (
+    ADOPTED, ALICE, CANDIDATE, V2, effect_body, research_supply_entries,
+)
 from lib_1966_functional import alice_research_atom, technology_predecessors
+
+
+def direct_research_fields(files, field, *, unit_scopes=None):
+    """Inventory physical assignments with their owning research and scope."""
+    for file in sorted(files):
+        kind = 'technology' if '/technologies/' in '/' + file.replace('\\', '/') else 'invention'
+        for definition in unique_definitions(parse_file(file).definitions).values():
+            body = effect_body(definition, kind)
+            if body is None:
+                continue
+            for scope in body.children:
+                if unit_scopes is None:
+                    fields = (scope,) if scope.keyword == field else ()
+                elif scope.key in unit_scopes:
+                    fields = (node for node in scope.children if node.keyword == field)
+                else:
+                    continue
+                for node in fields:
+                    yield (kind, definition.key), scope.key, node
+
+
+def effective_basket(base, contributions, active):
+    declared = dict(base)
+    for row in contributions:
+        if row['owner'] in active:
+            good = row['commodity']
+            declared[good] = declared.get(good, 0.) + row['value']
+    return {good: amount for good, amount in declared.items() if amount > 0}
+
+
+def research_basket_inventory(files, units, goods):
+    by_unit = {unit: [] for unit in units}
+    scopes = {
+        'army_base': [unit for unit in units if units[unit]['unit_domain'] == 'land'],
+        'navy_base': [unit for unit in units if units[unit]['unit_domain'] == 'naval'],
+        **{unit: [unit] for unit in units},
+    }
+    for owner, scope, node in direct_research_fields(files, 'supply_cost', unit_scopes=scopes):
+        rows = [dict(row, owner=owner, scope=scope) for row in research_supply_entries(node, goods)]
+        for unit in scopes[scope]:
+            by_unit[unit].extend(rows)
+    return by_unit
+
+
+def nominal_supply(basket, unit_consumption, *, national=0., strength_fraction=1., black_flag=False):
+    factor = max(0.01, national + unit_consumption) * strength_fraction * (not black_flag)
+    return {good: amount * factor for good, amount in basket.items()}
+
+
+def report_national_attrition(composition, inventory, engine, rep):
+    files = [*inventory.technology_order, *inventory.files('inventions')]
+    rows = [{'owner': owner, 'value': number(node.value, node.start), 'source': str(node.start)}
+            for owner, _, node in direct_research_fields(files, 'naval_attrition')
+            if not node.is_group and node.operator == '=']
+    total = sum(row['value'] for row in rows)
+    # Native evidence establishes the multiplier in the range of these contents.
+    factor = {CANDIDATE: max(0., 1. + total), V2: 1. + total, ADOPTED: 1.}.get(engine)
+    factor_label = f'{factor:.6g}' if factor is not None else 'unverified'
+    without_td22 = sum(row['value'] for row in rows if row['owner'] != ('invention', 'supertankers'))
+    rep.add('INFO', f'{composition}: national naval_attrition declared={total:.6g}; '
+            f'without TD22={without_td22:.6g}; geographic factor={factor_label}. '
+            'Direct research only. Nested assignments are separate; supply range and shortage damage are unchanged.',
+            code='national_naval_attrition', category='mechanics', engine=engine,
+            evidence='native_3.04_geographic_consumer' if engine == V2 else 'selected_Alice_geographic_consumer',
+            data={'declared_total': total, 'without_supertankers': without_td22, 'geographic_factor': factor,
+                  'consumer_applies': engine in {CANDIDATE, V2} if factor is not None else None,
+                  'shortage_factor': 1. if factor is not None else None, 'assignments': rows})
 
 
 def land_factors(values: dict, unit_type: str | None) -> dict:
@@ -52,11 +121,13 @@ def projection_bounds(q: dict) -> tuple[float, float] | None:
     """Correlation-relaxed subset envelope, not a reachability proof."""
     if q['baseline'] is None or q['status'] != 'applied':
         return None
-    return (q['baseline'] + sum(min(0, x['value']) for x in q['assignments']),
-            q['baseline'] + sum(max(0, x['value']) for x in q['assignments']))
+    base = q.get('declared_baseline', q['baseline'])
+    low = base + sum(min(0, x['value']) for x in q['assignments'])
+    high = base + sum(max(0, x['value']) for x in q['assignments'])
+    return (max(1., low), max(1., high)) if 'declared_baseline' in q else (low, high)
 
 
-def report_consumers(units: dict, projections: dict, rep, dependencies=None) -> None:
+def report_consumers(units: dict, projections: dict, rep, dependencies=None, engine=ALICE) -> None:
     factors = {}
     for unit in sorted(units):
         data = units[unit]
@@ -68,12 +139,19 @@ def report_consumers(units: dict, projections: dict, rep, dependencies=None) -> 
         factors[unit] = scenarios
         rep.add('INFO', f'{unit}: conditional {data["unit_domain"]} consumer factors={scenarios}; '
                 'equal external battle conditions; all-effects is not dated acquisition; V2 unverified.',
-                code='consumer_factors', category='mechanics', engine=ALICE, unit=unit,
+                code='consumer_factors', category='mechanics', engine=engine, unit=unit,
                 evidence='pinned_consumer_formula', uncertainty='no full battle or placement simulation', data=scenarios)
         for stat, q in sorted(qs.items()):
+            if stat == 'max_strength' and engine == CANDIDATE and 'declared_baseline' in q:
+                declared_min = q['declared_baseline'] + sum(min(0, x['value']) for x in q['assignments'])
+                if declared_min < 1:
+                    rep.add('WARN', f'{unit}: declared max_strength can fall below 1 in the relaxed subset; '
+                            'candidate applies a floor after aggregation.',
+                            code='strength_floor', category='technical_invariant', engine=engine,
+                            unit=unit, stat=stat, data={'declared_min': declared_min, 'projection': q})
             if q['superseded'] or q['base_superseded']:
                 rep.add('INFO', f'{unit} {stat}: source-order member precedence; overwritten occurrences retained.',
-                        code='member_precedence', category='engine_semantics', engine=ALICE, unit=unit, stat=stat,
+                        code='member_precedence', category='engine_semantics', engine=engine, unit=unit, stat=stat,
                         evidence='pinned_generated_parser', data={'base_superseded':q['base_superseded'], 'superseded':q['superseded'], 'selected':q['assignments']})
             bounds = projection_bounds(q)
             if bounds is None:
@@ -95,7 +173,7 @@ def report_consumers(units: dict, projections: dict, rep, dependencies=None) -> 
                            'relaxed violation excluded within normal prefix research only.' if excluded else
                            f'Prerequisite status={dependency["status"]}, lower bound={dependency["lower_bound"]}, '
                            f'reachability={dependency["reachability"]}; no runtime path asserted.' if dependency else ''),
-                        code='consumer_domain', category='technical_invariant', engine=ALICE, unit=unit, stat=stat,
+                        code='consumer_domain', category='technical_invariant', engine=engine, unit=unit, stat=stat,
                         evidence='pinned_consumer_domain', uncertainty='base is direct; envelope combinations conditional',
                         basis='technical_contract' if bad_base else 'conditional_model',
                         data={'baseline':q['baseline'], 'bounds':bounds, 'assignments':q['assignments'],
@@ -104,17 +182,17 @@ def report_consumers(units: dict, projections: dict, rep, dependencies=None) -> 
                                                 'direct_invalid_baseline' if bad_base else 'conditional_violation'})
             if stat=='evasion' and bounds[1] == 1:
                 rep.add('WARN', f'{unit}: evasion=1 permits immunity in this consumer; requires an explicit design decision.',
-                        code='evasion_immunity', category='design_question', engine=ALICE, unit=unit, stat=stat)
+                        code='evasion_immunity', category='design_question', engine=engine, unit=unit, stat=stat)
         rear = scenarios['baseline'].get('rear_eligible')
         if rear and scenarios['baseline']['support'] == 0:
             rep.add('WARN', f'{unit}: type={data["unit_type"]} is rear-eligible with baseline support=0; '
                     'zero damage when deployed there. Activation/actual formation must be considered; no role change applied.',
-                    code='zero_rear_support', category='design_question', engine=ALICE, unit=unit, stat='support',
+                    code='zero_rear_support', category='design_question', engine=engine, unit=unit, stat='support',
                     evidence='pinned_deployment_and_damage', uncertainty='conditional on activation and rear placement')
         if data['unit_domain']=='naval' and scenarios['all_effects']['covers_initial_separation']:
             rep.add('INFO', f'{unit}: all-effects fire_range exceeds initial separation (2 center distances); '
                     'not a linear range upgrade, not a full battle outcome.', code='range_geometry', category='mechanics',
-                    engine=ALICE, unit=unit, stat='fire_range', evidence='pinned_initial_geometry')
+                    engine=engine, unit=unit, stat='fire_range', evidence='pinned_initial_geometry')
     if {'infantry','guard'} <= factors.keys():
         comparison = {}
         for name in ['baseline','all_effects']:
@@ -186,7 +264,7 @@ def availability_inventory(files, timing) -> tuple[dict, list]:
     return activations,increments
 
 
-def report_availability(inventory, units, projections, files, timing, rep) -> None:
+def report_availability(inventory, units, projections, files, timing, rep, engine=ALICE) -> None:
     activations, increments = availability_inventory(files,timing)
     has_navy = any(d['unit_domain']=='naval' for d in units.values())
     if has_navy:
@@ -200,15 +278,15 @@ def report_availability(inventory, units, projections, files, timing, rep) -> No
     if has_navy:
         rep.add('INFO', f'Naval bases: configured max={cap}; direct tech/invention increase flags={potential}; '
             'initial levels, scripted grants, ownership and completion are outside this research scenario; V2 unverified.',
-            code='port_progression',category='availability',engine=ALICE,evidence='pinned_building_flags',
+            code='port_progression',category='availability',engine=engine,evidence='pinned_building_flags',
             data={'configured_max':cap,'direct_flag_potential':potential,'increments':increments})
     if cap is not None and potential < cap:
         rep.add('WARN', f'Configured naval-base level {cap} exceeds direct increase-flag potential {potential}; '
                 'not proof of global impossibility (history/scripts are not simulated).',
-                code='port_cap_gap',category='availability',engine=ALICE,evidence='effective_sources',cause='port_progression')
+                code='port_cap_gap',category='availability',engine=engine,evidence='effective_sources',cause='port_progression')
     if any(x['invalid_tokens'] for x in increments):
         rep.add('FAIL','Invalid max_naval_base token in pinned Alice increase-building contract.',
-                code='port_increment_domain',category='technical_invariant',engine=ALICE,data={'increments':increments})
+                code='port_increment_domain',category='technical_invariant',engine=engine,data={'increments':increments})
     for unit,data in sorted(units.items()):
         gates = activations.get(unit,[])
         detail = {'active_in_definition':data['active'],'activation_paths':gates,
@@ -217,7 +295,7 @@ def report_availability(inventory, units, projections, files, timing, rep) -> No
                   'construction_goods':data['build_cost'], 'supply_goods':data['supply_cost'],
                   'buildability':'conditional; goods, recruitment, control, disarmament and national history excluded'}
         rep.add('INFO',f'{unit}: initially_active={data["active"]}; activation paths={gates}; unlock is not construction.',
-                code='unit_activation',category='availability',engine=ALICE,unit=unit,evidence='effective_activation_sources',data=detail)
+                code='unit_activation',category='availability',engine=engine,unit=unit,evidence='effective_activation_sources',data=detail)
         if data['unit_domain']!='naval':
             continue
         q = projections[unit]['stats'].get('min_port_level',{})
@@ -227,10 +305,17 @@ def report_availability(inventory, units, projections, files, timing, rep) -> No
         raw = data['raw_stats'].get('min_port_level')
         if raw is not None and float(raw)!=required:
             rep.add('WARN',f'{unit}: raw port token {raw} is parsed as integer {required}; V2 unverified.',
-                    code='port_integer_conversion',category='engine_semantics',engine=ALICE,unit=unit,stat='min_port_level')
+                    code='port_integer_conversion',category='engine_semantics',engine=engine,unit=unit,stat='min_port_level')
+        if engine in {ADOPTED, CANDIDATE}:
+            limit = projections[unit]['stats'].get('limit_per_port', {}).get('baseline')
+            rep.add('INFO', f'{unit}: national class ceiling per eligible owned port={limit}; '
+                    'existing ships and queued orders consume the ceiling. Site control is checked separately.',
+                    code='port_class_ceiling', category='availability', engine=engine, unit=unit,
+                    stat='limit_per_port', evidence='national_naval_construction_limit',
+                    data={'per_port': limit, 'minimum_port_level': required})
         if required > cap:
             rep.add('FAIL',f'{unit}: required port {required} exceeds configured cap {cap}.',
-                    code='port_requirement_cap',category='technical_invariant',engine=ALICE,unit=unit,stat='min_port_level')
+                    code='port_requirement_cap',category='technical_invariant',engine=engine,unit=unit,stat='min_port_level')
         count, year = 0, None
         for inc in tech_increments:
             count += inc['increment']
@@ -244,6 +329,6 @@ def report_availability(inventory, units, projections, files, timing, rep) -> No
         rep.add('WARN' if (required > research_potential or (gate is not None and year is not None and year > gate)) else 'INFO',
                 f'{unit}: port={required}, activation research bound={gate}, tech-only port reference={year}; '
                 'completion and national alternatives remain conditional, no absolute availability date.',
-                code='construction_path',category='availability',engine=ALICE,unit=unit,stat='min_port_level',
+                code='construction_path',category='availability',engine=engine,unit=unit,stat='min_port_level',
                 evidence='research_infrastructure_scenario',data={'required_port':required,'activation_bound':gate,
                 'tech_port_reference':year,'configured_cap':cap,'direct_flag_potential':potential})

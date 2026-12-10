@@ -17,11 +17,14 @@ from lib_1966_parser import (
 )
 from lib_1966_diagnostics import Reporter
 from lib_1966_construction import report_naval_construction
-from lib_1966_mechanics import report_consumers, report_availability
+from lib_1966_mechanics import (
+    effective_basket, nominal_supply, report_availability, report_consumers, report_national_attrition,
+    research_basket_inventory,
+)
 from lib_1966_functional import ResearchDependencies, alice_research_atom, report_functional
 from lib_1966_runtime import compose_runtime, unit_definitions
 from lib_1966_semantics import (
-    ALICE, V2, BASE_KNOWN, canonical_stat, effect_body,
+    ADOPTED, ALICE, ALICE_PROFILES, CANDIDATE, PROFILES, V2, add_profile_argument, BASE_KNOWN, canonical_stat, effect_body,
     named_entries, numeric_modifier_entries, property_evidence, projected_stat, project_unit, VARIABLE, report_modifier_semantics,
 )
 
@@ -39,6 +42,7 @@ def parse_args() -> argparse.Namespace:
         default="TGC_Timeline_1966",
         help="1966 timeline runtime root (default: TGC_Timeline_1966).",
     )
+    add_profile_argument(parser)
     return parser.parse_args()
 
 
@@ -280,7 +284,7 @@ def build_year_inference(scan_files: list[str], *, engine: str | None = None) ->
             name = node.key
         else:
             return None, None
-        if engine == ALICE:
+        if engine in ALICE_PROFILES:
             key, _ = alice_research_atom(node, definitions)
             return key, None if key else f"unresolved or unmodelled predicate: {name}"
         candidates = [(kind, name) for kind in ("technology", "invention") if (kind, name) in definitions]
@@ -421,7 +425,7 @@ def parse_effect_unit_assignments(
                     raise ScriptError(f'{stat.start}: cannot represent grouped {stat_key} as a scalar raw progression')
                 for target in sorted(targets):
                     out[target].append({
-                        "source_file": rel_path, "invention": key, "line": stat.start.line,
+                        "source_file": rel_path, "kind": kind, "invention": key, "line": stat.start.line,
                         "column": stat.start.column, "stat": stat_key, "value": value, "raw_value": stat.value,
                         "raw_stat": stat.key,
                         "block_id": f'{rel_path}:{scope.start.offset}',
@@ -462,7 +466,7 @@ def check_key_goods_availability(production_types_file: str, key_goods: list[str
             rep.add("WARN", f"KEY GOODS missing production output mapping: {good}", code='production_mapping', category='economic_index', stat=good, source=production_types_file, evidence='recipe_presence_not_availability')
 
 
-def naval_construction_projections(inventory, effective_units, timing):
+def naval_construction_projections(inventory, effective_units, timing, engine=ADOPTED):
     # This contract covers the effective roster independently of legacy rules.
     inputs = {u: parse_unit_block(path, u) for u, path in effective_units.items()}
     navy = {u for u, data in inputs.items() if data['unit_domain'] == 'naval'}
@@ -473,14 +477,17 @@ def naval_construction_projections(inventory, effective_units, timing):
                                               known_units=set(inputs))
         for unit, rows in found.items():
             assignments[unit].extend(rows)
-    return {u: project_unit(inputs[u], assignments[u], ALICE) for u in sorted(navy)}
+    return {u: project_unit(inputs[u], assignments[u], engine) for u in sorted(navy)}
 
 
 def _run() -> int:
     args = parse_args()
+    engine = args.profile
     rules = read_rules(args.core_root, args.timeline_root)
     rep = Reporter()
-    rep.add("INFO", f"AUDIT ROOTS: core={args.core_root}; timeline={args.timeline_root}")
+    rep.add("INFO", f"AUDIT ROOTS: core={args.core_root}; timeline={args.timeline_root}; "
+            f"profile={engine} ({PROFILES[engine]})", code='audit_profile', engine=engine,
+            data={'profile': engine, 'runtime': PROFILES[engine]})
     inventory = compose_runtime(ROOT, args.core_root, args.timeline_root)
     effective_units = unit_definitions(inventory, ROOT)
     unknown = set(rules['units']) - set(effective_units)
@@ -507,7 +514,7 @@ def _run() -> int:
             code='unvalidated_rules', category='evidence_gap', evidence='Task_23_audit', cause='normative_basis')
     rep.add('INFO', 'Coverage dimensions: sources=declared descriptor composition, direct unit effects only; property coverage=catalog presence; engine support=pinned Alice schema/V2 unverified; extraction=structural contract with explicit limitations; temporal evidence=anchors/bounds/unknown; indeterminacy=possibility envelopes; normative validity=UNVALIDATED. No aggregate confidence score.',
             code='coverage_dimensions', category='evidence_gap', evidence='analysis_contract', cause='coverage_dimensions')
-    rep.add('INFO', 'Victoria II script numeric types, aliases and property application are UNVERIFIED here; no Alice behavior is copied into a V2 projection.',
+    rep.add('INFO', 'General Victoria II script numeric types, aliases and property application remain unverified. Scoped native evidence is identified separately.',
             code='v2_unverified', category='evidence_gap', engine=V2, evidence='missing_script_specification', cause='V2_semantics')
     files_cfg = {'goods': inventory.require('common/goods.txt'), 'production_types': inventory.require('common/production_types.txt')}
     monitored_units = set(units_cfg.keys())
@@ -539,11 +546,11 @@ def _run() -> int:
         unit_domain_by_unit[unit] = unit_data.get("unit_domain")
         for prop, node in unit_data['property_nodes'].items():
             if prop not in BASE_KNOWN:
-                rep.add('WARN', f'{unit}: property {prop} outside verified base schema; retained in tree', code='unknown_base_property', category='engine_semantics', unit=unit, stat=prop, source=str(node.start), engine=ALICE, evidence='pinned_engine_schema', uncertainty='application unverified')
-            elif prop in unit_data['raw_stats']:
-                e = property_evidence(prop, unit_data['raw_stats'][prop], 'base', ALICE)
+                rep.add('WARN', f'{unit}: property {prop} outside verified base schema; retained in tree', code='unknown_base_property', category='engine_semantics', unit=unit, stat=prop, source=str(node.start), engine=engine, evidence='pinned_engine_schema', uncertainty='application unverified')
+            elif prop in unit_data['raw_stats'] and engine != V2:
+                e = property_evidence(prop, unit_data['raw_stats'][prop], 'base', engine)
                 if e.status != 'applied' or e.value != unit_data['stats'][prop]:
-                    rep.add('WARN', f'{unit} {prop}: raw={node.value}; Alice={e.value}; {e.status}: {e.note}', code='base_semantics', category='engine_semantics', unit=unit, stat=prop, source=str(node.start), engine=ALICE, evidence='pinned_engine_source', cause=prop)
+                    rep.add('WARN', f'{unit} {prop}: raw={node.value}; Alice={e.value}; {e.status}: {e.note}', code='base_semantics', category='engine_semantics', unit=unit, stat=prop, source=str(node.start), engine=engine, evidence='pinned_engine_source', cause=prop)
         detected_stats = {s for s in stats.keys() if s in monitored_stats_set}
         covered_stats = {s for s in cfg.get("monitored_stats", {}).keys() if s in monitored_stats_set}
         detected_stats_by_unit[unit] = detected_stats
@@ -607,8 +614,9 @@ def _run() -> int:
     )
     default_milestone_year = milestone_years[0] if milestone_years else 1836
     inferred_years = build_year_inference(scan_files)
-    alice_years = build_year_inference(scan_files, engine=ALICE)
-    report_modifier_semantics(scan_files, discovered_units, rep)
+    alice_years = build_year_inference(scan_files, engine=engine if engine in ALICE_PROFILES else ADOPTED)
+    report_modifier_semantics(scan_files, discovered_units, rep, engine, goods_costs)
+    baskets = research_basket_inventory(scan_files, unit_inputs, goods_costs) if engine == CANDIDATE else {}
     direct_blocks = sum(e.source == "direct" for e in inferred_years.values())
     bound_blocks = sum(e.source == "availability_bound" for e in inferred_years.values())
     unknown_blocks = len(inferred_years) - direct_blocks - bound_blocks
@@ -624,7 +632,7 @@ def _run() -> int:
         found = parse_effect_unit_assignments(
             rel,
             monitored_units,
-            monitored_stats_set | VARIABLE,
+            monitored_stats_set | VARIABLE | {"max_strength"},
             inferred_years,
             global_scope_units,
             known_units=discovered_units,
@@ -760,21 +768,34 @@ def _run() -> int:
         unit: project_unit(unit_inputs[unit], [
             dict(item, **alice_years[ResearchDependencies.owner(item)].assignment_fields())
             for item in all_assignments.get(unit, [])
-        ], ALICE)
+        ], engine)
         for unit in units_cfg
     }
     research_files = [*inventory.technology_order, *inventory.files('inventions')]
     dependencies = ResearchDependencies(research_files)
-    report_consumers(unit_inputs, engine_units, rep, dependencies)
-    report_availability(inventory, unit_inputs, engine_units, research_files, alice_years, rep)
-    report_functional(inventory, unit_inputs, engine_units, scan_files, alice_years, dependencies, rep)
+    if engine in ALICE_PROFILES:
+        report_consumers(unit_inputs, engine_units, rep, dependencies, engine)
+        report_availability(inventory, unit_inputs, engine_units, research_files, alice_years, rep, engine)
+    report_functional(inventory, unit_inputs, engine_units, scan_files, alice_years, dependencies, rep, engine)
     core_inventory = compose_runtime(ROOT, args.core_root, timeline_root=None)
-    core_timing = build_year_inference(core_inventory.files('technologies') + core_inventory.files('inventions'),
-                                       engine=ALICE)
-    report_naval_construction('core', core_inventory,
-                              naval_construction_projections(core_inventory, unit_definitions(core_inventory, ROOT), core_timing), rep)
-    report_naval_construction('core + Timeline', inventory,
-                              naval_construction_projections(inventory, effective_units, alice_years), rep)
+    if engine in ALICE_PROFILES:
+        core_timing = build_year_inference(core_inventory.files('technologies') + core_inventory.files('inventions'),
+                                           engine=engine)
+        report_naval_construction('core', core_inventory,
+                                  naval_construction_projections(core_inventory, unit_definitions(core_inventory, ROOT), core_timing, engine), rep, engine)
+        report_naval_construction('core + Timeline', inventory,
+                                  naval_construction_projections(inventory, effective_units, alice_years, engine), rep, engine)
+    report_national_attrition('core', core_inventory, engine, rep)
+    report_national_attrition('core + Timeline', inventory, engine, rep)
+    if engine == CANDIDATE:
+        rep.add('INFO', 'Candidate max_strength: declared base plus active per-class and domain research; '
+                'effective floor=1 after summation. A changed maximum preserves current absolute points up to the new cap. '
+                'Combat damage uses standard points; attrition and recovery remain percentages. '
+                'Offensive efficiency and upkeep retain relative-strength scaling. Hull remains a separate damage statistic.',
+                code='strength_contract', category='mechanics', engine=engine,
+                evidence='candidate_max_strength_consumers',
+                uncertainty='no current unit state, recovery path or battle outcomes simulated')
+
 
     for unit, cfg in units_cfg.items():
         historical_start_year = get_historical_relevance_start_year(cfg, default_milestone_year)
@@ -791,16 +812,38 @@ def _run() -> int:
 
             stat_assignments = assignments_by_unit_stat.get(unit, {}).get(stat, [])
             raw_stat = unit_inputs[unit]['raw_stats'][stat]
-            projection = engine_units[unit]['stats'].get(stat, projected_stat(raw_stat, stat, [], ALICE))
-            engine_envelopes = {y: milestone_envelope(projection['baseline'], projection['assignments'], y)
-                                for y in milestone_years} if projection['baseline'] is not None else None
-            rep.add('INFO', f'{unit} {stat}: raw_script_all_effects={estimated_final:.6g}; Alice status={projection["status"]}, baseline={projection["baseline"]}, applied_subset_final={projection["final"]}, excluded_effects={projection["excluded"]}; milestone_envelopes={engine_envelopes}; V2=unverified. No range is applied to a different engine quantity.',
-                    code='engine_projection', category='engine_semantics', unit=unit, stat=stat, engine=ALICE,
-                    source=cfg['unit_file'], evidence='pinned_engine_source', uncertainty='static additive subset; conditional systems excluded', data=projection)
+            projection = engine_units[unit]['stats'].get(stat, projected_stat(raw_stat, stat, [], engine))
+            declared_base = projection.get('declared_baseline', projection['baseline'])
+            engine_envelopes = {y: milestone_envelope(declared_base, projection['assignments'], y)
+                                for y in milestone_years} if declared_base is not None else None
+            if 'declared_baseline' in projection:
+                engine_envelopes = {y: (max(1., lo), max(1., hi)) for y, (lo, hi) in engine_envelopes.items()}
+            rep.add('INFO', f'{unit} {stat}: raw_script_all_effects={estimated_final:.6g}; {engine} status={projection["status"]}, baseline={projection["baseline"]}, applied_subset_final={projection["final"]}, excluded_effects={projection["excluded"]}; milestone_envelopes={engine_envelopes}. No range is applied to a different engine quantity.',
+                    code='engine_projection', category='engine_semantics', unit=unit, stat=stat, engine=engine,
+                    source=cfg['unit_file'], evidence='selected_engine_source', uncertainty='static additive subset; conditional systems excluded', data=projection)
             if stat == 'supply_consumption' and projection['final'] is not None and unit in supply_indices:
-                rep.add('INFO', f'{unit}: Alice conditional supply index baseline={supply_indices[unit] * projection["baseline"]:.6g}, all_effects={supply_indices[unit] * projection["final"]:.6g}; basket at base prices x applied supply multiplier; national modifier=0, full strength, unit demand only. Prices, availability, budget and operating conditions not simulated; legacy ranges NOT applied.',
-                        code='conditional_supply_index', category='economic_index', unit=unit, stat=stat, engine=ALICE,
-                        evidence='pinned_economy_formula', uncertainty='conditional scenario, not runtime expenditure')
+                base_basket = unit_inputs[unit]['supply_cost']
+                rows = baskets.get(unit, [])
+                final_basket = effective_basket(base_basket, rows, {row['owner'] for row in rows}) if rows else base_basket
+                if engine == ALICE:
+                    baseline_supply = {good: amount * projection['baseline'] for good, amount in base_basket.items()}
+                    final_supply = {good: amount * projection['final'] for good, amount in final_basket.items()}
+                else:
+                    baseline_supply = nominal_supply(base_basket, projection['baseline'])
+                    final_supply = nominal_supply(final_basket, projection['final'])
+                base_index, _, _ = estimate_costs(baseline_supply, goods_costs)
+                final_index, _, _ = estimate_costs(final_supply, goods_costs)
+                rep.add('INFO', f'{unit}: conditional supply index baseline={base_index:.6g}, all_effects={final_index:.6g}. '
+                        'Effective baskets at base prices; national modifier=0, full relative strength, no black flag. '
+                        'Prices, availability, budget and actual purchases remain unobserved; legacy ranges NOT applied.',
+                        code='conditional_supply_index', category='economic_index', unit=unit, stat=stat, engine=engine,
+                        evidence='selected_economy_formula', uncertainty='conditional nominal unit need',
+                        data={'base_basket': base_basket, 'research_contributions': rows, 'all_active_basket': final_basket,
+                              'consumption_baseline': projection['baseline'], 'consumption_all_active': projection['final'],
+                              'national_modifier': 0., 'relative_strength': 1., 'black_flag': False,
+                              'baseline_nominal_needs': baseline_supply, 'all_active_nominal_needs': final_supply,
+                              'baseline_price_index': base_index, 'all_active_price_index': final_index,
+                              'actual_purchases': None})
             unknown_year_delta = sum(a["value"] for a in stat_assignments if a.get("year") is None)
             unknown_year_count = sum(1 for a in stat_assignments if a.get("year") is None)
             known_year_count = len(stat_assignments) - unknown_year_count
@@ -898,6 +941,7 @@ def _run() -> int:
     if args.json:
         print(rep.json())
         return 1 if any(d.level == 'FAIL' for d in rep.diagnostics) else 0
+    print(f'Semantic profile: {engine} ({PROFILES[engine]})')
     rep.dump(details=not args.summary)
     rep.summary()
     print("\nSTAT COVERAGE SUMMARY (catalog presence, not source/engine/normative validity)")

@@ -5,7 +5,7 @@ import argparse
 import json
 import re
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -14,7 +14,10 @@ from lib_1966_parser import (
     parse_top_level_block_meta, read_text, rebase_path, resolve_repo_path,
     scalar, unique_definitions, walk, read_json,
 )
-from lib_1966_semantics import canonical_stat, effect_body, numeric_modifier_entries, report_modifier_semantics
+from lib_1966_semantics import (
+    CANDIDATE, PROFILES, add_profile_argument, canonical_stat, effect_body,
+    numeric_modifier_entries, report_modifier_semantics,
+)
 from lib_1966_diagnostics import Reporter
 from lib_1966_functional import read_campaign_end
 from lib_1966_runtime import compose_runtime, unit_definitions
@@ -31,6 +34,7 @@ def parse_args() -> argparse.Namespace:
         default="TGC_Timeline_1966",
         help="1966 timeline runtime root (default: TGC_Timeline_1966).",
     )
+    add_profile_argument(parser)
     return parser.parse_args()
 
 
@@ -203,7 +207,11 @@ def _run() -> int:
         failures.extend(validate_effect_unit_targets(rel, unit_keys))
     semantic_rep = Reporter()
     if not failures:
-        report_modifier_semantics(unit_target_files, unit_keys, semantic_rep)
+        goods = set()
+        if args.profile == CANDIDATE:
+            for category in parse_file(inventory.require('common/goods.txt')).definitions:
+                goods.update(unique_definitions(category.children))
+        report_modifier_semantics(unit_target_files, unit_keys, semantic_rep, args.profile, goods)
 
     for rule in stale_rules:
         for rel in rule["files"]:
@@ -248,6 +256,7 @@ def _run() -> int:
             failures.append(f"STRUCTURAL empty binary asset: {req_bin}")
 
     print("1966 extension full-tree static validation")
+    print(f' - semantic profile: {args.profile} ({PROFILES[args.profile]})')
     print(f" - scope manifest: {MANIFEST_PATH}")
     print(f" - core root: {args.core_root}")
     print(f" - timeline root: {args.timeline_root}")
@@ -260,7 +269,10 @@ def _run() -> int:
     print(" - structural checks: submod runtime + core cleanup + docs")
     print(f' - effective source unit-target checks: {len(unit_target_files)} files')
     limits = [d for d in semantic_rep.diagnostics if d.level == 'WARN']
-    print(f' - Alice semantic limitations: {len(limits)} physical-property findings; V2 script application remains unverified')
+    counts = Counter(d.stat for d in limits)
+    print(f' - semantic limitations: {len(limits)} physical-property findings for {args.profile}')
+    if counts:
+        print(f' - limitations by property: {dict(sorted(counts.items()))}')
     print(' - semantic limits are NOT a compatibility PASS; use the balance auditor for provenance and engine projections')
 
     if failures:
