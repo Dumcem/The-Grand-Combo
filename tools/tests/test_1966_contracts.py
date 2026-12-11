@@ -26,6 +26,15 @@ CATALOG = set('attack defence hull gun_power torpedo_attack reconnaissance suppo
 
 
 class CallerRegressions(unittest.TestCase):
+    def test_timeline_continuity_is_stricter_than_engine_syntax(self):
+        source = 'a = { area = one year = 1900 }\nb = { area = two year = 1900 }\nc = { area = one year = 1901 }'
+        with patch.object(p, 'read_text', return_value=source):
+            a, b, c = p.parse_top_level_block_meta('fixture/technologies/test.txt')
+        self.assertEqual(v.timeline_progression_errors([a, c, b]), [])
+        error, = v.timeline_progression_errors([a, b, c])
+        self.assertIn('Timeline design: one resumes at c', error)
+        self.assertIn('test.txt:3', error)
+
     def test_free_effect_entry_is_not_silently_accepted(self):
         text = 'I = { effect = { orphan infantry = { attack = 2 } } }'
         with patch.object(p, 'read_text', return_value=text):

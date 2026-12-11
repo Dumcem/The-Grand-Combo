@@ -396,8 +396,8 @@ distinct blocks, base/modifier contexts, discrete domains and consumer sensitivi
 For supply consumption, a second model groups contributions by owning technology
 or invention: an owner is acquired as a whole, including positive and negative
 modifier bodies. It enumerates subsets of negative-net owners and closes them
-under necessary positive references and technology predecessors in source order
-within each area. Forced positive effects are included; unselected positive owners
+under necessary positive references and the adjacent same-area predecessor
+in registration order. Forced positive effects are included; unselected positive owners
 can be omitted because they cannot lower the bound. **No negative condition rejects
 a final acquired set.** AND unions necessary atoms; OR intersects them;
 negation uses De Morgan. Alice's NOT has implicit OR children before inversion
@@ -423,17 +423,42 @@ that proof and a nonnegative bound before declassifying a relaxed supply warning
 Search outcomes alone never declassify it. These are computational limits, not
 balance thresholds.
 
-The eleven real land supply cases retain their original negative relaxed endpoints.
-The prerequisite model and a separate literal-tree oracle derive an untimed
-lower bound of 0.07. Treating the previous technology in the same area as
-required across intervening areas incorrectly gave 0.15. The correction
-removes 20 edges in the Timeline and changes 104 transitive closures. Two
-technologies in the minimizing set are dated 1966, so this bound does not
-establish a reachable game state before the campaign ends. The consumer findings are INFO with
+### Timeline research continuity
+
+Victoria II 3.04 (Steam x86, SHA-256
+`62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648`)
+resets the predecessor per file at VA `00577B33`. The loader compares the
+previous definition's area with the current one and writes the previous or
+null technology at `+2EC` (`00577DE9–00577EE6`). Availability tests only that
+link (`00569920–005699A4`). The Start tooltip at `007AA890` and the actual
+callback at `007AEC10` are distinct. These are static findings on the original PE.
+[Alice at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/gamestate/commands.cpp#L273-L305)
+checks only the previous global ID if its folder index matches, despite the
+broader comment. Both give the same graph for these five disjoint branches.
+Year gates the target independently. The grid groups by area even across a
+break. Holding only the preceding tier suffices, including after a grant.
+
+The Timeline groups each area's 12 definitions into one run. This restores
+20 edges to the 255 at `0a856b15c` and changes 52 technology and 52 invention
+closures without changing their necessary reference years. The 52 associated
+programs still require their named technology. In all eleven land supply cases
+both the model and the separate literal-tree oracle now give **0.15** without
+timing constraints (previously 0.07 on the interrupted graph). The minimizing
+sets no longer require 1966 technologies. This proves neither national
+attainability nor a balance target. The original relaxed endpoints remain
+negative. The consumer findings are INFO with
 `classification=relaxed_violation_excluded_by_prerequisites`, retaining both views
 and per-negative-owner forced-positive provenance. Other warnings are not removed
 by this analysis. Negative prerequisite bounds remain WARN; direct invalid bases
 remain FAIL.
+
+National states can start outside the prefix model. The two 02.12 fixtures
+contain 26 country/technology pairs with earlier gaps (16 naval_professionalism,
+7 associationism, 1 military_plans and 2 mechanized_mining). This is a coverage
+limit, not a verdict on history. Grants, copies, revocations and ongoing
+projects do not enforce transitive closure. Alice's [civilization transfer](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/nations/nations.cpp#L3824-L3870)
+takes a fraction of the model's active prefix per contiguous run. Reuniting
+runs changes rounding and removes independent late grants after a gap.
 
 ### Temporal acquisition contract
 
@@ -503,7 +528,7 @@ the old failure, compare small generated graphs to a separate sequence oracle,
 cover unknowns/limits and compare processes with different hash seeds/file orders.
 The real supply oracle independently selects effective files, reads land bases
 and effects, and enumerates positive prerequisite closures without NOT rejections;
-the 0.07 bound is re-derived from the actual files.
+the bound is re-derived from the actual files.
 
 ## Alice naval AI selection diagnostics
 

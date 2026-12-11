@@ -222,6 +222,23 @@ Timeline e verifica il contributo indipendente della scarsa fornitura.
 Risultati e provenienza sono in `02.12` nell'area di lavoro del progetto.
 [Stato di consolidamento](../rebaseline_backlog.md#reconciliation-timeline-0211)
 
+#### Continuità Timeline 03.02
+
+Sessione `tgc0302-timeline` con lo stesso pacchetto adottato di 02.12.
+La revisione tecnica `5e9dad3abf4ea3562f0bb2bef85ba7a72eb8b02a`
+nel solo clone di laboratorio aggiunge a `0a856b15c` il riordino dei
+cinque rami Timeline. Le impronte LF in `raw/deployment.json` identificano
+gli input verificati anche dopo l'integrazione. La rinumerazione richiede
+un [nuovo scenario Timeline](../../TGC_Timeline_1966/docs/manifest_1966_timeline.md#research-and-save-compatibility).
+Core riusa 02.12 per i soli input tecnologici invariati.
+
+| Controllo | Ricevuta ed esito |
+|---|---|
+| Deployment guest | `plan.json`, `apply.json`, `verify.json` riusciti per `core+alice+1966`. Digest `6904bfe1d1ef805e619f23e0047514c477e47e1081e3b3248be6ea94ac87b40c`. |
+| Generazione | `dumcem-scenario.json`, formato 195, zero errori e gli stessi 320 avvisi della Timeline 02.12, con identica molteplicità. SHA-256 `c44654b4ab259c80e7fa28d58a96616568e1c31f1e418d8681728cf8e9b14e41`. |
+| Caricamento | `dumcem-load.json`, stesso SHA-256 e checksum `fd6f517cf80a0c72e7afeb905a8932946357b0e6144b4bbb9fced6091efe6694`. Due risposte della finestra iniziale, uscita 0. Nessuna campagna. |
+| Chiusura | Guest chiuso, 105 ambiti host invariati. Archivio verificato `9d2aad9b9cc99bf2607bdbbe0740c9f32605f257bd8ac9829c78088b9533fa90`. |
+
 ### Alice 1.3.0 storica
 
 La qualifica storica a TGC `3c3be0d63` usava i descrittori condivisi

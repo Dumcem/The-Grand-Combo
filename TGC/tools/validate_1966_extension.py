@@ -26,6 +26,25 @@ ROOT = Path(__file__).resolve().parents[2]
 MANIFEST_PATH = "TGC/tools/1966_extension_scope.json"
 
 
+def timeline_progression_errors(blocks: list[TopLevelBlockMeta]) -> list[str]:
+    """Timeline design only. Engines allow separate runs of the same area."""
+    seen = set()
+    previous = None
+    errors = []
+    for block in blocks:
+        area = block["area"]
+        if area is not None and area != previous:
+            if area in seen:
+                errors.append(
+                    f"Timeline design: {area} resumes at {block['key']} "
+                    f"({block['file']}:{block['line']}) after {previous}. "
+                    "Valid engine syntax, but the adjacent research prerequisite is lost."
+                )
+            seen.add(area)
+        previous = area
+    return errors
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate the TGC 1966 timeline submod layer.")
     parser.add_argument("--core-root", default="TGC", help="Base/core mod root (default: TGC).")
@@ -158,6 +177,7 @@ def _run() -> int:
         expected_areas += len(area_spec)
         blocks = parse_top_level_block_meta(rel_path)
         all_tech.extend(blocks)
+        failures.extend(timeline_progression_errors(blocks))
         by_area: dict[str, list[TopLevelBlockMeta]] = defaultdict(list)
         for x in blocks:
             where = f"{x['file']}:{x['line']}:{x['column']}"

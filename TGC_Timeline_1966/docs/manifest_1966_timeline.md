@@ -6,6 +6,16 @@ mod remains the non-1966 core layer; the extended timeline is active only when
 the launcher enables both `TGC - The Grand Combination` and
 `TGC Timeline 1966`.
 
+## Research and save compatibility
+
+The [continuous research chains](../../TGC/docs/1966_balance_audit.md#timeline-research-continuity)
+move 253 of 300 Timeline technology indices relative to `0a856b15c`.
+Names and the order within each area are unchanged. Generate a fresh Alice
+Timeline scenario. Scenario format 195 and save format 47 still require a
+matching scenario checksum. Earlier Timeline saves may be incompatible on
+either engine. Keep the matching mod, engine and scenario for an existing
+campaign. Core technology IDs are unchanged.
+
 ## Descriptor
 
 - `TGC_Timeline_1966.mod` declares `dependencies = { "TGC - The Grand Combination" }`.

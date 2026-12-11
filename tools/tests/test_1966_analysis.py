@@ -486,13 +486,13 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(actual, expected)
         # Hand-annotated source rows: neither extractor supplies these expectations.
         file = "TGC_Timeline_1966/technologies/navy_tech.txt"
-        annotated = [(976, "steam_transport", 10), (977, "commerce_raider", 2),
-                     (1088, "steam_transport", 2), (1089, "commerce_raider", 2),
-                     (1090, "ironclad", 1), (1091, "monitor", 1),
-                     (1186, "steam_transport", 6), (1187, "monitor", 6),
-                     (1188, "cruiser", 5), (1189, "battleship", 3),
-                     (1285, "steam_transport", 4), (1286, "cruiser", 3), (1287, "dreadnought", 3),
-                     (1372, "steam_transport", 7), (1373, "cruiser", 5), (1374, "dreadnought", 4)]
+        annotated = [(1033, "steam_transport", 10), (1034, "commerce_raider", 2),
+                     (1145, "steam_transport", 2), (1146, "commerce_raider", 2),
+                     (1147, "ironclad", 1), (1148, "monitor", 1),
+                     (1243, "steam_transport", 6), (1244, "monitor", 6),
+                     (1245, "cruiser", 5), (1246, "battleship", 3),
+                     (1342, "steam_transport", 4), (1343, "cruiser", 3), (1344, "dreadnought", 3),
+                     (1429, "steam_transport", 7), (1430, "cruiser", 5), (1431, "dreadnought", 4)]
         for line, unit, value in annotated:
             self.assertEqual(sum(count for (u, stat, val, scope, f, ln, col, owner), count in actual.items()
                                  if (u, stat, val, scope, f, ln) == (unit, "maximum_speed", value, unit, file, line)), 1)

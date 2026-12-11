@@ -272,6 +272,21 @@ class FunctionalCorpus(unittest.TestCase):
         self.assertEqual(row['necessary_reference_year'], 1910)
         self.assertEqual(row['status'], 'reference_before_end')
 
+    def test_timeline_has_one_research_chain_per_area(self):
+        graph = ResearchDependencies(self.files)
+        areas = defaultdict(list)
+        for key in graph.predecessors:
+            area = parser.scalar(graph.definitions[key], 'area', required=True)
+            areas[area].append(key)
+        self.assertEqual(len(areas), 25)
+        for area, chain in areas.items():
+            with self.subTest(area=area):
+                self.assertEqual(len(chain), 12)
+                self.assertIsNone(graph.predecessors[chain[0]])
+                for previous, current in zip(chain, chain[1:]):
+                    self.assertEqual(graph.predecessors[current], previous)
+                self.assertEqual(graph.closure(chain[-1]), set(chain))
+
     def test_supply_bounds_against_independent_literal_tree_enumeration(self):
         # Independent reader, owner aggregation and direct-positive closures. Real
         # negative-supply limits use direct references; extra conditions are relaxed.
@@ -336,7 +351,7 @@ class FunctionalCorpus(unittest.TestCase):
                 value=bases[u]+sum(v for k,v in effects[u].items() if k in acquired and (k[0]=='technology' or v<0))
                 minimum=min(minimum,value)
             self.assertAlmostEqual(dep.lower_bound(q)['lower_bound'],minimum,u)
-            self.assertAlmostEqual(minimum,.07,msg=u)
+            self.assertAlmostEqual(minimum,.15,msg=u)
             self.assertGreater(minimum,0,u)
 
     def test_real_ai_and_horizon_are_conditional_and_do_not_change_data(self):

@@ -25,7 +25,10 @@ The validator is manifest-driven and now checks two layers:
      with `year = 1966` in both `potential` and `allow`.
    - `TGC_Timeline_1966/interface/backend.gui` keeps `text = "The World in 1966"`.
    - The five timeline technology files have the expected 25 areas at 12 tiers
-     each.
+     each. The Timeline design additionally requires one contiguous run per
+     area. A return to a previous area is valid engine syntax but loses the
+     adjacent prerequisite. The validator reports it separately at the first
+     returning definition. Generic dependency analysis still accepts split runs.
    - Tracked `NEW_*_inventions.txt` files are present and localized.
    - Carrier/submarine units and key binary assets exist in the submod.
    - Unit-target effects in all effective technology/invention sources resolve
