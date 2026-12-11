@@ -228,7 +228,9 @@ Sessione `tgc0302-timeline` con lo stesso pacchetto adottato di 02.12.
 La revisione tecnica `5e9dad3abf4ea3562f0bb2bef85ba7a72eb8b02a`
 nel solo clone di laboratorio aggiunge a `0a856b15c` il riordino dei
 cinque rami Timeline. Le impronte LF in `raw/deployment.json` identificano
-gli input verificati anche dopo l'integrazione. La rinumerazione richiede
+gli input verificati. Il [commit TGC consolidato](https://github.com/Dumcem/The-Grand-Combo/commit/dd7bcb5aa4b6be03a37fea507e4521c3bbe3abfd)
+e il clone hanno lo stesso albero `TGC_Timeline_1966/technologies`
+(`61eb87bab9eda346ef6e4a8ab04dabd27db5ea30`). La rinumerazione richiede
 un [nuovo scenario Timeline](../../TGC_Timeline_1966/docs/manifest_1966_timeline.md#research-and-save-compatibility).
 Core riusa 02.12 per i soli input tecnologici invariati.
 

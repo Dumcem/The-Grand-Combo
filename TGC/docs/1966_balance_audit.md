@@ -431,7 +431,11 @@ resets the predecessor per file at VA `00577B33`. The loader compares the
 previous definition's area with the current one and writes the previous or
 null technology at `+2EC` (`00577DE9–00577EE6`). Availability tests only that
 link (`00569920–005699A4`). The Start tooltip at `007AA890` and the actual
-callback at `007AEC10` are distinct. These are static findings on the original PE.
+callback at `007AEC10` are distinct. The callback and AI construct the same
+command at `0058AD00`. Its local check (`0058B2F0–32A`) tests target status
+below 1 without repeating full GUI eligibility. This static distinction
+does not establish a player bypass. It may help correct reverse-engineering
+maps for this executable. Recheck addresses for any other build.
 [Alice at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/gamestate/commands.cpp#L273-L305)
 checks only the previous global ID if its folder index matches, despite the
 broader comment. Both give the same graph for these five disjoint branches.
@@ -452,13 +456,17 @@ and per-negative-owner forced-positive provenance. Other warnings are not remove
 by this analysis. Negative prerequisite bounds remain WARN; direct invalid bases
 remain FAIL.
 
-National states can start outside the prefix model. The two 02.12 fixtures
+National states can start outside the prefix model. The 02.12 Core and 03.02 Timeline fixtures
 contain 26 country/technology pairs with earlier gaps (16 naval_professionalism,
 7 associationism, 1 military_plans and 2 mechanized_mining). This is a coverage
-limit, not a verdict on history. Grants, copies, revocations and ongoing
+limit. Two activations per profile postdate the start by nominal year.
+Review individual histories before assuming a closed starting state. Grants, copies, revocations and ongoing
 projects do not enforce transitive closure. Alice's [civilization transfer](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/nations/nations.cpp#L3824-L3870)
 takes a fraction of the model's active prefix per contiguous run. Reuniting
 runs changes rounding and removes independent late grants after a gap.
+In the controlled 9 + 3 case at half transfer, a complete model now gives
+tiers 1–6 instead of 1–5 and 10–11. With tier 5 missing, full transfer
+stops at tier 4. Recheck fractional transfers after any further reorder.
 
 ### Temporal acquisition contract
 
