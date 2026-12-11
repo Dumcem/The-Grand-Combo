@@ -481,6 +481,36 @@ class AliceProfileTests(unittest.TestCase):
                 self.assertEqual(recognition,
                                  [(recipient, "100", "chunnel_pending_announcement")] if recipient else [])
 
+    def test_monthly_ghost_cleanup_marks_before_annexation_and_rearms_on_return(self):
+        flag = "ghost_cleanup"
+        marked = ("has_country_flag", "=", flag)
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                events = nodes(files["events/JANFlavor.txt"])
+                start, = (n for n in events if scalar(n, "id") == "6210")
+                monthly, = (n for n in events if scalar(n, "id") == "52")
+                self.assertEqual(scalar(child(start, "trigger"), "tag"), "JAN")
+                self.assertEqual(scalar(start, "fire_only_once"), "yes")
+                self.assertEqual(scalar(monthly, "is_triggered_only"), "yes")
+                calls = [(scalar(event, "id"), scalar(n, "days"))
+                         for event in events for opt in options(event) for n in opt.children
+                         if n.keyword == "country_event" and scalar(n, "id") == "52"]
+                self.assertEqual(calls, [("6210", "0"), ("52", "30")])
+                option = child(monthly, "option")
+                self.assertEqual(scalar(child(option, "country_event"), "days"), "30")
+                scopes = [n for n in option.children if any(v.value == flag for v in walk((n,)))]
+                self.assertEqual(shape(scopes), [
+                    ("any_country", "=", [
+                        ("limit", "=", [
+                            ("exists", "=", "no"), ("not", "=", [marked]),
+                            ("or", "=", [("is_mobilised", "=", "yes"),
+                                         ("total_amount_of_ships", "=", "1")])]),
+                        ("set_country_flag", "=", flag), ("annex_to", "=", "JAN")]),
+                    ("any_country", "=", [
+                        ("limit", "=", [marked, ("exists", "=", "yes")]),
+                        ("clr_country_flag", "=", flag)])])
+                self.assertEqual(sum(n.value == flag for n in walk(events)), 4)
+
     def test_carrington_runs_once_independently_of_the_broadcaster(self):
         event_path = "events/NaturalDisasters.txt"
         daily_path = "events/JANFlavor.txt"
