@@ -7,7 +7,7 @@
   "components": [
     {
       "id": "TGCScriptExtender1966",
-      "name": "TGC - Script Extender + Timeline 1966",
+      "name": "TGC - Timeline Extension (Script Extender)",
       "source_dir": "TGCScriptExtender",
       "source_descriptor": "TGCScriptExtender.mod",
       "destination_dir": "TGCScriptExtender1966",

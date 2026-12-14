@@ -1,10 +1,54 @@
-# TGC Timeline 1966 submod manifest
+# TGC – Timeline Extension manifest
 
 `TGC_Timeline_1966/` is the optional runtime submod that extends
-`TGC - The Grand Combination` to an end date of `1966.1.1`. The base `TGC/`
-mod remains the non-1966 core layer; the extended timeline is active only when
-the launcher enables both `TGC - The Grand Combination` and
-`TGC Timeline 1966`.
+`TGC - The Grand Combination` through the current development horizon of 1976.
+The launcher must enable both the Core and the Timeline descriptor. Both
+inherit the nominal simulation dates 1836.1.1 and 9999.1.1. The recap dates
+are conventional milestones. Only Timeline has the 1976 milestone, which is
+also the current content development horizon. Both recaps allow continued
+play. The 1966 cohort carries no ending behavior. With the 1836 origin
+Alice can represent 65,535 playable date values through 2015-06-05
+(65,534 elapsed days). From 1976-01-01 to that date there are 14,400 elapsed
+days, or 14,401 dates including both endpoints. These are representation
+bounds. The nominal 9999 date carries no runtime safety guarantee.
+
+## Campaign recaps
+
+Use Decisions to review the original campaign from 1936. Timeline
+replaces that choice with the extension recap from 1976. The 1966
+technology cohort has no end-of-campaign effect.
+
+Victoria II 3.04 and Loader offer manual recaps only. Each request opens
+an informational event directly. Both options dismiss the window and
+leave play available. Use the game menu to finish. Repeated requests
+can open several windows. These decisions use no multiplayer detection,
+acknowledgements or pending flags.
+
+Alice uses the deployed recap overrides. The adopted checkpoint keeps
+manual access. The development build also checks alice_single_player
+during the milestone year for automatic presentation. A manual request
+records the same acknowledgement and suppresses a later automatic copy.
+Both entry points check for a pending recap. Either option releases the
+presenting country's lock. Use recovery only if a window disappears.
+Recovery releases locks for the current country and countries returned
+to AI control and preserves the campaign acknowledgement.
+
+In development Alice single player, alice_offer_end_game asks for
+confirmation. Save before confirming to resume later. Cancel returns to
+the recap. Confirm opens the native final standings. Automatic choices
+and timeouts cannot confirm. A pending automatic recap loaded into
+multiplayer stays hidden until timeout or recovery. In multiplayer
+and on the adopted checkpoint the second option closes the window.
+
+When moving the horizon, update the legacy decision dates, the corresponding
+Alice decisions and the Alice automatic event window under
+`tools/deploy/alice_recaps`. Refresh the effective carrier hashes in
+`components_alice.json`. The audit reads the extension decision date.
+
+For testing the new recap contract, use a fresh campaign. Earlier saves may
+contain the retired event 55 or reference the old event table. No save
+migration is provided. Alice also requires a fresh scenario built from the
+intended deployment.
 
 ## Research and save compatibility
 
@@ -39,7 +83,7 @@ campaign. Core technology IDs are unchanged.
   timeline-only naval unit types used by late inventions and UI assets.
 - **Buildings:** `common/buildings.txt` carries the 1966 building-level
   extension for forts, naval bases, and infrastructure.
-- **UI/interface:** interface carrier files support the 1966 end-date label,
+- **UI/interface:** interface carrier files support the extended technology tree,
   the extended technology tree layout, additional unit folders, expanded unit
   strips, naval combat frame counts, and level 7-8 building strips.
 - **GFX:** the submod carries carrier/submarine models and animations, unit
@@ -61,16 +105,14 @@ Vanilla definitions when the submod is active.
 
 | Submod file | Core/TGC source | Category | Why it exists |
 |---|---|---|---|
-| `TGC_Timeline_1966/common/defines.lua` | `TGC/common/defines.lua` | 1966 extension override | Sets the active end date to `1966.1.1` for the submod while core TGC keeps its non-1966 end-date behavior. |
 | `TGC_Timeline_1966/common/buildings.txt` | `TGC/common/buildings.txt` | 1966 extension override | Carries level 7-8 building support for forts, naval bases, and infrastructure. |
-| `TGC_Timeline_1966/decisions/00_Setup.txt` | `TGC/decisions/00_Setup.txt` | 1966 extension + TGC compatibility carrier | Preserves the full TGC setup decision file while changing `option_end_game` to the 1966 date. |
+| `TGC_Timeline_1966/decisions/TGC_Campaign_Milestones.txt` | `TGC/decisions/TGC_Campaign_Milestones.txt` | Timeline recap override | Replaces the original recap at the development horizon. |
 | `TGC_Timeline_1966/technologies/army_tech.txt` | `TGC/technologies/army_tech.txt` | 1966 extension + TGC compatibility override | Keeps the full TGC army technology branch and extends each area to twelve tiers. |
 | `TGC_Timeline_1966/technologies/navy_tech.txt` | `TGC/technologies/navy_tech.txt` | 1966 extension + TGC compatibility override | Keeps the full TGC navy technology branch and adds late naval, carrier, and submarine-era progression. |
 | `TGC_Timeline_1966/technologies/commerce_tech.txt` | `TGC/technologies/commerce_tech.txt` | 1966 extension + TGC compatibility override | Keeps the full TGC commerce technology branch and extends it through 1966 economic systems. |
 | `TGC_Timeline_1966/technologies/culture_tech.txt` | `TGC/technologies/culture_tech.txt` | 1966 extension + TGC compatibility override | Keeps the full TGC culture technology branch and extends social, political, and intellectual development. |
 | `TGC_Timeline_1966/technologies/industry_tech.txt` | `TGC/technologies/industry_tech.txt` | 1966 extension + TGC compatibility override | Keeps the full TGC industry technology branch and extends industrial, infrastructure, power, and materials progression. |
 | `TGC_Timeline_1966/inventions/navy_inventions.txt` | `TGC/inventions/navy_inventions.txt` | 1966 extension + TGC compatibility carrier | Preserves base navy inventions while adding submarine-specific effects that should not exist in core TGC alone. |
-| `TGC_Timeline_1966/interface/backend.gui` | `TGC/interface/backend.gui` | 1966 extension UI override | Changes the backend scenario label to `The World in 1966`. |
 | `TGC_Timeline_1966/interface/country_technology.gui` | `TGC/interface/country_technology.gui` | TGC compatibility UI override | Adjusts technology-window positioning and sizing for the extended tree presentation. |
 | `TGC_Timeline_1966/interface/buildings.gfx` | `TGC/interface/buildings.gfx` | Victoria 2 loader UI carrier | Adds level 7-8 fort and naval-base actor definitions while preserving the rest of the building actor file. |
 | `TGC_Timeline_1966/interface/buildunit.gui` | `TGC/interface/buildunit.gui` | Victoria 2 loader UI carrier | Carries the full build-unit interface layout for additional submarine/carrier folders and the adjusted queue/list spacing. |

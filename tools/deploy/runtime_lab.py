@@ -15,7 +15,7 @@ from tempfile import TemporaryDirectory
 from uuid import UUID
 from xml.etree import ElementTree
 
-from deploy_tgc import DeploymentError, EXPECTED_ORIGIN, digest, no_links, snapshot, utc
+from deploy_tgc import DeploymentError, EXPECTED_ORIGIN, descriptor_values, digest, no_links, snapshot, utc
 from snapshot_runtime_paths import capture
 
 PROFILES = {
@@ -334,6 +334,14 @@ def known_folder(identifier):
         ctypes.windll.ole32.CoTaskMemFree(address)
 
 
+def alice_lab_mask(game, profile):
+    # The lab deploys shared descriptors. Alice also selects their dependencies.
+    descriptor = {"core": "TGC.mod", "core+1966": "TGC_Timeline_1966.mod"}[profile]
+    names = descriptor_values(no_links(game / "mod" / descriptor).read_text(encoding="utf-8-sig"), "name")
+    require(len(names) == 1, f"Expected one mod name in {descriptor}")
+    return names[0]
+
+
 def guest_alice_build(_args):
     request = guest_request()
     require(request["engine"] == "alice", "The requested engine is not Alice")
@@ -346,15 +354,16 @@ def guest_alice_build(_args):
     executable = no_links(game / "launch_alice.exe")
     documents = known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7")
     local = known_folder("F1B32785-6FBA-4FCF-9D55-7B8E7F157091")
-    mask = "TGC - The Grand Combination" if request["profile"] == "core" else "TGC Timeline 1966"
     filename = "tgc-lab-" + request["profile"].replace("+", "-") + ".bin"
     scenario = no_links(documents / "Project Alice" / "scenarios" / filename)
     diagnostics = no_links(local / "Project Alice" / "scenario_errors.txt")
     result = {**request, "case": "guest-alice-build", "status": "fail", "scenario": filename,
-              "scenario_parameters": {"mask": mask, "auto_build": True},
+              "scenario_parameters": {"auto_build": True},
               "manifest_sha256": deployment["manifest_sha256"], "utc": utc()}
     had_diagnostics = diagnostics.exists()
     try:
+        mask = alice_lab_mask(game, request["profile"])
+        result["scenario_parameters"]["mask"] = mask
         require(not scenario.exists(), "Scenario already present; check its reuse receipt")
         require(not had_diagnostics, "Guest diagnostic already present; retain it before this build")
         result["launcher"] = snapshot(executable)["files"][""]

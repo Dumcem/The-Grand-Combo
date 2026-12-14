@@ -225,7 +225,7 @@ A whole envelope outside a configured band produces a raw-rule WARN; partial
 overlap produces an evidence-gap INFO, explicitly **not PASS**. Indeterminate
 findings remain visible in grouped summaries. The global grid and unit-specific
 applicability are retained; they do not establish construction availability,
-obsolescence dates, sustainable production or sufficient time before `1966.1.1`.
+obsolescence dates, sustainable production or sufficient time before the Timeline development horizon.
 
 ## Economy
 
@@ -588,25 +588,66 @@ Refit, fleet composition, carrier roles and V2 AI retain separate evidence needs
 
 ## Effective campaign horizon
 
-`campaign_horizon` reads the effective end_date (currently 1966.1.1), lists every
-effective technology/invention and distinguishes `reference_before_end`,
-`no_ordinary_use_window`, and `unverified`. `horizon_no_use_window` warns for a
-necessary research/eligibility reference at or beyond the boundary. Necessary
-predecessors can delay a technology beyond its own nominal year. Positive
-invention references and literal eligibility years contribute; probability-only
-years do not become gates. Missing dates remain unverified.
+campaign_horizon reads the development horizon from the effective Timeline
+recap decision (currently 1976.1.1). It reports the nominal end (9999.1.1)
+separately. For the adopted Alice checkpoint it also reports the latest
+representable relative date. Future deadlines can overflow before that date.
 
-Alice's ordinary research command checks the technology year and the immediately
-preceding technology ID if it is in the same area. Civilization and additional
-command conditions also apply. An
-invention additionally requires discovery, not just its limiting technology.
-A reference before the end is therefore not proof of research completion,
-discovery or useful operational time. An anchor on 1966.1.1 offers no ordinary
-research-and-use interval **before** that boundary, irrespective of end-day
-inclusion or continuation controls. This diagnostic does not execute the end-game
-decisions, simulate dates, rule out historical/scripted grants, or change any
-technology, decision or campaign date. V2 numeric/temporal implementation remains
-separate and unverified here.
+The diagnostic lists effective technologies and inventions as
+reference_before_end, no_ordinary_use_window, or unverified.
+horizon_no_use_window flags a necessary reference at or after the horizon.
+Predecessors and literal eligibility gates can delay the reference year.
+Probability-only years do not become gates. The reported window is an upper
+bound from that reference, before research, discovery, or construction time.
+Missing dates remain unverified. Historical and scripted grants may differ.
+
+### Research progression and terminal cohorts
+
+The five technology carriers declare 175 Core technologies and 2,653,000
+nominal RP, through 1925. Their Timeline counterparts declare 300 technologies
+and 9,702,600 nominal RP. These are sums of direct year and cost fields,
+before prior ownership, discounts, bonuses and research income.
+
+| Timeline cohort | Technologies | Nominal RP cost |
+|---|---:|---:|
+| Through 1935 | 203 | 3,708,600 |
+| 1936–1945 | 21 | 968,000 |
+| 1950–1956 | 26 | 1,416,000 |
+| 1962–1964 | 25 | 1,710,000 |
+| 1966 | 25 | 1,900,000 |
+
+The 50 entries from 1962 onward account for 37.2% of the nominal Timeline cost.
+Each of the 25 technologies dated 1966 costs 76,000 RP. At illustrative
+constant incomes of 10, 20, 40 and 60 RP/day, one of these costs about
+20.8, 10.4, 5.2 and 3.5 years at face value. These are selected income
+scenarios, not observed averages by rank. An advanced country can select
+several terminal priorities with reserves and bonuses. A late industrializer
+must also pay for earlier prerequisites. An uncivilized country must first
+gain access to normal research. An eligible subject gets the 0.5 cost factor
+only when its overlord owns the technology. Holding costs fixed, ten years
+at 40 RP/day cover about 1.92 terminal technologies before reserves and
+bonuses. Those figures illustrate why 1976 gives a usable development window
+without promising completion of the tree.
+
+A 1966 technology had zero usable days at the old 1966 endpoint, 1,826 days
+to 1971 and 3,652 to 1976. Acquisition consumes part of that window. For
+example, `real_time_fleet_tracking` needs `satellite_naval_coordination`
+(1964) and has a base chance of 2, doubled by `maritime_aerial_coordination`.
+At constant independent monthly chances of 2% or 4%, the median post-
+eligibility wait is 35 or 17 months. After 60 checks the chance of discovery
+is about 70% or 91%. These conditional illustrations start after research and
+all other gates. A late discovery leaves less time for construction and use.
+Scripted and historical grants can bypass ordinary acquisition.
+
+Victoria II 3.04 applies a one-point RP minimum after discounts in the
+inspected fixed-point routine. Development Alice keeps floating-point costs,
+applies a one-point minimum to each paid channel and preserves nominal zero.
+Its estimate reprices annually and models LP credits on the third, usable
+from the fourth. The adopted checkpoint still has the old formula. With
+TGC's span of 150, the old accidental zero for 1836 research starts in 1986.
+The correction does not change the unmodified cost of the 1966 cohort
+through 1976. AI prioritization and invention eligibility vary with the
+engine and national state. No campaign outcome is inferred from this model.
 
 ## Provisional transport production curve
 

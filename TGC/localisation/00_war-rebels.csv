@@ -76,8 +76,6 @@ separatist_rebels_desc;Patriot rebels dream of unification with their cultural k
 separatist_rebels_name;$CULTURE$ Patriots;;;;;;;;;;;;;x
 separatist_rebels_title;Patriot;;;;;;;;;;;;;x
 sioux_nation_army;Sioux War Party;Groupe de guerriers Sioux;Sioux-Kriegspartei;;;;;;;;;;;x
-
-# Generic Confessional Theocratic Rebels
 catholic_theocratic_rebels_army;Catholic Theocratic Army;;;;;;;;;;;;;x
 catholic_theocratic_rebels_desc;Catholic theocratic rebels seek to place clerical authorities in power and make Catholic the state religion.;;;;;;;;;;;;;x
 catholic_theocratic_rebels_name;Catholic Theocrats;;;;;;;;;;;;;x

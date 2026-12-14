@@ -230,10 +230,10 @@ Honorable mentions and ex-Developers:
 
 <a name="tgc-timeline-1966-submod--status-snapshot"></a>
 
-## TGC Timeline 1966 submod
+## TGC – Timeline Extension
 
 The optional Timeline extends the campaign to **1 January 1966**. Enable both
-`TGC - The Grand Combination` and `TGC Timeline 1966` to play it. The
+`TGC - The Grand Combination` and `TGC - Timeline Extension` to play it. The
 [`TGC_Timeline_1966/docs/manifest_1966_timeline.md`](TGC_Timeline_1966/docs/manifest_1966_timeline.md) describes
 its files, dependency on core and full overrides.
 

@@ -29,6 +29,14 @@ class RuntimeLabTests(unittest.TestCase):
     def args(self, **kwargs):
         return argparse.Namespace(lab_root=self.root, run="test", **kwargs)
 
+    def test_alice_mask_reads_the_shared_profile_descriptor(self):
+        mod = self.root / "mod"
+        mod.mkdir()
+        (mod / "TGC.mod").write_text('name = "TGC - The Grand Combination"\n', encoding="ascii")
+        (mod / "TGC_Timeline_1966.mod").write_text('name = "TGC - Timeline Extension"\n', encoding="ascii")
+        self.assertEqual(lab.alice_lab_mask(self.root, "core"), "TGC - The Grand Combination")
+        self.assertEqual(lab.alice_lab_mask(self.root, "core+1966"), "TGC - Timeline Extension")
+
     def test_rebuild_leaves_protected_file_and_preserves_fixture(self):
         with patch.object(lab, "revision", return_value="a" * 40):
             result = lab.rebuild_smoke(self.args())

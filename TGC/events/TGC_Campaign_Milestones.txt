@@ -1,0 +1,14 @@
+country_event = {
+    id = 990401
+    title = tgc_original_campaign_recap_title
+    desc = tgc_original_campaign_recap_text
+    picture = end_game
+    is_triggered_only = yes
+
+    option = {
+        name = tgc_campaign_continue
+    }
+    option = {
+        name = alice_offer_end_game
+    }
+}

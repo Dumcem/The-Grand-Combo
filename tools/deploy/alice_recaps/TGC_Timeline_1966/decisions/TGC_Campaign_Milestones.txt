@@ -1,0 +1,66 @@
+political_decisions = {
+    tgc_original_campaign_recap = {
+        picture = cogs_red
+        alert = no
+        potential = {
+            ai = no
+            year = 1936
+            NOT = { year = 1976 }
+        }
+        allow = {
+            NOT = { has_country_flag = tgc_campaign_recap_pending }
+            NOT = { any_country = { has_country_flag = tgc_campaign_recap_pending } }
+        }
+        effect = {
+            set_global_flag = tgc_original_campaign_recap_acknowledged
+            set_country_flag = tgc_campaign_recap_pending
+            country_event = 990401
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    tgc_extension_campaign_recap = {
+        picture = cogs_red
+        alert = no
+        potential = {
+            ai = no
+            year = 1976
+        }
+        allow = {
+            NOT = { has_country_flag = tgc_campaign_recap_pending }
+            NOT = { any_country = { has_country_flag = tgc_campaign_recap_pending } }
+        }
+        effect = {
+            set_global_flag = tgc_extension_campaign_recap_acknowledged
+            set_country_flag = tgc_campaign_recap_pending
+            country_event = 990402
+        }
+        ai_will_do = { factor = 0 }
+    }
+
+    tgc_campaign_recap_recover = {
+        picture = cogs_red
+        alert = no
+        potential = {
+            ai = no
+            OR = {
+                has_country_flag = tgc_campaign_recap_pending
+                any_country = { ai = yes has_country_flag = tgc_campaign_recap_pending }
+            }
+        }
+        allow = {
+            OR = {
+                has_country_flag = tgc_campaign_recap_pending
+                any_country = { ai = yes has_country_flag = tgc_campaign_recap_pending }
+            }
+        }
+        effect = {
+            clr_country_flag = tgc_campaign_recap_pending
+            any_country = {
+                limit = { ai = yes has_country_flag = tgc_campaign_recap_pending }
+                clr_country_flag = tgc_campaign_recap_pending
+            }
+        }
+        ai_will_do = { factor = 0 }
+    }
+}

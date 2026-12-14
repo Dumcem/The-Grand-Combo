@@ -109,10 +109,42 @@ class DeploymentTests(unittest.TestCase):
         self.apply(self.plan("core+1966"))
         self.assertEqual(set(self.verify()), {"TGC", "TGC_Timeline_1966"})
 
+    def test_timeline_display_name_update_rolls_back_to_previous_descriptor(self):
+        descriptor = "TGC_Timeline_1966.mod"
+        component = next(c for c in self.catalog["components"] if c["id"] == "TGC_Timeline_1966")
+        new_name = component["name"]
+        source = self.root / descriptor
+        new_bytes = source.read_bytes()
+        old_name = "TGC Timeline 1966"
+        old_bytes = new_bytes.replace(new_name.encode("ascii"), old_name.encode("ascii"))
+        source.write_bytes(old_bytes)
+        component["name"] = old_name
+        self.catalog_path.write_text(json.dumps(self.catalog), encoding="utf-8")
+        self.commit()
+
+        first = self.apply(self.plan("core+1966"))
+        live = self.game / "mod" / descriptor
+        self.assertEqual(live.read_bytes(), old_bytes)
+
+        source.write_bytes(new_bytes)
+        component["name"] = new_name
+        self.catalog_path.write_text(json.dumps(self.catalog), encoding="utf-8")
+        self.commit()
+
+        second = self.apply(self.plan("core+1966"))
+        self.assertEqual(live.read_bytes(), new_bytes)
+        self.assertEqual(self.verify()["TGC_Timeline_1966"]["transaction_id"], second["transaction_id"])
+        self.rollback(second["transaction_id"])
+        self.assertEqual(live.read_bytes(), old_bytes)
+        self.assertEqual(self.verify()["TGC_Timeline_1966"]["transaction_id"], first["transaction_id"])
+
     def test_alice_profiles_publish_and_rollback_independent_assembled_pairs(self):
         shared_catalog = self.catalog_path
         self.catalog_path = self.root / "tools/deploy" / d.ALICE_CATALOG
-        self.put(self.catalog_path, (TOOL / d.ALICE_CATALOG).read_bytes())
+        alice_catalog = json.loads((TOOL / d.ALICE_CATALOG).read_bytes())
+        for component in alice_catalog["components"]:
+            component["recap_overrides"] = {}
+        self.put(self.catalog_path, json.dumps(alice_catalog).encode())
         self.put(self.catalog_path.with_name("components.json"), json.dumps(self.catalog).encode())
         self.put(self.root / "tools/deploy/extender_1966_overrides.json", b'["common/payload.txt"]')
         base_event = b"original event\n"

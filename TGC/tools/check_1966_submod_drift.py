@@ -24,6 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
 
+from lib_1966_campaign import DECISIONS, recap_decisions, validate_recap_decisions
 from lib_1966_parser import ScriptError, parse_script, unique_definitions
 
 DEFAULT_CORE_ROOT = "TGC"
@@ -34,14 +35,12 @@ TEXT_OVERRIDE_SUFFIXES = (".txt", ".lua", ".gui", ".gfx")
 # Minimum explicit watchlist requested for full override / carrier drift checks.
 WATCHED_RELATIVE_PATHS = [
     "common/buildings.txt",
-    "decisions/00_Setup.txt",
     "inventions/navy_inventions.txt",
     "technologies/army_tech.txt",
     "technologies/commerce_tech.txt",
     "technologies/culture_tech.txt",
     "technologies/industry_tech.txt",
     "technologies/navy_tech.txt",
-    "interface/backend.gui",
     "interface/buildings.gfx",
     "interface/buildunit.gui",
     "interface/combat.gfx",
@@ -100,6 +99,19 @@ def is_substantive(line: str) -> bool:
 
 def is_timeline_line(line: str) -> bool:
     return bool(TIMELINE_HINT_RE.search(line))
+
+
+def timeline_recap_lines(relpath: str, core_lines: list[str], timeline_lines: list[str]) -> set[str]:
+    """Allow differences only after both recap carriers match their full contracts."""
+    if relpath != DECISIONS:
+        return set()
+    try:
+        for lines, timeline in ((core_lines, False), (timeline_lines, True)):
+            doc = parse_script("\n".join(lines), file=relpath)
+            validate_recap_decisions(recap_decisions(doc.definitions), timeline=timeline)
+    except ValueError:
+        return set()
+    return set(map(normalize_line, timeline_lines)) - set(map(normalize_line, core_lines))
 
 
 def read_text_lines(path: Path) -> list[str]:
@@ -400,6 +412,7 @@ def check_one_reverse(relpath: str, core_root: Path, timeline_root: Path, base_r
         diagnostics.append(Diagnostic("WARN", relpath,
                                       "definition context unavailable; inspect changed lines manually"))
     generic_only, timeline_expected = [], []
+    recap_lines = timeline_recap_lines(relpath, core_lines, timeline_lines) if added_lines else set()
     additions, removals = {}, {}
     exclusive, old_owners, new_owners, core_defs, timeline_defs = context or (set(), {}, {}, {}, {})
     scoped = 0
@@ -426,7 +439,10 @@ def check_one_reverse(relpath: str, core_root: Path, timeline_root: Path, base_r
         for line in added:
             if normalize_line(line) in peer_normal:
                 continue
-            (timeline_expected if owner is None and is_timeline_line(line) else generic_only).append(line)
+            if owner is None and (is_timeline_line(line) or normalize_line(line) in recap_lines):
+                timeline_expected.append(line)
+            else:
+                generic_only.append(line)
 
     if generic_only:
         diagnostics.append(

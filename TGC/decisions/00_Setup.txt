@@ -91,26 +91,6 @@ political_decisions = {
 		}
 
 		#End Game
-		option_end_game = {
-			picture = cogs_red
-			alert = no
-			potential = {
-				ai = no
-				year = 1936
-				NOT = { has_global_flag = multi_player_game }
-			}
-
-			allow = {
-				year = 1936
-			}
-
-			effect = {
-				country_event = 55
-			}
-
-			ai_will_do = { factor = 0 }
-		}
-
 		#AI Soldier Fix
 		soldiers_ai_gp = {
 			picture = cogs_yellow

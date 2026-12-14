@@ -8,6 +8,10 @@
   "components": [
     {
       "id": "TGCAlice",
+      "recap_overrides": {
+        "decisions/TGC_Campaign_Milestones.txt": "c5b8cd2e4ddd69e57127c6cf6b67b1330d7dc68e38fba17e91354db792ad272d",
+        "events/TGC_Campaign_Milestones.txt": "89402ec2748c54ded00e757a85bb0154cc7f0384952d9e9648748d49f9ce298a"
+      },
       "name": "TGC - Project Alice",
       "source_dir": "tools/deploy/alice_overlay",
       "source_descriptor": "TGC.mod",
@@ -26,7 +30,12 @@
     },
     {
       "id": "TGCAlice1966",
-      "name": "TGC - Project Alice + Timeline 1966",
+      "recap_overrides": {
+        "decisions/TGC_Campaign_Milestones.txt": "37efc82601f3fef7f9e8a5717d95b609c8fc370b11496ab5588e7c42458a3fe6",
+        "events/TGC_Campaign_Milestones.txt": "89402ec2748c54ded00e757a85bb0154cc7f0384952d9e9648748d49f9ce298a",
+        "events/TGC_Extension_Milestone.txt": "8554f72e1f9894dd0fecdff6740beb30eb1c3f714728f64eca9abc20c956ce0e"
+      },
+      "name": "TGC - Timeline Extension (Project Alice)",
       "source_dir": "tools/deploy/alice_overlay",
       "source_descriptor": "TGC.mod",
       "destination_dir": "TGCAlice1966",

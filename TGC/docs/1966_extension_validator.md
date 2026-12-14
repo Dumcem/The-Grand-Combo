@@ -18,12 +18,16 @@ separate [deployment composition](../../docs/deployment/script_extender_profile.
 The validator is manifest-driven and now checks two layers:
 
 1. **Timeline submod runtime presence and coherence**
-   - The effective `common/defines.lua` has one active quoted `end_date`
-     assignment, equal to `1966.1.1`. The check reads the repository's
-     one-assignment-per-line format and ignores Lua comments.
-   - `TGC_Timeline_1966/decisions/00_Setup.txt` keeps `option_end_game` aligned
-     with `year = 1966` in both `potential` and `allow`.
-   - `TGC_Timeline_1966/interface/backend.gui` keeps `text = "The World in 1966"`.
+   - Core and Timeline inherit nominal dates of 1836.1.1 and 9999.1.1.
+   - The original campaign recap is available from 1936. Timeline replaces it
+     at the extension milestone read from the effective decision. The validator
+     checks manual-only events, direct decisions, safe option order and
+     absence of the legacy event 55 path. The six-profile regression also
+     checks automatic IDs, multiplayer gates and pending-window safeguards
+     on the assembled Alice profiles. The scope also verifies the public
+     Timeline Extension name in the README. A structural pass covers script
+     composition and gates. Native GUI, final standings and launcher behavior
+     require their own qualification.
    - The five timeline technology files have the expected 25 areas at 12 tiers
      each. The Timeline design additionally requires one contiguous run per
      area. A return to a previous area is valid engine syntax but loses the
@@ -36,8 +40,7 @@ The validator is manifest-driven and now checks two layers:
      is composed from the descriptors; a filename is not a unit identifier.
 
 2. **Core cleanup**
-   - The active assignment in `TGC/common/defines.lua` uses a different end date.
-   - `TGC/interface/backend.gui` must not show `The World in 1966`.
+   - The extension recap is absent from Core. Its backend label carries no fixed final year.
    - Timeline-only runtime files such as `TGC/units/aircraftcarrier.txt`,
      `TGC/units/submarine.txt`, `TGC/inventions/NEW_*_inventions.txt`, and the
      old `TGC/localisation/00_SUP_technology.csv` / `00_other_tech.csv` must not

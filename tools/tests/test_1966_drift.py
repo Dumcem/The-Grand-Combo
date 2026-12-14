@@ -8,9 +8,27 @@ import unittest
 
 
 CHECKER = Path(__file__).resolve().parents[2] / "TGC/tools/check_1966_submod_drift.py"
+sys.path.insert(0, str(CHECKER.parent))
+from check_1966_submod_drift import timeline_recap_lines
+from lib_1966_campaign import DECISIONS
 
 
 class DriftTests(unittest.TestCase):
+    def test_recap_exception_follows_the_year_and_stays_on_its_own_path(self):
+        repo = CHECKER.parents[2]
+        core = (repo / "TGC" / DECISIONS).read_text(encoding="ascii").splitlines()
+        lines = (repo / "TGC_Timeline_1966" / DECISIONS).read_text(encoding="ascii").splitlines()
+        moved = [line.replace("1976", "1981").replace("1977", "1982") for line in lines]
+        self.assertIn("year = 1981", timeline_recap_lines(DECISIONS, core, moved))
+        self.assertIn("NOT = { year = 1981 }", timeline_recap_lines(DECISIONS, core, moved))
+        self.assertNotIn("year = 1976", timeline_recap_lines(DECISIONS, core, moved))
+        self.assertFalse(timeline_recap_lines("decisions/another.txt", core, moved))
+        mismatched = [line.replace("NOT = { year = 1976 }", "NOT = { year = 1981 }") for line in lines]
+        self.assertFalse(timeline_recap_lines(DECISIONS, core, mismatched))
+        unrelated = [line.replace("country_event =", "prestige = 10\n            country_event =", 1)
+                     if "country_event =" in line else line for line in lines]
+        self.assertFalse(timeline_recap_lines(DECISIONS, core, unrelated))
+
     def test_reverse_uses_definition_identity_and_preserves_carriers(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

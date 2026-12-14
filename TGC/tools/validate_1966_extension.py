@@ -6,7 +6,6 @@ import json
 import re
 import sys
 from collections import Counter, defaultdict
-from datetime import date
 from pathlib import Path
 
 from lib_1966_parser import (
@@ -19,7 +18,7 @@ from lib_1966_semantics import (
     numeric_modifier_entries, report_modifier_semantics,
 )
 from lib_1966_diagnostics import Reporter
-from lib_1966_functional import read_campaign_end
+from lib_1966_campaign import validate_campaign
 from lib_1966_runtime import compose_runtime, unit_definitions
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -132,26 +131,6 @@ def validate_effect_unit_targets(rel_path: str, unit_keys: set[str]) -> list[str
     return failures
 
 
-def block_has_section_year(block: Node, section: str, expected_year: int) -> bool:
-    """Require the direct positive gate, not a comment, NOT, or another section."""
-    child = member(block, section)
-    if child is None:
-        return False
-    if not child.is_group:
-        raise ScriptError(f"{child.start}: expected {section} group")
-    return scalar(child, "year") == str(expected_year)
-
-
-def find_decision(rel_path: str, block_key: str) -> Node | None:
-    roots = unique_definitions(parse_file(rel_path).definitions)
-    containers = [node for node in roots.values() if node.keyword == "political_decisions"]
-    if len(containers) > 1:
-        raise ScriptError(f"{rel_path}: ambiguous political_decisions containers")
-    if not containers:
-        return None
-    return unique_definitions(containers[0].children).get(block_key)
-
-
 def _run() -> int:
     args = parse_args()
     m = read_manifest(args.core_root, args.timeline_root)
@@ -239,22 +218,11 @@ def _run() -> int:
                 if node.key == rule["old_key"] or (not node.is_group and node.value == rule["old_key"]):
                     failures.append(f"STALE reference {rule['old_key']} found at {node.start} (expected context: {rule['new_key']})")
 
-    d = structural["decision_alignment"]
-    end_date = date.fromisoformat(structural["campaign_end_date"])
-    timeline_defines = inventory.require("common/defines.lua")
-    if read_campaign_end(timeline_defines) != end_date:
-        failures.append(f"STRUCTURAL {timeline_defines} must set end_date to {end_date}")
-    core_defines = f"{args.core_root}/common/defines.lua"
-    if read_campaign_end(core_defines) == end_date:
-        failures.append(f"CORE CLEANUP {core_defines} must not set the Timeline end_date")
-    decision_block = find_decision(d["file"], d["decision_key"])
-    if decision_block is None:
-        failures.append(f"STRUCTURAL missing {d['decision_key']} block in {d['file']}")
-    else:
-        if not block_has_section_year(decision_block, "potential", d["potential_year"]):
-            failures.append(f"STRUCTURAL {d['decision_key']} potential must include direct year = {d['potential_year']}")
-        if not block_has_section_year(decision_block, "allow", d["allow_year"]):
-            failures.append(f"STRUCTURAL {d['decision_key']} allow must include direct year = {d['allow_year']}")
+    for campaign, timeline in ((compose_runtime(ROOT, args.core_root, None), False), (inventory, True)):
+        try:
+            validate_campaign(campaign, timeline=timeline)
+        except ScriptError as exc:
+            failures.append(f"STRUCTURAL {exc}")
 
     for chk in structural["required_patterns"]:
         if not re.search(chk["pattern"], read_text(chk["file"]), re.S):

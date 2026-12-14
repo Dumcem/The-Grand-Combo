@@ -188,7 +188,7 @@ class ValidatorTests(unittest.TestCase):
             return changes[file] if file in changes else original(file, encoding=encoding)
         out = io.StringIO()
         with patch.object(p, "read_text", side_effect=read), patch.object(v, "read_text", side_effect=read), \
-                patch("lib_1966_functional.read_text", side_effect=read), \
+                patch("lib_1966_campaign.read_text", side_effect=read), \
                 patch.object(sys, "argv", ["validator"]), contextlib.redirect_stdout(out):
             code = v.main()
         return code, out.getvalue()
@@ -198,17 +198,15 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_campaign_end_requires_one_active_assignment(self):
-        timeline = "TGC_Timeline_1966/common/defines.lua"
         core = "TGC/common/defines.lua"
-        old = "end_date = '1966.1.1'"
+        start = "start_date = '1836.1.1'"
+        end = "end_date = '9999.1.1'"
         other = "end_date = '1967.1.1'"
         for changes, expected, diagnostic in [
-            ({timeline: f"-- {old}\n{other}"}, 1, "must set end_date"),
-            ({timeline: f"{old}\n{other}"}, 1, "unique quoted campaign end_date"),
-            ({timeline: f"{old}\nend_date = SOME_OTHER_DATE"}, 1, "unique quoted campaign end_date"),
-            ({timeline: f"--[=[\n{old}\n]=]\n{other}"}, 1, "must set end_date"),
-            ({core: f"-- {old}\n{other}"}, 0, "OK:"),
-            ({core: old}, 1, "CORE CLEANUP"),
+            ({core: f"{start}\n-- {end}\n{other}"}, 1, "must set start_date"),
+            ({core: f"{start}\n{end}\n{other}"}, 1, "unique quoted campaign end_date"),
+            ({core: f"{start}\n{end}\nend_date = SOME_OTHER_DATE"}, 1, "unique quoted campaign end_date"),
+            ({core: f"{start}\n--[=[\n{other}\n]=]\n{end}"}, 0, "OK:"),
         ]:
             with self.subTest(changes=changes):
                 code, out = self.run_validator(changes)

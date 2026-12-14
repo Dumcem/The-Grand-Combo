@@ -51,7 +51,7 @@
     },
     {
       "id": "TGC_Timeline_1966",
-      "name": "TGC Timeline 1966",
+      "name": "TGC - Timeline Extension",
       "source_dir": "TGC_Timeline_1966",
       "source_descriptor": "TGC_Timeline_1966.mod",
       "destination_dir": "TGC_Timeline_1966",
@@ -68,6 +68,7 @@
         "roots": [
           "common",
           "decisions",
+          "events",
           "gfx",
           "interface",
           "inventions",

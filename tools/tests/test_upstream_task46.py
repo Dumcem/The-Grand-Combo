@@ -118,24 +118,19 @@ class SetupAndPopReconciliationTests(unittest.TestCase):
             self.assertEqual(tick([set()], True), [0])
             self.assertFalse(reconcile([set()]))
 
-    def test_setup_carrier_preserves_the_timeline_end_game_gate(self):
+    def test_inherited_setup_preserves_compatibility_and_retires_end_game_decision(self):
         path = 'decisions/00_Setup.txt'
-        core, = definitions(path)
-        carrier = (ROOT / 'TGC_Timeline_1966' / path).read_text(encoding='latin-1')
-        timeline, = parse_script(carrier, file=path).definitions
-        for setup, year in ((core, '1936'), (timeline, '1966')):
-            with self.subTest(year=year):
-                end_game = section(setup, 'option_end_game')
-                for gate in ('potential', 'allow'):
-                    self.assertEqual(scalar(section(end_game, gate), 'year'), year)
-                nodes = tuple(walk(setup.children))
-                retired = {'mexico_city', 'summer_palace', 'moscow_city'}
-                self.assertFalse(any(node.key == 'set_province_flag' and
-                                     node.value in retired for node in nodes))
-                for school in ('prussian', 'czech', 'japanese', 'chinese'):
-                    self.assertFalse(any(node.value == f'set_ts_{school}' for node in nodes))
-                    self.assertTrue(any(node.key == 'has_country_modifier' and
-                                        node.value == f'ts_{school}' for node in nodes))
+        setup, = definitions(path)
+        self.assertFalse((ROOT / 'TGC_Timeline_1966' / path).exists())
+        self.assertFalse(any(node.key == 'option_end_game' for node in setup.children))
+        nodes = tuple(walk(setup.children))
+        retired = {'mexico_city', 'summer_palace', 'moscow_city'}
+        self.assertFalse(any(node.key == 'set_province_flag' and
+                             node.value in retired for node in nodes))
+        for school in ('prussian', 'czech', 'japanese', 'chinese'):
+            self.assertFalse(any(node.value == f'set_ts_{school}' for node in nodes))
+            self.assertTrue(any(node.key == 'has_country_modifier' and
+                                node.value == f'ts_{school}' for node in nodes))
 
     def test_migration_campaign_choices_toggle_the_modifier_used_by_pops(self):
         path = 'common/pop_types.txt'

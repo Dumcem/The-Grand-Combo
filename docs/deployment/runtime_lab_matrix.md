@@ -301,3 +301,416 @@ e le [incertezze Windows/JIT](../rebaseline_backlog.md#verifiche-runtime)
 conservano domande aperte. Usare prima sorgenti, tracce, regressioni
 e fixture disponibili. La decisione su una nuova prova segue il
 criterio di necessità.
+
+## Qualificazione finale del mandato 04
+
+Stato di sviluppo. Le fixture Debug del mandato 04 coprono calendario,
+costi e stime RP/LP, sezioni di salvataggio, predicati host/client e
+transizione alla scena finale con risultati intatti. Il consolidamento
+parte da TGC 05ff84a0 e Alice 8058dc80. La verifica usa un repository
+TGC temporaneo con HEAD alla baseline e un proprio indice contenente
+aggiunte, rimozioni e modifiche del candidato. Le fixture annidate
+usano ciascuna il proprio indice Git.
+
+| Verifica | Risultato |
+|---|---|
+| Discovery completa di tools/tests | 221 superati |
+| Discovery completa di tools/deploy/tests | 136 superati, 6 salti per privilegi Windows su symlink, hardlink e junction |
+| Validator e audit 1966 | Validator superato. Audit 0 FAIL, 1.708 WARN, 2.987 INFO |
+| Drift in entrambe le direzioni | 0 FAIL, 0 WARN con indice normalizzato come il repository canonico |
+| Regressioni native Alice Debug | 27 casi e 1.076 asserzioni |
+
+### Candidato isolato 04.10
+
+Le copie tecniche restano separate dai repository operativi. Nell'area
+locale di progetto `Q0410`, i file TGC.json e Alice.json associano base,
+albero, commit tecnico e SHA-256 dell'inventario dei byte di lavoro.
+I bundle incrementali richiedono le rispettive basi. Il bundle completo
+checkout.bundle conserva TGC per il guest. Usare il checkout Git con
+autocrlf disattivato nel guest. Le ricevute dei deployment identificano
+i byte distribuiti dopo la normalizzazione Git. Le annotazioni della
+qualifica sono successive al congelamento.
+
+| Repository | Commit tecnico isolato | Albero Git |
+|---|---|---|
+| TGC | `543dcbefa21addb70b707d04a4872ce30ec9f533` | `12e094d41b8c78a38bbb535b00c00ac5d19a662f` |
+| Alice | `3c0f90c2d1594ef60454863f76219aba7cc5c5df` | `c23d68d9c2dab84e5f9d23018aa84a4ebb7f1af3` |
+
+Checkpoint adottato invariato `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49`.
+Il pacchetto sperimentale `Q0410/candidate` ha 713 voci nel manifesto
+SHA256SUMS.txt, la cui impronta è
+`8c9a432a7a8d5bb54a544e30649ffe0aae85a1855e0e74dbaa50050b321fff1b`.
+Debug e Release SSE hanno superato ciascuno 87 casi Catch2 con 2.809
+asserzioni e gli stessi 87 casi CTest. I formati restano 195/47.
+La selezione delle sei composizioni e le transazioni simulate sono
+coperte dal consolidamento 04.09. I test su dati condivisi non
+dimostrano la selezione nella finestra di un launcher.
+
+### Quesiti delle prove mirate
+
+- Alice Timeline. La GUI reale rende leggibile e cliccabile la conferma
+  nelle localizzazioni disponibili? L'annullamento, la prosecuzione e
+  il richiamo consentono di arrivare alla classifica con nazione, data e
+  punteggi invariati? Il caricamento ordinario conserva i riconoscimenti
+  e la finestra pendente senza ripristinare la conferma? Le fixture
+  esercitano transizione e sezioni serializzate ma non il rendering,
+  l'input e la riapertura di un file completo. Usare lo scenario
+  verificato e lo spostamento della data in console su una partita
+  sintetica. Osservare il 1936 comune e il 1976 esclusivo.
+- Victoria II 3.04 con Timeline. Il riepilogo è utilizzabile, si può
+  continuare e il menu consente di vedere risultati fedeli? Il sorgente
+  proprietario e i controlli statici non risolvono questi punti. Limitare
+  la prova a una posizione sintetica, al riepilogo e all'uscita.
+- Loader Timeline. Il descrittore unico, i plugin e la radice privata
+  permettono di usare gli stessi comandi e il menu? Controllare soltanto
+  il percorso specifico, riusando l'evidenza comune di 3.04.
+- La decisione riguarda l'idoneità del candidato all'adozione. Nessuna
+  simulazione lunga o conclusione sul bilanciamento. Il trasporto
+  host/client richiede un ambiente isolato autorizzato con rete. Windows
+  Sandbox resta offline. Per 3.04 e Loader resta accettato il rischio di
+  un riepilogo informativo indesiderato in multiplayer.
+
+### Scenari Alice 04.10
+
+Windows Sandbox offline con Protected Client e vGPU, baseline
+`alice-dumcem-t09-packed` verificata prima e dopo l'estrazione.
+Ogni sessione ha usato un guest nuovo e il deployer del candidato.
+I nomi Core e Timeline nelle richieste storiche di sandbox-config
+identificano la configurazione dei mount. Fanno fede piano, manifest,
+descrittore, parametri del launcher e intestazione del file prodotto.
+
+| Profilo effettivo | Unica radice mod | Plan / apply / verify | Generazione | Caricamento |
+|---|---|---|---|---|
+| core+alice | TGCAlice | 0 / 0 / 0 | 195, 0 errori, 320 avvisi | due risposte, uscita 0 |
+| core+alice+1966 | TGCAlice1966 | 0 / 0 / 0 | 195, 0 errori, 320 avvisi | due risposte, uscita 0 |
+
+- `tgc0410-core` con `core+alice`. Manifest `2be26efe8b908b6567a268a751d28fec9dbf6d69800db7e621f58d3e967eee04`.
+  Checksum scenario `973c457f4277d2f44d3fdba8e323803616de2fdd89c45177e1dc6c4d3437549e`.
+  SHA-256 `a049160fabc2e5523e802f64f5d97ee379ac60cb2e2e3caccf3e6142e92fe77a`.
+  Diagnostica identica byte per byte a `tgc0212-core`.
+- `tgc0410-timeline` con `core+alice+1966`. Manifest `b23a335e403e9f34bea1bcfb12375caa57f1d85738229ecd99cec027b2b20ac8`.
+  Checksum scenario `8621a4d53de5af002f1f20f7eb1101ed16569d9508918d89d395fe3a089ad345`.
+  SHA-256 `38e85bc7ee68ba63396bb379b545d500635c78fbc511059b90555381be5dc71e`.
+  Diagnostica identica byte per byte a `tgc0302-timeline`.
+
+Sotto `sessions/<id>/raw`, conservare `scenario-parameters.json`,
+`dumcem-scenario.json`, `dumcem-scenario_errors.txt`, il binario,
+`dumcem-load.json`, le ricevute delle tre fasi e le impronte del
+pacchetto. Il caricamento ha usato direttamente Alice.exe con lo stesso
+file generato. Nessun bookmark prodotto. Per entrambe le sessioni
+l'elenco finale dei guest è vuoto. I 105 ambiti host e gli inventari
+aggiuntivi di Alice e delle radici mod sono invariati, con export
+verificato. Queste prove non misurano il comportamento in campagna.
+
+### Interazione Alice in Timeline
+
+La sessione `tgc0410-timeline-gui` ha ripetuto il deployment con lo stesso
+digest e riusato il file scenario verificato. Il launcher mostrava una
+sola mod selezionata, **TGC - Timeline Extension (Project Alice)**.
+`interactive.log` registra il processo figlio Alice.exe (PID 1180,
+padre 8612), impronta e nome scenario. Non è stato lanciato un peer
+multiplayer. L'assenza di Alice512.exe e l'identità di AliceSSE.exe con
+Alice.exe sono verificate in `variants.json`.
+
+Regno Unito in pausa al 1º gennaio 1836, console `36524 add-days` e
+brevi avanzamenti fino al 3 febbraio 1936. Il riepilogo automatico
+datato 16 gennaio è visibile in `event-1797079552825866200-3.png`.
+Prima opzione, prosecuzione, richiamo da Decisioni, apertura della
+conferma, annullamento e nuova prosecuzione sono riusciti. Il salto
+`14577 add-days` dal 3 febbraio porta al 1º gennaio 1976. Il secondo
+riepilogo compare con data 30 gennaio. Entrambi i salti lasciano
+numerosi eventi arretrati sovrapposti. La prova verifica il flusso
+dell'interfaccia, senza attribuire rappresentatività storica allo stato.
+
+Il 31 gennaio 1976, con conferma aperta, il menu ha salvato
+`saves/TGCAlice1966/pending.bin` in formato 47, SHA-256
+`468661d706b05cf5dfeb5f1b2ab7bfe664965ae60813b37f5e588b20f021b22c`.
+`gui-1797079731227526300.png` e `gui-1797079748266859300.png`
+mostrano prima e dopo. Regno Unito, rango 1, prestigio 153, industria
+421, militare 252 e totale 826 coincidono. La schermata mostra il 1976,
+senza giorno e mese. La data completa è coperta dalla fixture nativa.
+Un tentativo di ripresa con spazio ha lasciato identica l'immagine
+finale (`gui-1797079772937018500.png`). Exit ha chiuso il gioco con
+codice 0. La griglia delle grandi potenze segue `great_nations` in
+`gui_end_window.hpp`, senza ordinamento per punteggio. Il riquadro del
+giocatore mostra il rango esplicito.
+
+La conferma inglese è leggibile e cliccabile. Il tooltip può coprire
+parte della riga sottostante finché il puntatore rimane sull'opzione
+precedente. In `event-1797079712787109500-4.png` il corpo del riepilogo
+mostra anche i flag tecnici dell'effetto immediato. Alice aggiunge la
+descrizione in `gui_event.cpp` e mostra i flag in `gui_effect_tooltips.cpp`
+quando `spoilers` è attivo (default). La stessa logica copre il tooltip
+della rimozione del flag. Comportamento preesistente del motore.
+
+### Riapertura Alice e limite del calendario
+
+`tgc0410-timeline-reopen` usa il medesimo pacchetto, digest del
+deployment e scenario in un guest nuovo. Selezione di pending dal
+menu ordinario e Play. `gui-1797080200582242200.png` mostra la finestra
+del 30 gennaio, la nazione e la data di gioco del 31 gennaio 1976.
+La riga transitoria di conferma è scomparsa. Dopo la prosecuzione, il
+6 marzo non si osserva una nuova offerta in primo piano. È trascorso
+un ciclo di scansione di 32 giorni, con altri eventi sovrapposti.
+L'esclusione deterministica dei duplicati resta coperta dalle fixture.
+
+**Divergenza al caricamento.** Prima di riprendere la simulazione,
+prestigio 153 e industria 421 sono invariati, il valore militare è 209
+invece di 252. Il 6 marzo si legge di nuovo 252, con industria 416.
+Questo confronto non individua il primo tick di recupero. Il caricamento
+ricostruisce le statistiche in `system_state.cpp` tramite
+`military::restore_unsaved_values` e `nations::update_military_scores`.
+La fixture sintetica con salti di data non basta per attribuire il delta
+al candidato, al dato iniziale o a un percorso preesistente. È distinto
+dalla transizione finale, che ha mantenuto i valori osservati.
+
+**Localizzazione.** `gui-1797080234590644600.png` documenta le lingue
+selezionabili. Il launcher è italiano, il gioco è inglese. La directory
+it-IT contiene alice.csv ma manca locale.txt, necessario alla registrazione
+in `system_state.cpp`. Le nuove stringhe italiane hanno evidenza statica.
+Dopo il clic su Extra detailed tooltips la finestra già aperta
+mostra ancora i flag (`event-1797080269424436600-1.png`). Non è
+dimostrato il ricalcolo del testo al cambio dell’opzione.
+
+**Arresto fisico.** Dal 6 marzo 1976, `14334 add-days` porta alla
+vigilia del limite. Al tick successivo appare Calendar limit e un
+tentativo di ripresa non lo rimuove. Il menu permette di salvare.
+`saves/TGCAlice1966/limit.bin` ha SHA-256
+`58912ecb3ada84eb3e0e022b9a6e579b43ebb7a75332f8d369c19c17a53f412c`.
+Le intestazioni dei due file riportano versione 47 e checksum dello
+scenario Timeline. Il campo data a offset 56 vale 51165 e 65535
+rispettivamente (31 gennaio 1976 e 5 giugno 2015). Il nome interno
+conferma le due date. I salti non qualificano le altre scadenze. Nel
+guest compare anche un avviso elettorale con anno 1836, compatibile
+con una scadenza avvolta o un residuo dello stato sintetico. Per
+distinguerli occorre ricostruire separatamente la scadenza elettorale.
+
+### Prove discriminanti dopo il primo passaggio
+
+- Il menu di Alice ricarica limit.bin e mantiene l'arresto anche dopo
+  Play e un comando di avanzamento? La lettura dell'intestazione e la
+  fixture di calendario non verificano il passaggio attraverso il menu.
+  Riaprire soltanto questo file sullo stesso scenario Timeline.
+- In Loader al 1976 la console segnala un ramo OR falso e le finestre
+  forzate sono inutilizzabili. Il 1936 di 3.04 senza plugin riproduce
+  lo stesso errore? Il primo tentativo 3.04 è scaduto senza export
+  certificato. Ripetere solo il salvataggio sintetico, la verifica
+  delle condizioni, l'interfaccia e l'uscita per separare i percorsi.
+
+### Loader Timeline, 1976
+
+In `tgc0410-loader` la baseline x86 `tgc0410-v2` con i supplementi
+nativi e frontend in sola lettura ha usato il rendering software.
+Plan, apply e verify sono usciti con 0 per `core+extender+1966`,
+manifest `c4549435862ed3b6e985bdea203bef951312176c12ad8ed2aea258999993e1f7`.
+Avvio diretto con `-mod=mod/TGCScriptExtender1966.mod`, nome pubblico
+**TGC - Timeline Extension (Script Extender)**. Il log Loader conferma
+due plugin caricati, script_extender e performance_patch. Il log setup
+conta tre decisioni e due eventi per ciascuno dei due file evento.
+Il conteggio non prova che i blocchi siano interpretati correttamente.
+
+Partita russa creata e salvata dal menu al 1º gennaio 1836. In
+`check1976.v2` cambia solo l'anno della data iniziale. Caricamento
+ordinario e avanzamento breve con arretrati. Nessun riepilogo osservato
+in primo piano, nessun flag di riconoscimento o pendenza nel salvataggio
+del 2 febbraio. Nessuna voce di richiamo individuata scorrendo Decisioni.
+Compaiono anche etichette spurie come AND_title ed effect_title, di
+provenienza da isolare.
+
+Il 7 marzo, `event 990404` nella console del guest mostra veri i test
+iniziali di giocatore e anno ma falso l'OR di selezione del runtime
+(`gui-1797099587381433700.png`). La spiegazione si ferma a Is Russian
+Empire, senza le guardie successive attese. Il comando forza comunque
+l'evento. La finestra non offre pulsanti visibili
+(`gui-1797099601024048400.png`). Il salvataggio del 7 marzo non
+contiene i flag attesi neppure dopo l'apertura forzata.
+
+Con `event 990402` e `event 990401` si vedono due pulsanti ma mostrano
+titolo e descrizione dello sblocco. Il testo narrativo occupa il titolo
+sopra la figura, la chiave del testo esteso rimane letterale nel corpo
+(`gui-1797099617567766700.png`, `gui-1797099632764386000.png`).
+I clic chiudono le rispettive finestre manuali. Quella automatica
+forzata rimane aperta. In `loc-check.txt` entrambi i CSV coincidono con
+la sorgente e hanno solo LF. Lo scarto osservato di due righe suggerisce
+di confrontare terminatori e struttura CSV con un controllo CRLF.
+La causa precisa richiede una prova differenziale.
+
+Resign resta accessibile. Russia, rango 2, prestigio 169, industria 0,
+militare 502, totale finale 671 al 7 marzo
+(`gui-1797099735774748200.png`, `gui-1797099784689834500.png`).
+Uscita 0, guest chiuso, inventari invariati, archivio verificato.
+
+### Victoria II 3.04, evidenza parziale
+
+In `tgc0410-v2` il log della outbox registra 0/0/0 per `core+1966`,
+manifest `74eb6126aaa8d3fbf02ef2e7703091750eba70d832f8fe594b85bd325f73a5fd`
+e avvio con TGC.mod seguito da TGC_Timeline_1966.mod. Nella posizione
+russa sintetica non è stato osservato l'automatismo entro il 15 febbraio
+1936. Resign ha mostrato il secondo posto con 674 punti (168 + 0 + 506).
+La sessione ha raggiunto il timeout prima dell'export. Le schermate in
+outbox sono osservazioni parziali senza ricevuta di archivio. Chiusura e
+105 ambiti host verificati, confronto aggiuntivo differito invariato.
+Nessuna attribuzione del difetto Loader a 3.04 sulla sola base comune.
+
+Per proporzionalità la richiesta `tgc0410-v2-resume` è stata fermata in
+coda con DEFERRED-0410.txt nella outbox prima dell'avvio. Il controllo
+di outbox vuota impedisce di usarla. Dopo la correzione usare una nuova
+sessione e nuovi input per verificare 1936 senza plugin e 1976 con
+Loader, inclusi richiamo, ripristino pendente e opzioni. Nessuna prova
+della selezione grafica nei launcher x86.
+
+### Riapertura ordinaria al limite Alice
+
+In `tgc0410-timeline-limit` il deployment 0/0/0, il pacchetto, lo
+scenario e limit.bin sono stati confrontati con le identità Timeline.
+La lista mostra 5 giugno 2015. Dopo Play e dopo spazio il Regno Unito
+resta in Calendar limit con valori 153, 416 e 209
+(`gui-1797100229597581100.png`, `gui-1797100248221625400.png`).
+Exit restituisce 0. La prova copre l'arresto attraverso il caricamento
+ordinario. Non estende la validità alle altre scadenze.
+
+**Esito integrato sospeso.** Il difetto osservato in Loader impedisce
+l'accettazione. Riesaminare il candidato corretto con nuove identità.
+Conservare il checkpoint adottato e i pacchetti operativi.
+
+### 04.11 · Confronto sui terminatori dei CSV
+
+La prova mirata `tgc0411-loader` usa il salvataggio russo della 04.10
+del 1º gennaio 1976. Quesito: il lettore x86 associa titolo, corpo
+e opzioni alle chiavi corrette quando cambiano soltanto i terminatori
+dei CSV? Il conteggio delle colonne e la lettura con parser generici
+non verificano l'associazione fatta dal gioco. Usare l'evento manuale
+forzato 990402 per isolare la localizzazione dai trigger e dalla
+decisione. Non serve attraversare il traguardo o rifare Resign.
+
+Variante sperimentale TGC `26c0b4778df80909745407a979bb53b19af4d112`,
+albero `e25691e01738c49e82795c7478961cb5a5970d5e`. Parte dal candidato
+04.10, conserva le righe CP1252 e blocca la normalizzazione Git per
+i due CSV. Script, immagini, ID e pacchetto Alice invariati.
+
+Plan, apply e verify sono usciti con 0. Manifest del deployment
+`e5433302d2cd1e891cdf3229b5c4af08432d2f05a82fe5119baec31fc6ceecf8`.
+`loc-check-verified.txt` conferma impronte, 8 righe CRLF nel CSV Core
+e 4 nel CSV Timeline. In `gui-1797103603258112400.png`, l'evento
+manuale 990402 conserva esattamente il difetto. Il corpo occupa il
+titolo e i pulsanti usano le due stringhe di recupero. CRLF da solo
+non corregge il problema. La stessa anomalia si verifica senza il
+trigger automatico. Restano da isolare lookup delle chiavi e forma
+del file con un controllo positivo che usi la convenzione di EVTNAME55.
+
+La console per 990404 mostra ancora la condizione OR falsa e si ferma
+prima delle guardie che seguono il blocco che usa any_country
+(`gui-1797103624427119900.png`). Le fonti distinguono any_country
+come effetto in Victoria II e il suo supporto come trigger in Alice.
+La diagnosi è coerente con la perdita delle opzioni e le voci spurie.
+La prova 04.11 ha forzato gli eventi e non ha misurato l'attesa
+dell'automatismo. [Riscontro sulla sintassi Victoria II](https://www.reddit.com/r/victoria2/comments/hczmz6)
+
+La configurazione iniziale in 00_Setup.txt usa iterazione negli effetti
+per riconoscere il secondo paese umano e aggiornare multi_player_game.
+Usare solo il flag amplierebbe il rischio alle partite prive di quella
+impostazione o con partecipanti cambiati dopo la configurazione.
+Per mantenere la copertura approvata occorre un percorso x86 che
+effettui tale verifica al traguardo e gestisca i riepiloghi pendenti.
+Serve una decisione sul disegno prima di cambiare il contratto.
+
+Il candidato sperimentale resta in Q0411. Nessuna correzione funzionale
+è stata consolidata. Per 3.04 resta la sola evidenza parziale 04.10.
+Ripetere 1936 su 3.04 e 1976 su Loader dopo una correzione plausibile.
+Riusare Alice 04.10 finché i dati effettivi Alice coincidono.
+Il gioco è uscito con codice 0. Guest chiuso, 105 ambiti host e
+inventari aggiuntivi invariati, archivio verificato con 47 file.
+
+### 04.11.1 · Verifica dei riepiloghi x86
+
+Il candidato isolato `905bc5b339e0f4a13b12f294f8d3387f07520bd7`
+usa any_known_country nelle condizioni e any_country negli effetti.
+Il binario 3.04 registra entrambi i token. Alice li traduce nello stesso
+scope nelle condizioni. Due righe senza delimitatori in 00_war-rebels.csv
+precedevano i testi sfalsati di due posizioni. Il candidato rimuove
+solo quelle righe e mantiene entrambi i CSV dei riepiloghi della 04.10.
+
+Quesito per il guest Loader del 1976 e, se positivo, 3.04 del 1936.
+Il parser x86 esegue le condizioni e presenta titolo, corpo e opzioni
+corretti anche al richiamo dopo la prosecuzione? I test deterministici
+non verificano il lettore proprietario o il rendering. Usare il
+salvataggio iniziale russo della 04.10 variando soltanto l'anno.
+
+**Risultato Loader.** In `tgc04111-loader`, profilo core+extender+1966,
+plan/apply/verify 0/0/0, manifest
+`481f254da7a01f4ee6503b57f95a0a1280624337cdbebbfbad167f43d55737f8`.
+La riga vuota e il commento senza delimitatori alle righe 79–80 di
+00_war-rebels.csv (origine 978d0ed7e) spiegano lo scarto di due
+posizioni nei file successivi. La sola modifica ai dati localizzati
+è la rimozione di quelle righe. Le stringhe CP1252, le 15 colonne,
+le sequenze di a capo e le chiavi dei riepiloghi coincidono con 04.10.
+La regressione sui sei profili controlla i record privi di delimitatore.
+Correzione generica candidata upstream se quelle righe sono ancora
+presenti. Valutare una PR separata dopo conferma su 3.04 originale.
+
+Nessun automatismo osservato fino al 10 febbraio 1976. Anche con
+any_known_country, la console mostra OR falso e la spiegazione si
+interrompe a Is Russian Empire (`gui-1797265049088028900.png`).
+990404 forzato ha titolo, corpo e immagine corretti ma nessun pulsante
+(`gui-1797265061357628900.png`). 990402 da console mostra anche le
+due opzioni e la prima chiude la sua finestra
+(`gui-1797265079791712700.png`, `gui-1797265097466413100.png`).
+Restano voci spurie in Decisioni. Il richiamo da quel menu e la
+prosecuzione ordinaria non sono qualificati. Il conteggio nel setup
+e la presenza del token nel binario non provano supporto funzionale.
+Prove interrotte dopo il fallimento, senza nuova sessione 3.04.
+
+**Variante conservata.** `Q04111/loc-only.bundle`, commit tecnico
+`908079ef6b63e7bb892324462d1c26ac7865783b`. Il confronto con 04.10
+mostra come unico delta di gioco la pulizia del CSV. Ripristinati gli
+script 04.10 e le loro verifiche dopo il tentativo fallito. Il risultato
+visivo si riferisce ai medesimi dati di localizzazione nella variante
+provata, non a una sessione aggiuntiva. Nessun testo di gioco rimosso.
+Le prove Alice 04.10 restano evidenza del comportamento degli script.
+Il nuovo albero ha un CSV diverso e richiede una nuova identità di
+scenario alla prossima generazione.
+
+### 04.11.2 · Riepiloghi manuali x86
+
+Candidato isolato `386fc598dde3681ba112642a04d92b076f71a4ef`,
+albero `feb06463a056fb02fd6cd3c5b6a282e53ab61ccb`.
+Una sessione per motore deve verificare se il menu Decisioni reale
+espone il richiamo, apre il testo con entrambe le opzioni e consente
+di riprendere il tempo. I test statici non verificano il parser x86
+né il clic. Usare la Russia sintetica 04.10, 1976 con Loader e
+1936 con Victoria II 3.04. Nessuna prova dei risultati dopo Resign.
+
+Drift rispetto a 908079ef6. In avanti un avviso su cinque righe di
+struttura della decisione di recupero rimossa. Le stesse righe sono
+richieste dalla seconda decisione del 1976, presente solo in Timeline.
+Il controllo strutturale completo dei due file conferma la rimozione
+del recupero e il richiamo diretto. Nessun trasferimento in Core.
+In senso inverso zero avvisi. Nessun FAIL nei due sensi.
+
+**Loader 1976 superato.** `tgc04112-loader`, core+extender+1966,
+manifest `e92652c6e691bf892ea3da856a65bf54ae6626b841570d00303684b73c7c8d96`.
+Plan, apply e verify 0/0/0. Setup registra due decisioni e un evento
+per file. Il 1º gennaio la voce The end of the extended campaign
+apre direttamente la finestra con titolo, testo e opzioni leggibili.
+La prima opzione consente di avanzare al 2 gennaio con la Russia.
+Schermate in raw: `gui-1797268553827632600.png`,
+`gui-1797268565057723400.png` e `gui-1797268577457568600.png`.
+Altre voci spurie già presenti restano visibili. Uscita 0, archivio
+verificato con 43 file.
+
+**3.04 parziale.** `tgc04112-v2`, core+1966, manifest
+`ddb974e33e3960f99815821eb3349ce19f1a85f82e7e224e461d233bf32de550`.
+La outbox registra 0/0/0 e avvio di v2game.exe con TGC.mod seguito
+da TGC_Timeline_1966.mod. Quota esaurita alla revisione automatica
+del primo comando GUI. Timeout prima del caricamento della fixture,
+senza export certificato. Verificare nel prossimo ciclo di adozione
+il richiamo dell'evento 990401 e la prosecuzione nel 1936.
+Entrambi i guest chiusi, 105 ambiti host e inventari supplementari
+invariati. Confronto supplementare 3.04 completato in differita.
+
+**Alice.** Nove test mirati superati, inclusi i sei profili, il
+deployment simulato con rollback e le condizioni dei riepiloghi.
+I quattro script selezionati dai profili Alice coincidono byte per
+byte con i rispettivi blob di 543dcbefa. Si riusano le prove 04.10.
+Alla futura adozione rigenerare gli scenari per includere il CSV
+corretto. Nessuna nuova build o prova di campagna Alice in 04.11.2.

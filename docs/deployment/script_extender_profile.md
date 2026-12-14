@@ -11,7 +11,7 @@ dedicata per ciascuna composizione Loader.
 | Profilo | Coppia runtime sotto `mod/` | Selezione in launcher | `user_dir` |
 | --- | --- | --- | --- |
 | `core+extender` | `TGCScriptExtender` e `TGCScriptExtender.mod` | **TGC - Script Extender** | `TGCScriptExtender` |
-| `core+extender+1966` | `TGCScriptExtender1966` e `TGCScriptExtender1966.mod` | **TGC - Script Extender + Timeline 1966** | `TGCScriptExtender1966` |
+| `core+extender+1966` | `TGCScriptExtender1966` e `TGCScriptExtender1966.mod` | **TGC - Timeline Extension (Script Extender)** | `TGCScriptExtender1966` |
 
 Entrambi usano gli stessi file tracciati ed esclusioni di `core`. L'overlay
 Extender aggiunge cinque file e ne sostituisce sei. `extender_overlay.json` elenca i percorsi ammessi

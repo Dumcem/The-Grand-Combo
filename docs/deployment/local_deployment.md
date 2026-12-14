@@ -9,7 +9,7 @@ the production target. Never use the Steam installation as a working copy.
 
 Keep all supported configurations usable with the fewest installations that
 preserve compatibility, stability, data isolation and recovery. The current
-layout uses Steam for TGC core and Timeline 1966, two dedicated game roots
+layout uses Steam for TGC Core and the Timeline Extension, two dedicated game roots
 for the Loader profiles, and one dedicated root shared by both assembled
 Alice profiles. The [operational record](#operational-installations) lists
 the revisions installed in those roots.
@@ -21,11 +21,18 @@ isolated, and migration preserves saves, backups and functionality.
 | Profile | Engine and prerequisites | Launcher selection |
 | --- | --- | --- |
 | `core` | Victoria II 3.04 | **TGC - The Grand Combination** |
-| `core+1966` | Victoria II 3.04 | **TGC - The Grand Combination** and **TGC Timeline 1966** |
+| `core+1966` | Victoria II 3.04 | **TGC - The Grand Combination** and **TGC - Timeline Extension** |
 | `core+extender` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender** |
-| `core+extender+1966` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Script Extender + Timeline 1966** |
+| `core+extender+1966` | Victoria II 3.04 x86 with Loader 3.0.0 and both plugins | **TGC - Timeline Extension (Script Extender)** |
 | `core+alice` | Adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice** |
-| `core+alice+1966` | Adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Project Alice + Timeline 1966** |
+| `core+alice+1966` | Adopted `Dumcem/Project-Alice:tgc` checkpoint | **TGC - Timeline Extension (Project Alice)** |
+
+The public name is **TGC – Timeline Extension**. Descriptors and launcher
+selections use an ASCII hyphen so the label uses the same bytes across the legacy
+Windows launchers and the UTF-8 tooling. Paths and profile IDs stay stable.
+The Timeline name change is a descriptor update. The deployer checks
+historical receipts against the exact earlier catalog digest. Rollback
+restores the previous descriptor from the verified transaction backup.
 
 `--optional ID` may be repeated for entries in the shared catalog. Each
 Loader profile publishes its own directory and descriptor as a single pair.
@@ -60,8 +67,8 @@ optional components.
 
 | Combination | Overlap and consequence |
 | --- | --- |
-| Timeline + Less Combat RNG | `defines.lua` sets different end dates. The Less Combat RNG carrier of `army_tech.txt` omits all 25 Timeline technologies. |
-| Timeline + Six Great Powers | The competing `defines.lua` contains a 9999 end date and a six-power limit. |
+| Timeline + Less Combat RNG | The Less Combat RNG carrier of `army_tech.txt` omits all 25 Timeline technologies. |
+| Timeline + Six Great Powers | The optional `defines.lua` changes the great-power limit. Timeline now inherits the nominal dates from Core. |
 | Less Combat RNG + Six Great Powers | The two `defines.lua` versions disagree on the great-power limit and combat and AI settings. |
 | Timeline + Direct Immigration | The two `buildings.txt` versions contain different buildings and upgrade tables. Direct Immigration adds two migration buildings and omits the Timeline levels 7–8 and their colonial points. |
 | Timeline + Apocalypse | `backend.gui` carries the extended date display in one copy and omits the second rank list in the other. |
@@ -99,9 +106,10 @@ profiles. Both Alice profiles can use the same dedicated root. Pass
 `--profile core+alice+1966` to `plan`, `apply`, `verify` and `rollback`.
 Select the single corresponding entry in the Alice launcher. The 1966 entry
 already includes the canonical Timeline. The launcher's `-modsMask` matches
-substrings. With both entries installed, the Core name also matches the
-Timeline entry. Select Core explicitly in the launcher or use an isolated
-target with just the intended profile for automated generation.
+substrings. The current full names select distinct entries. The old
+Timeline label also matched the Core mask. For automated generation,
+expose only the intended descriptor, use its full display name and
+verify the effective roots in the scenario header.
 
 The deployer assembles core, the selected Timeline and the Alice event overlay
 before staging. It generates one descriptor per profile from `TGC.mod` with
@@ -111,6 +119,13 @@ the original hashes for replacements and declares the added localisation and
 scripted trigger. When a covered core event file changes, reconcile the overlay and update the
 corresponding hash after checking the event contracts. The combined profile
 also checks the canonical Timeline override list used by the Extender build.
+
+After selecting the Timeline carriers, the deployer applies
+`recap_overrides` from `components_alice.json` against their normalized
+SHA-256 hashes. The corresponding script in `tools/deploy/alice_recaps`
+mirrors the selected repository path. Preserve the Alice automatic events,
+pending-window recovery and native confirmation when reconciling changes
+to the manual-only x86 scripts. Verify both assembled Alice profiles.
 
 The Alice factory trigger covers completed factories, including closed ones,
 in the owner's part of a state. When a factory type changes in either profile,

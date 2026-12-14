@@ -1,0 +1,26 @@
+political_decisions = {
+    tgc_original_campaign_recap = {
+        picture = cogs_red
+        alert = no
+        potential = {
+            ai = no
+            year = 1936
+            NOT = { year = 1976 }
+        }
+        allow = { year = 1936 }
+        effect = { country_event = 990401 }
+        ai_will_do = { factor = 0 }
+    }
+
+    tgc_extension_campaign_recap = {
+        picture = cogs_red
+        alert = no
+        potential = {
+            ai = no
+            year = 1976
+        }
+        allow = { year = 1976 }
+        effect = { country_event = 990402 }
+        ai_will_do = { factor = 0 }
+    }
+}

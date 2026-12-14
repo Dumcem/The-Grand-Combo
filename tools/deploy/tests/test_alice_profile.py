@@ -17,7 +17,9 @@ sys.path[:0] = [str(TOOL), str(CORE / "tools")]
 
 from deploy_tgc import (ALICE_CATALOG, ALICE_PROFILES, EXTENDER_CATALOGS, component_descriptor,
                         descriptor_values, load_catalog, payload_sources, selected_components)
+from lib_1966_campaign import EXTENSION, ORIGINAL, RECOVER, validate_campaign
 from lib_1966_parser import parse_script, scalar, walk
+from lib_1966_runtime import RuntimeInventory, Source
 
 AID_PATH = "events/CountryAid.txt"
 CHUNNEL_PATH = "events/Canals Construction.txt"
@@ -113,6 +115,49 @@ class AliceProfileTests(unittest.TestCase):
         assert descriptor_values(text, "replace_path") == descriptor_values(core_text, "replace_path")
         assert not descriptor_values(text, "load") and "dependencies" not in text
 
+    def test_six_profiles_carry_safe_recaps_and_share_the_nominal_dates(self):
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                timeline = profile.endswith("+1966")
+                sources = {
+                    rel: Source(rel, source.relative_to(ROOT).as_posix(), profile, "context")
+                    for rel, source in files.items()
+                    if isinstance(source, Path)
+                }
+                dates = validate_campaign(RuntimeInventory(sources, [], [], []), timeline=timeline,
+                                          alice=profile in ALICE_PROFILES)
+                self.assertEqual(dates["original_milestone"], date(1936, 1, 1))
+                self.assertEqual(dates["extension_milestone"], date(1976, 1, 1) if timeline else None)
+                self.assertEqual(files["common/defines.lua"], CORE / "common/defines.lua")
+                self.assertEqual(files["decisions/00_Setup.txt"], CORE / "decisions/00_Setup.txt")
+                self.assertEqual(files["interface/backend.gui"], CORE / "interface/backend.gui")
+                self.assertNotRegex(files["interface/backend.gui"].read_text(), r"The World in (1966|2000)")
+                # A delimiter-free record can shift the legacy lookup for later files.
+                for rel, source in files.items():
+                    if rel.startswith("localisation/") and rel.endswith(".csv"):
+                        for number, line in enumerate(source.read_bytes().splitlines(), 1):
+                            self.assertIn(b";", line, f"{rel}:{number}")
+                keys = set()
+                for rel in ("localisation/tgc_campaign_milestones.csv",
+                            "localisation/tgc_extension_milestone.csv"):
+                    if rel in files:
+                        header, *rows = (line.split(";") for line in
+                                         files[rel].read_text(encoding="cp1252").splitlines())
+                        for row in rows:
+                            self.assertEqual(len(row), len(header), row[0])
+                            self.assertTrue(row[header.index("ENGLISH")], row[0])
+                            self.assertTrue(row[header.index("ITALIAN")], row[0])
+                            self.assertFalse(row[header.index("SPANISH")], row[0])
+                            self.assertNotIn(row[0], keys)
+                            keys.add(row[0])
+                for key in (ORIGINAL, EXTENSION):
+                    for suffix in ("title", "desc", "text"):
+                        self.assertEqual(key + "_" + suffix in keys, key == ORIGINAL or timeline)
+                    for suffix in ("title", "desc"):
+                        self.assertNotIn(key + "_notice_" + suffix, keys)
+                self.assertIn(RECOVER + "_title", keys)
+                self.assertIn(RECOVER + "_desc", keys)
+
     def test_baroda_orders_of_battle_use_each_countrys_own_recruits(self):
         expected = {
             "BER": ("Beroda", "1295", "Beroda", ["1st Baroda", "2nd Baroda", "3rd Baroda"]),
@@ -160,7 +205,10 @@ class AliceProfileTests(unittest.TestCase):
         for alice, shared in (("core+alice", "core"), ("core+alice+1966", "core+1966")):
             actual, baseline = self.inventories[alice], self.inventories[shared]
             changed = {name for name, src in actual.items() if baseline.get(name) != src}
-            self.assertEqual(changed, OVERLAY_PATHS | {"map/default.map"})
+            recaps = {"decisions/TGC_Campaign_Milestones.txt", "events/TGC_Campaign_Milestones.txt"}
+            if alice.endswith("+1966"):
+                recaps.add("events/TGC_Extension_Milestone.txt")
+            self.assertEqual(changed, OVERLAY_PATHS | recaps | {"map/default.map"})
             self.assertEqual(actual.keys(), baseline.keys() | {LOCALE_PATH, FACTORY_PATH})
             self.assertIn(f'../mod/{ALICE_PROFILES[alice]}/map/definition.csv'.encode(), actual["map/default.map"])
             self.assertEqual(actual["map/definition.csv"], baseline["map/definition.csv"])

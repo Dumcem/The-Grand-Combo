@@ -1674,7 +1674,7 @@ guiTypes = {
 	windowType = {
 		name = "endgame_dialog"
 		backGround=""
-		position = { x=-1298 y=-774 }	
+		position = { x=-300 y=-200 }
 		size = { x=600 y=400 }
 		moveable = 0
 		dontRender = ""
@@ -1716,12 +1716,12 @@ guiTypes = {
 		}
 		guiButtonType = {
 			name = "quit_button" 
-			position = { x=1200 y =1100}
+			position = { x=180 y =285}
 			quadTextureSprite ="GFX_frontend_button_236"
 			tooltip = ""
 			tooltipText =""
 			delayedTooltipText = ""
-			buttonText = "Quit and see endgame score"
+			buttonText = "QUIT"
 			buttonFont = "Main_14_black"
 		}
 	}

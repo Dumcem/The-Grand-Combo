@@ -6,11 +6,12 @@ ai.cpp build_ships/update_ships; military.cpp is_*_better/upgrade_ship;
 culture.cpp discover_inventions. All under schombert/Project-Alice v1.3.0.
 """
 from collections import Counter, deque
-from datetime import date
+from datetime import date, timedelta
 from fractions import Fraction
 import re
 import struct
 
+from lib_1966_campaign import read_campaign_date, temporal_contract
 from lib_1966_parser import ScriptError, member, scalar, parse_file, read_text
 from lib_1966_semantics import ADOPTED, ALICE, ALICE_PROFILES, PREVIOUS
 
@@ -385,22 +386,7 @@ def campaign_end(inventory):
     source = inventory.selected.get('common/defines.lua')
     if source is None:
         return None
-    return read_campaign_end(source.file)
-
-
-def read_campaign_end(file):
-    text = re.sub(r'--\[(=*)\[.*?\]\1\]', '\n', read_text(file), flags=re.DOTALL)
-    text = re.sub(r'--[^\n]*', '', text)
-    assignments = re.findall(r'^[ \t]*end_date[ \t]*=[ \t]*([^\n]*)', text, flags=re.MULTILINE)
-    if len(assignments) != 1:
-        raise ScriptError(f'{file}: unique quoted campaign end_date required')
-    match = re.fullmatch(r"""(['"])([0-9]+\.[0-9]+\.[0-9]+)\1[ \t]*[,;]?[ \t]*""", assignments[0])
-    if match is None:
-        raise ScriptError(f'{file}: invalid campaign end_date')
-    try:
-        return date(*(int(v) for v in match[2].split('.')))
-    except ValueError as exc:
-        raise ScriptError(f'{file}: invalid campaign end_date') from exc
+    return read_campaign_date(source.file, 'end_date')
 
 
 def horizon_inventory(dependencies, timing, end):
@@ -413,6 +399,7 @@ def horizon_inventory(dependencies, timing, end):
                   'no_ordinary_use_window' if anchor >= end else 'reference_before_end')
         rows.append({'kind': key[0], 'owner': key[1], 'source': str(node.start),
             'necessary_reference_year': year, 'status': status,
+            'maximum_window_days': max(0, (end - anchor).days) if anchor and end else None,
             'research_start_before_end': anchor < end if key[0] == 'technology' and anchor and end else None,
             'acquisition_and_use': 'unverified; completion, discovery and national exceptions not simulated',
             'probability_years_not_gates': list(timing[key].probability_years)})
@@ -433,17 +420,24 @@ def report_functional(inventory, units, projections, files, timing, dependencies
                 code='naval_ai_selection', category='mechanics', engine=engine, cause='naval_ai_selection',
                 evidence='pinned_ai_and_military_consumers', data={'port_level': level, 'categories': scenario},
                 uncertainty='no country/fleet/market or engine-ID tie ordering simulated; V2 unverified')
-    horizon_engine = engine if engine in ALICE_PROFILES else ADOPTED
-    end = campaign_end(inventory)
-    rows = horizon_inventory(dependencies, timing, end)
-    rep.add('INFO', f'Campaign horizon={end}; nominal tree inclusion is not ordinary acquisition or use. '
-        f'Status counts={dict(sorted(Counter(r["status"] for r in rows).items()))}; '
-        'end-day inclusion/continue-playing cannot supply research, discovery and operational time before the boundary.',
-        code='campaign_horizon', category='availability', engine=horizon_engine, evidence='effective_end_date_and_research_gates',
-        data={'end_date': end.isoformat() if end else None, 'definitions': rows})
+    dates = temporal_contract(inventory)
+    horizon = dates['development_horizon']
+    rows = horizon_inventory(dependencies, timing, horizon)
+    # The adopted engine's relative date is a one-based uint16. This is a
+    # representation bound. Future deadlines can overflow before that date.
+    capacity = (dates['start_date'] + timedelta(days=65534)
+                if engine == ADOPTED and dates['start_date'] else None)
+    rep.add('INFO', f'Development horizon={horizon}, nominal end={dates["nominal_end_date"]}. '
+        f'Status counts={dict(sorted(Counter(r["status"] for r in rows).items()))}. '
+        'Window lengths are upper bounds from necessary dates. Research, discovery and use are not simulated.',
+        code='campaign_horizon', category='availability', engine=engine,
+        evidence='effective_milestone_and_necessary_research_gates',
+        data={**{key: value.isoformat() if value else None for key, value in dates.items()},
+              'latest_representable_date': capacity.isoformat() if capacity else None,
+              'operational_safety_limit': None, 'definitions': rows})
     for row in rows:
         if row['status'] == 'no_ordinary_use_window':
             rep.add('WARN', f'{row["kind"]} {row["owner"]}: necessary reference {row["necessary_reference_year"]} '
-                f'has no ordinary use window before {end}; not a guarantee of non-acquisition through grants/history.',
-                code='horizon_no_use_window', category='availability', engine=horizon_engine, source=row['source'],
+                f'has no ordinary use window before development horizon {horizon}. Grants/history may differ.',
+                code='horizon_no_use_window', category='availability', engine=engine, source=row['source'],
                 cause='campaign_horizon', evidence='necessary_research_bound', data=row)

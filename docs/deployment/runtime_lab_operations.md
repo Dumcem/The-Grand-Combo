@@ -198,9 +198,10 @@ effettivo e la sua identità separatamente.
    descrittore assemblato nel launcher oppure invocare
    `launch_alice.exe -modsMask <nome> -outputScenario <nome.bin> -autoBuild`
    su un target che espone solo l'assemblato previsto. I nomi sono
-   **TGC - Project Alice** e **TGC - Project Alice + Timeline 1966**.
-   La maschera cerca una sottostringa e quella Core corrisponde
-   anche al nome Timeline. Usare uno scenario nuovo per ogni profilo,
+   **TGC - Project Alice** e **TGC - Timeline Extension (Project Alice)**.
+   La maschera cerca una sottostringa. Il vecchio nome Timeline includeva
+   quello Core, i due nomi attuali sono distinti. Verificare che un solo
+   descrittore corrisponda e leggere le radici effettive dall’intestazione. Usare uno scenario nuovo per ogni profilo,
    preservare la diagnostica precedente e conservare `scenario_errors.txt`,
    hash, versione dello scenario e gli eventuali bookmark generati.
    Verificare la selezione delle radici prima di attribuire i diagnostici
@@ -223,7 +224,7 @@ Riutilizzare le fixture dalla [matrice](runtime_lab_matrix.md#fixture-condivise)
 quando revisione, motore, launcher, input, profilo e manifest coincidono.
 Conservare il payload originale, incluse le copie dei bookmark e dei
 salvataggi richieste dalla ricetta. Il formato 183 di 1.3.0 non sostituisce
-il formato 193 del checkpoint adottato.
+il formato 195 del checkpoint adottato.
 
 Per riprodurre le qualifiche **storiche** di 1.3.0 usare la baseline
 `alice-130-t12`, il supplemento Visual C++ se previsto e

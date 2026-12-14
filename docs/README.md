@@ -1,10 +1,12 @@
 # Documentazione tecnica del fork TGC
 
-Questo indice raccoglie i riferimenti tecnici di `Dumcem/The-Grand-Combo` e della Timeline 1966. Il repository è la fonte canonica per l’implementazione e la documentazione tecnica. Il [Project Hub](https://docs.google.com/document/d/1Emgb7R5rbDqzZiqAtLA0v5lsDwHwfasDcOpZUfH6TUU/edit) è il punto di ingresso per orientamento, decisioni e stato del progetto. Le [istruzioni operative](../AGENTS.md) si applicano al lavoro nel repository.
+Questo indice raccoglie i riferimenti tecnici di `Dumcem/The-Grand-Combo` e della Timeline Extension. Il repository è la fonte canonica per l’implementazione e la documentazione tecnica. Il [Project Hub](https://docs.google.com/document/d/1Emgb7R5rbDqzZiqAtLA0v5lsDwHwfasDcOpZUfH6TUU/edit) è il punto di ingresso per orientamento, decisioni e stato del progetto. Le [istruzioni operative](../AGENTS.md) si applicano al lavoro nel repository.
 
-## Struttura del fork e Timeline 1966
+## Struttura del fork e Timeline Extension
 
-- [Manifest della Timeline 1966](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) — composizione del submod, dipendenza dal core e inventario dei file condivisi o sovrascritti.
+- [Manifest della Timeline Extension](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) — composizione del submod, dipendenza dal core e inventario dei file condivisi o sovrascritti.
+- [Progressione e orizzonte della ricerca](../TGC/docs/1966_balance_audit.md#research-progression-and-terminal-cohorts) — coorti, costi e finestre modellate.
+- [Qualificazione finale del mandato 04](deployment/runtime_lab_matrix.md#qualificazione-finale-del-mandato-04) — evidenze riutilizzabili e prove da completare.
 
 ## Validazione e audit
 

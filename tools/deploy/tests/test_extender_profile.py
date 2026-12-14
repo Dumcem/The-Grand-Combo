@@ -98,8 +98,8 @@ class ExtenderProfileTests(unittest.TestCase):
         anatolia_text = core[anatolia_paths[-1]].read_bytes().splitlines()
         choice_c, = (line for line in anatolia_text if line.startswith(b"EVTOPTC500291;"))
         self.assertIn(b"Bosphorus;", choice_c)
-        self.assertIn("end_date = '1966.1.1'", combined["common/defines.lua"].read_text(encoding="cp1252"))
-        self.assertNotEqual(combined["common/defines.lua"], extender["common/defines.lua"])
+        self.assertIn("end_date = '9999.1.1'", combined["common/defines.lua"].read_text(encoding="cp1252"))
+        self.assertEqual(combined["common/defines.lua"], extender["common/defines.lua"])
         for directory in ("technologies", "inventions", "units", "localisation"):
             self.assertTrue(any(name.startswith(directory + "/") for name in timeline), directory)
 

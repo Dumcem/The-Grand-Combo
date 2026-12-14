@@ -276,7 +276,7 @@ def load_catalog(path):
         catalog["base_component"] = shared_components["TGC"]
         if profile == EXTENDER_TIMELINE_PROFILE:
             template = load_catalog(path.with_name(EXTENDER_CATALOGS[EXTENDER_PROFILE]))["components"][0]
-            require(component == dict(template, id=cid, name="TGC - Script Extender + Timeline 1966",
+            require(component == dict(template, id=cid, name="TGC - Timeline Extension (Script Extender)",
                                       destination_dir=cid, destination_descriptor=cid + ".mod",
                                       profiles=[profile], timeline_overrides=component["timeline_overrides"]),
                     "Invalid Extender Timeline component")
@@ -412,6 +412,16 @@ def payload_sources(root, component, tracked, catalog):
         require(read_json(root / manifest) == sorted(base_names[name] for name in overlap),
                 "Timeline/core overrides differ from the declared paths")
         files.update(timeline)
+    if is_alice:
+        # Pin the effective carrier after the Timeline override has been selected.
+        for name, base_hash in component["recap_overrides"].items():
+            require(name in files and name not in overlay, f"Invalid Alice recap override: {name}")
+            shared = no_links(files[name])
+            data = shared.read_bytes().replace(b"\r\n", b"\n")
+            require(hashlib.sha256(data).hexdigest() == base_hash, f"Refresh Alice recap: {name}")
+            source = "tools/deploy/alice_recaps/" + shared.relative_to(root).as_posix()
+            require(source in tracked, f"Untracked Alice recap: {source}")
+            overlay[name] = no_links(root / source)
     if is_alice or cid == EXTENDER_TIMELINE_COMPONENT:
         map_path = "map/default.map"
         definition = "map/definition.csv"
@@ -695,6 +705,39 @@ def transaction_paths(game, state_dir, txid):
 
 
 def historical_catalog(catalog, catalog_digest):
+    # Reconstruct the prior display names without taking mappings from receipts.
+    previous_names = {
+        TIMELINE_COMPONENT: ("TGC - Timeline Extension", "TGC Timeline 1966"),
+        ALICE_TIMELINE_COMPONENT: ("TGC - Timeline Extension (Project Alice)", "TGC - Project Alice + Timeline 1966"),
+        EXTENDER_PROFILES[EXTENDER_TIMELINE_PROFILE]: (
+            "TGC - Timeline Extension (Script Extender)", "TGC - Script Extender + Timeline 1966"),
+    }
+
+    def previous_name(component):
+        names = previous_names.get(component["id"])
+        if names and component["name"] == names[0]:
+            return dict(component, name=names[1])
+        return component
+
+    previous = dict(catalog, components=[previous_name(c) for c in catalog["components"]])
+    if "timeline_component" in previous:
+        previous["timeline_component"] = previous_name(previous["timeline_component"])
+    if digest(previous) == catalog_digest:
+        return previous
+
+    def before_timeline_events(component):
+        if component["id"] != TIMELINE_COMPONENT:
+            return component
+        policy = component["runtime_policy"]
+        return dict(component, runtime_policy=dict(policy, roots=[r for r in policy["roots"] if r != "events"]))
+
+    # The earlier catalog also predates the Timeline event carrier.
+    previous["components"] = [before_timeline_events(c) for c in previous["components"]]
+    if "timeline_component" in previous:
+        previous["timeline_component"] = before_timeline_events(previous["timeline_component"])
+    if digest(previous) == catalog_digest:
+        return previous
+
     if catalog_digest != PRE_RETIREMENT_CATALOG_DIGEST or catalog["profiles"].keys() & EXTENDER_PROFILES.keys():
         return catalog
     addon = "TGCPerformanceAddon"
@@ -705,7 +748,7 @@ def historical_catalog(catalog, catalog_digest):
         "dependencies": ["TGC"], "class": "optional", "profiles": [], "exclusions": [],
         "runtime_policy": {"files": "git-tracked-working-copy-bytes", "roots": ["decisions", "news"]},
     }
-    components = catalog["components"].copy()
+    components = previous["components"].copy()
     for index, component in enumerate(components):
         if component["id"] == "TGCCountriesEndonymicLocalization":
             components.insert(index, retired)

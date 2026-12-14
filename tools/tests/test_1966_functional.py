@@ -11,12 +11,15 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'TGC/tools'))
 import audit_1966_balance as audit
 import lib_1966_parser as parser
+from lib_1966_campaign import (AUTOMATIC_IDS, DECISIONS, EVENTS, EXTENSION, ORIGINAL, PENDING, RECOVER,
+                               campaign_decisions,
+                               temporal_contract, validate_campaign)
 from lib_1966_diagnostics import Reporter
 from lib_1966_functional import (ResearchDependencies, necessary_literals, naval_ai_scenario,
-                                 horizon_inventory, campaign_end)
+                                 horizon_inventory, campaign_end, report_functional)
 from lib_1966_mechanics import necessary_references, report_consumers
-from lib_1966_runtime import compose_runtime, unit_definitions
-from lib_1966_semantics import ALICE, VARIABLE, project_unit
+from lib_1966_runtime import Source, compose_runtime, unit_definitions
+from lib_1966_semantics import ADOPTED, ALICE, V2, VARIABLE, project_unit
 from test_1966_applied import reference_tree
 import test_1966_applied as independent
 
@@ -236,12 +239,161 @@ class HorizonFixtures(unittest.TestCase):
     def test_effective_end_date_is_read_and_not_hardcoded(self):
         class Inventory:
             selected={'common/defines.lua':type('Source',(),{'file':'defines'})()}
-        with patch('lib_1966_functional.read_text',return_value="-- end_date='1900.1.1'\nend_date='1970.2.3'"):
+        with patch('lib_1966_campaign.read_text',return_value="-- end_date='1900.1.1'\nend_date='1970.2.3'"):
             self.assertEqual(campaign_end(Inventory()),date(1970,2,3))
-        with patch('lib_1966_functional.read_text',return_value="--[=[\nend_date='1900.1.1'\n]=]\nend_date='1970.2.3'"):
+        with patch('lib_1966_campaign.read_text',return_value="--[=[\nend_date='1900.1.1'\n]=]\nend_date='1970.2.3'"):
             self.assertEqual(campaign_end(Inventory()),date(1970,2,3))
-        with patch('lib_1966_functional.read_text',return_value="end_date='1970.2.31'"):
+        with patch('lib_1966_campaign.read_text',return_value="end_date='1970.2.31'"):
             with self.assertRaises(parser.ScriptError):campaign_end(Inventory())
+
+
+class CampaignRecapFixtures(unittest.TestCase):
+    def passes(self, group, year, actor, players, global_flags, pending):
+        def evaluate(node, country):
+            self.assertEqual(node.operator, '=')
+            if node.keyword == 'not':
+                return not any(evaluate(child, country) for child in node.children)
+            if node.keyword == 'and':
+                return all(evaluate(child, country) for child in node.children)
+            if node.keyword == 'or':
+                return any(evaluate(child, country) for child in node.children)
+            if node.keyword == 'any_country':
+                return any(all(evaluate(child, other) for child in node.children)
+                           for other in {'ENG', 'FRA', 'GER'} - {country})
+            if node.key == 'tag':
+                self.assertEqual(node.value, 'THIS')
+                return country == actor
+            if node.key == 'year':
+                return year >= int(node.value)
+            if node.key == 'ai':
+                return (country not in players) == (node.value == 'yes')
+            if node.key == 'has_global_flag':
+                return node.value in global_flags
+            if node.key == 'has_country_flag':
+                self.assertEqual(node.value, PENDING)
+                return country in pending
+            self.fail(f'unmodeled recap gate: {node.start}')
+
+        return all(evaluate(child, actor) for child in group.children)
+
+    def test_voluntary_recap_prefers_the_latest_milestone(self):
+        for timeline in (None, 'TGC_Timeline_1966'):
+            inventory = compose_runtime(ROOT, timeline_root=timeline)
+            decisions = campaign_decisions(inventory)
+            for year in (1935, 1936, 1937, 1975, 1976, 1977, 1999):
+                with self.subTest(timeline=timeline, year=year):
+                    available = {key for key, decision in decisions.items()
+                                 if all(self.passes(parser.member(decision, section), year, 'ENG',
+                                                    {'ENG'}, {'multi_player_game'}, set())
+                                        for section in ('potential', 'allow'))}
+                    key = EXTENSION if timeline and year >= 1976 else ORIGINAL
+                    self.assertEqual(available, set() if year < 1936 else {key})
+                    self.assertLess(date(year, 1, 1), campaign_end(inventory))
+
+    def alice_inventory(self, timeline):
+        inv = compose_runtime(ROOT, timeline_root='TGC_Timeline_1966' if timeline else None)
+        for path in (DECISIONS, EVENTS[ORIGINAL][0], EVENTS[EXTENSION][0]):
+            if path in inv.selected:
+                source = Path('tools/deploy/alice_recaps') / inv.require(path)
+                inv.selected[path] = Source(path, source.as_posix(), 'alice', 'direct')
+        return inv
+
+    def test_automatic_recap_year_engine_multiplayer_and_pending_gates(self):
+        for is_timeline in (False, True):
+            with self.subTest(is_timeline=is_timeline):
+                inv = self.alice_inventory(is_timeline)
+                validate_campaign(inv, timeline=is_timeline, alice=True)
+                for key, year in ((ORIGINAL, 1936), (EXTENSION, 1976)):
+                    path, _ = EVENTS[key]
+                    if key == EXTENSION and not is_timeline:
+                        self.assertNotIn(path, inv.selected)
+                        continue
+                    manual, auto = parser.parse_file(inv.require(path)).definitions
+                    self.assertEqual(parser.scalar(manual, 'is_triggered_only'), 'yes')
+                    self.assertEqual(parser.scalar(auto, 'id'), AUTOMATIC_IDS[key])
+                    self.assertEqual(parser.scalar(auto, 'fire_only_once'), 'yes')
+                    gate = parser.member(auto, 'trigger')
+                    for offset, players, flags, pending, accept in (
+                        (-1, {'ENG'}, set(), set(), False),
+                        (0, {'ENG'}, set(), set(), True),  # Also an unrecognized lone host.
+                        (1, {'ENG'}, set(), set(), False),
+                        (0, set(), set(), set(), False),
+                        (0, {'ENG'}, {'multi_player_game'}, set(), False),
+                        (0, {'ENG', 'FRA'}, set(), set(), False),
+                        (0, {'ENG'}, {'project_alice'}, set(), False),
+                        (0, {'ENG'}, {'project_alice', 'alice_single_player'}, set(), True),
+                        (0, {'ENG'}, {'project_alice', 'alice_single_player', 'multi_player_game'}, set(), True),
+                        (0, {'ENG'}, {'project_alice', 'alice_single_player'}, {'ENG'}, False),
+                        (0, {'ENG'}, set(), {'ENG'}, False),
+                        (0, {'ENG'}, set(), {'FRA'}, False),
+                    ):
+                        self.assertEqual(self.passes(gate, year + offset, 'ENG', players, flags, pending), accept)
+
+    def test_dispatch_persists_ack_and_recovery_only_releases_pending(self):
+        inv = self.alice_inventory(True)
+        decisions = campaign_decisions(inv)
+        for key, year in ((ORIGINAL, 1936), (EXTENSION, 1976)):
+            path, event_id = EVENTS[key]
+            manual, auto = parser.parse_file(inv.require(path)).definitions
+            manual_effect = parser.member(decisions[key], 'effect')
+            auto_effect = parser.member(auto, 'immediate')
+            ack = parser.scalar(auto_effect, 'set_global_flag')
+            self.assertEqual(parser.scalar(manual_effect, 'set_global_flag'), ack)
+            self.assertEqual(parser.scalar(manual_effect, 'country_event'), event_id)
+            self.assertEqual(parser.scalar(auto_effect, 'set_country_flag'), PENDING)
+            self.assertEqual(parser.scalar(manual_effect, 'set_country_flag'), PENDING)
+            # Round trip campaign and country flags, then switch to another player tag.
+            globals_saved, pending_saved = {'flags': [ack]}, {'tags': ['ENG']}
+            globals_loaded = set(globals_saved['flags'])
+            pending_loaded = set(pending_saved['tags'])
+            gate = parser.member(auto, 'trigger')
+            allow = parser.member(decisions[key], 'allow')
+            self.assertFalse(self.passes(gate, year, 'FRA', {'FRA'}, globals_loaded, pending_loaded))
+            self.assertFalse(self.passes(allow, year, 'FRA', {'FRA'}, globals_loaded, pending_loaded))
+            self.assertTrue(self.passes(parser.member(decisions[RECOVER], 'allow'), year,
+                                        'FRA', {'FRA'}, globals_loaded, pending_loaded))
+            self.assertFalse(self.passes(parser.member(decisions[RECOVER], 'allow'), year,
+                                         'FRA', {'ENG', 'FRA'}, globals_loaded, pending_loaded))
+            recovery = parser.member(decisions[RECOVER], 'effect')
+            self.assertEqual(parser.scalar(recovery, 'clr_country_flag'), PENDING)
+            self.assertEqual(parser.scalar(parser.member(recovery, 'any_country'), 'clr_country_flag'), PENDING)
+            self.assertIsNone(parser.member(recovery, 'country_event'))
+            self.assertIsNone(parser.member(recovery, 'clr_global_flag'))
+            for event in (manual, auto):
+                options = [n for n in event.children if n.key == 'option']
+                self.assertEqual(parser.scalar(options[0], 'name'), 'tgc_campaign_continue')
+                for option in options:
+                    self.assertEqual(parser.scalar(option, 'clr_country_flag'), PENDING)
+            # Timeout/default choice or recovery releases the window only.
+            pending_loaded.clear()
+            self.assertFalse(self.passes(gate, year, 'FRA', {'FRA'}, globals_loaded, pending_loaded))
+            self.assertTrue(self.passes(allow, year, 'FRA', {'FRA'}, globals_loaded, pending_loaded))
+
+    def test_moving_the_extension_gate_moves_the_audit_boundary_only(self):
+        inv = compose_runtime(ROOT)
+        dep = dependencies('A={area=x year=1976} B={area=y year=1980}')
+        years = {key: int(parser.scalar(node, 'year')) for key, node in dep.definitions.items()}
+        timing = {key: audit.YearEvidence(year, year, 'fixture') for key, year in years.items()}
+        # Move the development date and the end of its notice window together.
+        original_read = parser.read_text
+        paths = {inv.require(DECISIONS), inv.require(EVENTS[EXTENSION][0])}
+        for year in (1976, 1981):
+            def read(file, **kwargs):
+                text = original_read(file, **kwargs)
+                return text.replace('1976', str(year)).replace('1977', str(year + 1)) if file in paths else text
+            with patch.object(parser, 'read_text', side_effect=read):
+                validate_campaign(inv, timeline=True)
+                for engine in (ADOPTED, V2):
+                    rep = Reporter()
+                    report_functional(inv, {}, {}, [], timing, dep, rep, engine=engine)
+                    info = next(d for d in rep.diagnostics if d.code == 'campaign_horizon')
+                    self.assertEqual(info.engine, engine)
+                    self.assertEqual(info.data['development_horizon'], f'{year}-01-01')
+                    self.assertEqual(info.data['nominal_end_date'], '9999-01-01')
+                    self.assertEqual(info.data['latest_representable_date'],
+                                     '2015-06-05' if engine == ADOPTED else None)
+                    self.assertEqual(sum(d.level == 'WARN' for d in rep.diagnostics), 2 if year == 1976 else 0)
+                self.assertEqual(temporal_contract(inv)['extension_milestone'], date(year, 1, 1))
 
 
 class FunctionalCorpus(unittest.TestCase):
@@ -267,7 +419,7 @@ class FunctionalCorpus(unittest.TestCase):
         self.assertEqual(alice[scholarships].references, (social_psychology,))
         model = ResearchDependencies(self.files)
         self.assertEqual(model.required[scholarships], {social_psychology})
-        row = next(row for row in horizon_inventory(model, alice, campaign_end(self.inv))
+        row = next(row for row in horizon_inventory(model, alice, temporal_contract(self.inv)['development_horizon'])
                    if (row['kind'], row['owner']) == scholarships)
         self.assertEqual(row['necessary_reference_year'], 1910)
         self.assertEqual(row['status'], 'reference_before_end')
@@ -359,7 +511,7 @@ class FunctionalCorpus(unittest.TestCase):
         self.assertIn('aircraftcarrier',scenario['locally_buildable'])
         self.assertEqual(scenario['new_build_candidates'],['dreadnought'])
         self.assertEqual(scenario['refit_candidates'],['dreadnought'])
-        self.assertEqual(campaign_end(self.inv),date(1966,1,1))
+        self.assertEqual(campaign_end(self.inv),date(9999,1,1))
 
     def test_every_transport_subset_and_other_ship_times_independently(self):
         helper=independent.TransportRuntimeContracts()
