@@ -714,3 +714,19 @@ I quattro script selezionati dai profili Alice coincidono byte per
 byte con i rispettivi blob di 543dcbefa. Si riusano le prove 04.10.
 Alla futura adozione rigenerare gli scenari per includere il CSV
 corretto. Nessuna nuova build o prova di campagna Alice in 04.11.2.
+
+### 04.12 · Revisioni consolidate
+
+| Ramo | Candidato isolato | Revisione canonica |
+| --- | --- | --- |
+| TGC master | `386fc598dde3681ba112642a04d92b076f71a4ef` | [591f3d37e](https://github.com/Dumcem/The-Grand-Combo/commit/591f3d37e0a6d61ba015867fbf8956f7e2f07084) |
+| Alice tgc | `3c0f90c2d1594ef60454863f76219aba7cc5c5df` | [aabd8a3f](https://github.com/Dumcem/Project-Alice/commit/aabd8a3f0bf08cc59cb198897f0498194f505a98) |
+
+Il confronto degli alberi Git rileva differenze solo nella matrice,
+nel backlog e nel registro upstream TGC e nel documento di manutenzione
+Alice. Il commit successivo in master registra questa corrispondenza.
+Il checkpoint adottato resta `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49`.
+Alla futura adozione verificare identità del pacchetto e selezione del
+launcher rispetto alla revisione scelta, rigenerare e caricare gli
+scenari Core e Timeline con la localizzazione corretta e completare
+la prova GUI 3.04 del 1936 descritta nella 04.11.2.
