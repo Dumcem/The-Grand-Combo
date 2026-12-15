@@ -1,0 +1,49 @@
+# Progettare la progressione tecnologica
+
+Decisioni di Thomas, mandato 05. Il [manifest](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) governa il calendario. La [diagnostica](../TGC/docs/1966_balance_audit.md#conditional-research-paths) misura il punto di partenza e il [registro](rebaseline_backlog.md#technology-review) raccoglie i rischi. Restano da deliberare numero definitivo di livelli e curva dei costi. Nessun nuovo costo, bonus, moltiplicatore, anno o probabilità è approvato.
+
+## 05-D01 — Architettura e simmetria
+
+Conservare cinque rami di cinque aree ciascuno, con uguale numero di livelli in tutte le aree della stessa configurazione. Sette in Core e dodici in Timeline sono riferimenti iniziali. Thomas sceglie la simmetria per ragioni stilistiche e ricorda segnaposto indesiderati in Victoria II con aree diseguali. È una testimonianza dell'autore, senza riproduzione nel mandato.
+
+I [predecessori ordinari](../TGC/docs/1966_balance_audit.md#timeline-research-continuity) dipendono dall'adiacenza nella stessa area. Mantenere ogni successione contigua in un solo file. Si possono rappresentare catene di lunghezze differenti a livello del grafo, senza dedurne un limite universale o una garanzia di resa grafica. Date, effetti e percorsi possono differire a parità di livelli.
+
+## 05-D02 — Continuità progettuale
+
+Estendere Victoria II e TGC conservando ciò che funziona e la voce della [localizzazione narrativa](../AGENTS.md#narrative-localization-policy). Motivare ogni modifica con rilevanza storica, identità funzionale, scala comparabile e coerenza degli effetti. Se manca un passaggio significativo, riesaminare la granularità comune prima di riempire una casella.
+
+Distinguere conoscenza ricercabile (tecnologia), applicazione o scoperta condizionata (invenzione), capacità schierabile (unità), investimento materiale (edificio), circostanza (evento) e scelta deliberata (decisione). Per esempio, nella famiglia delle portaerei separare conoscenze aeronautiche e navali, conversione, classe attivata, porto idoneo e impiego. Ciascun passaggio può avere un proprio ritardo e un proprio costo.
+
+## 05-D03 — Capacità storicamente plausibili
+
+Puntare a una progressione generalizzata con specializzazione selettiva. Confrontare nazioni in condizioni storiche comparabili per capacità conseguite e tempi di impiego. Consentire esiti diversi se cambiano istruzione, risorse, istituzioni o priorità. La storia orienta la calibrazione. Non fissare quote di completamento né assicurare o precludere artificialmente l'intero albero.
+
+Preservare il recupero dei ritardatari e il ruolo della filosofia nella produzione di punti ricerca. Verificare intensità, distribuzione temporale, costo opportunità e rischio che anticipare la filosofia diventi una scelta dominante. Confrontare strategie con le [scelte effettive dell'IA](rebaseline_backlog.md#technology-research-ai) dei due motori nei limiti delle prove disponibili. Misurare separatamente reddito, data nominale, completamento, eleggibilità, scoperta, produzione, costruzione e tempo di utilizzo entro il 1976. Conservare la libera prosecuzione.
+
+## 05-D04 — Ordine dei lavori
+
+Usare le chiavi di [common/technology.txt](../TGC/common/technology.txt). L'ordine riflette le dipendenze e consente di riaprire una scelta motivandone l'impatto su altre famiglie.
+
+| Mandato successivo | Ramo e aree | Dipendenze da verificare |
+|---|---|---|
+| 1. Cultura e capacità di ricerca | `culture_tech` · `aesthetics`, `philosophy`, `social_thought`, `political_thought`, `psychology` | Istruzione, POP, ricerca e recupero in ogni ramo |
+| 2. Industria e infrastrutture | `industry_tech` · `tech_power`, `mechanization`, `metallurgy`, `tech_infrastructure`, `chemistry_and_electricity` | Trasporti, produzione, materiali e rifornimenti |
+| 3. Economia e commercio | `commerce_tech` · `financial_institutions`, `monetary_system`, `economic_thought_and_critique`, `market_functionality`, `tech_organization` | RGO, fabbriche, finanza e sostenibilità degli investimenti |
+| 4. Esercito e aviazione | `army_tech` · `army_doctrine`, `light_armament`, `heavy_armament`, `military_science`, `army_leadership` | Attivazioni, consumi, aviazione imbarcata |
+| 5. Marina e guerra navale | `navy_tech` · `naval_doctrine`, `ship_construction`, `naval_engineering`, `naval_science`, `naval_leadership` | Porti, classi, logistica e scelte IA |
+| 6. Armonizzazione e bilanciamento complessivo | Tutte le aree | Simmetria, curva dei costi, interazioni e accessibilità sui due motori |
+
+Riesaminare tutte le aggiunte e variazioni Timeline, comprese le [tre compensazioni 02.06](rebaseline_backlog.md#compensazioni-timeline-0206), [supertankers](rebaseline_backlog.md#nav_attr--attrito-navale-annidato-e-nazionale) e le [compensazioni sospese](rebaseline_backlog.md#prerequisiti-e-orizzonte-terminale-della-timeline). L'approvazione precedente resta tracciata. Analisi puntuale e implementazione spettano ai rispettivi mandati.
+
+## 05-D05 — Motivazioni per famiglia
+
+Alla prima revisione aprire qui una sezione per famiglia funzionale, separandola in un documento collegato se cresce. Identificare ramo, area, tipo e ID stabili, composizioni e revisioni. Raggruppare le progressioni con una motivazione comune e spiegare le eccezioni. Tenere distinti i seguenti elementi.
+
+- **Evidenza storica** con fenomeno, cronologia, fonti, copertura e incertezze.
+- **Contratto tecnico** con percorso dal dato al consumatore, unità di misura, vincoli e divergenze per motore.
+- **Interpretazione** con nesso tra fenomeno, rappresentazione e statistica scelta. Segnalare l'intento ereditato ignoto e qualificare ogni ricostruzione ipotetica.
+- **Scelta approvata** con motivazioni di date, premi e condizioni, alternative scartate, compromessi e dipendenze.
+- **Ipotesi di bilanciamento** con derivazione quantitativa esplicita, riferimenti, assunzioni, sensibilità e criteri di verifica definiti prima del confronto con le [soglie](../TGC/docs/1966_balance_audit.md#legacy-normative-contract).
+- **Risultato verificato** con metodo ripetibile, profili, esiti, limiti, ipotesi residue e condizioni di riesame.
+
+Aggiornare la motivazione insieme alla decisione. Affidare gli stati superati alla cronologia Git, conservando le prove utili alla riproduzione e alla prevenzione delle regressioni.

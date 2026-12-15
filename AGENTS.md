@@ -113,6 +113,8 @@ Choose checks that provide the most confidence for the time, resources and quota
 
 ## Instruction and documentation lifecycle
 
+- Keep the rationale for significant design decisions current by functional family and stable ID. Follow [05-D05](docs/technology_design.md#05-d05--motivazioni-per-famiglia) for evidence, quantitative derivation, alternatives and reassessment.
+
 <a name="instruction-lifecycle-policy"></a>
 
 - Keep current documentation focused on applicable state, contracts, procedures, and decisions. Update information in place, remove superseded statements, and avoid duplication. Preserve historical evidence when it supports reproducibility, regression prevention, synchronization, or an unresolved decision. Use Git history for superseded material when sufficient.

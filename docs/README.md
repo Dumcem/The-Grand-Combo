@@ -5,6 +5,7 @@ Questo indice raccoglie i riferimenti tecnici di `Dumcem/The-Grand-Combo` e dell
 ## Struttura del fork e Timeline Extension
 
 - [Manifest della Timeline Extension](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) — composizione del submod, dipendenza dal core e inventario dei file condivisi o sovrascritti.
+- [Progettazione tecnologica](technology_design.md) — decisioni 05-D01–05-D05, ordine delle revisioni e motivazioni per famiglia.
 - [Progressione e orizzonte della ricerca](../TGC/docs/1966_balance_audit.md#research-progression-and-terminal-cohorts) — coorti, costi e finestre modellate.
 - [Qualificazione finale del mandato 04](deployment/runtime_lab_matrix.md#qualificazione-finale-del-mandato-04) — evidenze riutilizzabili e prove da completare.
 

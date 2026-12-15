@@ -1,14 +1,14 @@
 # Registro della re-baseline
 
-La re-baseline di contenuti, strumenti di verifica e bilanciamento 1836–1966 è attiva. Le priorità sono relative al singolo ambito. Si interviene subito se il problema compromette la baseline, il lavoro in corso o una verifica indispensabile. Per rischi e verifiche si applicano le [istruzioni operative](../AGENTS.md). Le [differenze e candidature TGC](upstream_delta_register.md) e i [contributi al motore Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#upstream-contributions-and-follow-up) hanno registri propri.
+La re-baseline di contenuti, strumenti di verifica e bilanciamento 1836–1976 con prosecuzione libera è attiva. Le priorità sono relative al singolo ambito. Si interviene subito se il problema compromette la baseline, il lavoro in corso o una verifica indispensabile. Per rischi e verifiche si applicano le [istruzioni operative](../AGENTS.md). Le [differenze e candidature TGC](upstream_delta_register.md) e i [contributi al motore Alice](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#upstream-contributions-and-follow-up) hanno registri propri.
 
 ## Priorità e condizioni di ripresa
 
 | Priorità | Lavoro e condizione di ripresa |
 | --- | --- |
-| Ordini di battaglia · censimento concluso | [Esito sul candidato](#ordini-di-battaglia-e-storia). Riprendere per una decisione di adozione o una regressione concreta sulle sorgenti, sulle composizioni o sul contratto del motore. |
+| Ordini di battaglia · censimento concluso | [Esito sul candidato](#ordini-di-battaglia-e-storia). Riprendere per il deployment operativo o una regressione concreta sulle sorgenti, sulle composizioni o sul contratto del motore. |
 | P2 · Diagnostica Timeline e altri avvisi Alice | Eliminate le 34 firme sul checkpoint adottato e sulla baseline TGC equivalente alla qualifica 02.12. Restano [deployment operativo e decisioni progettuali](#reconciliation-timeline-0211). |
-| P2 · Contenuti e bilanciamento | Riprendere per meccanica, dagli ingressi storici ed eventi fino a edifici, economia, localizzazione e GUI/GFX. Per [BALANCE](#balance--bilanciamento-18361966), selezionare una famiglia, stabilire ruoli e finestre misurabili, ricontrollare modello e consumatori prima della taratura. |
+| P2 · Contenuti e bilanciamento | Riprendere per meccanica, dagli ingressi storici ed eventi fino a edifici, economia, localizzazione e GUI/GFX. Per [BALANCE](#balance--bilanciamento-fino-al-1976-e-prosecuzione), selezionare una famiglia, stabilire ruoli e finestre misurabili, ricontrollare modello e consumatori prima della taratura. |
 | P3 · Overlay e laboratorio Alice | [Country Aid](#options_aid--opzioni-di-country-aid-oltre-il-limite) e [Chunnel](#options_canal--opzioni-di-finanziamento-del-chunnel) hanno regressioni distinte. Accorpare [l'allineamento della ricetta](#runtime_lab_alice) al prossimo checkpoint di scenario pertinente. |
 | P3 · Contributi | Seguire le PR e le [candidature residue](upstream_delta_register.md#contributi-presentati-e-candidature-residue) nel lavoro ordinario. Privilegiare correzioni minime con contratto condiviso. |
 | Condizionali | [CRASH_1949](#crash_1949--arresto-di-campagna) richiede una fixture identificabile e un nuovo mandato esplicito. [SCENARIO_CHECKSUM](#scenario_checksum) richiede una decisione concreta di compatibilità o multiplayer. |
@@ -23,8 +23,14 @@ Il [riferimento storico TGC](https://github.com/Dumcem/The-Grand-Combo/blob/b618
 
 ## Ordini di battaglia e storia
 
+### AACHEN_HISTORY — Provincia fuori mappa
+
+**Divergenza dati confermata · Bassa · P3 · Core e Timeline.** Nel campione demografico 05.03 la storia tedesca contiene sia `576 - Aachen.txt` sia `3603 - Aachen.txt`. Con `max_provinces = 3531` in [default.map](../TGC/map/default.map) solo 576 è valido. Escluso 3603 dal calcolo. Il [profilo Extender](deployment/script_extender_profile.md) tratta separatamente riferimenti nelle partizioni. Riesaminare origine, consumatori ed eventuale diagnostica dei due motori alla revisione di storia e mappa. Nessun doppio conteggio dimostrato in gioco.
+
+### Censimento degli ordini di battaglia
+
 **Censimento concluso sul candidato.** Il Core verificato conserva tutte le
-1.322 dichiarazioni nazionali, 75 in più del checkpoint Dumcem adottato.
+1.322 dichiarazioni nazionali, 75 in più del precedente checkpoint Dumcem `f126b642`.
 Conserva anche le 36 associazioni ribelli e le 1.247 sorgenti ordinarie
 originarie. Il dato SPU porta le assegnazioni ordinarie a 1.248. Le altre
 74 sono eccezionali, di cui 61 sotto soglia e 13 oltre capacità, con 14
@@ -47,16 +53,16 @@ nelle associazioni POP, incompatibilità di profilo, cambiamenti del
 contratto upstream o nuove fonti storiche sui singoli reparti.
 
 Su Alice ufficiale 1.3.0 il triage al 1836 documenta 135 esclusioni
-storiche, 57 OOB_NO_POP e 78 OOB_OWNER. Il checkpoint Dumcem usa anche le
+storiche, 57 OOB_NO_POP e 78 OOB_OWNER. Il precedente checkpoint Dumcem usa anche le
 direttive OOB delle storie nazionali e cerca una sorgente nell'intero
 paese dell'armata anche per un'origine estera. Richiede capacità ordinaria
 e rimuove i reggimenti ancora privi di sorgente. Il candidato conserva
 queste assegnazioni ordinarie e applica le eccezioni solo agli OOB
-iniziali. [Fallback adottato](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/parsers_declarations.cpp) · [Contratto del candidato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#historical-order-of-battle-preservation)
+iniziali. [Fallback precedente](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/parsing/parsers_declarations.cpp) · [Contratto del candidato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#historical-order-of-battle-preservation)
 
 ### OOB_NO_POP — Reggimenti privi di POP soldato
 
-I 57 reparti esclusi in 1.3.0 restano assenti sul checkpoint adottato.
+I 57 reparti esclusi in 1.3.0 restano assenti su `f126b642`.
 Tutte le origini sono nazionali e contengono POP soldati. In 37 casi
 nessun POP nazionale raggiunge il minimo individuale di 1.000, in otto
 l'origine è sotto soglia e la capacità altrove è esaurita, in dodici
@@ -74,7 +80,7 @@ fra i motori. [Traccia e indirizzi della verifica 3.04](https://github.com/Dumce
 
 ### OOB_OWNER — Provincia d’origine sotto altro proprietario
 
-Dei 78 casi storici 1.3.0, nel confronto con il checkpoint adottato
+Dei 78 casi storici 1.3.0, nel confronto con `f126b642`
 risultano recuperati 64. **61 derivano dal fallback del motore e tre
 dalla correzione TGC dell'OOB condiviso di Baroda.** I 14 casi residui
 sono CHH (2), GAZ (1), GRE (1), HDJ (1), KAG (1), KAL (6), KAZ (1) e LUA
@@ -93,7 +99,7 @@ questioni di dati da riesaminare con fonti specifiche.
 
 La ricerca alternativa è funzionale. In 1.3.0, 83 dei 140 tentativi
 diagnosticati associano un POP in un'altra provincia. Gli altri 57
-coincidono con OOB_NO_POP. Il checkpoint adottato mantiene la ricerca
+coincidono con OOB_NO_POP. Il checkpoint `f126b642` mantiene la ricerca
 ordinaria. Il candidato la conserva e usa anche un fallback nazionale
 per gli OOB eccezionali. In 3.04, la 2. Taxiarchia Pezikou con
 `home = 836` usa il POP 11530 in 834 nelle quattro fixture del 3
@@ -259,7 +265,7 @@ Debug. Riesaminare se si verifica la console o cambia il caricatore. Stato Regis
 
 **Proposta facoltativa.** `10000105` offre uscita gratuita oppure un addebito di 1.000.000 prima dell'estrazione. I gruppi hanno pesi 4.500, 5.000, 400, 99 e 1 su 10.000. Con una provincia idonea, l'estrazione accoda un premio dopo cinque giorni. Ciascuno dei 15 premi crea un leader nominato con tratti fissi, 13 generali e 2 ammiragli, poi torna al menu senza ritardo esplicito. Il ciclo attraversa il premio differito e può proseguire senza un limite di spesa, cassa minima o calendario propri. In Alice gli effetti creano effettivamente il leader per il paese in scope, e i richiami senza ritardo entrano nella coda del giorno corrente. Il limite di iterazioni per giorno non chiude il ciclo su più giorni. Per riaprire servono una decisione esplicita, prezzo e condizioni di pagamento approvati, regole per duplicati e concorrenza con il menu attivo, arresto e annullamento verificabili e riscontri sui due motori, incluse le code dopo salvataggio. L'inattività è condivisa con upstream e non richiede una PR. [Circuito](../TGC/events/Military.txt#L1517) · [Creazione dei leader in Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L4791-L4810) · [Accodamento](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/effects.cpp#L4226-L4240) · [Dispatch differito](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/scripting/events.cpp#L474-L492)
 
-**Traccia e verifiche.** 0 errori e 16 warning storici, log 257–272. A `6b33bfc48`, i quattro inventari contengono lo stesso `Military.txt` e lo stesso `USSFlavor.txt` core. La Timeline sovrascrive `00_Setup.txt` e conserva `utility_menu` identico. Loader sostituisce `JANFlavor.txt` e conserva l'ingresso di reclutamento. Sono stati verificati 35 archi verso i 21 ID e nessun ingresso nel circuito casuale. Superati gli 11 test Extender e il drift nei due sensi con `--fail-on-warn`, con 0 FAIL e 0 WARN per direzione. Le composizioni Loader sono per 3.04. La verifica Alice si riferisce al codice 1.3.0 e ai due profili condivisi. [Menu Loader](../TGCScriptExtender/events/JANFlavor.txt#L3392) · [Setup Timeline](../TGC_Timeline_1966/decisions/00_Setup.txt#L62) · [Contratti dei profili](deployment/script_extender_profile.md#contratti-dei-consumatori) · [Diagnostica Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/nations_parsing.cpp#L1391-L1408)
+**Traccia e verifiche.** 0 errori e 16 warning storici, log 257–272. A `6b33bfc48`, i quattro inventari contengono lo stesso `Military.txt` e lo stesso `USSFlavor.txt` core. La Timeline sovrascrive `00_Setup.txt` e conserva `utility_menu` identico. Loader sostituisce `JANFlavor.txt` e conserva l'ingresso di reclutamento. Sono stati verificati 35 archi verso i 21 ID e nessun ingresso nel circuito casuale. Superati gli 11 test Extender e il drift nei due sensi con `--fail-on-warn`, con 0 FAIL e 0 WARN per direzione. Le composizioni Loader sono per 3.04. La verifica Alice si riferisce al codice 1.3.0 e ai due profili condivisi. [Menu Loader](../TGCScriptExtender/events/JANFlavor.txt#L3392) · [Setup Timeline storico](https://github.com/Dumcem/The-Grand-Combo/blob/6b33bfc484eebe5f7fbc701efba1222e05cf7462/TGC_Timeline_1966/decisions/00_Setup.txt#L62) · [Contratti dei profili](deployment/script_extender_profile.md#contratti-dei-consumatori) · [Diagnostica Alice](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/nations_parsing.cpp#L1391-L1408)
 
 ### MILITARY_HIRE_PAYMENT — Addebito e idoneità nel reclutamento attivo
 
@@ -512,6 +518,25 @@ La sensibilità al costo e la qualità variabile delle indicazioni autoriali mot
 
 [Qualificazione del mandato 04](deployment/runtime_lab_matrix.md#qualificazione-finale-del-mandato-04)
 
+<a id="technology-review"></a>
+
+### Revisione tecnologica per famiglia
+
+Triage statico 05.01–05.03 sulla [baseline e sulle composizioni censite](../TGC/docs/1966_balance_audit.md#conditional-research-paths). Le gravità indicano l'impatto potenziale sulla revisione. Seguire [05-D04](technology_design.md#05-d04--ordine-dei-lavori) e riesaminare le ipotesi prima di proporre correzioni.
+
+| Stato e perimetro | Evidenza, impatto e condizione di ripresa |
+|---|---|
+| Divergenza tecnica alta · Timeline, edifici provinciali | [Contratto Alice e confronto Steam](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#technology-capacity-and-provincial-building-levels). In 3.04 la costruzione controlla anche il tetto della definizione. L'accumulo nazionale oltre 8 resta da qualificare. Alice può esporre ferrovie 9–12 con conseguenze su produzione e mobilità da misurare. Prima della taratura verificare gli incrementi di tecnologie e invenzioni, penalità locali, ordine e completamento a cavallo di 8. |
+| Lacune grafiche confermate staticamente · Media · Timeline | Le strisce estese arrivano a 8, senza fotogrammi ferroviari 9–12. Le fasce dei modelli Alice di forti e basi si fermano a 6. Resa effettiva non osservata. Controllare separatamente interfaccia e mappa ai livelli di confine, incluse basi con e senza flotta, quando si qualifica la progressione. |
+| Rischio statico medio · Timeline, entrambi i motori | In [country_technology.gui](../TGC_Timeline_1966/interface/country_technology.gui#L421-L437) la riga di 20 px può sovrapporre pulsanti con grafica alta 30 px. Verificare visivamente e con hit test righe adiacenti, ultima riga e aree cliccabili prima di cambiare geometria o livelli. |
+| Rischio statico alto · Timeline Alice | Restano 47 posizioni per invenzioni. Prima di ampliare il catalogo contare le definizioni effettive e controllare ID, riferimenti, scenario e compatibilità dei salvataggi secondo il contratto Alice sopra indicato. Nessuno sforamento attuale. |
+| Ipotesi progettuale media · Timeline | 52 invenzioni con suffisso `_program`, base 2 e `factory_output = 0.01`, dipendono da tecnologie diverse. `integrated_theater_logistics` e `strategic_sensor_fusion` coincidono negli effetti diretti, come i finali di `tech_power` e `mechanization`. Verificare identità, sblocchi e cumulo prima di conservare o differenziare ciascuna progressione. Intento originario da documentare. |
+| Lacuna confermata bassa · Timeline | Per le 28 tecnologie aggiunte anteriori al 1936, fra cui `experimental_radar` e `hydropower`, il censimento trova il nome ma nessuna chiave `_desc` nelle localizzazioni effettive esaminate. Verificare fallback e testo visualizzato per lingua alla revisione narrativa della famiglia. |
+| Collisione confermata, conseguenze parzialmente qualificate · Media · Core e Timeline | `social_psychology` identifica tecnologia e invenzione. Per `scholarships` il modello Alice usa la tecnologia del 1910. Verificare in 3.04 la precedenza e distinguere condizioni necessarie da pesi come in `chicago_school`. Controllare storia, eventi, decisioni e riferimenti inversi prima di rinominare o riordinare. [Datazione e limiti](../TGC/docs/1966_balance_audit.md#dating-and-uncertainty) |
+| Divergenza possibile media · Timeline | In `composite_armor_doctrine` e `hardened_armored_formations` il blocco `tank` scrive `defence = 1` poi `hull = 4`. Alice conserva 4. Qualificare precedenza e accumulo 3.04 prima di valutare il premio. [Semantica applicata](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values) |
+| Discontinuità confermata, impatto aperto · Media · Timeline | In `economic_thought_and_critique` due livelli datano 1920 e il costo nominale scende da 70.000 per `development_economics` a 68.000 per `macro_stabilization_frameworks`. Confrontare vantaggio marginale, sconti e tempo residuo insieme alle coorti terminali prima di decidere la curva. |
+| Accessibilità non qualificata · Alta · Timeline | Il percorso di `converted_carriers` dipende da ricerca navale e invenzione aeronautica. Verificare percorsi IA e giocatore fino a porto idoneo, materiali, coda e servizio entro il 1976. Estendere alle altre unità avanzate e infrastrutture. Riprendere con [NAVAL_TIMING](#naval_timing--costruzione-e-logistica-navale) e [NAVAL_AI](#naval_ai--selezione-refit-e-ruolo-delle-portaerei). |
+
 ### STEAM — Chiave steam nelle definizioni navali
 
 **Chiusa staticamente · Bassa · P3 · Timeline.** Le definizioni di portaerei e sottomarino omettono la direttiva `steam = yes`, estranea allo schema unità Alice e responsabile di due errori storici. Il token è registrato in 3.04, ma il lettore delle 21 definizioni vanilla funziona senza la chiave, incluso `steam_transport`. La chiave degli edifici ha contratto separato. Confermare le firme al prossimo scenario pertinente. [Schema unità 1.3.0](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/parser_defs.txt#L512-L558) · [Portaerei](../TGC_Timeline_1966/units/aircraftcarrier.txt) · [Sottomarino](../TGC_Timeline_1966/units/submarine.txt)
@@ -541,7 +566,7 @@ Unità terrestri. Riesaminare solo se cambia il criterio di selezione o il consu
 <a name="alice-task-09"></a>
 <a name="alice-task-08-checkpoint"></a>
 
-**Target.** Victoria II 3.04 e Alice Dumcem [`f126b642`](https://github.com/Dumcem/Project-Alice/commit/f126b642cff401e229765c1f29486eaa3ba0e616), tag `tgc-checkpoint-2026-12-02`, scenario 193 e save 47. Alice ufficiale 1.3.0 resta una fonte storica. L'[identità e i contratti del checkpoint](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#adopted-runtime-and-qualified-package) distinguono il codice adottato dal ramo motore consolidato e dai contributi autonomi. Lo [stato delle installazioni](deployment/local_deployment.md#operational-installations) è distinto dai contenuti di Git e dalle [qualifiche del laboratorio](deployment/runtime_lab_matrix.md#qualifiche-completate).
+**Target.** Victoria II 3.04 e Alice Dumcem [`2937c716`](https://github.com/Dumcem/Project-Alice/commit/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49), tag `tgc-checkpoint-2026-12-10`, scenario 195 e save 47. Le prove su `f126b642` riguardano il checkpoint precedente (scenario 193). Alice ufficiale 1.3.0 resta una fonte storica. L'[identità e i contratti del checkpoint](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#adopted-runtime-and-qualified-package) distinguono il codice adottato dal ramo motore consolidato e dai contributi autonomi. Lo [stato delle installazioni](deployment/local_deployment.md#operational-installations) è distinto dai contenuti di Git e dalle [qualifiche del laboratorio](deployment/runtime_lab_matrix.md#qualifiche-completate).
 
 ### Overlay Alice effettivo
 
@@ -582,9 +607,11 @@ I due [cataloghi](../tools/deploy/components_alice.json) usano le stesse quattro
 
 **Aperta · Media · P2 · Entrambe.** Il checkpoint applica `limit_per_port` per classe, sui porti idonei, navi e ordini pendenti. L'audit 02.11 distingue il tetto per classe nel checkpoint adottato e nel candidato dal modello storico 1.3.0. Restano aperti `priority` (precedenza dello sprite almeno in 3.04), UNIT_WEIGHT e gli altri campi elencati in [Ricerca, economia e unità](#ricerca-economia-e-unità). [Valori effettivi nei motori](../TGC/docs/1966_balance_audit.md#raw-values-versus-engine-applied-values)
 
-### BALANCE — Bilanciamento 1836–1966
+<a id="balance--bilanciamento-18361966"></a>
 
-**Aperta · Gravità da stimare · P2 · Entrambe.** Rivedere le soglie ereditate, i ruoli, le finestre di ricerca e le misure di progressione, infrastrutture, logistica e portaerei. Il modello attuale normalizza la disciplina terrestre e la precedenza delle definizioni adiacenti di Alice: `social_psychology` determina per `scholarships` il limite di ricerca 1910 nella datazione applicata. Le proiezioni per profilo e i valori numerici diagnostici hanno limiti propri. Stabilire obiettivi misurabili per una famiglia prima di cambiare i valori applicati. [Contratto e limiti dell'auditor](../TGC/docs/1966_balance_audit.md#legacy-normative-contract)
+### BALANCE — Bilanciamento fino al 1976 e prosecuzione
+
+**Aperta · Gravità da stimare · P2 · Entrambe.** Rivedere le soglie ereditate, i ruoli, le finestre di ricerca e le misure di progressione, infrastrutture, logistica e portaerei. Il modello attuale normalizza la disciplina terrestre e la precedenza delle definizioni adiacenti di Alice. Vedi la [revisione per famiglia](#technology-review). Le proiezioni per profilo e i valori numerici diagnostici hanno limiti propri. Stabilire obiettivi misurabili per una famiglia prima di cambiare i valori applicati. [Contratto e limiti dell'auditor](../TGC/docs/1966_balance_audit.md#legacy-normative-contract)
 
 ### CRASH_1949 — Arresto di campagna
 
@@ -618,7 +645,7 @@ La [matrice del laboratorio](deployment/runtime_lab_matrix.md) conserva qualific
 | TD24, TD26, TD28, TD30 (4) | Delta di forza preservati. Funzionanti in 3.04 e implementati nel candidato 02.09. |
 | TD22 (1) | Adeguata la ricompensa di `supertankers` con attrito nazionale. In Alice serve la correzione candidata 02.10. |
 
-**Qualifica 02.12 verificata e consolidata localmente.** I due scenari Alice 195 sono stati generati e caricati separatamente. La Timeline ha zero errori e tutte le 34 firme originarie risultano assenti. Nei due profili le 320 firme degli avvisi coincidono con la qualifica OOB, tenendo conto dei due percorsi con radice diversa. Le 22 conversioni di organizzazione del validator restano un insieme statico distinto. I rami locali `master` (TGC) e `tgc` (Alice) includono per fast-forward le revisioni qualificate e i relativi commit documentali. Il checkpoint `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49` è adottato dal 10 dicembre 2026 con il tag `tgc-checkpoint-2026-12-10`. La revisione TGC `7276026ca9f25f612253df70adacccb4ed331749` e il checkpoint adottato hanno gli stessi Git tree delle revisioni qualificate 02.12. Il successivo deployment operativo richiede autorizzazione, piano e verifica. Le installazioni Alice continuano a usare `f126b642`. [Risultati statici e regressioni](../TGC/docs/1966_extension_validator.md#02-11-reconciliation) · [Matrice e ricevute](deployment/runtime_lab_matrix.md#candidato-timeline-0212)
+**Qualifica 02.12 verificata e consolidata localmente.** I due scenari Alice 195 sono stati generati e caricati separatamente. La Timeline ha zero errori e tutte le 34 firme originarie risultano assenti. Nei due profili le 320 firme degli avvisi coincidono con la qualifica OOB, tenendo conto dei due percorsi con radice diversa. Le 22 conversioni di organizzazione del validator restano un insieme statico distinto. I rami locali `master` (TGC) e `tgc` (Alice) includono per fast-forward le revisioni qualificate e i relativi commit documentali. Il checkpoint `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49` è adottato dal 10 dicembre 2026 con il tag `tgc-checkpoint-2026-12-10`. La revisione TGC `7276026ca9f25f612253df70adacccb4ed331749` e il checkpoint adottato hanno gli stessi Git tree delle revisioni qualificate 02.12. Il successivo deployment operativo richiede autorizzazione, piano e verifica. Le installazioni Alice continuano a usare `f126b642`. [Risultati statici e regressioni](../TGC/docs/1966_extension_validator.md#0211-reconciliation) · [Matrice e ricevute](deployment/runtime_lab_matrix.md#candidato-timeline-0212)
 
 **Evidenze riutilizzate e nuove.** Le impronte dei due binari di test e dei quattro binari Alice 02.10 autorizzano il riuso dei 78 casi Catch2, 2.434 asserzioni e 78 CTest per configurazione. Il replay OOB del 02.12 ha superato 18.220 asserzioni a ripetizione in Debug e Release. La fixture integrativa di attrito ha superato due casi e 80 asserzioni, comprese rimozione e ricostruzione del fattore completo. La graduatoria informativa dell'audit riporta due WARN sulla velocità della portaerei anche con l'audit 02.06 riprodotto. Il conteggio sei del rendiconto era errato per quella graduatoria. Le sei sovrapposizioni degli intervalli restano INFO. La verifica di scenario e le fixture lasciano aperti campagna, parità completa 3.04 e bilanciamento.
 

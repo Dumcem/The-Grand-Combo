@@ -192,7 +192,7 @@ the full package. When replacing binaries, account for the launcher's
 `Alice512.exe` and `AliceSSE.exe` fallbacks so an older variant cannot
 open a newer scenario. The Release SSE package installs its main engine
 as `Alice.exe`. The multiplayer path asks for `AliceSSE.exe` and needs
-separate verification before use. [Launcher source at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/launcher/launcher_main_win.cpp#L244-L333)
+separate verification before use. [Launcher source at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/launcher/launcher_main_win.cpp#L244-L333)
 
 The historical 1.3.0 configuration can be restored using
 `ProjectAliceInstallations/task09b-official-1.3.0`, which preserves the

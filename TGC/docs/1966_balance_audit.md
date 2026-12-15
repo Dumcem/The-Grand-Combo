@@ -209,13 +209,15 @@ and takes their minimum. Negated/unsupported conditions remain uncertainty notes
 Synchronous updates resolve forward references deterministically; unanchored
 cycles remain unknown. Probability years are recorded separately from eligibility.
 
-In Alice 1.3.0, both a named predicate and the explicit `invention = name`
+In Alice 1.3.0 and adopted Dumcem `2937c716`, both a named predicate and the explicit `invention = name`
 form search technologies before inventions. The Alice diagnostics use that
 precedence for supported predicates. The effective `scholarships` limit
 `social_psychology = 1` therefore uses the 1910 technology as its research
 reference. Raw-script dating retains uncertainty for the name collision, and
 Victoria II's lookup precedence remains unverified.
 [Named predicate](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L5861-L5883)
+· [Adopted named lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L5953-L5971)
+· [Adopted explicit lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L1516-L1533)
 · [Explicit invention predicate](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L1489-L1509)
 
 At a milestone, eligible uncertain positive effects contribute to the upper
@@ -384,6 +386,14 @@ gameplay defect. New categories `technical_invariant`, `availability`,
 `mechanics` and `design_question` distinguish contracts, conditional scenarios
 and choices still open. The 23-unit role taxonomy remains a design proposal.
 
+Mandate 05 retains extraction, diagnostics, anomaly detection and progression
+analysis. Evaluate integrity and applied semantics independently of normative
+comparisons. A legacy threshold alone never justifies changing the mod.
+Its correctness remains unknown. Derive future criteria from family intent,
+historical references, engine contracts and functional goals. Record the
+derivation, assumptions, uncertainty, limitations and reopening conditions
+under [05-D05](../../docs/technology_design.md#05-d05--motivazioni-per-famiglia).
+
 The independent applied-field oracle in `tools/tests/test_1966_applied.py` uses a
 separate recursive token reader and literal storage schema, selects the effective
 files without the rules, and compares every winning contribution's source and
@@ -404,7 +414,8 @@ negation uses De Morgan. Alice's NOT has implicit OR children before inversion
 (all direct children must be false), as checked in
 [trigger_parsing.cpp](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.cpp),
 `tr_scope_not`, `invert_trigger_internal` and `simplify_trigger`. Country scopes and unknown predicates supply no assumed
-truth. Explicit `invention = X` retains its namespace.
+truth. For supported equalities, [alice_research_atom](../tools/lib_1966_functional.py#L19-L33)
+checks technologies first even for `invention = X`. See [lookup precedence](#dating-and-uncertainty).
 
 This is a conservative lower bound for **normal prefix research**, not a full
 acquisition simulator. For any real state S, take its negative-net owners N and
@@ -649,6 +660,110 @@ The correction does not change the unmodified cost of the 1966 cohort
 through 1976. AI prioritization and invention eligibility vary with the
 engine and national state. No campaign outcome is inferred from this model.
 
+### Conditional research paths
+
+Mandate 05 used TGC `3968c3314d508606c4b21489aad35f59322d247f`.
+The following is a reproducible static comparison, separate from the
+auditor's normal output. See the [design decisions](../../docs/technology_design.md)
+for how to interpret it.
+
+**Inventory (05.01).** Count top-level definitions by type and ID in
+`technologies` and `inventions`. Compare parsed ordered bodies, excluding
+comments and formatting. Resolve full-file replacements before counting
+using the [manifest](../../TGC_Timeline_1966/docs/manifest_1966_timeline.md#runtime-contents).
+Vanilla is local Steam 3.04 data, upstream is the integrated TGC tree
+`efb081dd9180ff41b4ad1c1a7601e487e9d098be`. Only Core and Core plus Timeline
+are fork compositions. The shared tree feeds both engines. Alice overlays
+leave these definitions in place and the Loader's
+[Timeline overrides](../../tools/deploy/extender_1966_overrides.json)
+select the branch and naval carriers. Equal inputs do not establish equal
+consumption.
+
+| Tree | Tiers per area | Technologies | Inventions | Technology changes vs previous (+/−/edited) | Invention changes (+/−/edited) |
+|---|---:|---:|---:|---|---|
+| Vanilla | 6 | 150 | 387 | — | — |
+| Upstream | 7 | 175 | 623 | 32/7/143 | 245/9/312 |
+| Core | 7 | 175 | 623 | 0/0/7 | 9/9/8 |
+| Timeline | 12 | 300 | 853 | 125/0/29 | 230/0/4 |
+
+ID replacements count on both sides, e.g. `school_of_manuever` to
+`school_of_maneuver`. Timeline edits include AI weights, seven naval
+engineering entries, `market_regulations` and `high_ways_free_ways`.
+The four edited inventions are `blue_water_school`, `brown_water_school`,
+`torpedo_attacks` and `advanced_fire_control`. Of the 125 new technologies,
+28 predate 1936. Vanilla costs 1,890,000 nominal RP. Grouping Timeline by
+army, navy, commerce, culture and industry gives 60 entries each costing
+1,837,600 / 1,912,000 / 1,969,600 / 1,991,400 / 1,992,000 RP respectively.
+
+**Projection (05.03).** Use adopted Alice `2937c716` research mechanics,
+Gregorian days from 1836-01-01 through 1975-12-31. Start from active
+country-history technologies and zero balance. Freeze territory, rank and
+branch bonuses. Sum 1836.1.1 POP sizes by valid province owner. L is
+noncolonial size-weighted literacy, distinguishing primary/accepted from
+other cultures (fallback 0.10 for missing nonaccepted literacy). C and K
+are clergy and clerk shares of total population. R is assumed rank income,
+m the fixed national modifier. Branch adjustments b follow the order above,
+from nominal/effective cost minus one in the 03.03 initial and late 1962
+fixtures rounded to three decimals, reconstructed from national value,
+school and colonial policy where absent. Inputs below are rounded for display.
+
+| Tag | Known | L | C | K | R | m | b | D / F owned on 1976-01-01 |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| ENG | 38 | .46969439 | .00903746 | .00372012 | 1.5 | 0 | 0, .25, .10, −.15, 0 | 153 / 186 |
+| RUS | 23 | .03454455 | .01061730 | 0 | 1.5 | −.02 | −.15, −.05, .05, .20, 0 | 136 / 179 |
+| PRU | 26 | .70695911 | .01030098 | .00086040 | 1.5 | 0 | .30, −.05, 0, −.15, .10 | 153 / 189 |
+| SWI | 20 | .79833557 | .00950254 | .00040762 | 1 | .10 | −.05, −.15, .15, .05, .15 | 150 / 187 |
+| POR | 24 | .10 | .00900510 | 0 | 1 | .02 | −.04, .01, .06, .06, .06 | 134 / 177 |
+| TKG | 0 | .40 | .01052210 | 0 | 0 → 1 | −.02 | .01, −.04, .01, .06, −.04 | 123 / 176 |
+
+Assume TKG enters ordinary research in 1870 with no grants or reserve.
+Keep the same 1836 origin for demographic interpolation. Each January set
+
+- `B0 = 4L + 3 min(1,C/0.02) + 2 min(1,K/0.04)`
+- `B = B0 + g (9 − B0) min(1,(year − 1836)/100)`, central g = 0.70
+- daily RP = `(B + R) (1 + m + sum of owned increase_research)`
+- current RP price = `nominal (1 − (year − unlock year)/150) / (1 + b)` for independent TGC nations. The Vanilla comparison uses 140 in the same model.
+
+Filter by year, missing ownership and immediate predecessor. D minimizes
+owned count in the branch, then current price, year and lexical ID.
+F first prioritizes available philosophy, then uses D. An optional focus
+area precedes both. Weighted variants divide branch counts by four for
+army, navy or the culture/industry pair. Never interrupt a project.
+Credit income before paying the current price, carry excess, complete at
+most once per day and apply new bonuses next day. Cap idle saving at 365
+days of income. No paid LP channel, random grants or endogenous POP and
+education feedback. Across 288 paths, 36,656 completions were aggregated
+over constant-rate intervals, rounding required days up (minimum one).
+Daily replay checked dates, prices and balances for the 12 central D/F paths.
+
+**Interpretation.** D reaches no Timeline-exclusive technology in these
+six central runs. F reaches 12–18, including one 1966 technology per nation.
+ENG with ship construction ahead of F completes `carrier_battle_group_operations`
+on 1968-07-22 and `pragmatic_systems_theory` on 1971-05-19. Separate focus
+runs cannot be added. ENG D yields 117/135/153/164 with g = 0/.35/.70/1.
+Removing age relief gives 111 in the central case. Halving prices from
+age 20 under hypothetical overlord ownership gives 208. Catch-up therefore
+depends on actual eligibility.
+
+Philosophy contributes +9.00 cumulatively versus +0.04 from psychology.
+Two conditional +0.01 invention bonuses (`mass_opinion_research`,
+`policy_feedback_institutes`) are excluded. Freezing research bonuses at
+initial ownership drops ENG F to 83. For each philosophy step sum its
+increment times daily (B + R) after completion through 1975 and subtract
+price paid. ENG F recovers `reformative_movements` in 1955. The next step,
+`applied_epistemology`, yields about 38,023 RP against 65,004 paid.
+Later steps also fail direct payback within this horizon. This excludes
+indirect gains, displaced projects and continued play.
+
+For n independent monthly trials at constant p starting next month,
+discovery probability is `1 − (1 − p)^n` and expected useful months are
+`n − (1 − p) [1 − (1 − p)^n] / p` for positive p. In ENG F, `oil_driven_ships` completes on 1969-06-23. Assuming
+`military_aviation` has been discovered and counting the `sealift_doctrine` bonus,
+`converted_carriers` at illustrative p = .05 has 78 trials, 98.2% and
+59.3 expected months before procurement delays. These conditional paths
+neither reproduce [AI selection](../../docs/rebaseline_backlog.md#technology-research-ai)
+nor predict national histories or 3.04 rounding, discovery and construction.
+
 ## Provisional transport production curve
 
 Both transports retain base time 90. Task 26 corrected the old nonpositive-time
@@ -719,11 +834,11 @@ outside this trace.
 
 ### Alice naval construction and scripted grants
 
-The adopted and candidate projections use current national build time times
+The adopted and previous Dumcem projections use current national build time times
 the global multiplier for nominal procurement and required progress days.
 The old calendar floor from enqueue belongs to the historical profile.
 Completion still depends on control, the queue, materials and actual progress.
-[Adopted construction consumers](https://github.com/Dumcem/Project-Alice/blob/f126b642cff401e229765c1f29486eaa3ba0e616/src/economy/construction.cpp)
+[Adopted construction consumers](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/economy/construction.cpp)
 
 The audit emits an `alice_naval_construction` INFO row for each effective naval
 class in core and in core + Timeline. Each row uses the selected unit definition,
