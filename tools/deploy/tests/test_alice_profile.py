@@ -266,6 +266,61 @@ class AliceProfileTests(unittest.TestCase):
                 self.assertEqual(len(rewards), 12)
                 self.assertEqual(len({tuple(shape(n.children)) for n in rewards}), 12)
 
+    def test_university_investment_and_unmodified_state_limits(self):
+        for profile, files in self.inventories.items():
+            timeline = '1966' in profile
+            cap = 8 if timeline else 6
+            with self.subTest(profile=profile):
+                uni, = (n for n in nodes(files['common/buildings.txt']) if n.keyword == 'university')
+                for k, v in [('max_level', str(cap)), ('one_per_state', 'yes'), ('time', '800'),
+                             ('cost', '15000'), ('research_points_modifier', '0.002')]:
+                    self.assertEqual(scalar(uni, k), v)
+                self.assertEqual({n.key: int(n.value) for n in child(uni, 'goods_cost').children},
+                                 dict(steel=30, lumber=90, cement=90, paper=20))
+                unlocks = [n.key for n in nodes(files['technologies/culture_tech.txt'])
+                           if any((v.keyword, v.value) in [('activate_building', 'university'),
+                                                          ('max_university', '1')] for v in n.children)]
+                self.assertEqual(unlocks, ['malthusian_thought', 'positivism', 'functionalism', 'biologism',
+                                           'social_science', 'social_alienation', 'universal_education',
+                                           'universal_civic_schooling'][:cap])
+                gfx = files['interface/province_interface.gfx'].read_bytes().split(b'GFX_province_university_strip')
+                self.assertEqual(len(gfx), 2)
+                self.assertIn(f'noOfFrames = {cap + 1}'.encode(), gfx[1][:120])
+                path = 'gfx/interface/province_university_strip.dds'
+                strip = files[path].read_bytes()
+                width = (cap + 1) * 40
+                self.assertEqual(strip[:4], b'DDS ')
+                self.assertEqual(strip[84:88], b'DXT3')
+                self.assertEqual(int.from_bytes(strip[12:16], 'little'), 32)
+                self.assertEqual(int.from_bytes(strip[16:20], 'little'), width)
+                self.assertEqual(len(strip), 128 + 32 * width)
+                core = (CORE / path).read_bytes()
+                for row in range(8):
+                    start = 128 + row * width * 4
+                    self.assertEqual(strip[start:start+1120], core[128+1120*row:1248+1120*row])
+
+    def test_6200_requires_each_prerequisite_before_charging(self):
+        event, = (n for n in nodes(CORE / 'events/BanksAndUniversities.txt') if scalar(n, 'id') == '6200')
+        purchases = options(event)[1:]
+        self.assertEqual(len(purchases), 6)
+        for level, (tech, price) in enumerate(zip(
+                ('malthusian_thought', 'positivism', 'functionalism', 'biologism', 'social_science', 'social_alienation'),
+                (10000, 20000, 30000, 40000, 50000, 70000)), 1):
+            item = purchases[level-1]
+            self.assertEqual(scalar(item, 'university'), str(level))
+            self.assertEqual(scalar(child(item, 'owner'), 'treasury'), str(-price))
+            guards = child(item, 'ai_chance').children
+            conditions = [shape(g.children) for g in guards if g.keyword == 'modifier']
+            def veto(key, value):
+                return [('factor', '=', '0'), ('owner', '=', [('not', '=', [(key, '=', value)])])]
+            self.assertIn(veto(tech, '1'), conditions)
+            if level > 1:
+                self.assertIn(veto('money', str(price+10000)), conditions)
+                self.assertEqual(scalar(item, 'remove_province_modifier'), f'uni_ai_{level-1}')
+                self.assertIn([('factor', '=', '0'), ('not', '=', [
+                    ('has_province_modifier', '=', f'uni_ai_{level-1}')])], conditions)
+
+
     def test_supertankers_compensation_is_present_only_in_timeline_profiles(self):
         path = "inventions/NEW_navy_inventions.txt"
         for profile, files in self.inventories.items():

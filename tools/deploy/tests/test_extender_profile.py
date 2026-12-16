@@ -103,13 +103,17 @@ class ExtenderProfileTests(unittest.TestCase):
         for directory in ("technologies", "inventions", "units", "localisation"):
             self.assertTrue(any(name.startswith(directory + "/") for name in timeline), directory)
 
-        # The Timeline replaces building levels. The scheduler's named buildings still match exactly.
+        # The Timeline replaces building levels. Only university gains two levels among scheduled buildings.
         buildings = definitions(combined["common/buildings.txt"])
         original_buildings = definitions(extender["common/buildings.txt"])
         scheduled = definitions(combined["common/buildings_ai.txt"])
         self.assertEqual(list(buildings), list(original_buildings))
         for name in scheduled:
-            self.assertEqual(shape(buildings[name].children), shape(original_buildings[name].children), name)
+            expected = shape(original_buildings[name].children)
+            if name == "university":
+                self.assertIn(("max_level", "6"), expected)
+                expected[expected.index(("max_level", "6"))] = ("max_level", "8")
+            self.assertEqual(shape(buildings[name].children), expected, name)
         for name in ("fort", "naval_base", "railroad"):
             self.assertEqual(scalar(buildings[name], "max_level"), "8")
 
