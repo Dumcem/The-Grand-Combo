@@ -213,6 +213,59 @@ class AliceProfileTests(unittest.TestCase):
             self.assertIn(f'../mod/{ALICE_PROFILES[alice]}/map/definition.csv'.encode(), actual["map/default.map"])
             self.assertEqual(actual["map/definition.csv"], baseline["map/definition.csv"])
 
+    def test_cultural_progression_in_effective_profiles(self):
+        def series(group, key):
+            return [Fraction(scalar(n, key) or "0") for n in group]
+
+        path = "technologies/culture_tech.txt"
+        shared = "inventions/culture_inventions.txt"
+        extra = "inventions/NEW_culture_inventions.txt"
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                timeline = "1966" in profile
+                layer = ROOT / "TGC_Timeline_1966" if timeline else CORE
+                self.assertEqual(files[path], layer / path)
+                self.assertEqual(files[shared], CORE / shared)
+                self.assertEqual(extra in files, timeline)
+                tiers = 12 if timeline else 7
+                groups = {}
+                for tech in nodes(files[path]):
+                    groups.setdefault(scalar(tech, "area"), []).append(tech)
+                self.assertEqual(list(groups), ["aesthetics", "philosophy", "social_thought",
+                                                "political_thought", "psychology"])
+                self.assertEqual([len(g) for g in groups.values()], [tiers] * 5)
+                self.assertEqual(1 + sum(series(groups["philosophy"], "increase_research")),
+                                 10 if timeline else Fraction(13, 2))
+                self.assertEqual(series(groups["social_thought"], "education_efficiency"),
+                                 [Fraction(x, 100) for x in (5, 10, 10, 10, 10, 10, 20, 10, 20, 20, 10, 10)[:tiers]])
+                self.assertEqual(groups["social_thought"][6].key, "social_psychology")
+                shared_inv = {n.key: n for n in nodes(files[shared])}
+                self.assertIn("experimental_social_psychology", shared_inv)
+                self.assertNotIn("social_psychology", shared_inv)
+                self.assertEqual(shape(child(shared_inv["scholarships"], "limit").children),
+                                 [("social_science", "=", "1")])
+                if not timeline:
+                    continue
+                self.assertEqual(files[extra], layer / extra)
+                psychology = groups["psychology"][7:]
+                self.assertEqual(series(psychology, "regular_experience_level"), [10, 10, 10, 10, 0])
+                self.assertEqual(series(psychology, "reinforce_rate"), [Fraction(1, 10)] * 3 + [0, 0])
+                late = nodes(files[extra])
+                self.assertEqual(len(late), 42)
+                self.assertEqual([n.key for n in late[-3:]],
+                                 ["art_deco", "documentary_photography", "general_systems_theory"])
+                self.assertFalse({"research_points_modifier", "increase_research", "factory_output"}
+                                 & {n.keyword for n in walk([*psychology, *late])})
+                by_id = {n.key: n for n in late}
+                self.assertEqual(len(by_id), len(late))
+                for name in ("human_rights_movements", "human_rights_organizations"):
+                    self.assertEqual(scalar(by_id[name], "political_reform_desire"), "0.05")
+                self.assertEqual(scalar(by_id["national_tv_networks"], "core_pop_consciousness_modifier"), "0.01")
+                self.assertEqual(series(groups["political_thought"][7:], "max_national_focus"), [1] * 5)
+                rewards = [child(n, "effect") for n in late if n.key.endswith("_program")]
+                self.assertEqual(len(rewards), 12)
+                self.assertEqual(len({tuple(shape(n.children)) for n in rewards}), 12)
+
     def test_supertankers_compensation_is_present_only_in_timeline_profiles(self):
         path = "inventions/NEW_navy_inventions.txt"
         for profile, files in self.inventories.items():

@@ -474,7 +474,7 @@
 		cost = 7200
 
 		colonial_migration = 0.05
-		education_efficiency = 0.05
+		education_efficiency = 0.10
 
 		max_university = 1
 
@@ -526,7 +526,7 @@
 		cost = 10800
 
 		colonial_migration = 0.05
-		education_efficiency = 0.05
+		education_efficiency = 0.10
 
 		max_university = 1
 
@@ -707,7 +707,7 @@
 		cost = 31600
 
 		colonial_migration = 0.05
-		education_efficiency = 0.5
+		education_efficiency = 0.20
 
 		ai_chance = {
 			factor = 1.5

@@ -750,22 +750,13 @@
 		}
 
 		logical_positivism = {
-			limit = { analytic_philosophy = 1 }
-
+			limit = { analytic_philosophy = 1 year = 1920 }
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					impressionism = 1
-				}
-				modifier = {
-					factor = 2
-					biologism = 1
-				}
+				modifier = { factor = 2 ontology = 1 }
+				modifier = { factor = 1 invention = logical_investigations }
 			}
-
 			effect = {
 				shared_prestige = 30
 			}
@@ -892,21 +883,12 @@
 
 		phenomenology = {
 			limit = { phenomenology_n_hermeneutic = 1 }
-
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					invention = expressionist_literature
-				}
-				modifier = {
-					factor = 2
-					social_science = 1
-				}
+				modifier = { factor = 2 social_science = 1 }
+				modifier = { factor = 1 experimental_psychology = 1 }
 			}
-
 			effect = {
 				shared_prestige = 40
 			}
@@ -936,23 +918,14 @@
 			}
 		}
 
+		# Aesthetics (Modernism). Keep the original invention index.
 		futurism = {
-			limit = { anti__rationalism = 1 }
-
+			limit = { modernism = 1 year = 1908 }
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					invention = stainless_steel
-				}
-				modifier = {
-					factor = 2
-					synthetic_polymers = 1
-				}
+				modifier = { factor = 2 mass_culture_n_the_avant_garde = 1 }
 			}
-
 			effect = {
 				shared_prestige = 50
 			}
@@ -981,22 +954,13 @@
 		}
 
 		quantum_theory = {
-			limit = { anti__rationalism = 1 }
-
+			limit = { anti__rationalism = 1 electricity = 1 }
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					average_consciousness = 5
-				}
-				modifier = {
-					factor = 2
-					invention = phenomenology
-				}
+				modifier = { factor = 2 electrical_power_generation = 1 }
+				modifier = { factor = 1 invention = vacuum_tube }
 			}
-
 			effect = {
 				shared_prestige = 50
 			}
@@ -1164,7 +1128,7 @@
 			}
 
 			effect = {
-				education_efficiency = 0.05
+				education_efficiency = 0.08
 			}
 		}
 
@@ -1255,28 +1219,15 @@
 		}
 
 		darwinism = {
-			limit = { biologism = 1 }
-
+			limit = { biologism = 1 year = 1858 }
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					impressionism = 1
-				}
-				modifier = {
-					factor = 2
-					invention = genetics_heredity
-				}
-				modifier = {
-					factor = 1
-					invention = philosophy_of_language
-				}
+				modifier = { factor = 2 invention = genetics_heredity }
+				modifier = { factor = 1 invention = philosophy_of_language }
 			}
-
 			effect = {
-				education_efficiency = 0.25
+				education_efficiency = 0.15
 			}
 		}
 
@@ -1475,7 +1426,7 @@
 			}
 		}
 
-		social_psychology = {
+		experimental_social_psychology = {
 			limit = { social_science = 1 }
 
 			news = no
@@ -1610,28 +1561,16 @@
 		}
 
 		scholarships = {
-			limit = { social_psychology = 1 }
-
+			limit = { social_science = 1 }
 			news = no
-
 			chance = {
 				base = 2
-				modifier = {
-					factor = 2
-					invention = high_schools
-				}
-				modifier = {
-					factor = 3
-					invention = grammar_schools
-				}
-				modifier = {
-					factor = 5
-					invention = darwinism
-				}
+				modifier = { factor = 2 invention = high_schools }
+				modifier = { factor = 2 invention = grammar_schools }
+				modifier = { factor = 1 invention = state_education }
 			}
-
 			effect = {
-				education_efficiency = 0.05
+				education_efficiency = 0.08
 			}
 		}
 

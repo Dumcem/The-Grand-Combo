@@ -1,6 +1,6 @@
 # Progettare la progressione tecnologica
 
-Decisioni di Thomas, mandato 05. Il [manifest](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) governa il calendario. La [diagnostica](../TGC/docs/1966_balance_audit.md#conditional-research-paths) misura il punto di partenza e il [registro](rebaseline_backlog.md#technology-review) raccoglie i rischi. Restano da deliberare numero definitivo di livelli e curva dei costi. Nessun nuovo costo, bonus, moltiplicatore, anno o probabilità è approvato.
+Decisioni di Thomas, mandati 05 e 06. Il [manifest](../TGC_Timeline_1966/docs/manifest_1966_timeline.md) governa il calendario. La [diagnostica](../TGC/docs/1966_balance_audit.md#conditional-research-paths) misura il punto di partenza e il [registro](rebaseline_backlog.md#technology-review) raccoglie i rischi. Restano da deliberare numero definitivo di livelli e curva dei costi. Le scelte approvate per famiglia sono raccolte in [05-D05](#05-d05--motivazioni-per-famiglia).
 
 ## 05-D01 — Architettura e simmetria
 
@@ -12,13 +12,17 @@ I [predecessori ordinari](../TGC/docs/1966_balance_audit.md#timeline-research-co
 
 Estendere Victoria II e TGC conservando ciò che funziona e la voce della [localizzazione narrativa](../AGENTS.md#narrative-localization-policy). Motivare ogni modifica con rilevanza storica, identità funzionale, scala comparabile e coerenza degli effetti. Se manca un passaggio significativo, riesaminare la granularità comune prima di riempire una casella.
 
+Modificare anche il Core quando la motivazione riguarda il gioco di base. Portare esplicitamente le modifiche comuni nei carrier. I livelli degli edifici possono crescere se ciascun incremento ha una funzione riconoscibile e sono verificati sblocco, costruzione, automazione, risorse grafiche e persistenza sui due motori.
+
 Distinguere conoscenza ricercabile (tecnologia), applicazione o scoperta condizionata (invenzione), capacità schierabile (unità), investimento materiale (edificio), circostanza (evento) e scelta deliberata (decisione). Per esempio, nella famiglia delle portaerei separare conoscenze aeronautiche e navali, conversione, classe attivata, porto idoneo e impiego. Ciascun passaggio può avere un proprio ritardo e un proprio costo.
 
 ## 05-D03 — Capacità storicamente plausibili
 
 Puntare a una progressione generalizzata con specializzazione selettiva. Confrontare nazioni in condizioni storiche comparabili per capacità conseguite e tempi di impiego. Consentire esiti diversi se cambiano istruzione, risorse, istituzioni o priorità. La storia orienta la calibrazione. Non fissare quote di completamento né assicurare o precludere artificialmente l'intero albero.
 
-Preservare il recupero dei ritardatari e il ruolo della filosofia nella produzione di punti ricerca. Verificare intensità, distribuzione temporale, costo opportunità e rischio che anticipare la filosofia diventi una scelta dominante. Confrontare strategie con le [scelte effettive dell'IA](rebaseline_backlog.md#technology-research-ai) dei due motori nei limiti delle prove disponibili. Misurare separatamente reddito, data nominale, completamento, eleggibilità, scoperta, produzione, costruzione e tempo di utilizzo entro il 1976. Conservare la libera prosecuzione.
+Rendere possibile il recupero con condizioni e investimenti adeguati, senza garantirlo. La filosofia moltiplica la capacità scientifica, l’istruzione può svilupparne la base attraverso l’alfabetizzazione, le università richiedono capitale e sedi. Valutare la convenienza di queste scelte secondo il motore. Non è richiesta equivalenza strategica. Una priorità dominante giustifica un intervento solo se si dimostra un beneficio di gioco.
+
+La prima formulazione storica orienta la ricerca di una finestra plausibile. Evitare soglie ridondanti. L’anno tecnologico apre la ricerca, il suo completamento può rendere eleggibile una scoperta, l’applicazione può richiedere ulteriori investimenti. Confrontare strategie con le [scelte effettive dell'IA](rebaseline_backlog.md#technology-research-ai) dei due motori nei limiti delle prove disponibili. Misurare separatamente reddito, data nominale, completamento, eleggibilità, scoperta, produzione, costruzione e tempo di utilizzo entro il 1976. Conservare la libera prosecuzione.
 
 ## 05-D04 — Ordine dei lavori
 
@@ -37,7 +41,9 @@ Riesaminare tutte le aggiunte e variazioni Timeline, comprese le [tre compensazi
 
 ## 05-D05 — Motivazioni per famiglia
 
-Alla prima revisione aprire qui una sezione per famiglia funzionale, separandola in un documento collegato se cresce. Identificare ramo, area, tipo e ID stabili, composizioni e revisioni. Raggruppare le progressioni con una motivazione comune e spiegare le eccezioni. Tenere distinti i seguenti elementi.
+- [06 · Cultura e capacità scientifica](culture_design.md) — configurazione 06.05 attuata in 06.06, contratti, prove e riesami.
+
+Aggiungere le successive famiglie con lo stesso criterio. Identificare ramo, area, tipo e ID stabili, composizioni e revisioni. Raggruppare le progressioni con una motivazione comune e spiegare le eccezioni. Tenere distinti i seguenti elementi.
 
 - **Evidenza storica** con fenomeno, cronologia, fonti, copertura e incertezze.
 - **Contratto tecnico** con percorso dal dato al consumatore, unità di misura, vincoli e divergenze per motore.

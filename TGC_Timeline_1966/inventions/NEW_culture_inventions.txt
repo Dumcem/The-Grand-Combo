@@ -1,99 +1,94 @@
-#roaring_twenties (1921)
+#documentary_realism (1950)
 abstract_expressionism = {
-    limit = { roaring_twenties = 1 }
+    limit = { documentary_realism = 1 }
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = surrealism }
-        }
-    }
-    effect = {
-        shared_prestige = 25
-    }
-}
-post_surrealism = {
-    limit = { roaring_twenties = 1 }
-    news = no
-    chance = {
-        base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = surrealism }
-        }
+        modifier = { factor = 1 invention = surrealism }
     }
     effect = {
         shared_prestige = 25
     }
 }
 
-#depression_expression (1935)
+#roaring_twenties (1921)
+post_surrealism = {
+    limit = { roaring_twenties = 1 year = 1930 }
+    news = no
+    chance = {
+        base = 1
+        modifier = { factor = 2 invention = surrealism }
+    }
+    effect = {
+        shared_prestige = 15
+    }
+}
+
+#new_wave_realism (1962)
 op_art = {
-    limit = { depression_expression = 1 }
+    limit = { new_wave_realism = 1 }
     news = no
     chance = {
         base = 2
+        modifier = { factor = 1 cognitive_science = 1 }
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 15
     }
 }
 pop_art = {
-    limit = { depression_expression = 1 }
+    limit = { new_wave_realism = 1 }
     news = no
     chance = {
         base = 2
+        modifier = { factor = 1 media_psychology = 1 }
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 20
+    }
+}
+
+#applied_epistemology (1950)
+carnaps_semantics = {
+    limit = { applied_epistemology = 1 }
+    news = no
+    chance = {
+        base = 2
+        modifier = { factor = 2 invention = logical_positivism }
+    }
+    effect = {
+        shared_prestige = 15
     }
 }
 
 #scientific_philosophy (1921)
-carnaps_semantics = {
-    limit = { scientific_philosophy = 1 }
-    news = no
-    chance = {
-        base = 2
-    }
-    effect = {
-        shared_prestige = 25
-    }
-}
 logical_atomism = {
     limit = { scientific_philosophy = 1 }
     news = no
     chance = {
         base = 2
+        modifier = { factor = 1 invention = theory_of_descriptions }
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 20
     }
 }
 theory_of_descriptions = {
     limit = { scientific_philosophy = 1 }
     news = no
     chance = {
-        base = 2
+        base = 3
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 15
     }
 }
 uncertainty_principle = {
-    limit = { scientific_philosophy = 1 }
+    limit = { scientific_philosophy = 1 invention = quantum_theory year = 1925 }
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = -4
-            NOT = { invention = quantum_theory }
-        }
-        modifier = {
-            factor = 2
-            average_consciousness = 5
-        }
+        modifier = { factor = 1 electrical_power_generation = 1 }
     }
     effect = {
         shared_prestige = 25
@@ -106,9 +101,10 @@ critical_rationalism = {
     news = no
     chance = {
         base = 2
+        modifier = { factor = 1 invention = logical_positivism }
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 20
     }
 }
 pure_theory_of_law = {
@@ -116,9 +112,10 @@ pure_theory_of_law = {
     news = no
     chance = {
         base = 2
+        modifier = { factor = 1 international_protocol = 1 }
     }
     effect = {
-        shared_prestige = 25
+        shared_prestige = 15
     }
 }
 
@@ -128,21 +125,12 @@ chicago_school = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            social_psychology = 1
-        }
-        modifier = {
-            factor = 1
-            has_country_modifier = ts_culture
-        }
-        modifier = {
-            factor = 1
-            ruling_party_ideology = liberal
-        }
+        modifier = { factor = 2 social_psychology = 1 }
+        modifier = { factor = 1 has_country_modifier = ts_culture }
+        modifier = { factor = 1 ruling_party_ideology = liberal }
     }
     effect = {
-        plurality = 0.05
+        plurality = 0.02
     }
 }
 
@@ -206,26 +194,14 @@ professional_educators = {
 
 #mass_state_media (1919)
 fascist_corporativism = {
-    limit = { mass_state_media = 1 }
+    limit = { mass_state_media = 1 ruling_party_ideology = fascist }
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 3
-            ruling_party_ideology = fascist
-        }
-        modifier = {
-            factor = 2
-            nationalvalue = nv_order
-        }
+        modifier = { factor = 2 nationalvalue = nv_order }
     }
     effect = {
-        rebel_org_gain = {
-            faction = all
-            value = -0.10
-        }
-
-        suppression_points_modifier = 0.10
+        plurality = 0.01
     }
 }
 #resistance = {
@@ -252,126 +228,64 @@ human_rights_movements = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 1
-            average_consciousness = 3
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 5
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 7
-        }
-        modifier = {
-            factor = 1
-            ruling_party_ideology = liberal
-        }
+        modifier = { factor = 1 average_consciousness = 3 }
+        modifier = { factor = 1 average_consciousness = 5 }
+        modifier = { factor = 1 average_consciousness = 7 }
+        modifier = { factor = 1 ruling_party_ideology = liberal }
     }
-    political_reform_desire = 0.1
+    political_reform_desire = 0.05
 }
+
+#multilateral_diplomatic_forums (1950)
 human_rights_organizations = {
-    limit = { international_protocol = 1 }
+    limit = { multilateral_diplomatic_forums = 1 invention = human_rights_movements }
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = -6
-            NOT = { invention = human_rights_movements }
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 3
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 5
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 7
-        }
-        modifier = {
-            factor = 1
-            ruling_party_ideology = liberal
-        }
+        modifier = { factor = 1 average_consciousness = 5 }
+        modifier = { factor = 1 ruling_party_ideology = liberal }
     }
-    political_reform_desire = 0.1
+    political_reform_desire = 0.05
 }
 
 #media_psychology (1919)
 national_tv_networks = {
-    limit = { media_psychology = 1 }
+    limit = { media_psychology = 1 invention = vacuum_tube year = 1936 }
     news = no
     chance = {
-        base = 3
-        modifier = {
-            factor = 5
-            year = 1925
-        }
-        modifier = {
-            factor = -1
-            NOT = { press_rights = free_press }
-        }
-        modifier = {
-            factor = -3
-            NOT = { invention = vacuum_tube }
-        }
-    }
-    effect = {
-        #activate_building = tv_factory
-        suppression_points_modifier = -0.05
+        base = 1
+        modifier = { factor = 2 invention = national_radio_networks }
+        modifier = { factor = 3 year = 1950 }
     }
     core_pop_consciousness_modifier = 0.01
 }
 
 radio_tv_propaganda = {
-    limit = { media_psychology = 1 }
+    limit = { media_psychology = 1 OR = { invention = national_radio_networks invention = national_tv_networks } NOT = { press_rights = free_press } }
     news = no
     chance = {
-        base = 0
-        modifier = {
-            factor = -5
-            NOT = {
-                invention = national_tv_networks
-            }
-        }
-        modifier = {
-            factor = 3
-            OR = {
-                ruling_party_ideology = fascist
-                ruling_party_ideology = communist
-            }
-        }
-        modifier = {
-            factor = 2
-            NOT = { press_rights = free_press }
-        }
+        base = 1
+        modifier = { factor = 2 ruling_party_ideology = fascist }
+        modifier = { factor = 2 ruling_party_ideology = communist }
+        modifier = { factor = 1 invention = national_tv_networks }
     }
     effect = {
-        suppression_points_modifier = 0.10
+        suppression_points_modifier = 0.05
     }
 }
 
-#social_psychology (1939)
+#social_psychology_advanced (1939)
 mass_opinion_research = {
     limit = { social_psychology_advanced = 1 }
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = chicago_school
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 4
-        }
+        modifier = { factor = 2 invention = chicago_school }
+        modifier = { factor = 1 average_consciousness = 4 }
     }
     effect = {
         plurality = 0.01
-        research_points_modifier = 0.01
+        shared_prestige = 5
     }
 }
 
@@ -380,51 +294,39 @@ applied_social_psychology = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = mass_opinion_research
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 5
-        }
-    }
-    effect = {
-        education_efficiency = 0.01
-        core_pop_consciousness_modifier = 0.005
-    }
-}
-
-#cognitive_science
-cognitive_behavioral_therapy = {
-    limit = { cognitive_science = 1 }
-    news = no
-    chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 4
-        }
-    }
-    effect = {
-        plurality = 0.01
-        shared_prestige = 25
-    }
-}
-
-mass_psychometrics = {
-    limit = { cognitive_science = 1 }
-    news = no
-    chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            invention = post_surrealism
-        }
+        modifier = { factor = 2 invention = mass_opinion_research }
+        modifier = { factor = 1 average_consciousness = 5 }
     }
     effect = {
         education_efficiency = 0.02
-        plurality = 0.01
+    }
+}
+
+#applied_cognitive_policy (1964)
+cognitive_behavioral_therapy = {
+    limit = { applied_cognitive_policy = 1 }
+    news = no
+    chance = {
+        base = 2
+        modifier = { factor = 1 average_consciousness = 4 }
+    }
+    effect = {
+        shared_prestige = 15
+    }
+}
+
+
+#social_psychology_advanced (1939)
+mass_psychometrics = {
+    limit = { social_psychology_advanced = 1 }
+    news = no
+    chance = {
+        base = 2
+        modifier = { factor = 1 behaviorism = 1 }
+        modifier = { factor = 1 invention = mass_opinion_research }
+    }
+    effect = {
+        shared_prestige = 10
     }
 }
 
@@ -434,14 +336,10 @@ evidence_based_education = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = mass_psychometrics
-        }
+        modifier = { factor = 2 invention = mass_psychometrics }
     }
     effect = {
-        education_efficiency = 0.02
-        plurality = 0.01
+        education_efficiency = 0.04
     }
 }
 
@@ -450,14 +348,11 @@ mass_media_literacy = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 5
-        }
+        modifier = { factor = 1 average_consciousness = 5 }
+        modifier = { factor = 1 invention = national_tv_networks }
     }
     effect = {
-        suppression_points_modifier = 0.05
-        shared_prestige = 25
+        plurality = 0.01
     }
 }
 
@@ -467,14 +362,10 @@ policy_feedback_institutes = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = evidence_based_education
-        }
+        modifier = { factor = 2 invention = evidence_based_education }
     }
     effect = {
-        research_points_modifier = 0.01
-        education_efficiency = 0.02
+        administrative_efficiency = 0.01
     }
 }
 
@@ -483,14 +374,12 @@ social_impact_modeling = {
     news = no
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 5
-        }
+        modifier = { factor = 1 average_consciousness = 5 }
+        modifier = { factor = 1 invention = policy_feedback_institutes }
     }
     effect = {
         plurality = 0.01
-        suppression_points_modifier = 0.05
+        shared_prestige = 10
     }
 }
 
@@ -499,8 +388,13 @@ social_impact_modeling = {
 documentary_realism_program = {
 	limit = { documentary_realism = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 urban_sociology = 1 }
+	}
+	effect = {
+		shared_prestige = 20
+	}
 }
 
 
@@ -508,8 +402,13 @@ documentary_realism_program = {
 new_wave_realism_program = {
 	limit = { new_wave_realism = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 2 invention = documentary_realism_program }
+	}
+	effect = {
+		shared_prestige = 25
+	}
 }
 
 
@@ -517,8 +416,15 @@ new_wave_realism_program = {
 civic_media_institutions_program = {
 	limit = { civic_media_institutions = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 1
+		modifier = { factor = 2 invention = op_art }
+		modifier = { factor = 1 invention = pop_art }
+	}
+	effect = {
+		shared_prestige = 15
+		plurality = 0.01
+	}
 }
 
 
@@ -526,8 +432,14 @@ civic_media_institutions_program = {
 applied_epistemology_program = {
 	limit = { applied_epistemology = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 2 invention = carnaps_semantics }
+	}
+	effect = {
+		shared_prestige = 15
+		education_efficiency = 0.02
+	}
 }
 
 
@@ -535,8 +447,14 @@ applied_epistemology_program = {
 systems_philosophy_program = {
 	limit = { systems_philosophy = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 invention = critical_rationalism }
+	}
+	effect = {
+		shared_prestige = 20
+		plurality = 0.01
+	}
 }
 
 
@@ -544,8 +462,14 @@ systems_philosophy_program = {
 pragmatic_systems_theory_program = {
 	limit = { pragmatic_systems_theory = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 2 invention = systems_philosophy_program }
+	}
+	effect = {
+		shared_prestige = 25
+		education_efficiency = 0.01
+	}
 }
 
 
@@ -553,8 +477,14 @@ pragmatic_systems_theory_program = {
 public_school_networks_program = {
 	limit = { public_school_networks = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 2 invention = professional_educators }
+		modifier = { factor = 1 NOT = { literacy = 0.5 } }
+	}
+	effect = {
+		education_efficiency = 0.08
+	}
 }
 
 
@@ -562,8 +492,15 @@ public_school_networks_program = {
 comparative_education_systems_program = {
 	limit = { comparative_education_systems = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 invention = modern_primary_education }
+		modifier = { factor = 1 NOT = { literacy = 0.5 } }
+	}
+	effect = {
+		administrative_efficiency = 0.01
+		education_efficiency = 0.03
+	}
 }
 
 
@@ -571,8 +508,14 @@ comparative_education_systems_program = {
 universal_civic_schooling_program = {
 	limit = { universal_civic_schooling = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 2 invention = modern_secondary_education }
+	}
+	effect = {
+		education_efficiency = 0.06
+		shared_prestige = 10
+	}
 }
 
 
@@ -580,8 +523,13 @@ universal_civic_schooling_program = {
 multilateral_diplomatic_forums_program = {
 	limit = { multilateral_diplomatic_forums = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 media_psychology = 1 }
+	}
+	effect = {
+		diplomatic_points = 0.03
+	}
 }
 
 
@@ -589,8 +537,14 @@ multilateral_diplomatic_forums_program = {
 treaty_institutionalism_program = {
 	limit = { treaty_institutionalism = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 invention = multilateral_diplomatic_forums_program }
+	}
+	effect = {
+		diplomatic_points = 0.02
+		administrative_efficiency = 0.01
+	}
 }
 
 
@@ -598,6 +552,52 @@ treaty_institutionalism_program = {
 rules_based_diplomatic_order_program = {
 	limit = { rules_based_diplomatic_order = 1 }
 	news = no
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+	chance = {
+		base = 2
+		modifier = { factor = 1 invention = human_rights_movements }
+	}
+	effect = {
+		diplomatic_points = 0.02
+		plurality = 0.01
+	}
+}
+
+#roaring_twenties
+art_deco = {
+	limit = { roaring_twenties = 1 }
+	news = no
+	chance = {
+		base = 2
+		modifier = { factor = 1 invention = modern_design }
+	}
+	effect = {
+		shared_prestige = 15
+	}
+}
+
+#depression_expression
+documentary_photography = {
+	limit = { depression_expression = 1 }
+	news = no
+	chance = {
+		base = 2
+		modifier = { factor = 1 urban_sociology = 1 }
+	}
+	effect = {
+		shared_prestige = 10
+		plurality = 0.01
+	}
+}
+
+#systems_philosophy
+general_systems_theory = {
+	limit = { systems_philosophy = 1 }
+	news = no
+	chance = {
+		base = 2
+		modifier = { factor = 1 cognitive_science = 1 }
+	}
+	effect = {
+		shared_prestige = 15
+	}
 }

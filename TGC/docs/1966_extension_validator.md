@@ -249,7 +249,8 @@ python -B TGC/tools/check_1966_submod_drift.py --fail-on-warn
 python -B TGC/tools/check_1966_submod_drift.py --reverse --fail-on-warn
 ```
 
-All profiles cover the same 300 technologies and 230 scoped inventions.
+At this checkpoint all profiles covered 300 technologies and 230 scoped inventions.
+The [culture revision](../../docs/culture_design.md) raises the scoped count to 233.
 
 | Profile | Validator | Physical findings | Audit FAIL / WARN / INFO |
 | --- | --- | ---: | ---: |

@@ -692,7 +692,7 @@
 		cost = 7200
 
 		colonial_migration = 0.05
-		education_efficiency = 0.05
+		education_efficiency = 0.10
 
 		max_university = 1
 
@@ -744,7 +744,7 @@
 		cost = 10800
 
 		colonial_migration = 0.05
-		education_efficiency = 0.05
+		education_efficiency = 0.10
 
 		max_university = 1
 
@@ -925,7 +925,7 @@
 		cost = 31600
 
 		colonial_migration = 0.05
-		education_efficiency = 0.5
+		education_efficiency = 0.20
 
 		ai_chance = {
 			factor = 1.5
@@ -957,8 +957,7 @@
 		year = 1919
 		cost = 40000
 		
-		colonial_migration = 0.05
-		education_efficiency = 0.5
+		education_efficiency = 0.10
 
 		ai_chance = {
 			factor = 1.5
@@ -991,8 +990,7 @@
 		year = 1936
 		cost = 50000
 		
-		colonial_migration = 0.05
-		education_efficiency = 0.5
+		education_efficiency = 0.20
 
 		ai_chance = {
 			factor = 1.5
@@ -1026,7 +1024,7 @@
 		year = 1950
 		cost = 56000
 
-		education_efficiency = 0.15
+		education_efficiency = 0.20
 
 		ai_chance = {
 			factor = 1.1
@@ -1043,7 +1041,7 @@
 		year = 1962
 		cost = 68000
 
-		education_efficiency = 0.15
+		education_efficiency = 0.10
 
 		ai_chance = {
 			factor = 1.1
@@ -1060,7 +1058,7 @@
 		year = 1966
 		cost = 76000
 
-		education_efficiency = 0.15
+		education_efficiency = 0.10
 
 		ai_chance = {
 			factor = 1.1
@@ -1396,6 +1394,7 @@
 		cost = 40000
 	
 		max_national_focus = 1.0
+		administrative_efficiency = 0.01
 
 		ai_chance = {
 			factor = 2
@@ -1424,6 +1423,7 @@
 		cost = 50000
 	
 		max_national_focus = 1.0
+		diplomatic_points = 0.05
 
 		ai_chance = {
 			factor = 2
@@ -1453,6 +1453,7 @@
 		cost = 56000
 
 		max_national_focus = 1.0
+		diplomatic_points = 0.05
 
 		ai_chance = {
 			factor = 1.1
@@ -1470,6 +1471,7 @@
 		cost = 68000
 
 		max_national_focus = 1.0
+		administrative_efficiency = 0.01
 
 		ai_chance = {
 			factor = 1.1
@@ -1487,6 +1489,7 @@
 		cost = 76000
 
 		max_national_focus = 1.0
+		diplomatic_points = 0.05
 
 		ai_chance = {
 			factor = 1.1
@@ -1857,8 +1860,7 @@
 		year = 1964
 		cost = 70000
 
-		education_efficiency = 0.02
-		research_points_modifier = 0.02
+		education_efficiency = 0.03
 		regular_experience_level = 10
 
 		ai_chance = {
@@ -1892,7 +1894,6 @@
 		cost = 76000
 
 		education_efficiency = 0.02
-		research_points_modifier = 0.02
 		plurality = 0.01
 
 		ai_chance = {

@@ -60,6 +60,13 @@ matching scenario checksum. Earlier Timeline saves may be incompatible on
 either engine. Keep the matching mod, engine and scenario for an existing
 campaign. Core technology IDs are unchanged.
 
+The [culture revision](../../docs/culture_design.md) preserves technology
+order and renames the shared invention in place to
+`experimental_social_psychology`. The technology remains `social_psychology`.
+Appending three definitions to the culture addition can shift subsequent
+invention indices in other files. Rebuild both Alice scenarios at the
+integrated checkpoint. Save compatibility across this change is unverified.
+
 ## Descriptor
 
 - `TGC_Timeline_1966.mod` declares `dependencies = { "TGC - The Grand Combination" }`.
@@ -77,7 +84,8 @@ campaign. Core technology IDs are unchanged.
   technology entries. The [verification guide](../../TGC/docs/1966_extension_audit.md)
   describes the evidence needed for functional compatibility and balance.
 - **Inventions:** five additive `NEW_*_inventions.txt` files provide late
-  1966-layer inventions. `inventions/navy_inventions.txt` is a carrier override
+  233 additional inventions (42 cultural), for 856 effective definitions.
+  `inventions/navy_inventions.txt` is a carrier override
   for base navy inventions that need submarine-specific 1966 effects.
 - **Units:** `units/submarine.txt` and `units/aircraftcarrier.txt` define the
   timeline-only naval unit types used by late inventions and UI assets.

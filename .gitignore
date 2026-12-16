@@ -79,6 +79,7 @@
 !/docs/
 /docs/*
 !/docs/README.md
+!/docs/culture_design.md
 !/docs/deployment/
 !/docs/deployment/**
 

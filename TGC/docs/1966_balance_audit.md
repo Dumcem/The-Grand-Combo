@@ -211,10 +211,11 @@ cycles remain unknown. Probability years are recorded separately from eligibilit
 
 In Alice 1.3.0 and adopted Dumcem `2937c716`, both a named predicate and the explicit `invention = name`
 form search technologies before inventions. The Alice diagnostics use that
-precedence for supported predicates. The effective `scholarships` limit
-`social_psychology = 1` therefore uses the 1910 technology as its research
-reference. Raw-script dating retains uncertainty for the name collision, and
-Victoria II's lookup precedence remains unverified.
+precedence for supported predicates. The former `scholarships` limit used the 1910 technology in Alice.
+[06.06](../../docs/culture_design.md) removes that collision and deliberately
+requires `social_science` (1870). The `chicago_school` probability modifier
+still names the technology. Victoria II's precedence for ambiguous IDs
+remains unverified.
 [Named predicate](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L5861-L5883)
 · [Adopted named lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L5953-L5971)
 · [Adopted explicit lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L1516-L1533)
@@ -456,7 +457,8 @@ break. Holding only the preceding tier suffices, including after a grant.
 The Timeline groups each area's 12 definitions into one run. This restores
 20 edges to the 255 at `0a856b15c` and changes 52 technology and 52 invention
 closures without changing their necessary reference years. The 52 associated
-programs still require their named technology. In all eleven land supply cases
+programs still require their named technology. Since 06.06 the twelve
+cultural programs have distinct rewards instead of factory output. In all eleven land supply cases
 both the model and the separate literal-tree oracle now give **0.15** without
 timing constraints (previously 0.07 on the interrupted graph). The minimizing
 sets no longer require 1966 technologies. This proves neither national
@@ -662,6 +664,7 @@ engine and national state. No campaign outcome is inferred from this model.
 
 ### Conditional research paths
 
+For the current post-06.06 counts see the [Timeline manifest](../../TGC_Timeline_1966/docs/manifest_1966_timeline.md#runtime-contents).
 Mandate 05 used TGC `3968c3314d508606c4b21489aad35f59322d247f`.
 The following is a reproducible static comparison, separate from the
 auditor's normal output. See the [design decisions](../../docs/technology_design.md)
