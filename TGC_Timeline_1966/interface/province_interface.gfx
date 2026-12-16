@@ -125,7 +125,7 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_province_university_strip"
 		textureFile = "gfx\\interface\\province_university_strip.dds"
-		noOfFrames = 7
+		noOfFrames = 9
 	}
 	spriteType = {
 		name = "GFX_province_bank_strip"

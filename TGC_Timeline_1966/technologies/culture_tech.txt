@@ -988,6 +988,7 @@
 	universal_education = {
 		area = social_thought
 		year = 1936
+		max_university = 1
 		cost = 50000
 		
 		education_efficiency = 0.20
@@ -1056,6 +1057,7 @@
 	universal_civic_schooling = {
 		area = social_thought
 		year = 1966
+		max_university = 1
 		cost = 76000
 
 		education_efficiency = 0.10

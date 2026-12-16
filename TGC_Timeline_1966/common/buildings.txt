@@ -905,13 +905,13 @@
 		time = 800
 		visibility = yes
 		onmap = no
-		max_level = 6
+		max_level = 8
 		province = yes
 		# Audax Validator "." Ignore_NEXT
 		one_per_state = yes
 		pop_build_factory = yes
 
-		research_points_modifier = 0.001 
+		research_points_modifier = 0.002 
 		#education_efficiency_modifier = 0.01
 	}
 

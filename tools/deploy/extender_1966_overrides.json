@@ -5,6 +5,7 @@
   "gfx/interface/province_fort_strip.dds",
   "gfx/interface/province_infra_strip.dds",
   "gfx/interface/province_navalbase_strip.dds",
+  "gfx/interface/province_university_strip.dds",
   "interface/buildings.gfx",
   "interface/combat.gfx",
   "interface/country_technology.gui",
