@@ -12,6 +12,8 @@ I [predecessori ordinari](../TGC/docs/1966_balance_audit.md#timeline-research-co
 
 Estendere Victoria II e TGC conservando ciò che funziona e la voce della [localizzazione narrativa](../AGENTS.md#narrative-localization-policy). Motivare ogni modifica con rilevanza storica, identità funzionale, scala comparabile e coerenza degli effetti. Se manca un passaggio significativo, riesaminare la granularità comune prima di riempire una casella.
 
+**Coerenza iconografica.** Ogni revisione tecnologica verifica nel proprio perimetro la corrispondenza fra titolo localizzato, periodo, funzione e immagine. Conservare le risorse appropriate ed evitare sostituzioni puramente estetiche. Prima di crearne altre, verificare disponibilità e possibilità di riuso senza duplicazioni riconoscibili. Controllare stile, leggibilità alla scala dell'interfaccia, contrasto, proporzioni, bordi, canali, formato e decodifica. Per ogni profilo pertinente seguire l'ID fino alla risorsa effettiva, incluse dichiarazioni GUI/GFX, nomi, estensioni, ripieghi e precedenza dei carrier. Registrare le scelte in [05-D05](#05-d05--motivazioni-per-famiglia).
+
 Modificare anche il Core quando la motivazione riguarda il gioco di base. Portare esplicitamente le modifiche comuni nei carrier. I livelli degli edifici possono crescere se ciascun incremento ha una funzione riconoscibile e sono verificati sblocco, costruzione, automazione, risorse grafiche e persistenza sui due motori.
 
 Distinguere conoscenza ricercabile (tecnologia), applicazione o scoperta condizionata (invenzione), capacità schierabile (unità), investimento materiale (edificio), circostanza (evento) e scelta deliberata (decisione). Per esempio, nella famiglia delle portaerei separare conoscenze aeronautiche e navali, conversione, classe attivata, porto idoneo e impiego. Ciascun passaggio può avere un proprio ritardo e un proprio costo.
@@ -50,6 +52,7 @@ Aggiungere le successive famiglie con lo stesso criterio. Identificare ramo, are
 - **Interpretazione** con nesso tra fenomeno, rappresentazione e statistica scelta. Segnalare l'intento ereditato ignoto e qualificare ogni ricostruzione ipotetica.
 - **Scelta approvata** con motivazioni di date, premi e condizioni, alternative scartate, compromessi e dipendenze.
 - **Ipotesi di bilanciamento** con derivazione quantitativa esplicita, riferimenti, assunzioni, sensibilità e criteri di verifica definiti prima del confronto con le [soglie](../TGC/docs/1966_balance_audit.md#legacy-normative-contract).
+- **Iconografia** secondo [05-D02](#05-d02--continuità-progettuale). Tracciare per ID conferme, lacune, riusi e sostituzioni, motivazioni e profili. Documentare provenienza e riutilizzabilità delle nuove immagini, con fonte, autore se noto e licenza compatibile per materiale esterno. Dichiarare la natura sintetica delle immagini generate. Distinguere le associazioni e le anteprime statiche dalla resa osservata in gioco.
 - **Risultato verificato** con metodo ripetibile, profili, esiti, limiti, ipotesi residue e condizioni di riesame.
 
 Aggiornare la motivazione insieme alla decisione. Affidare gli stati superati alla cronologia Git, conservando le prove utili alla riproduzione e alla prevenzione delle regressioni.

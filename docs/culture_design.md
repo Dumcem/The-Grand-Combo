@@ -69,13 +69,36 @@ Da radice eseguire `python -B -m unittest discover -s tools/deploy/tests -p test
 
 ## 06-G · Immagini tecnologiche
 
-Riscontro statico 06.10 su tutti i cataloghi. La chiave è l'ID della tecnologia sotto `gfx/pictures/tech`, indipendente dal titolo localizzato. Nessun campo immagine esplicito nei due script. Il Core offre 35 DDS dedicati. Per i 25 livelli tardivi ci sono nove immagini nominate correttamente e sedici ID privi di risorsa dedicata. L'ordine di composizione non rinomina i file. Il TGA Timeline `social_psychology` punta alla tecnologia comune del 1910, non a `social_psychology_advanced` del 1939. Non spostarlo senza riesaminare il soggetto.
+Verifica 06.11 secondo [05-D02](technology_design.md#05-d02--continuità-progettuale) e 05-D05. Nei tre Core restano 35 DDS dedicati. Le tre Timeline aggiungono 25 TGA per i livelli tardivi. Rispetto a `948c2f94d` le prime quattro righe sostituiscono immagini esistenti e le altre sedici completano ID prima privi di file dedicato. L'assenza del file non dimostrava un riquadro vuoto in gioco.
 
-Nel candidato Alice 9f0e14be, `src/parsing/cultures_parsing.cpp` considera TGA, DDS, PNG e altrimenti noimage.tga. `src/graphics/texture.cpp` tenta prima il DDS omonimo. Perciò il DDS Core prevale se valido, anche su social_psychology, e noimage.dds è il ripiego neutro. In V/Loader le risorse omonime con estensioni diverse coesistono. La verifica statica non dimostra l'ordine interno di decodifica né la resa dei mancanti. Per le altre coppie base/Core l'esame visivo conferma lo stesso soggetto.
+La chiave è l'ID del [carrier](../TGC_Timeline_1966/technologies/culture_tech.txt) in [gfx/pictures/tech](../TGC_Timeline_1966/gfx/pictures/tech) con estensione `.tga`, indipendente dal titolo. Il carrier GUI Timeline e la GUI Core dichiarano entrambi `picture` con `GFX_no_tech_image` in `interface/country_technology.gui`. Il GFX comune rimanda a `noimage.tga`. Nessuna modifica alle dichiarazioni. Nel candidato Alice `ee8d938c8`, `src/parsing/cultures_parsing.cpp` considera TGA, DDS, PNG e altrimenti noimage.tga. `src/graphics/texture.cpp` tenta prima il DDS omonimo. Il TGA Timeline `social_psychology` coesiste con il DDS Core del 1910, prioritario in Alice se valido. La risorsa del 1939 usa la chiave distinta `social_psychology_advanced`. L'ordine interno di Victoria II e Loader e la resa in gioco restano fuori dalla verifica statica.
 
-- Conservare aula scolastica, stampa di massa, assemblea internazionale, diffusione dei giornali e incontro accademico in `universal_education`, `mass_state_media`, `international_protocol`, `media_psychology` e `reformative_movements`. Il collegamento dell'ultimo è indiretto, ma compatibile con il dibattito scientifico.
-- Riesame proposto per `roaring_twenties` (ricevimento anziché sperimentazione artistica), `depression_expression` (festa anziché documentazione delle condizioni sociali), `scientific_philosophy` (sala di apparati e operatori senza legame leggibile con logica e linguaggio) e `urban_sociology` (paesaggio romantico già rappresentato in romanticism).
-- Senza risorsa dedicata sono i livelli 10–12 di estetica, filosofia, pensiero sociale e politico, più 9–12 di psicologia. Gli ID sono riportati nelle tabelle 06-R. L'assenza precede il cambio dei titoli. Nessuna sostituzione grafica in 06.10.
+Conservati i soggetti di `universal_education` (aula), `mass_state_media` (stampa), `international_protocol` (assemblea), `media_psychology` (giornali) e `reformative_movements` (dibattito accademico). Le altre risorse locali esaminate ripetono soggetti già usati o evocano un periodo o una funzione diversi, per esempio trattati ottocenteschi, propaganda scolastica e ritratti individuali per la psicologia sperimentale.
+
+**Provenienza.** Tutte le venti scene sotto sono illustrazioni sintetiche originali generate con OpenAI ImageGen per il mandato 06.11, prive di fotografie esterne incorporate. Il seppia richiama la serie Timeline. Persone, simboli e incontri sono illustrativi e non attestano eventi storici. La tavola sorgente in Q0611 segue la tabella per righe di cinque. TGA RGB a 24 bit, 165 × 185, senza trasparenza o cornice. Controllati decodifica, soggetti alla scala nativa e percorsi nei sei cataloghi. Le scelte dipendono dai titoli e dalle funzioni di 06-R e riguardano il fork Timeline. Nessuna proposta upstream senza un equivalente di queste tecnologie.
+
+| ID Timeline | Titolo e anno | Scelta iconografica |
+|---|---|---|
+| `roaring_twenties` | Interwar Modernism (1921) | Il modello architettonico e la composizione geometrica collegano progetto e arti visive al posto del ricevimento. |
+| `depression_expression` | Social Realism and Documentary Arts (1935) | La fatica di una filatrice davanti ai fusi rende leggibile il lavoro industriale attraverso il ritratto documentario, sostituendo la festa. |
+| `scientific_philosophy` | Scientific Philosophy (1921) | Il confronto alla lavagna collega logica formale e argomentazione scientifica, assenti nella sala di apparati. |
+| `urban_sociology` | Urban Sociology (1919) | La mappa in strada unisce case, fabbrica e osservazione sul campo al posto del paesaggio romantico. |
+| `documentary_realism` | Mid-Century Modernism (1950) | Il gesto della pittrice su una grande tela distingue l’astrazione del dopoguerra dal geometrismo precedente. |
+| `new_wave_realism` | New Wave and Popular Arts (1962) | La cinepresa leggera in strada rappresenta le riprese in esterni della Nouvelle Vague. |
+| `civic_media_institutions` | Contemporary Mass Culture (1966) | Cuffie e giradischi mostrano come la musica registrata entra nella vita quotidiana dei giovani. |
+| `applied_epistemology` | Applied Epistemology (1950) | Lo studioso confronta curva e osservazioni per valutare la capacità esplicativa di un modello. |
+| `systems_philosophy` | Systems Philosophy (1962) | Il diagramma ad anello rende visibile il concetto di retroazione nei sistemi. |
+| `pragmatic_systems_theory` | Philosophy of Scientific Practice (1966) | La regolazione guidata del microscopio esemplifica la trasmissione di conoscenze tacite. |
+| `public_school_networks` | Public School Networks (1950) | Lo scuolabus davanti alla scuola rurale mostra come una rete raggiunge alunni dispersi sul territorio. |
+| `comparative_education_systems` | Comparative Education Systems (1962) | Due carte di distretti affiancate rendono confrontabili la copertura territoriale e l’accesso. |
+| `universal_civic_schooling` | Mass Higher Education (1966) | La platea universitaria gremita mostra il cambio di scala rispetto all’aula secondaria. |
+| `multilateral_diplomatic_forums` | Multilateral Diplomacy (1950) | Il piccolo tavolo negoziale fra più delegazioni distingue il confronto diretto dalla plenaria di International Protocol. |
+| `treaty_institutionalism` | International Legal Institutions (1962) | L’apposizione di un sigillo sul registro rappresenta la formalizzazione degli impegni dopo il negoziato. |
+| `rules_based_diplomatic_order` | International Governance (1966) | Lo scambio di documenti fra delegazioni di diversi continenti richiama la partecipazione dei nuovi Stati agli accordi multilaterali. |
+| `social_psychology_advanced` | Applied Social Psychology (1939) | L’osservazione di una prova attitudinale di gruppo illustra la selezione del personale. |
+| `cognitive_science` | Cognitive Science (1956) | L’operatrice davanti agli strumenti analogici rappresenta attenzione, percezione ed ergonomia. |
+| `applied_cognitive_policy` | Applied Cognitive Psychology (1964) | Il dispositivo didattico meccanico e la guida dell’insegnante mostrano l’apprendimento assistito con riscontro. |
+| `behavioral_systems_analysis` | Behavioral Systems Analysis (1966) | L’intervento pubblico davanti a dati aggregati collega la valutazione degli interventi alla discussione collettiva. |
 
 ## 06-R · Registro delle decisioni per ID
 
