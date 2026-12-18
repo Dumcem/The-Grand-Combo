@@ -19,16 +19,20 @@ bank_ai_2_desc;This province is home to a bank!;;;;;;;;;;;;;x
 bank_ai_3_desc;This province is home to a bank!;;;;;;;;;;;;;x
 bank_ai_4_desc;This province is home to a bank!;;;;;;;;;;;;;x
 bank_ai_5_desc;This province is home to a bank!;;;;;;;;;;;;;x
-bank_ai_1;Local Bank;;;;;;;;;;;;;x
+uni_ai_1;Local University;;;;;;;;;;;;;x
 uni_ai_2;Local University;;;;;;;;;;;;;x
 uni_ai_3;Local University;;;;;;;;;;;;;x
 uni_ai_4;Local University;;;;;;;;;;;;;x
 uni_ai_5;Local University;;;;;;;;;;;;;x
+uni_ai_6;Local University;;;;;;;;;;;;;x
+uni_ai_7;Local University;;;;;;;;;;;;;x
 uni_ai_1_desc;This province is home to a university!;;;;;;;;;;;;;x
 uni_ai_2_desc;This province is home to a university!;;;;;;;;;;;;;x
 uni_ai_3_desc;This province is home to a university!;;;;;;;;;;;;;x
 uni_ai_4_desc;This province is home to a university!;;;;;;;;;;;;;x
 uni_ai_5_desc;This province is home to a university!;;;;;;;;;;;;;x
+uni_ai_6_desc;This province is home to a university!;;;;;;;;;;;;;x
+uni_ai_7_desc;This province is home to a university!;;;;;;;;;;;;;x
 Bla;Blah;;;;;;;;;;;;;x
 Bla_desc;Yes, I said, ‘Blah’.;;;;;;;;;;;;;x
 Bonus_Immigration;Bonus Immigration;;;;;;;;;;;;;x

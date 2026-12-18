@@ -321,6 +321,58 @@ class AliceProfileTests(unittest.TestCase):
                     ('has_province_modifier', '=', f'uni_ai_{level-1}')])], conditions)
 
 
+    def test_native_university_handoff_is_timeline_only(self):
+        path = "events/TGC_University_Expansion.txt"
+        base = "events/BanksAndUniversities.txt"
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                self.assertEqual(path in files, "1966" in profile)
+                script = files[base].read_bytes()
+                for tech in (b"universal_education", b"universal_civic_schooling"):
+                    self.assertNotIn(tech, script)
+                self.assertEqual(b"uni_ai_6" in script, "extender" not in profile)
+        first, = (e for e in nodes(CORE / base) if scalar(e, "id") == "6200")
+        self.assertEqual(len(options(first)), 7)
+        late, = nodes(self.inventories["core+1966"][path])
+        self.assertEqual((late.keyword, scalar(late, "id")), ("province_event", "6204"))
+        for e in (first, late):
+            self.assertIn(("not", "=", [("has_global_flag", "=", "project_alice")]),
+                          shape(child(e, "trigger").children))
+        self.assertEqual(shape(child(late, "mean_time_to_happen").children),
+                         shape(child(first, "mean_time_to_happen").children))
+        trigger = child(late, "trigger")
+        self.assertEqual(scalar(trigger, "has_building"), "university")
+        self.assertIn(("not", "=", [("has_province_modifier", "=", "university_cooldown")]),
+                      shape(trigger.children))
+        self.assertEqual(shape(child(trigger, "owner").children), [
+            ("ai", "=", "yes"), ("civilized", "=", "yes"),
+            ("universal_education", "=", "1"), ("money", "=", "100000")])
+        branches = child(trigger, "or").children
+        self.assertEqual([n.keyword for n in branches], ["and", "and"])
+        self.assertEqual(shape(child(branches[1], "owner").children), [
+            ("universal_civic_schooling", "=", "1"), ("money", "=", "120000")])
+        refusal, seven, eight = options(late)
+        self.assertEqual(shape(refusal.children), shape(options(first)[0].children))
+        template = options(first)[5]
+        for i, (choice, tech, price) in enumerate(((seven, "universal_education", 90000),
+                                                   (eight, "universal_civic_schooling", 110000))):
+            marker = f"uni_ai_{6+i}"
+            self.assertEqual(scalar(branches[i], "has_province_modifier"), marker)
+            self.assertEqual(scalar(child(branches[i], "not"), "has_province_modifier"), f"uni_ai_{7-i}")
+            replacements = {"5": str(7+i), "uni_ai_4": marker, "uni_ai_5": "uni_ai_7",
+                            "social_science": tech, "-50000": str(-price), "60000": str(price+10000)}
+
+            def substitute(items):
+                return [(replacements.get(key, key), op,
+                         substitute(value) if isinstance(value, list) else replacements.get(value, value))
+                        for key, op, value in items]
+
+            expected = substitute(shape(template.children))
+            if choice is eight:
+                expected.remove(("add_province_modifier", "=", [
+                    ("name", "=", "uni_ai_7"), ("duration", "=", "-1")]))
+            self.assertEqual(shape(choice.children), expected)
+
     def test_supertankers_compensation_is_present_only_in_timeline_profiles(self):
         path = "inventions/NEW_navy_inventions.txt"
         for profile, files in self.inventories.items():

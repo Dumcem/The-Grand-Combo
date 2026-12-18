@@ -152,6 +152,17 @@ class ExtenderProfileTests(unittest.TestCase):
         # The Beiyang contract adds this shared modifier in fork commit f0570f759.
         reviewed += b"\nbeiyang_fleet_under_construction = {\n\ticon = 20\n}\n"
 
+        # Native Timeline handoff uses the same cosmetic markers as levels 1â€“5.
+        marker = b"uni_ai_5 = {\n\ticon = 21\n}\n"
+        self.assertEqual(reviewed.count(marker), 1)
+        reviewed = reviewed.replace(marker, b"".join(
+            marker.replace(b"_5", suffix) for suffix in (b"_5", b"_6", b"_7")))
+        keys = [row.partition(b";")[0] for row in (CORE / "localisation/00_modifiers.csv").read_bytes().splitlines()]
+        self.assertEqual(keys.count(b"bank_ai_1"), 1)
+        for i in range(1, 8):
+            for suffix in ("", "_desc"):
+                self.assertEqual(keys.count(f"uni_ai_{i}{suffix}".encode()), 1)
+
         # Both Loader selectors validate their manifests against the tracked inputs.
         tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")[:-1]
         sources = {
@@ -280,7 +291,7 @@ class ExtenderProfileTests(unittest.TestCase):
                         self.assertTrue(child.children, entry.key)
                         self.assertTrue({p.value for p in child.children} <= land & defined, entry.key)
 
-    def test_builders_replace_only_the_two_ai_event_triggers(self):
+    def test_loader_builders_exclude_native_triggers_and_timeline_handoff(self):
         path = "events/BanksAndUniversities.txt"
         core = events(CORE / path)
         ext = events(EXTENDED / path)
@@ -288,8 +299,15 @@ class ExtenderProfileTests(unittest.TestCase):
         for event_id in core:
             if event_id in ("6200", "6201"):
                 self.assertEqual(scalar(ext[event_id], "is_triggered_only"), "yes")
+                expected = shape(n for n in core[event_id].children if n.key != "trigger")
+                if event_id == "6200":
+                    # Loader uses buildings_ai and never seeds the native continuation.
+                    choices = [value for key, value in expected if key == "option"]
+                    for marker in ("uni_ai_6", "uni_ai_7"):
+                        choices[1].remove(("remove_province_modifier", marker))
+                    choices[6].remove(("add_province_modifier", [("name", "uni_ai_6"), ("duration", "-1")]))
                 self.assertEqual(shape(n for n in ext[event_id].children if n.key != "is_triggered_only"),
-                                 shape(n for n in core[event_id].children if n.key != "trigger"))
+                                 expected)
             else:
                 self.assertEqual(shape(ext[event_id].children), shape(core[event_id].children))
         scheduled = definitions(EXTENDED / "common/buildings_ai.txt")

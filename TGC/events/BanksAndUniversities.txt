@@ -114,6 +114,8 @@ province_event = {
 		university = 1
 
 		add_province_modifier = { name = university_cooldown duration = 600 }
+		remove_province_modifier = uni_ai_6
+		remove_province_modifier = uni_ai_7
 		add_province_modifier = { name = uni_ai_1 duration = -1 }
 
         owner = { treasury = -10000 }
@@ -207,6 +209,8 @@ province_event = {
 
 		add_province_modifier = { name = university_cooldown duration = 600 }
 		remove_province_modifier = uni_ai_5
+		# Native handoff to Timeline event 6204. Core has no consumer.
+		add_province_modifier = { name = uni_ai_6 duration = -1 }
 
         owner = { treasury = -70000 }
 		

@@ -1,0 +1,91 @@
+# Native continuation of 6200. Only its sixth purchase produces uni_ai_6.
+# The Loader overlay never issues that marker. Alice has its own builder.
+province_event = {
+	id = 6204
+	title = "AIEVENT"
+	desc = "AIEVENT"
+	picture = "prov_test"
+
+	trigger = {
+		NOT = { has_global_flag = project_alice }
+		has_building = university
+		NOT = { has_province_modifier = university_cooldown }
+		owner = { ai = yes civilized = yes universal_education = 1 money = 100000 }
+		OR = {
+			AND = {
+				has_province_modifier = uni_ai_6
+				NOT = { has_province_modifier = uni_ai_7 }
+			}
+			AND = {
+				has_province_modifier = uni_ai_7
+				NOT = { has_province_modifier = uni_ai_6 }
+				owner = { universal_civic_schooling = 1 money = 120000 }
+			}
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1500
+		modifier = { factor = 0.2 is_capital = yes }
+		modifier = { factor = 2 is_colonial = yes }
+		modifier = { factor = 1.5 is_overseas = yes }
+		modifier = { factor = 0.5 owner = { education_spending = 1 } }
+		modifier = { factor = 0.6 owner = { education_spending = 0.9 } }
+		modifier = { factor = 0.7 owner = { education_spending = 0.8 } }
+		modifier = { factor = 2 owner = { NOT = { education_spending = 0.4 } } }
+		modifier = { factor = 5 owner = { NOT = { education_spending = 0.3 } } }
+		modifier = { factor = 10 owner = { NOT = { education_spending = 0.15 } } }
+		modifier = { factor = 0.8 owner = { money = 100000 } }
+		modifier = { factor = 0.7 owner = { money = 300000 } }
+		modifier = { factor = 0.6 owner = { money = 500000 } }
+		modifier = { factor = 0.5 owner = { money = 1000000 } }
+		modifier = { factor = 5 NOT = { life_rating = 10 } }
+		modifier = { factor = 4 NOT = { life_rating = 15 } }
+		modifier = { factor = 3 NOT = { life_rating = 20 } }
+		modifier = { factor = 0.7 has_building = railroad }
+		modifier = { factor = 0.2 has_building = university }
+		modifier = { factor = 0.8 owner = { positivism = 1 } }
+		modifier = { factor = 0.8 owner = { functionalism = 1 } }
+		modifier = { factor = 0.8 owner = { biologism = 1 } }
+		modifier = { factor = 0.7 owner = { social_science = 1 } }
+		modifier = { factor = 0.7 owner = { social_alienation = 1 } }
+	}
+
+	option = {
+		name = "AIEVENT"
+		ai_chance = { factor = 90 }
+	}
+
+	option = {
+		name = "AIEVENT"
+		university = 7
+		add_province_modifier = { name = university_cooldown duration = 600 }
+		remove_province_modifier = uni_ai_6
+		add_province_modifier = { name = uni_ai_7 duration = -1 }
+		owner = { treasury = -90000 }
+
+		ai_chance = {
+			factor = 100
+			modifier = { factor = 0 NOT = { has_building = university } }
+			modifier = { factor = 0 NOT = { has_province_modifier = uni_ai_6 } }
+			modifier = { factor = 0 owner = { NOT = { universal_education = 1 } } }
+			modifier = { factor = 0 owner = { NOT = { money = 100000 } } }
+		}
+	}
+
+	option = {
+		name = "AIEVENT"
+		university = 8
+		add_province_modifier = { name = university_cooldown duration = 600 }
+		remove_province_modifier = uni_ai_7
+		owner = { treasury = -110000 }
+
+		ai_chance = {
+			factor = 100
+			modifier = { factor = 0 NOT = { has_building = university } }
+			modifier = { factor = 0 NOT = { has_province_modifier = uni_ai_7 } }
+			modifier = { factor = 0 owner = { NOT = { universal_civic_schooling = 1 } } }
+			modifier = { factor = 0 owner = { NOT = { money = 120000 } } }
+		}
+	}
+}
