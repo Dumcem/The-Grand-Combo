@@ -173,3 +173,7 @@ both the table and the actual source paths when an inventory entry changes.
 - Keep balance changes separate from organizational cleanup. Technology,
   invention, unit, building, and UI values in the runtime files affect gameplay
   or loading behavior and should not be changed as part of documentation work.
+
+## Università 06.09
+
+[Contratto 06-U](../../docs/culture_design.md#06-u). Solo Timeline passa da sei a otto livelli, con due incrementi e nove fotogrammi. Il controllo inverso rispetto a 5b8a376ef segnala tre differenze deliberate, max_level 6 conservato nel Core e noOfFrames 7 sostituito da 9 solo in Timeline. Non trasferire al Core. Il coefficiente comune è 0,002. Controllare catalogo condiviso, strip e dichiarazione insieme.

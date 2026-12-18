@@ -730,3 +730,17 @@ Alla futura adozione verificare identità del pacchetto e selezione del
 launcher rispetto alla revisione scelta, rigenerare e caricare gli
 scenari Core e Timeline con la localizzazione corretta e completare
 la prova GUI 3.04 del 1936 descritta nella 04.11.2.
+
+## 06.09 · Checkpoint culturale candidato
+
+TGC b91b1ccb8, Alice 2955e596 Release SSE, manifest 5b5075858f4a973333683b7fb288c374d220d267769f9611063e01f82cb65dcc. Rimane adottato 2937c716. Prove circoscritte su checkout puliti, senza deployment operativo.
+
+| Composizione | Esito e limite |
+|---|---|
+| core, core+extender | Cataloghi e regressioni pass. Guest dedicati non eseguiti dopo riduzione del perimetro. |
+| core+1966 | tgc0609-v2, piano, applicazione, verifica, avvio e salvataggio pass. Ordine 5→6 in pausa con coda 800 giorni, saldo 300 000 → 56 557,60132 e merci 3 442,39868. In questa fixture il costo nominale non predice l'esborso. La console non ha provato la consegna né il pagamento provinciale di 6200. |
+| core+extender+1966 | tgc0609-loader, deployment e avvio pass. Due plugin caricati, buildings_ai attivo. Ordini tipo 39 in 227, 254 e 550. Nessun upgrade universitario 6→7 a Cracovia entro il 28 gennaio. Nessuna conclusione negativa sul selettore casuale. |
+| core+alice | tgc0609-alice-core, deployment, generazione 196 e caricamento pass. SHA-256 71859344ed784295fe283723c6f61bab047dcab416fccc48594200c236e48d21. Sonda separata interrotta dopo lettura 175/623, sei sblocchi e limite statale. Mancava la ricostruzione dei dati derivati. Non usare la sonda per certificare ordini. |
+| core+alice+1966 | tgc0609-alice-timeline196, deployment, generazione 196 e caricamento pass. SHA-256 b2604a9384c52649410b3147f02fe6cf8d1fe42007223fac7b59ec475f12eb0f. Usare il nome corrente TGC - Timeline Extension (Project Alice). La maschera storica ha bloccato il primo tentativo prima della generazione. |
+
+Entrambi i diagnostici Alice riportano 0 errori e 320 avvisi e coincidono byte per byte con le rispettive prove 02.12. Nessuna nuova prova di bilanciamento. Il caricamento non qualifica tooltip, celle 7/8 nelle due viste, azioni native senza marcatori o consegna e pagamento Loader. Vedere [06-U](../culture_design.md#06-u). Conservare la distinzione tra formato scenario 196 e save 47.
