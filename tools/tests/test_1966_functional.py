@@ -37,6 +37,25 @@ def projection(base, rows):
 
 
 class DependencyFixtures(unittest.TestCase):
+    def test_shared_id_is_ambiguous_generically_but_alice_prefers_technology(self):
+        sources = {
+            'fixture/technologies/t.txt': 'shared={ area=x year=1910 }',
+            'fixture/inventions/i.txt': 'shared={} named={ limit={ shared=1 } } '
+                                         'explicit={ limit={ invention=shared } }',
+        }
+        with patch.object(parser, 'read_text', side_effect=lambda f, **kw: sources[f]):
+            raw = audit.build_year_inference(list(sources))
+            alice = audit.build_year_inference(list(sources), engine=ALICE)
+            model = ResearchDependencies(list(sources))
+        technology = ('technology', 'shared')
+        for key in (('invention', 'named'), ('invention', 'explicit')):
+            with self.subTest(key=key):
+                self.assertIsNone(raw[key].not_before)
+                self.assertIn('ambiguous', ' '.join(raw[key].notes))
+                self.assertEqual(alice[key].not_before, 1910)
+                self.assertEqual(alice[key].references, (technology,))
+                self.assertEqual(model.required[key], {technology})
+
     def test_predecessor_and_forced_positive_effects(self):
         d = dependencies('A={ area=x year=1900 } B={ area=x year=1910 }',
                          'C={ limit={ B=1 } chance={ base=3 } }')
@@ -409,20 +428,26 @@ class FunctionalCorpus(unittest.TestCase):
                 {'navy_base':cls.naval,'army_base':set(cls.units)-cls.naval}).items():assignments[u].extend(xs)
         cls.projections={u:project_unit(d,assignments[u]) for u,d in cls.units.items()}
 
-    def test_scholarships_has_alice_gate_but_raw_timing_stays_unresolved(self):
+    def test_scholarships_requires_social_science_from_1870_in_both_inferences(self):
         scholarships = ('invention', 'scholarships')
-        social_psychology = ('technology', 'social_psychology')
-        raw = audit.build_year_inference(self.files)
-        alice = audit.build_year_inference(self.files, engine=ALICE)
-        self.assertIsNone(raw[scholarships].not_before)
-        self.assertEqual(alice[scholarships].not_before, 1910)
-        self.assertEqual(alice[scholarships].references, (social_psychology,))
+        gate = ('technology', 'social_science')
+        psychology = ('technology', 'social_psychology')
         model = ResearchDependencies(self.files)
-        self.assertEqual(model.required[scholarships], {social_psychology})
-        row = next(row for row in horizon_inventory(model, alice, temporal_contract(self.inv)['development_horizon'])
-                   if (row['kind'], row['owner']) == scholarships)
-        self.assertEqual(row['necessary_reference_year'], 1910)
-        self.assertEqual(row['status'], 'reference_before_end')
+        self.assertIn(('invention', 'experimental_social_psychology'), model.definitions)
+        self.assertNotIn(('invention', 'social_psychology'), model.definitions)
+        self.assertEqual(model.required[scholarships], {gate})
+        end = temporal_contract(self.inv)['development_horizon']
+        for options in ({}, {'engine': ALICE}):
+            with self.subTest(options=options):
+                timing = audit.build_year_inference(self.files, **options)
+                self.assertEqual(timing[psychology].not_before, 1910)
+                self.assertEqual(timing[gate].not_before, 1870)
+                self.assertEqual(timing[scholarships].not_before, 1870)
+                self.assertEqual(timing[scholarships].references, (gate,))
+                row = next(row for row in horizon_inventory(model, timing, end)
+                           if (row['kind'], row['owner']) == scholarships)
+                self.assertEqual(row['necessary_reference_year'], 1870)
+                self.assertEqual(row['status'], 'reference_before_end')
 
     def test_timeline_has_one_research_chain_per_area(self):
         graph = ResearchDependencies(self.files)

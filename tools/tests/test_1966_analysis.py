@@ -452,20 +452,26 @@ class RealDataTests(unittest.TestCase):
             expected_total += len(expected)
             if file in manifest["invention_files"]:
                 invention_counts[Path(file).name] = len(actual)
+                if Path(file).name == "NEW_culture_inventions.txt":
+                    keys = Counter(key for key, _, _ in expected)
+                    for key in ("art_deco", "documentary_photography", "general_systems_theory"):
+                        self.assertEqual(keys[key], 1, key)
             if file in tech_files:
                 direct = {(path[0], key): value for path, key, value, _, _ in scalars
                           if len(path) == 1 and key in {"area", "year"}}
-                for meta in p.parse_top_level_block_meta(file):
+                metadata = list(p.parse_top_level_block_meta(file))
+                self.assertEqual([meta["key"] for meta in metadata], [key for key, _, _ in expected])
+                for meta in metadata:
                     self.assertEqual(meta["area"], direct[(meta["key"], "area")])
                     self.assertEqual(meta["year"], int(direct[(meta["key"], "year")]))
                 self.assertEqual(len(actual), 60)
-        self.assertEqual((actual_total, expected_total), (624, 624))
+        self.assertEqual((actual_total, expected_total), (627, 627))
         # The industrial file excludes the two inventions removed in 7796f9a7f.
         self.assertEqual(invention_counts, {
             "NEW_army_inventions.txt": 62,
             "NEW_navy_inventions.txt": 43,
             "NEW_commerce_inventions.txt": 53,
-            "NEW_culture_inventions.txt": 39,
+            "NEW_culture_inventions.txt": 42,
             "NEW_industry_inventions.txt": 33,
         })
 
