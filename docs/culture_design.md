@@ -40,7 +40,18 @@ In `economy/demographics.hpp` e `demographics_templates.hpp`, con k = float32(1/
 
 **06-U2 · Contratto motore.** Victoria II 3.04 usa il livello effettivo e il controllore. Alice 2937c716 adottato perde il modificatore esclusivamente nazionale e ignora l'unicità universitaria. Il candidato Dumcem 2955e596 conserva entrambe le liste e accumula per proprietario, comprese più province nello stesso lotto. Il primo ordine prenota il posto per tipo e stato amministrativo. Sono ammessi potenziamenti delle sedi ereditate. Storia ed effetti diretti restano eccezioni. Verificare anche la divergenza navale sulle sedi multiple. Generare scenari 196, save 47 con verifica del digest. Nessuna garanzia di continuità con campagne precedenti. L'associazione delle icone segue la risorsa dichiarata e limita il fotogramma alla strip. La vista estera richiede uno slot dichiarato.
 
-**06-U3 · Automazione.** In 6200 separare i requisiti di cassa e tecnologia. La quarta azione consuma uni_ai_3 e la sesta richiede social_alienation. Per la fondazione escludere un'altra sede nello stato. Conservare rinuncia e sei azioni, costi 10/20/30/40/50/70 mila e cooldown di 600 giorni. Una sede storica senza marcatore resta esclusa. Prima di estendere, dimostrare la relazione tra payload, livello effettivo e nominale, presenza di cantiere, consegna e addebito. Nove opzioni supererebbero il limite di otto. Non duplicare il percorso Alice o Loader. In Loader 6200 è solo invocabile, buildings_ai usa 3 volte il costo nominale, spesa minima 0,15 e peso maggiore per gli upgrade. Il 6203 rimane separato per sede, spesa almeno 0,8, cooldown 4000 giorni, 2/4 prestigio e 0,2/0,1 anni di ricerca. Alice applica 365 volte il flusso giornaliero per la frazione di anno.
+**06-U3 · Automazione nativa 06.10.** Il [6200](../TGC/events/BanksAndUniversities.txt) conserva rinuncia e sei acquisti. Soglia iniziale 25 000, spese 10/20/30/40/50/70 mila e, dal secondo, riserva di 10 000. Tecnologia e cassa hanno veti indipendenti. La quarta scelta consuma uni_ai_3 e la sesta richiede social_alienation. Una nuova sede richiede uno stato senza università e rimuove i marcatori tardivi eventualmente rimasti dopo la perdita dell'edificio. Il sesto acquisto nativo lascia uni_ai_6, senza effetti economici. Core si ferma qui. Le sedi storiche o già a sei senza marcatore non vengono ricostruite a posteriori.
+
+Solo Timeline aggiunge [6204](../TGC_Timeline_1966/events/TGC_University_Expansion.txt). Nove opzioni in un solo evento supererebbero il limite di otto. La continuazione conserva la rinuncia da 90, un solo acquisto eleggibile da 100, base di 1500 mesi e fattori di 6200, proprietario IA civilizzato, sede presente e cooldown di 600 giorni. Richiede esattamente uno dei due marcatori tardivi. Il settimo livello consuma uni_ai_6 e lascia uni_ai_7. L'ottavo consuma quest'ultimo e chiude la catena.
+
+| Livello | Sblocco aggiuntivo | Cassa minima | Addebito provvisorio |
+|---|---|---:|---:|
+| 7 | Universal Education · `universal_education` | 100 000 | 90 000 |
+| 8 | Mass Higher Education · `universal_civic_schooling` | 120 000 | 110 000 |
+
+Si prolunga l'ultimo passo di 20 000 (50 000 → 70 000), mantenendo la riserva di 10 000. Spesa aggiuntiva 200 000, totale 420 000. Progressione lineare provvisoria, senza imporre un nuovo moltiplicatore o equiparare l'evento all'ordine ordinario. La decisione 06.10 estende la convenzione esistente `university = N`. Resta da osservare in verifica integrata se livello nominale, effettivo, cantiere, pagamento e cooldown avanzano insieme. Il marcatore registra l'azione dello script, senza confermare la consegna del motore.
+
+**Confini.** Alice resta escluso tramite project_alice. L'overlay Loader lascia 6200 solo invocabile e non emette il marcatore di ingresso. Le sue costruzioni seguono buildings_ai (soglia 3× costo nominale, spesa minima 0,15, peso upgrade ×3). Il confine presuppone una partita coerente con il profilo, senza importare marcatori nativi in Loader. Il 6203 è indipendente per sede, spesa almeno 0,8, cooldown 4000 giorni, 2/4 prestigio e 0,2/0,1 anni di ricerca. Alice applica 365 volte il flusso giornaliero per la frazione di anno.
 
 ## 06-V
 
@@ -54,4 +65,138 @@ In `economy/demographics.hpp` e `demographics_templates.hpp`, con k = float32(1/
 
 Da radice eseguire `python -B -m unittest discover -s tools/deploy/tests -p test_alice_profile.py` e i [controlli Timeline](../TGC/docs/1966_extension_validator.md#run) con drift bidirezionale. La regressione culturale usa sorgenti selezionate dai cataloghi. Riscontro 06.06 su sei profili, Core 175/623, Timeline 300/856, residuo Alice 100/44 in Timeline. Verificati anche ordine e pesi rispetto alla base, condizioni e testi contro la matrice approvata. Il validator copre 233 invenzioni aggiuntive. L'audit passa da 0/1708/2987 a 0/1708/2990 per tre nuove osservazioni di disponibilità. Tutte le 856 invenzioni hanno un limite inferiore diagnostico. Non è una promessa di scoperta.
 
-**Checkpoint integrato.** Dopo deployment verificato della revisione da collaudare, generare e poi caricare separatamente gli scenari Alice Core e Timeline. Verificare categorie, indici successivi al file additivo, chiavi, chance e campi di radice. In V e Loader verificare caricamento, registrazione, resa dei testi e consumatori residui. La revisione può invalidare vecchi salvataggi. Nessun deployment o test live in 06.06.
+**Verifica.** La [matrice del laboratorio](deployment/runtime_lab_matrix.md) identifica le revisioni 06.09. I risultati dinamici precedono l'estensione 06.10. Per questa eseguire anche `python -B -m unittest discover -s tools/deploy/tests -p test_extender_profile.py`. I test controllano le condizioni e la forma degli effetti nei cataloghi. Nessuna osservazione di consegna è implicita.
+
+## 06-G · Immagini tecnologiche
+
+Riscontro statico 06.10 su tutti i cataloghi. La chiave è l'ID della tecnologia sotto `gfx/pictures/tech`, indipendente dal titolo localizzato. Nessun campo immagine esplicito nei due script. Il Core offre 35 DDS dedicati. Per i 25 livelli tardivi ci sono nove immagini nominate correttamente e sedici ID privi di risorsa dedicata. L'ordine di composizione non rinomina i file. Il TGA Timeline `social_psychology` punta alla tecnologia comune del 1910, non a `social_psychology_advanced` del 1939. Non spostarlo senza riesaminare il soggetto.
+
+Nel candidato Alice 9f0e14be, `src/parsing/cultures_parsing.cpp` considera TGA, DDS, PNG e altrimenti noimage.tga. `src/graphics/texture.cpp` tenta prima il DDS omonimo. Perciò il DDS Core prevale se valido, anche su social_psychology, e noimage.dds è il ripiego neutro. In V/Loader le risorse omonime con estensioni diverse coesistono. La verifica statica non dimostra l'ordine interno di decodifica né la resa dei mancanti. Per le altre coppie base/Core l'esame visivo conferma lo stesso soggetto.
+
+- Conservare aula scolastica, stampa di massa, assemblea internazionale, diffusione dei giornali e incontro accademico in `universal_education`, `mass_state_media`, `international_protocol`, `media_psychology` e `reformative_movements`. Il collegamento dell'ultimo è indiretto, ma compatibile con il dibattito scientifico.
+- Riesame proposto per `roaring_twenties` (ricevimento anziché sperimentazione artistica), `depression_expression` (festa anziché documentazione delle condizioni sociali), `scientific_philosophy` (sala di apparati e operatori senza legame leggibile con logica e linguaggio) e `urban_sociology` (paesaggio romantico già rappresentato in romanticism).
+- Senza risorsa dedicata sono i livelli 10–12 di estetica, filosofia, pensiero sociale e politico, più 9–12 di psicologia. Gli ID sono riportati nelle tabelle 06-R. L'assenza precede il cambio dei titoli. Nessuna sostituzione grafica in 06.10.
+
+## 06-R · Registro delle decisioni per ID
+
+[05-D05](technology_design.md#05-d05--motivazioni-per-famiglia) si applica al confronto fra `5b8a376ef` e `34a670a6d`, con i due sblocchi di `d86815d06`. I paragrafi 06-F/S/A/P/U forniscono fonti, consumatori e limiti. Le finestre indicano diffusione o studio possibile. I calendari dei livelli 8–12 sono ereditati, anche quando il titolo cambia. Non si presume una data universale di adozione. Per le voci prive di una fonte puntuale la cronologia resta un'interpretazione del periodo, senza attribuzione agli autori originali.
+
+**Lettura.** Per le invenzioni la terna confronta, in ordine, limite, chance e premio con la base. E indica struttura ereditata, R struttura rivista anche solo nei requisiti o nella collocazione, N nuova. Si confrontano i nodi numerici normalizzati di limit, chance e degli effetti, escluso news. Per le tecnologie la colonna riporta gli effetti diretti. Anno e costo base sono conservati. I prezzi rimangono provvisori per l'armonizzazione, come la curva di ricerca e la valutazione complessiva dei ritorni. Nessuna delle cifre rappresenta una misura storica.
+
+**Scale e controprove.**
+
+- **Quantificate** in 06-F/S/U sono le somme e i confronti a base costante, compresi i tagli filosofici scartati e la redistribuzione educativa. I cinque prezzi tardivi ordinari sommano 290 000 RP (40 + 50 + 56 + 68 + 76 mila). Psicologia somma 296 000 (40 + 50 + 60 + 70 + 76 mila). Lo scarto di 6 000 è ereditato. Riesaminarlo insieme al tempo residuo dopo l'ultimo sblocco.
+- **Prestigio.** Gli incrementi diretti di estetica 0,15/0,15/0,10/0,10/0,10 sommano 0,60 sul guadagno ammissibile. I premi condivisi sono distinti. I gradini osservati 5–10 per riconoscimenti circoscritti e 15–25 per filoni o programmi sono riferimenti relativi. I premi comuni da 30 a 50 restano sulla scala precedente. La scelta puntuale entro la fascia resta provvisoria dove manca una derivazione indipendente. Misurare il cumulo dopo la divisione tra scopritori.
+- **Capacità.** I programmi sociali tardivi aggiungono 0,08 + 0,03 + 0,06 = 0,17 educativo, sotto il singolo premio primario 0,20. Psicologia aggiunge direttamente 0,07 e tramite applicazioni 0,06. Gli incrementi da 0,01 amministrativo e 0,02–0,03 diplomatico dividono fra attuazione interna e negoziato i totali di 06-P. Un +0,01 di pluralità vale un punto prima del tetto in Alice. Due pressioni di riforma da 0,05 ripartiscono 0,10 fra mobilitazione e organizzazione. Sono verifiche di scala, non stime causali. Restano provvisori il rapporto fra capacità e pressione politica e il valore della repressione. I premi militari ereditati attendono il confronto con Esercito e Marina.
+- **Accesso.** Un acceleratore di +1 porta una base 2 a 3, +2 la raddoppia. A probabilità costante in Alice l'attesa passa da 50 a circa 33 o 25 prove. Base 1 consente una via lenta, dove un prerequisito assoluto escluderebbe intere traiettorie. Il +3 televisivo dopo il 1950 accelera la diffusione. Le soglie di coscienza e alfabetizzazione sono indicatori di contesto. I valori rivisti per analogia restano provvisori. Riesaminare se il primo accesso utile è sistematicamente oltre il periodo, se i tetti assorbono il premio o se il costo opportunità ribalta il confronto. Non duplicare il premio tramite un altro canale.
+
+Per le tecnologie E/R confronta gli effetti diretti esclusi area, anno, costo, leadership e IA. Nelle tabelle, t e i distinguono tecnologia e invenzione. Dopo la base, ogni addendo è indipendente. conN indica coscienza media almeno N, ts la scuola culturale, lib/fascist/communist l'ideologia al governo, order il valore nazionale ordine, lowL alfabetizzazione sotto 0,5, restricted stampa non libera, broadcast radio o TV, y1950 dal 1950. Nelle righe Timeline la tecnologia della riga precedente di tipo **T** è il genitore. Il limite è riportato per intero per rendere distinguibili requisiti e acceleratori. I collegamenti agli script a inizio pagina restano l'autorità sui dati.
+
+### Progressioni comuni ai sei profili
+
+I sette gradini di 06-F seguono `late_enlightenment_philosophy`, `idealism`, `empiricism`, `analytic_philosophy`, `phenomenology_n_hermeneutic`, `anti__rationalism` e `ontology`. La scala 0,50 per i primi tre e 1 per gli altri quattro è ereditata. Per 06-S il contributo diretto è 0,05 in `malthusian_thought`, 0,10 ciascuno da `positivism` a `social_alienation` passando per `functionalism`, `biologism` e `social_science`, poi 0,20 in `social_psychology`. Si sposta parte della capacità alle prime istituzioni scolastiche e si limita il salto finale, secondo il confronto di 06-S. Migrazione e sblocchi comuni restano ereditati. Le altre progressioni comuni non sono state ritarate.
+
+### Invenzioni comuni ai sei profili
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| `logical_positivism` | t:analytic_philosophy & year=1920 | 2 +2 t:ontology +1 i:logical_investigations | shared_prestige=30 | R/R/E | Finestra del Circolo di Vienna. Ontologia e indagini logiche accelerano la ricezione. |
+| `phenomenology` | t:phenomenology_n_hermeneutic | 2 +2 t:social_science +1 t:experimental_psychology | shared_prestige=40 | E/R/E | La tradizione ermeneutica basta. Sociologia e sperimentazione rendono più probabile il confronto. |
+| `futurism` | t:modernism & year=1908 | 2 +2 t:mass_culture_n_the_avant_garde | shared_prestige=50 | R/R/E | Modernismo e finestra 1908 sostituiscono il vincolo industriale. Il movimento di massa accelera. |
+| `quantum_theory` | t:anti__rationalism & t:electricity | 2 +2 t:electrical_power_generation +1 i:vacuum_tube | shared_prestige=50 | R/R/E | Presupposto sperimentale elettrico, con generazione e valvola come acceleratori. Nessun premio industriale. |
+| `state_education` | t:positivism | 1 +4 i:infant_schools | education_efficiency=0.08 | E/E/R | Il +4 privilegia la rete infantile già presente. Lo 0,08 anticipa il contributo pubblico senza una seconda tecnologia piena. |
+| `darwinism` | t:biologism & year=1858 | 2 +2 i:genetics_heredity +1 i:philosophy_of_language | education_efficiency=0.15 | R/R/R | Dibattito dal 1858. Con 0,15 si preserva la tappa cumulata 0,50 di 06-S. |
+| `experimental_social_psychology` | t:social_science | 2 +2 t:experimental_psychology +2 t:behaviorism | core_pop_consciousness_modifier=0.01 shared_prestige=5 | E/E/E | Distinguere metodo sperimentale e tecnologia sociale. Coscienza e riconoscimento restano separati. |
+| `scholarships` | t:social_science | 2 +2 i:high_schools +2 i:grammar_schools +1 i:state_education | education_efficiency=0.08 | R/R/R | Anticipo al livello del 1870. Le due reti scolastiche e lo Stato portano la chance da 2 a 7. |
+
+### Estetica · aesthetics · Timeline
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| **T** `roaring_twenties` | 1921 · 40000 RP | — | prestige=0.15 | E | Sperimentazione tra le due guerre. Art Deco ha una scheda dedicata. |
+| `post_surrealism` | t:roaring_twenties & year=1930 | 1 +2 i:surrealism | shared_prestige=15 | R/R/R | Seconda generazione. La diffusione surrealista facilita la scoperta. |
+| `art_deco` | t:roaring_twenties | 2 +1 i:modern_design | shared_prestige=15 | N/N/N | Prestigio delle arti decorative, distinto dalla riforma generale del design. |
+| **T** `depression_expression` | 1935 · 50000 RP | — | prestige=0.15 | E | Rappresentazione del lavoro e della crisi attraverso fotografia e cinema, senza presupporre una depressione nazionale. |
+| `documentary_photography` | t:depression_expression | 2 +1 t:urban_sociology | shared_prestige=10 plurality=0.01 | N/N/N | Serie fotografiche pubbliche e dibattito sulle condizioni di vita. |
+| **T** `documentary_realism` | 1950 · 56000 RP | — | prestige=0.10 | E | Astrazione e neorealismo come percorsi paralleli. Il nome di periodo non esige una guerra. |
+| `abstract_expressionism` | t:documentary_realism | 2 +1 i:surrealism | shared_prestige=25 | R/R/E | Spostare dal livello 8. L'influenza surrealista non è requisito. |
+| `documentary_realism_program` | t:documentary_realism | 2 +1 t:urban_sociology | shared_prestige=20 | E/R/R | Diffusione del cinema di strada dopo i primi esempi. L’osservazione urbana facilita. |
+| **T** `new_wave_realism` | 1962 · 68000 RP | — | prestige=0.10 | E | Distingue Pop, Op e Nouvelle Vague senza premiare la produzione industriale. |
+| `op_art` | t:new_wave_realism | 2 +1 t:cognitive_science | shared_prestige=15 | R/R/R | La percezione visiva accelera, senza vincolare l'estetica alla psicologia. |
+| `pop_art` | t:new_wave_realism | 2 +1 t:media_psychology | shared_prestige=20 | R/R/R | Diffusione internazionale, non nascita del movimento. |
+| `new_wave_realism_program` | t:new_wave_realism | 2 +2 i:documentary_realism_program | shared_prestige=25 | E/R/R | Premiare la circolazione di forme cinematografiche sperimentali. |
+| **T** `civic_media_institutions` | 1966 · 76000 RP | — | prestige=0.10 | E | Musica registrata e culture giovanili, con un filone concettuale distinto. |
+| `civic_media_institutions_program` | t:civic_media_institutions | 1 +2 i:op_art +1 i:pop_art | shared_prestige=15 plurality=0.01 | E/R/R | Idea e partecipazione del pubblico. La musica rimane nella tecnologia madre. |
+
+### Filosofia · philosophy · Timeline
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| **T** `scientific_philosophy` | 1921 · 40000 RP | — | increase_research=1.00 | E | Logica e linguaggio scientifico. Resa ereditata fino all’armonizzazione. |
+| `logical_atomism` | t:scientific_philosophy | 2 +1 i:theory_of_descriptions | shared_prestige=20 | E/R/R | Consolidamento di una corrente precedente. La teoria delle descrizioni facilita. |
+| `theory_of_descriptions` | t:scientific_philosophy | 3 | shared_prestige=15 | E/R/R | Mantenere come ricezione accademica. Anticipare la genesi richiederebbe una decisione Core. |
+| `uncertainty_principle` | t:scientific_philosophy & i:quantum_theory & year=1925 | 2 +1 t:electrical_power_generation | shared_prestige=25 | R/R/E | La fisica quantistica è obbligatoria. Evitare di premiare due volte electricity. Finestra di sviluppo della nuova meccanica. |
+| **T** `reformative_movements` | 1935 · 50000 RP | — | increase_research=1.00 | E | Critica delle teorie e analisi normativa. Resa ereditata fino all’armonizzazione. |
+| `critical_rationalism` | t:reformative_movements | 2 +1 i:logical_positivism | shared_prestige=20 | E/R/R | Il confronto critico favorisce la scoperta senza imporre adesione. |
+| `pure_theory_of_law` | t:reformative_movements | 2 +1 t:international_protocol | shared_prestige=15 | E/R/R | Mantenere l'analisi giuridica senza imporre una costituzione. |
+| **T** `applied_epistemology` | 1950 · 56000 RP | — | increase_research=0.50 | E | Spiegazione e semantica. Resa ereditata fino all’armonizzazione. |
+| `carnaps_semantics` | t:applied_epistemology | 2 +2 i:logical_positivism | shared_prestige=15 | R/R/R | Distinguere l'analisi dei linguaggi dalla scuola empirista. Conservare il riferimento narrativo a Carnap. |
+| `applied_epistemology_program` | t:applied_epistemology | 2 +2 i:carnaps_semantics | shared_prestige=15 education_efficiency=0.02 | E/R/R | Premiare la trasmissione didattica dei modelli, senza duplicare la semantica. |
+| **T** `systems_philosophy` | 1962 · 68000 RP | — | increase_research=0.50 | E | Sistemi e cambiamenti di paradigma. Resa ereditata fino all’armonizzazione. |
+| `systems_philosophy_program` | t:systems_philosophy | 2 +1 i:critical_rationalism | shared_prestige=20 plurality=0.01 | E/R/R | Mutamento delle convenzioni disciplinari, distinto dalla teoria dei sistemi. |
+| `general_systems_theory` | t:systems_philosophy | 2 +1 t:cognitive_science | shared_prestige=15 | N/N/N | Trasferimento di modelli fra discipline, distinto dalla storia dei paradigmi. |
+| **T** `pragmatic_systems_theory` | 1966 · 76000 RP | — | increase_research=0.50 | E | Conoscenza tacita e programmi di ricerca. Resa ereditata fino all’armonizzazione. |
+| `pragmatic_systems_theory_program` | t:pragmatic_systems_theory | 2 +2 i:systems_philosophy_program | shared_prestige=25 education_efficiency=0.01 | E/R/R | Valutare serie di teorie. La ricezione è possibile già nel periodo del livello 12. |
+
+### Pensiero sociale · social_thought · Timeline
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| **T** `urban_sociology` | 1919 · 40000 RP | — | education_efficiency=0.10 | R | Riduce il salto di 0,50. Elimina la migrazione coloniale senza nesso diretto. |
+| `chicago_school` | t:urban_sociology | 2 +2 t:social_psychology +1 ts +1 lib | plurality=0.02 | E/E/R | Il predecessore remoto rende usuale il +2. Mantenerlo per continuità, senza dipendenza dall'invenzione omonima. |
+| **T** `universal_education` | 1936 · 50000 RP | — | education_efficiency=0.20 max_university=1 | R | Estensione secondaria. Sopprimere anche qui colonial_migration. Nessuna iscrizione automatica. |
+| `modern_primary_education` | t:universal_education | 2 +1 ts +1 lib | education_efficiency=0.20 plurality=0.05 | E/E/E | Premio e chance originali. Accessibile direttamente da Universal Education. |
+| `modern_secondary_education` | t:universal_education | 2 +1 ts +1 lib | education_efficiency=0.30 plurality=0.05 | E/E/E | Premio e chance originali. Accessibile direttamente da Universal Education. |
+| `professional_educators` | t:universal_education | 2 +1 ts +1 lib | education_efficiency=0.50 | E/E/E | Premio e chance originali. Accessibile direttamente da Universal Education. |
+| **T** `public_school_networks` | 1950 · 56000 RP | — | education_efficiency=0.20 | R | Coordinamento delle scuole e istruzione adulta. Capacità non vincolata al tipo di regime. |
+| `public_school_networks_program` | t:public_school_networks | 2 +2 i:professional_educators +1 lowL | education_efficiency=0.08 | E/R/R | Corsi serali e seconda opportunità, senza incremento istantaneo di literacy. |
+| **T** `comparative_education_systems` | 1962 · 68000 RP | — | education_efficiency=0.10 | R | Pianificazione e accessibilità. La comparazione non garantisce una riforma. |
+| `comparative_education_systems_program` | t:comparative_education_systems | 2 +1 i:modern_primary_education +1 lowL | administrative_efficiency=0.01 education_efficiency=0.03 | E/R/R | Pianificazione della rete. Nessun servizio gratuito garantito. |
+| **T** `universal_civic_schooling` | 1966 · 76000 RP | — | education_efficiency=0.10 max_university=1 | R | Università di massa e istituti tecnici superiori. Nessun livello extra nella proposta base. |
+| `universal_civic_schooling_program` | t:universal_civic_schooling | 2 +2 i:modern_secondary_education | education_efficiency=0.06 shared_prestige=10 | E/R/R | Istruzione tecnica superiore, senza conversione diretta in impiegati. |
+
+### Pensiero politico · political_thought · Timeline
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| **T** `mass_state_media` | 1919 · 40000 RP | — | max_national_focus=1 administrative_efficiency=0.01 | R | Reti di comunicazione e coordinamento degli uffici. Il beneficio amministrativo resta ai piccoli. |
+| `fascist_corporativism` | t:mass_state_media & fascist | 2 +2 order | plurality=0.01 | R/R/R | Condizionare al governo fascista. Rappresentare il dibattito sulla rappresentanza professionale. Eliminare i premi generalizzati contro i ribelli. Valutare evento se si vuole l'adozione. |
+| **T** `international_protocol` | 1939 · 50000 RP | — | max_national_focus=1 diplomatic_points=0.05 | R | Scambi e soccorso internazionale senza imporre organizzazioni. |
+| `human_rights_movements` | t:international_protocol | 2 +1 con3 +1 con5 +1 con7 +1 lib | radice political_reform_desire=0.05 | E/E/R | Pressione sulle riforme, senza concessione. Ridurre il cumulo. |
+| **T** `multilateral_diplomatic_forums` | 1950 · 56000 RP | — | max_national_focus=1 diplomatic_points=0.05 | R | Capacità di negoziare in conferenza distinta dall'adesione. |
+| `human_rights_organizations` | t:multilateral_diplomatic_forums & i:human_rights_movements | 2 +1 con5 +1 lib | radice political_reform_desire=0.05 | R/R/R | Passaggio da movimento a reti organizzate. Non crea un ente o un trattato. |
+| `multilateral_diplomatic_forums_program` | t:multilateral_diplomatic_forums | 2 +1 t:media_psychology | diplomatic_points=0.03 | E/R/R | Capacità di negoziato multilingue. Nessuna adesione forzata. |
+| **T** `treaty_institutionalism` | 1962 · 68000 RP | — | max_national_focus=1 administrative_efficiency=0.01 | R | Registrazione e attuazione interna degli impegni. |
+| `treaty_institutionalism_program` | t:treaty_institutionalism | 2 +1 i:multilateral_diplomatic_forums_program | diplomatic_points=0.02 administrative_efficiency=0.01 | E/R/R | Prassi e garanzie diplomatiche. Non impone la ratifica di una convenzione. |
+| **T** `rules_based_diplomatic_order` | 1966 · 76000 RP | — | max_national_focus=1 diplomatic_points=0.05 | R | Accordi durevoli e autodeterminazione, senza decolonizzazione automatica. |
+| `rules_based_diplomatic_order_program` | t:rules_based_diplomatic_order | 2 +1 i:human_rights_movements | diplomatic_points=0.02 plurality=0.01 | E/R/R | Trattazione internazionale dell'autodeterminazione senza trasferimenti territoriali. |
+
+### Psicologia · psychology · Timeline
+
+| ID | Accesso | Chance | Premio | Origine | Motivazione |
+|---|---|---|---|---|---|
+| **T** `media_psychology` | 1919 · 40000 RP | — | regular_experience_level=10 reinforce_rate=0.1 | E | Attenzione e persuasione. Conservare la progressione militare originaria. Nessun premio RP. |
+| `national_tv_networks` | t:media_psychology & i:vacuum_tube & year=1936 | 1 +2 i:national_radio_networks +3 y1950 | radice core_pop_consciousness_modifier=0.01 | R/R/R | Separare la diffusione televisiva dalla radio e rimuovere la penalità automatica alla repressione. Nessuna fabbrica. |
+| `radio_tv_propaganda` | t:media_psychology & broadcast & restricted | 1 +2 fascist +2 communist +1 i:national_tv_networks | suppression_points_modifier=0.05 | R/R/R | Radio sufficiente. La restrizione della stampa è un indicatore imperfetto. Premio permanente solo come tecnica acquisita. |
+| **T** `social_psychology_advanced` | 1939 · 50000 RP | — | regular_experience_level=10 reinforce_rate=0.1 | E | Organizzazione e selezione. Conservare la progressione militare originaria. Nessun premio RP. |
+| `mass_opinion_research` | t:social_psychology_advanced | 2 +2 i:chicago_school +1 con4 | plurality=0.01 shared_prestige=5 | E/E/R | Il metodo campionario riceve prestigio e pluralità. Rimosso il +0,01 RP per evitare un premio generico alla ricerca. |
+| `applied_social_psychology` | t:social_psychology_advanced | 2 +2 i:mass_opinion_research +1 con5 | education_efficiency=0.02 | E/E/R | Distinguerla dal titolo della tecnologia. Rimuovere la coscienza non pertinente. |
+| `mass_psychometrics` | t:social_psychology_advanced | 2 +1 t:behaviorism +1 i:mass_opinion_research | shared_prestige=10 | R/R/R | Selezione su larga scala al livello 9. Riconoscimento professionale senza ulteriore esperienza. |
+| **T** `cognitive_science` | 1956 · 60000 RP | — | regular_experience_level=10 reinforce_rate=0.1 education_efficiency=0.02 | E | Memoria, percezione ed ergonomia. Conservare la progressione militare originaria. Nessun premio RP. |
+| **T** `applied_cognitive_policy` | 1964 · 70000 RP | — | regular_experience_level=10 education_efficiency=0.03 | R | Apprendimento e valutazione. Conservare la progressione militare originaria. Nessun premio RP. |
+| `cognitive_behavioral_therapy` | t:applied_cognitive_policy | 2 +1 con4 | shared_prestige=15 | R/R/R | Non retrodatare la sintesi cognitivo-comportamentale completa. Niente pluralità automatica. |
+| `evidence_based_education` | t:applied_cognitive_policy | 2 +2 i:mass_psychometrics | education_efficiency=0.04 | E/E/R | Confronto sperimentale di metodi didattici, evitando una denominazione programmatica recente. |
+| `mass_media_literacy` | t:applied_cognitive_policy | 2 +1 con5 +1 i:national_tv_networks | plurality=0.01 | E/R/R | Rimuovere il premio di repressione. La lettura critica sostiene il confronto pubblico. |
+| **T** `behavioral_systems_analysis` | 1966 · 76000 RP | — | education_efficiency=0.02 plurality=0.01 | R | Valutazione delle politiche e dibattito pubblico. Conservare la progressione militare originaria. Nessun premio RP. |
+| `policy_feedback_institutes` | t:behavioral_systems_analysis | 2 +2 i:evidence_based_education | administrative_efficiency=0.01 | E/E/R | Il +0,01 amministrativo sostituisce il +0,01 RP per rappresentare la valutazione delle politiche senza imporre un istituto. |
+| `social_impact_modeling` | t:behavioral_systems_analysis | 2 +1 con5 +1 i:policy_feedback_institutes | plurality=0.01 shared_prestige=10 | E/R/R | Eliminare il premio di repressione. Dibattito su conseguenze distributive. |

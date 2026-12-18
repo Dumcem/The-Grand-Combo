@@ -41,7 +41,7 @@ Riesaminare tutte le aggiunte e variazioni Timeline, comprese le [tre compensazi
 
 ## 05-D05 — Motivazioni per famiglia
 
-- [06 · Cultura e capacità scientifica](culture_design.md) — configurazione 06.05 attuata in 06.06, contratti, prove e riesami.
+- [06 · Cultura e capacità scientifica](culture_design.md) — configurazione 06.05, automazione 06.10 e [registro per ID](culture_design.md#06-r--registro-delle-decisioni-per-id).
 
 Aggiungere le successive famiglie con lo stesso criterio. Identificare ramo, area, tipo e ID stabili, composizioni e revisioni. Raggruppare le progressioni con una motivazione comune e spiegare le eccezioni. Tenere distinti i seguenti elementi.
 

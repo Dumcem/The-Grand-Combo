@@ -132,6 +132,8 @@ Vanilla definitions when the submod is active.
 
 ## Additive and asset carrier files
 
+- `events/TGC_University_Expansion.txt` adds native province event 6204 for levels 7 and 8. Keep the two late technology references out of Core. The Loader overlay does not seed the handoff and Alice is excluded. See [06-U](../../docs/culture_design.md#06-u).
+
 The following entries are not full textual overrides like `common/buildings.txt`,
 `technologies/*.txt`, or `interface/*.gfx`. Some are purely additive 1966-layer
 files, while others are asset carriers or replacement assets that can share a
