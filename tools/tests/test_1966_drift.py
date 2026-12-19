@@ -9,11 +9,32 @@ import unittest
 
 CHECKER = Path(__file__).resolve().parents[2] / "TGC/tools/check_1966_submod_drift.py"
 sys.path.insert(0, str(CHECKER.parent))
-from check_1966_submod_drift import timeline_recap_lines
+from check_1966_submod_drift import timeline_recap_lines, university_transition
 from lib_1966_campaign import DECISIONS
 
 
 class DriftTests(unittest.TestCase):
+    def test_university_expansion_requires_the_exact_owner_and_both_limits(self):
+        for path, block, field, low, high in (
+            ("common/buildings.txt", "university = { type = university", "max_level", 6, 8),
+            ("interface/province_interface.gfx",
+             'spriteTypes = { spriteType = { name = "GFX_province_university_strip"', "noOfFrames", 7, 9),
+        ):
+            with self.subTest(path=path):
+                def lines(value, owner=block):
+                    return [owner, f"{field} = {value}", "}" * owner.count("{")]
+
+                core, late = lines(low), lines(high)
+                self.assertEqual(university_transition(path, core, core, late), (2, 2))
+                self.assertIsNone(university_transition(path, late, core, late))
+                self.assertIsNone(university_transition(path, core, late, late))
+                self.assertIsNone(university_transition(path, core, core, lines(high + 1)))
+                self.assertIsNone(university_transition(path, core, core, late + late))
+                bank = block.replace("university", "bank")
+                self.assertIsNone(university_transition(path, core, lines(low, bank), lines(high, bank)))
+                self.assertEqual(university_transition(path, core, lines(low, bank) + core,
+                                                       lines(high, bank) + late), (5, 5))
+
     def test_recap_exception_follows_the_year_and_stays_on_its_own_path(self):
         repo = CHECKER.parents[2]
         core = (repo / "TGC" / DECISIONS).read_text(encoding="ascii").splitlines()

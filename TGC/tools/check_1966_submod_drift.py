@@ -25,7 +25,7 @@ from pathlib import Path
 from typing import Iterable
 
 from lib_1966_campaign import DECISIONS, recap_decisions, validate_recap_decisions
-from lib_1966_parser import ScriptError, parse_script, unique_definitions
+from lib_1966_parser import ScriptError, member, parse_script, scalar, unique_definitions
 
 DEFAULT_CORE_ROOT = "TGC"
 DEFAULT_TIMELINE_ROOT = "TGC_Timeline_1966"
@@ -112,6 +112,46 @@ def timeline_recap_lines(relpath: str, core_lines: list[str], timeline_lines: li
     except ValueError:
         return set()
     return set(map(normalize_line, timeline_lines)) - set(map(normalize_line, core_lines))
+
+
+# 06-U: each strip includes the unbuilt frame. Never exempt the same
+# numbers on another building, sprite, or line in the same diff.
+UNIVERSITY_FIELDS = {
+    "common/buildings.txt": ("max_level", "6", "8"),
+    "interface/province_interface.gfx": ("noOfFrames", "7", "9"),
+}
+
+
+def university_transition(relpath, core, before, after):
+    """Return old/new line numbers only for the approved Timeline expansion."""
+    if relpath not in UNIVERSITY_FIELDS:
+        return None
+    field, original, expanded = UNIVERSITY_FIELDS[relpath]
+
+    def position(lines, expected):
+        roots = parse_script("\n".join(lines), file=relpath).definitions
+        if field == "max_level":
+            node, = [n for n in roots if n.key == "university"]
+            if scalar(node, "type") != "university":
+                return None
+        else:
+            node, = [n for root in roots if root.keyword == "spritetypes"
+                     for n in root.children if n.keyword == "spritetype"
+                     and scalar(n, "name") == "GFX_province_university_strip"]
+        entry = member(node, field, required=True)
+        line = entry.start.line
+        if normalize_line(lines[line - 1]) == f"{field} = {expected}" and scalar(node, field) == expected:
+            return line
+        return None
+
+    try:
+        old = position(before, original)
+        new = position(after, expanded)
+        if old and new and position(core, original):
+            return old, new
+    except ValueError:
+        pass  # Missing, duplicate or malformed definitions get the normal drift checks.
+    return None
 
 
 def read_text_lines(path: Path) -> list[str]:
@@ -406,6 +446,17 @@ def check_one_reverse(relpath: str, core_root: Path, timeline_root: Path, base_r
     core_lines = read_text_lines(core_path)
     timeline_lines = read_text_lines(timeline_path)
     core_norm_set = {normalize_line(line) for line in core_lines if is_substantive(line)}
+
+    if relpath in UNIVERSITY_FIELDS and added_lines and removed_lines:
+        baseline = run_git(["show", f"{base_ref}:{timeline_path.as_posix()}"])
+        if not baseline.returncode:
+            pair = university_transition(relpath, core_lines, baseline.stdout.split("\n"), timeline_lines)
+            if pair and pair[0] in dict(removed_lines) and pair[1] in dict(added_lines):
+                old, new = pair
+                diagnostics.append(Diagnostic("INFO", relpath, "06-U: Timeline university expansion",
+                                              [dict(removed_lines)[old], dict(added_lines)[new]]))
+                removed_lines = [(i, s) for i, s in removed_lines if i != old]
+                added_lines = [(i, s) for i, s in added_lines if i != new]
 
     context = reverse_definition_context(relpath, core_root, timeline_path, base_ref, timeline_lines) if added_lines or removed_lines else None
     if (added_lines or removed_lines) and Path(relpath).parent.as_posix() in {"technologies", "inventions"} and context is None:
