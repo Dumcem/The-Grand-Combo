@@ -56,3 +56,11 @@ Aggiungere le successive famiglie con lo stesso criterio. Identificare ramo, are
 - **Risultato verificato** con metodo ripetibile, profili, esiti, limiti, ipotesi residue e condizioni di riesame.
 
 Aggiornare la motivazione insieme alla decisione. Affidare gli stati superati alla cronologia Git, conservando le prove utili alla riproduzione e alla prevenzione delle regressioni.
+
+## 07-D01 — Capacità e livelli infrastrutturali
+
+La famiglia infrastrutturale conserva un massimo fisico configurabile M per edificio. Otto è il valore ferroviario attuale di Timeline, sei quello Core. Il numero di tecnologie e il massimo fisico possono differire. Nessuna decisione sulle date, sui premi o sul prossimo massimo.
+
+Per aprire un cantiere ordinario al livello L occorrono sia L < M sia L + p < N, dove p è la penalità territoriale e N la capacità nazionale. Con M=8, L=7 e p=1, passare da N=8 a N=9 rende possibile l'ottavo livello. Lo stesso premio in pianura non consente il nono. Saturare N a M eliminerebbe il beneficio nei territori difficili. A consegna si ricontrollano M e N del proprietario, senza ricalcolare p. Si mantengono gli edifici acquisiti superiori ai limiti e il vincolo universitario. La costruzione ferroviaria ordinaria ammette più siti nello stesso stato.
+
+Le concessioni speciali nella capitale devono poter raggiungere anche paesi privi di tecnologia ferroviaria. Il confronto mondiale, quando richiesto, riguarda le capacità dei paesi esistenti. Il [registro tecnico](rebaseline_backlog.md#industria-07) distingue le verifiche sui motori. Prima di scegliere nuovi livelli stimare separatamente il beneficio per terreno, i modificatori cumulati, la persistenza e le risorse grafiche per entrambi i profili. Il calo di capacità alla ricarica osservato in V1 obbliga a riesaminare la collocazione dei premi prima di fissare il calendario.
