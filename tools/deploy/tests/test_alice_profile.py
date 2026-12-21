@@ -115,6 +115,63 @@ class AliceProfileTests(unittest.TestCase):
         assert descriptor_values(text, "replace_path") == descriptor_values(core_text, "replace_path")
         assert not descriptor_values(text, "load") and "dependencies" not in text
 
+    def test_railway_activation_precedes_all_increments(self):
+        # V1: 3.04 can reset national capacity to one on activation during reload.
+        # This checks script placement. Engine order and persistence require a runtime probe.
+        chain = "first_railroads industrial_railroads the_iron_horse commercial_railroads arteries_of_commerce autobahn".split()
+        base = "experimental_railroad early_railroad iron_railroad steel_railroad integral_rail_system limited_access_roads".split()
+        extra = ("high_ways_free_ways interstate_roads national_highway_system arterial_logistics_planning "
+                 "containerized_freight_networks integrated_freight_corridors").split()
+        parsed = {}
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                techs, inventions, awards = [], [], []
+                for path, source in files.items():
+                    kind = path.split("/")[0]
+                    if kind not in ("technologies", "inventions") or not path.endswith(".txt"):
+                        continue
+                    if source not in parsed:
+                        parsed[source] = nodes(source)
+                    for item in parsed[source]:
+                        if kind == "technologies" and scalar(item, "area") == "tech_infrastructure":
+                            techs.append(item.keyword)
+                            if item.keyword == base[0]:
+                                self.assertIn("railroad", [n.value for n in item.children
+                                                           if n.keyword == "activate_building"])
+                            elif item.keyword in extra and "1966" in profile:
+                                self.assertEqual(scalar(item, "max_railroad"), "1")
+                        if kind == "inventions" and item.keyword in chain:
+                            inventions.append(item)
+                        for field in walk(item.children):
+                            if field.keyword == "max_railroad" or (
+                                    field.keyword == "activate_building" and field.value == "railroad"):
+                                awards.append((kind, item.keyword, field.keyword, field.value))
+                later = extra if "1966" in profile else []
+                self.assertEqual(techs, base + (later or extra[:1]))
+                self.assertEqual([inv.keyword for inv in inventions], chain)
+                expected = [("technologies", base[0], "activate_building", "railroad")]
+                expected.extend(("technologies", name, "max_railroad", "1") for name in later)
+                expected.extend(("inventions", name, "max_railroad", "1") for name in chain[1:])
+                self.assertCountEqual(awards, expected)
+                for i, inv in enumerate(inventions):
+                    sections = {n.keyword: n for n in inv.children}
+                    self.assertEqual(scalar(sections["limit"], base[i]), "1")
+                    if i:
+                        self.assertEqual(scalar(sections["effect"], "max_railroad"), "1")
+                        self.assertIn(chain[i - 1], [n.value for n in walk(sections["chance"].children)
+                                                     if n.keyword == "invention"])
+                    else:
+                        self.assertFalse(sections["effect"].children)
+                reform, = (n for n in walk(nodes(files["common/issues.txt"])) if n.keyword == "yes_transport_improv")
+                steps = [n for n in walk(reform.children) if n.keyword in (
+                    "can_build_railway_in_capital", "activate_technology", "build_railway_in_capital")]
+                self.assertEqual([n.keyword for n in steps], [
+                    "can_build_railway_in_capital", "activate_technology", "build_railway_in_capital"])
+                self.assertEqual(steps[1].value, base[0])
+                for check in (steps[0], steps[2]):
+                    self.assertEqual(scalar(check, "in_whole_capital_state"), "yes")
+                    self.assertEqual(scalar(check, "limit_to_world_greatest_level"), "yes")
+
     def test_six_profiles_carry_safe_recaps_and_share_the_nominal_dates(self):
         for profile, files in self.inventories.items():
             with self.subTest(profile=profile):
