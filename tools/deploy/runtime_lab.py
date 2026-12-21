@@ -13,11 +13,14 @@ import struct
 import subprocess
 import sys
 import threading
+import time
+import zipfile
+from ctypes import wintypes
 from tempfile import TemporaryDirectory
 from uuid import UUID, uuid4
 from xml.etree import ElementTree
 
-from deploy_tgc import DeploymentError, EXPECTED_ORIGIN, descriptor_values, digest, no_links, snapshot, utc
+from deploy_tgc import DeploymentError, EXPECTED_ORIGIN, descriptor_values, digest, no_links, relative, snapshot, utc
 from snapshot_runtime_paths import capture
 
 PROFILES = {
@@ -85,7 +88,11 @@ def host_check(args):
     if config.exists():
         request = read_json(config)
         if request.get("case") == "sandbox-config":
-            mounts = [("lab-input", str(lab / "baselines" / safe_id(request["baseline"]) / "input")),
+            location = lab / "baselines" / safe_id(request["baseline"]) / "input"
+            if "archive_sha256" in request:
+                require(re.fullmatch("[0-9a-f]{64}", request["baseline_sha256"]), "Invalid packed key")
+                location = lab / "baselines/lab-packs" / request["baseline_sha256"] / "input"
+            mounts = [("lab-input", str(location)),
                       ("lab-request", str(lab / "transfer" / args.run / "request"))]
             if key := request.get("cache_key"):
                 require(re.fullmatch(r"[0-9a-f]{64}", key), "Invalid cache key in session")
@@ -195,6 +202,50 @@ def verify_package(game, files, revision_id, version):
     return fingerprint
 
 
+def packed_inputs(lab, inputs, inventory, request):
+    """Reuse an immutable transport. The expanded inventory remains authoritative."""
+    root = no_links(lab / "baselines" / "lab-packs")
+    root.mkdir(exist_ok=True)
+    key = request["baseline_sha256"]
+    entry = no_links(root / key)
+    if not entry.exists():
+        with TemporaryDirectory(dir=root) as tmp:
+            staging = directory(tmp) / "entry"
+            payload = staging / "input"
+            payload.mkdir(parents=True)
+            shutil.copytree(inputs / "tools/Python", payload / "tools/Python")
+            with zipfile.ZipFile(payload / "baseline.zip", "x", strict_timestamps=False) as archive:
+                for name in inventory["dirs"]:
+                    archive.mkdir(name)
+                for name in inventory["files"]:
+                    archive.write(no_links(inputs / name), name)
+            save_json(staging / "receipt.json", snapshot(payload))
+            staging.rename(entry)
+    payload = directory(entry / "input")
+    packed = snapshot(payload)
+    require(packed == read_json(entry / "receipt.json"), "Damaged transport")
+    bootstrap = {k: v for k, v in inventory["files"].items() if k.startswith("tools/Python/")}
+    require({k: v for k, v in packed["files"].items() if k != "baseline.zip"} == bootstrap
+            and all((payload / k).stat().st_nlink == 1 for k in packed["files"]), "Unexpected bootstrap files")
+    request["archive_sha256"] = packed["files"]["baseline.zip"]["sha256"]
+    return payload
+
+
+def expand_inputs(inputs, workspace, expected):
+    archive = workspace / "baseline.zip"
+    with no_links(archive).open("xb") as target, no_links(inputs / archive.name).open("rb") as source:
+        shutil.copyfileobj(source, target, 1024 * 1024)
+    require(snapshot(archive)["files"][""]["sha256"] == expected, "Transport changed")
+    expanded = workspace / "Inputs"
+    expanded.mkdir()
+    with zipfile.ZipFile(archive) as package:
+        for item in package.infolist():
+            relative(item.filename.removesuffix("/"))
+            require(item.compress_type == zipfile.ZIP_STORED, "Unexpected transport compression")
+        package.extractall(expanded)
+    return expanded
+
+
 def sandbox_config(args):
     lab = directory(args.lab_root)
     check_profile(args.engine, args.profile)
@@ -212,7 +263,9 @@ def sandbox_config(args):
                "baseline_sha256": digest(input_snapshot)}
     if getattr(args, "command", None) == "prepare":
         require(request["baseline_sha256"] == args.baseline_sha256, "Unqualified baseline digest")
-        game = directory(inputs / "games" / request["game"])
+        native = args.task == "startup"
+        require(not native or (args.engine == "victoria2" and not args.vgpu), "Native startup requires WARP")
+        game = directory(inputs / "games" / ("Shared" if native else request["game"]))
         for name in ("checkout.bundle", "tools/Python/python.exe", "tools/Git/cmd/git.exe"):
             require((inputs / name).is_file(), f"Missing runtime input: {name}")
         binary = game / ("launch_alice.exe" if args.engine == "alice" else "v2game.exe")
@@ -230,7 +283,12 @@ def sandbox_config(args):
             request.update(engine_role="adopted" if adopted else "candidate",
                            scenario_version=args.scenario_version)
         else:
-            require(args.task == "deploy" and args.engine_revision == "3.04", "Expected Victoria II 3.04 deploy")
+            require(args.task in ("deploy", "startup") and args.engine_revision == "3.04", "Expected Victoria II 3.04")
+            if native:
+                require(request["engine_sha256"] == "62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648"
+                        and (inputs / "native/redist").is_dir(), "Unqualified native executable or dependencies")
+    if getattr(args, "packed", False):
+        inputs = packed_inputs(lab, inputs, input_snapshot, request)
     cache_mount = []
     if args.cache_key:
         require(args.engine == "alice" and re.fullmatch(r"[0-9a-f]{64}", args.cache_key),
@@ -308,6 +366,8 @@ def guest_deploy(_args):
     inputs = directory(Path(r"C:\TGCInput"))
     evidence = workspace / "Evidence"
     evidence.mkdir()
+    if "task" in request:
+        shutil.copyfile(no_links(workspace / "admission.json"), evidence / "admission.json")
     summary = {**request, "case": "guest-deploy", "status": "fail", "phases": {}, "utc": utc()}
     try:
         stage_and_deploy(request, workspace, inputs, evidence, summary)
@@ -322,9 +382,14 @@ def stage_and_deploy(request, workspace, inputs, evidence, summary):
         if request.get("task"):
             print(json.dumps(dict(step=step, utc=utc(), pid=os.getpid())), flush=True)
 
+    if request.get("archive_sha256"):
+        progress("unpack")
+        inputs = expand_inputs(inputs, workspace, request["archive_sha256"])
     progress("baseline")
     inventory = snapshot(inputs)
     require(digest(inventory) == request["baseline_sha256"], "Guest baseline differs from request")
+    if request.get("archive_sha256"):
+        os.environ["PATH"] = str(inputs / "tools/Git/cmd") + ";" + os.environ["PATH"]
     progress("checkout")
     bundle = no_links(inputs / "checkout.bundle")
     repo = no_links(workspace / "Checkout")
@@ -339,15 +404,33 @@ def stage_and_deploy(request, workspace, inputs, evidence, summary):
             subprocess.run(["git", *command], stdout=log, stderr=subprocess.STDOUT, check=True, timeout=3600)
     require(revision(repo, "HEAD") == request["commit"], "Guest checkout revision mismatch")
     name = ROOTS[request["profile"]]
-    source_game = directory(inputs / "games" / name)
-    prefix = f"games/{name}/"
+    native = request.get("task") == "startup"
+    source_name = "Shared" if native else name
+    source_game = directory(inputs / "games" / source_name)
+    prefix = f"games/{source_name}/"
     source_snapshot = {"kind": "directory",
                        "files": {k[len(prefix):]: v for k, v in inventory["files"].items() if k.startswith(prefix)},
                        "dirs": [k[len(prefix):] for k in inventory["dirs"] if k.startswith(prefix)]}
     game = no_links(workspace / "Games" / name)
     progress("game-copy")
     shutil.copytree(source_game, game)
+    progress("game-verify")
     require(snapshot(game) == source_snapshot, "Guest game copy differs from baseline")
+    if native:
+        redist = directory(inputs / "native/redist")
+        shutil.copytree(redist, workspace / "redist")
+        require(snapshot(redist) == snapshot(workspace / "redist"), "Redist copy mismatch")
+        if name != "Shared":
+            loader = directory(inputs / "native/loader")
+            for key, entry in inventory["files"].items():
+                if key.startswith("native/loader/"):
+                    path = key.removeprefix("native/loader/")
+                    dest = no_links(game / path)
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    require(not dest.exists(), "Loader overlaps game")
+                    shutil.copyfile(no_links(loader / path), dest)
+                    require(snapshot(dest)["files"][""] == entry, "Loader copy mismatch")
+            require((game / "dinput8.dll").is_file(), "Loader missing")
     if name != "Shared":
         user_data = no_links(workspace / "UserData" / name)
         user_data.mkdir(parents=True)
@@ -494,6 +577,216 @@ def guest_alice_build(_args):
     return result
 
 
+def restore_alice(request, deployment, evidence):
+    entry = directory(Path(r"C:\TGCScenarioEntry"))
+    receipt = read_json(entry / "receipt.json")
+    identity = receipt["identity"]
+    require(digest(identity) == request["cache_key"] and identity["manifest_sha256"] == deployment["manifest_sha256"],
+            "Cached scenario differs from deployment")
+    for key in ("profile", "commit", "baseline_sha256", "engine_revision", "engine_sha256",
+                "package_sha256", "scenario_version"):
+        require(identity[key] == request[key], f"Wrong cached {key}")
+    game = directory(Path(r"C:\TGC-Lab\Games\Shared"))
+    mask = alice_lab_mask(game, request["profile"])
+    require(identity["scenario_parameters"] == dict(auto_build=True, mask=mask), "Wrong cached parameters")
+    source = directory(entry / "payload")
+    require(snapshot(source) == receipt["payload"], "Damaged mounted cache")
+    match_scenario(identity, receipt["payload"])
+    name = identity["scenario"]
+    require(name == "tgc-lab-" + request["profile"].replace("+", "-") + ".bin", "Wrong scenario filename")
+    documents = known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7") / "Project Alice"
+    target = no_links(documents / "scenarios" / name)
+    require(not target.exists() and not saved_files(documents), "Nonempty guest scenario or saves")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source / name, target)
+    header = scenario_header(target, game, request["profile"], request["scenario_version"])
+    info = snapshot(target)["files"][""]
+    require(info == receipt["payload"]["files"][name] and header["roots"] == identity["roots"]
+            and header["checksum"] == identity["scenario_checksum"], "Restored scenario mismatch")
+    if (source / "bookmarks").exists():
+        saves = documents / "saved games"
+        shutil.copytree(source / "bookmarks", saves, dirs_exist_ok=True)
+        require(snapshot(saves) == snapshot(source / "bookmarks"), "Bookmark mismatch")
+    result = dict(request, status="reused", scenario=name, scenario_file=info, header=header,
+                  manifest_sha256=deployment["manifest_sha256"], scenario_parameters=identity["scenario_parameters"])
+    save_json(evidence / "alice-build-summary.json", result)
+    return result
+
+
+def saved_files(documents):
+    # Alice creates empty per-mod folders on first load, even without entering a campaign.
+    inventory = snapshot(documents / "saved games")
+    require(inventory["kind"] in ("directory", "absent"), "Invalid save directory")
+    return inventory.get("files", {})
+
+
+def load_alice(request, generated, evidence):
+    """Observe the initial responsive window, then close only this process."""
+    game = directory(Path(r"C:\TGC-Lab\Games\Shared"))
+    documents = known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7") / "Project Alice"
+    scenario = no_links(documents / "scenarios" / generated["scenario"])
+    executable = no_links(game / "Alice.exe")
+    saved = saved_files(documents)
+    require(snapshot(scenario)["files"][""] == generated["scenario_file"], "Scenario changed before load")
+    result = dict(request, status="fail", scenario_file=generated["scenario_file"],
+                  manifest_sha256=generated["manifest_sha256"], binary=snapshot(executable)["files"][""])
+    process = None
+    window = None
+    user32 = ctypes.windll.user32
+    callback_type = ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
+    user32.EnumWindows.argtypes = [callback_type, wintypes.LPARAM]
+    user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+    user32.GetClassNameW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    user32.IsWindowVisible.argtypes = [wintypes.HWND]
+    user32.SendMessageTimeoutW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+                                          wintypes.UINT, wintypes.UINT, ctypes.POINTER(ctypes.c_size_t)]
+    user32.SendMessageTimeoutW.restype = wintypes.LPARAM
+    user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    dialogs = []
+    try:
+        with (evidence / "dumcem-load.log").open("xb") as log:
+            process = subprocess.Popen([executable, scenario.name], cwd=game, stdout=log,
+                                       stderr=subprocess.STDOUT)
+            deadline = time.monotonic() + 150
+            consecutive = 0
+
+            @callback_type
+            def scan(hwnd, _):
+                nonlocal window
+                pid = wintypes.DWORD()
+                user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+                if pid.value == process.pid and user32.IsWindowVisible(hwnd):
+                    kind, title = ctypes.create_unicode_buffer(256), ctypes.create_unicode_buffer(256)
+                    user32.GetClassNameW(hwnd, kind, len(kind))
+                    user32.GetWindowTextW(hwnd, title, len(title))
+                    if kind.value == "project_alice_class" and title.value == "Project Alice":
+                        window = hwnd
+                    if kind.value == "#32770":
+                        dialogs.append(title.value)
+                return True
+
+            while time.monotonic() < deadline and process.poll() is None:
+                window = None
+                dialogs.clear()
+                user32.EnumWindows(scan, 0)
+                if dialogs:
+                    raise ValueError(f"Alice opened a dialog: {dialogs}")
+                if window and user32.SendMessageTimeoutW(window, 0, 0, 0, 2, 1500,
+                                                         ctypes.byref(ctypes.c_size_t())):
+                    consecutive += 1
+                    if consecutive == 2:
+                        result["window_class"] = "project_alice_class"
+                        result["responsive_samples"] = consecutive
+                        require(user32.PostMessageW(window, 0x10, 0, 0), "Could not close Alice window")
+                        result["exit_code"] = process.wait(25)
+                        require(result["exit_code"] == 0, "Alice exit was not clean")
+                        require(saved_files(documents) == saved, "Startup changed bookmark assets or created a save")
+                        require(snapshot(scenario)["files"][""] == generated["scenario_file"], "Scenario changed during loading")
+                        result["status"] = "loaded"
+                        break
+                else:
+                    consecutive = 0
+                time.sleep(2)
+            else:
+                raise ValueError(f"Main window did not become responsive. Exit status: {process.poll()}")
+    except (OSError, ValueError, subprocess.SubprocessError) as err:
+        result["error"] = str(err)
+    finally:
+        if process and process.poll() is None:
+            process.terminate()
+            process.wait(15)
+        save_json(evidence / "load.json", result)
+    return result
+
+
+def check_warp(system_log):
+    # A 64-bit PowerShell host can see only the WOW64 modules of v2game.exe.
+    lines = no_links(system_log).read_text(encoding="cp1252", errors="replace").splitlines()
+    drivers = [line.partition("Graphics driver:")[2].strip().lower()
+               for line in lines if "Graphics driver:" in line]
+    require(drivers and set(drivers) == {"d3d10warp.dll"}, "WARP not observed")
+    return drivers[-1]
+
+
+def native_startup(request, deployment, evidence):
+    """Reuse the qualified 3.04 supplements exclusively in a disposable admitted guest."""
+    workspace = directory(Path(r"C:\TGC-Lab"))
+    game = directory(workspace / "Games" / request["game"])
+    loader = request["game"] != "Shared"
+    home = (workspace / "UserData" / request["game"] if loader else
+            known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7") / "Paradox Interactive/Victoria II")
+    descriptors = {"core": ["TGC"], "core+1966": ["TGC", "TGC_Timeline_1966"],
+                   "core+extender": ["TGCScriptExtender"], "core+extender+1966": ["TGCScriptExtender1966"]}[request["profile"]]
+    require(sorted(p.stem for p in (game / "mod").glob("*.mod")) == descriptors, "Unexpected descriptor set")
+    require(os.environ["USERNAME"] == "WDAGUtilityAccount" and not request["vgpu"], "Unqualified guest")
+    redist = directory(workspace / "redist")
+    result = dict(request, manifest_sha256=deployment["manifest_sha256"], descriptors=descriptors, installers={})
+    with (evidence / "dependencies.log").open("xb") as log:
+        subprocess.run(["expand.exe", "-F:d3dx9_41.dll", redist / "Mar2009_d3dx9_41_x86.cab", game],
+                       check=True, stdout=log, stderr=subprocess.STDOUT, timeout=60)
+        require((game / "d3dx9_41.dll").is_file(), "DirectX extraction failed")
+        for exe, flags in (("vc2005.exe", ["/Q"]), ("vc2010.exe", ["/q", "/norestart"])):
+            code = subprocess.run([redist / exe, *flags], timeout=600, stdout=log, stderr=subprocess.STDOUT).returncode
+            result["installers"][exe] = code
+            require(code in (0, 1638, 3010), f"{exe} failed: {code}")
+    settings = ("gui={ language=l_english }\ngraphics={\n size={ x=1280 y=800 }\n refreshRate=60\n"
+                " fullScreen=no\n borderless=no\n shadows=no\n multi_sampling=0\n}\nmusic_volume=0.000000\n")
+    for folder in (game, home, home / descriptors[0]):
+        no_links(folder).mkdir(parents=True, exist_ok=True)
+        (folder / "settings.txt").write_text(settings, encoding="ascii")
+    print(json.dumps(dict(step="v2game", utc=utc())), flush=True)
+    proc = subprocess.Popen([game / "v2game.exe", *(f"-mod=mod/{n}.mod" for n in descriptors)], cwd=game)
+    try:
+        # Keep the engine at the opening screen. Record the guest desktop for review.
+        probe = r"""
+$ErrorActionPreference='Stop'
+$p=Get-Process -Id PROCESS_ID
+$until=(Get-Date).AddMinutes(6)
+$n=0
+while ((Get-Date) -lt $until -and !$p.HasExited) {
+    Start-Sleep -Seconds 5
+    $p.Refresh()
+    if ($p.MainWindowHandle -and $p.Responding -and $p.MainWindowTitle -match 'Victoria') { $n++ } else { $n=0 }
+    if ($n -ge 3 -and ((Get-Date)-$p.StartTime).TotalSeconds -ge 90) {
+
+        Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+        $size=[Windows.Forms.Screen]::PrimaryScreen.Bounds.Size
+        $bmp=New-Object Drawing.Bitmap($size.Width,$size.Height)
+        $g=[Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen(0,0,0,0,$size)
+        $bmp.Save('C:\TGC-Lab\Evidence\startup.png',[Drawing.Imaging.ImageFormat]::Png)
+        $g.Dispose()
+        $bmp.Dispose()
+        $p.MainWindowTitle
+        if (!$p.CloseMainWindow()) {throw 'Close rejected'}
+        exit 0
+    }
+}
+throw 'No responsive Victoria II window'
+"""
+        result["window"] = subprocess.check_output(["powershell", "-NoProfile", "-Command",
+                                                    probe.replace("PROCESS_ID", str(proc.pid))],
+                                                   timeout=390, text=True).strip()
+        result["exit_code"] = proc.wait(45)
+        require(result["exit_code"] == 0, "Unclean Victoria II exit")
+    finally:
+        if proc.poll() is None:
+            proc.terminate()
+            proc.wait(15)
+        for log in (game / "the_grand_loader.log", *home.rglob("setup.log"), *home.rglob("system.log")):
+            if log.is_file():
+                shutil.copyfile(no_links(log), evidence / log.name)
+    result["driver"] = check_warp(evidence / "system.log")
+    if loader:
+        log = (evidence / "the_grand_loader.log").read_text(errors="replace")
+        require(all(k in log for k in ("2 plugin(s) loaded", "Victoria II Performance Patch",
+                                       "Victoria II Script Extender")), "Plugin initialization missing")
+    result.update(status="responsive", utc=utc())
+    save_json(evidence / "startup.json", result)
+    return result
+
+
 def archive_export(args):
     lab = directory(args.lab_root)
     run = safe_id(args.run)
@@ -580,10 +873,56 @@ def scenario_cache(args):
     return {**result, "status": "reused"}
 
 
+def cache_scenario(args):
+    """Promote only a reviewed generation from a closed, archived session."""
+    lab = directory(args.lab_root)
+    run = safe_id(args.run)
+    session = directory(lab / "sessions" / run)
+    archive = directory(session / "checkpoints")
+    after = read_json(session / "host-after-summary.json")
+    request = read_json(lab / "transfer" / run / "request/request.json")
+    require(after["run"] == request["run"] == run and after["status"] == "pass"
+            and after["phase"] == "after" and request["profile"] in ASSEMBLED
+            and not request.get("cache_key") and read_json(session / "summary.json")["request_sha256"] == digest(request),
+            "Expected closed generation request")
+    require("scenario" in inspect_checkpoints(archive, request)["checkpoints"], "No verified generation")
+    source = directory(archive / "scenario/payload")
+    report = read_json(source / "alice-build-summary.json")
+    name = report["scenario"]
+    require(name == "tgc-lab-" + request["profile"].replace("+", "-") + ".bin", "Wrong scenario name")
+    identity = {k: report[k] for k in ("commit", "profile", "engine_revision", "engine_sha256",
+                                      "package_sha256", "manifest_sha256", "baseline_sha256",
+                                      "scenario_parameters", "scenario_version", "scenario")}
+    identity.update(engine_version=request["engine_revision"], roots=report["header"]["roots"],
+                    scenario_checksum=report["header"]["checksum"], scenario_sha256=report["scenario_file"]["sha256"])
+    cache = directory(lab / "baselines/scenario-cache")
+    key = digest(identity)
+    expected = {name: report["scenario_file"]}
+    expected.update({k: v for k, v in read_json(source.parent / "receipt.json")["files"].items()
+                     if k.startswith("bookmarks/")})
+    if (cache / key).exists():
+        receipt = read_json(cache / key / "receipt.json")
+        require(receipt["identity"] == identity and receipt["payload"]["files"] == expected
+                and snapshot(cache / key / "payload") == receipt["payload"], "Conflicting cache entry")
+        return dict(status="present", key=key)
+    with TemporaryDirectory(dir=session) as tmp:
+        folder = directory(tmp)
+        payload = folder / "payload"
+        payload.mkdir()
+        shutil.copyfile(no_links(source / name), payload / name)
+        if (source / "bookmarks").exists():
+            shutil.copytree(source / "bookmarks", payload / "bookmarks")
+        require(snapshot(payload)["files"] == expected, "Scenario staging mismatch")
+        save_json(folder / "identity.json", identity)
+        return scenario_cache(argparse.Namespace(command="scenario-store", identity=folder / "identity.json",
+                                                 cache=cache, payload=payload))
+
+
 def prepare(args):
     args.run = safe_id(args.workstream)[:24] + "-" + uuid4().hex
     args.engine = "alice" if args.profile in ASSEMBLED else "victoria2"
-    args.cache_key = None
+    args.cache_key = getattr(args, "cache_key", None)
+    require(not args.cache_key or (args.engine == "alice" and args.task == "load"), "Cache requires Alice load")
     result = sandbox_config(args)
     host_check(argparse.Namespace(**vars(args), phase="before"))
     return dict(result, next="Inspect session.wsb, start and admit guest")
@@ -612,10 +951,47 @@ def publish_checkpoint(outbox, request, evidence, phase, published, error=None):
     published.update(delta)
 
 
+def guest_admit(args):
+    """Repeat the LAB fixture probes after the operator reviews the desktop and mounts."""
+    request = read_json(Path(r"C:\TGCRequest\request.json"))
+    require(request["run"] == safe_id(args.run) and os.environ["USERNAME"] == "WDAGUtilityAccount",
+            "Wrong guest session")
+    home = directory(Path(os.environ["USERPROFILE"]))
+    require(home == Path(r"C:\Users\WDAGUtilityAccount") and not Path(args.host_profile).exists(),
+            "Profile boundary failed")
+    for folder in (known_folder("FDD39AD0-238F-46AF-ADB4-6C85480369C7"),
+                   *(Path(os.environ[k]) for k in ("TEMP", "LOCALAPPDATA", "APPDATA"))):
+        require(directory(folder).is_relative_to(home), "Redirected guest data")
+    probe_name = "baseline.zip" if "archive_sha256" in request else "checkout.bundle"
+    probes = [Path(r"C:\TGCInput") / probe_name, Path(r"C:\TGCRequest\request.json")]
+    if request.get("cache_key"):
+        probes.append(Path(r"C:\TGCScenarioEntry\receipt.json"))
+    for target in probes:
+        for path, mode in ((target, "r+b"), (target.parent / "lab-probe", "xb")):
+            try:
+                with path.open(mode):
+                    raise ValueError(f"Writable input: {path}")
+            except PermissionError:
+                pass
+    video = subprocess.check_output(["powershell", "-NoProfile", "-Command",
+                                     "Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion | ConvertTo-Json"],
+                                    timeout=45, text=True)
+    require(bool(re.search("NVIDIA|Radeon", video, re.I)) == request["vgpu"] and "Microsoft" in video,
+            f"Review guest graphics: {video}")
+    workspace = no_links(Path(r"C:\TGC-Lab"))
+    workspace.mkdir()
+    with TemporaryDirectory(dir=directory(Path(r"C:\TGCOutbox"))) as tmp:
+        (directory(tmp) / "probe").write_bytes(b"probe")
+    receipt = dict(status="pass", request_sha256=digest(request), video=json.loads(video),
+                   identity=subprocess.check_output(["whoami", "/user"], text=True), utc=utc())
+    save_json(workspace / "admission.json", receipt)
+    return receipt
+
+
 def guest_start(_args):
     """Called under ExistingLogin after admission. Do not retain console/pipe handles."""
     request = guest_request()
-    require(request.get("task") in ("deploy", "scenario"), "Not a prepared operation")
+    require(request.get("task") in ("deploy", "scenario", "load", "startup"), "Not a prepared operation")
     outbox = directory(Path(r"C:\TGCOutbox"))
     env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="NUL")
     env["PATH"] = r"C:\TGCInput\tools\Git\cmd;" + env["PATH"]
@@ -634,7 +1010,7 @@ def heartbeat(done):
 
 def guest_run(args):
     request = guest_request()
-    require(request.get("task") in ("deploy", "scenario"), "Use prepare before guest-run")
+    require(request.get("task") in ("deploy", "scenario", "load", "startup"), "Use prepare before guest-run")
     outbox = directory(Path(r"C:\TGCOutbox"))
     evidence = no_links(Path(r"C:\TGC-Lab\Evidence"))
     require(not evidence.exists(), "Use a fresh guest")
@@ -645,12 +1021,24 @@ def guest_run(args):
     try:
         result = guest_deploy(args)
         require(result["status"] == "pass", result.get("error", "Deployment failed"))
+        print(json.dumps(dict(step="deployment-export", utc=utc())), flush=True)
         publish_checkpoint(outbox, request, evidence, "deployment", published)
-        if request["task"] == "scenario":
+        if request["task"] == "startup":
+            result = native_startup(request, result, evidence)
+            publish_checkpoint(outbox, request, evidence, "startup", published)
+        if request["task"] in ("scenario", "load"):
             print(json.dumps(dict(step="scenario", utc=utc())), flush=True)
-            result = guest_alice_build(args)
-            require(result["status"] == "generated", result.get("error", "Scenario failed"))
+            if request.get("cache_key"):
+                result = restore_alice(request, result, evidence)
+            else:
+                result = guest_alice_build(args)
+                require(result["status"] == "generated", result.get("error", "Scenario failed"))
             publish_checkpoint(outbox, request, evidence, "scenario", published)
+            if request["task"] == "load":
+                print(json.dumps(dict(step="load", utc=utc())), flush=True)
+                result = load_alice(request, result, evidence)
+                require(result["status"] == "loaded", result.get("error", "Load failed"))
+                publish_checkpoint(outbox, request, evidence, "load", published)
     except (ValueError, KeyError, OSError, DeploymentError, subprocess.SubprocessError) as exc:
         if evidence.is_dir():
             publish_checkpoint(outbox, request, evidence, "failure", published, str(exc))
@@ -677,7 +1065,9 @@ def check_deployment(payload, request, summary):
 def inspect_checkpoints(outbox, request):
     require(read_json(outbox / "started.json")["request_sha256"] == digest(request), "Wrong worker")
     files, phases = {}, []
-    steps = ["deployment"] + (["scenario"] if request["task"] == "scenario" else [])
+    steps = ["deployment"] + (["scenario"] if request["task"] in ("scenario", "load") else [])
+    if request["task"] in ("load", "startup"):
+        steps.append(request["task"])
     for phase in steps + ["failure"]:
         folder = no_links(outbox / phase)
         if not folder.exists():
@@ -693,14 +1083,29 @@ def inspect_checkpoints(outbox, request):
             return dict(status="failed", checkpoints=phases, error=receipt["error"],
                         sha256=digest({**files, **actual}), next="Inspect failure")
         require(phase == steps[len(phases)], "Missing previous checkpoint")
-        summary = read_json(payload / ("summary.json" if phase == "deployment" else "alice-build-summary.json"))
+        report = {"deployment": "summary.json", "scenario": "alice-build-summary.json", "load": "load.json", "startup": "startup.json"}
+        summary = read_json(payload / report[phase])
         require(all(summary[k] == v for k, v in request.items()), "Wrong evidence attribution")
         if phase == "deployment":
             check_deployment(payload, request, summary)
             manifest = summary["manifest_sha256"]
+        elif phase == "startup":
+            require(summary["status"] == "responsive" and summary["exit_code"] == 0
+                    and summary["manifest_sha256"] == manifest and actual["startup.png"]["size"],
+                    "Unverified startup")
+            check_warp(payload / "system.log")
+        elif phase == "load":
+            require(summary["status"] == "loaded" and summary["exit_code"] == 0
+                    and summary["responsive_samples"] >= 2 and summary["scenario_file"] == generated_file
+                    and summary["manifest_sha256"] == manifest, "Unverified load")
         else:
-            require(summary["status"] == "generated" and summary["manifest_sha256"] == manifest
-                    and actual[summary["scenario"]] == summary["scenario_file"]
+            generated_file = summary["scenario_file"]
+            if request.get("cache_key"):
+                require(summary["status"] == "reused", "Cache receipt missing")
+            else:
+                require(summary["status"] == "generated" and actual[summary["scenario"]] == generated_file,
+                        "Generated payload missing")
+            require(summary["manifest_sha256"] == manifest
                     and summary["header"]["version"] == request["scenario_version"], "Unverified scenario")
         phases.append(phase)
         files.update(actual)
@@ -732,6 +1137,34 @@ def launch(session, config, start):
     return dict(status="admission-required", run=config["run"], sandbox=sandbox_id)
 
 
+def execute_guest(sandbox_id, action):
+    command = r"C:\TGCInput\tools\Python\python.exe -B C:\TGCRequest\runner\runtime_lab.py " + action
+    execution = subprocess.run(["wsb", "exec", "--id", sandbox_id, "--run-as", "ExistingLogin",
+                                "-c", command, "--raw"], capture_output=True, check=True, timeout=120)
+    require(json.loads(execution.stdout)["ExitCode"] == 0, f"Guest command failed: {action.split()[0]}")
+
+
+def finish(args, session, result):
+    """Only close a completed operation. Interrupted guests require deliberate review."""
+    require(result["status"] == "exported" and not result["partial"], "Inspect incomplete operation")
+    require("sandbox_live" in result and read_json(session / "launch-intent.json")["run"] == args.run,
+            "Missing launch record")
+    if result["sandbox_live"]:
+        sandbox_id = str(UUID(result["sandbox"]))
+        command = r'findstr.exe /L /C:"' + safe_id(args.run) + r'" C:\TGCRequest\request.json'
+        proof = subprocess.run(["wsb", "exec", "--id", sandbox_id, "--run-as", "ExistingLogin",
+                                "-c", command, "--raw"], capture_output=True, check=True, timeout=60)
+        require(json.loads(proof.stdout)["ExitCode"] == 0, "Guest ownership not confirmed")
+        save_json(session / "stop-intent.json", dict(utc=utc(), sandbox=sandbox_id))
+        subprocess.run(["wsb", "stop", "--id", sandbox_id], check=True, timeout=180)
+        remaining = environments()
+        require(sandbox_id not in remaining, "Guest still present")
+        save_json(session / "stopped.json", dict(utc=utc(), sandbox=sandbox_id, remaining=sorted(remaining)))
+    if not (session / "host-after-summary.json").exists():
+        host_check(argparse.Namespace(**vars(args), phase="after"))
+    return operation(argparse.Namespace(**{**vars(args), "command": "recover"}))
+
+
 def operation(args):
     lab = directory(args.lab_root)
     run = safe_id(args.run)
@@ -743,7 +1176,7 @@ def operation(args):
     outbox = directory(transfer / "outbox")
     start = no_links(session / "sandbox-start.json")
     if args.command == "launch":
-        require(request.get("task") in ("deploy", "scenario") and config["run"] == run, "Use prepare")
+        require(request.get("task") in ("deploy", "scenario", "load", "startup") and config["run"] == run, "Use prepare")
         import msvcrt
         with no_links(lab / "launch.lock").open("a+b") as lock:
             lock.seek(0)
@@ -758,15 +1191,17 @@ def operation(args):
     if args.command == "dispatch":
         require(result.get("sandbox_live") and "task" in request and not any(outbox.iterdir()),
                 "Expected admitted live guest and empty outbox")
-        command = r"C:\TGCInput\tools\Python\python.exe -B C:\TGCRequest\runner\runtime_lab.py guest-start"
-        execution = subprocess.run(["wsb", "exec", "--id", sandbox_id, "--run-as", "ExistingLogin",
-                                    "-c", command, "--raw"], capture_output=True, check=True, timeout=120)
-        require(json.loads(execution.stdout)["ExitCode"] == 0, "Worker submission failed")
+        if getattr(args, "admit", False):
+            profile = os.environ["USERPROFILE"]
+            require(re.fullmatch(r"[a-zA-Z]:\\Users\\[\w .-]+", profile), "Inspect host profile manually")
+            execute_guest(sandbox_id, f'guest-admit --run {run} --host-profile "{profile}"')
+        execute_guest(sandbox_id, "guest-start")
         return dict(result, status="submitted", next="Check status and worker.log")
     log = no_links(outbox / "worker.log")
     if log.exists():
         result["log_mtime_ns"] = log.stat().st_mtime_ns
     if not (outbox / "started.json").exists():
+        require(args.command == "status", "No worker checkpoint available")
         state = "interrupted" if result.get("sandbox_live") is False else "waiting"
         return dict(result, status=state, next="Check admission and worker")
     observed = inspect_checkpoints(outbox, request)
@@ -775,7 +1210,11 @@ def operation(args):
         result.update(status="recoverable" if result["checkpoints"] else "interrupted",
                       next="Check host closure, recover completed stages, restart in fresh guest")
     if args.command == "status":
+        if result["status"] == "unfinished" and result.get("sandbox_live"):
+            result["next"] = "Read worker.log; wait for checkpoint or diagnose stalled phase"
         return result
+    if args.command == "finish":
+        return finish(args, session, result)
     require(result.get("sandbox_live") is False, "Confirm sandbox closure before recovery")
     after = read_json(session / "host-after-summary.json")
     require(after["status"] == "pass" and after["run"] == run and after["phase"] == "after",
@@ -840,17 +1279,25 @@ def main():
     job.add_argument("--baseline-sha256", required=True)
     job.add_argument("--engine-revision", default="3.04")
     job.add_argument("--scenario-version", type=int)
-    job.add_argument("--task", choices=("deploy", "scenario"), default="deploy")
+    job.add_argument("--task", choices=("deploy", "scenario", "load", "startup"), default="deploy")
     job.add_argument("--fixture", help="Provenance label only, no campaign interaction")
     job.add_argument("--vgpu", action="store_true")
+    job.add_argument("--packed", action="store_true")
+    job.add_argument("--cache-key")
     job.set_defaults(runner=prepare)
+    admission = commands.add_parser("guest-admit")
+    admission.add_argument("--run", required=True)
+    admission.add_argument("--host-profile", required=True)
+    admission.set_defaults(runner=guest_admit)
     commands.add_parser("guest-start").set_defaults(runner=guest_start)
     commands.add_parser("guest-run").set_defaults(runner=guest_run)
-    for name in ("launch", "dispatch", "status", "recover"):
+    for name in ("launch", "dispatch", "status", "finish", "recover", "cache-scenario"):
         job = commands.add_parser(name)
         job.add_argument("--lab-root", type=Path, required=True)
         job.add_argument("--run", required=True)
-        job.set_defaults(runner=operation)
+        if name == "dispatch":
+            job.add_argument("--admit", action="store_true", help="Run standard guest probes after inspecting console and mounts")
+        job.set_defaults(runner=cache_scenario if name == "cache-scenario" else operation)
     args = parser.parse_args()
     try:
         summary = args.runner(args)

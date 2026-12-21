@@ -749,7 +749,7 @@ Entrambi i diagnostici Alice riportano 0 errori e 320 avvisi e coincidono byte p
 ## LAB.01
 
 Verifica infrastrutturale del 21 dicembre 2026 su base TGC
-`7a38cd2de`. [Procedura candidata](runtime_lab_operations.md#lab01).
+`7a38cd2de`. [Procedura corrente](runtime_lab_operations.md#lab02).
 Nessun cambio di checkpoint. L'indice locale delle baseline elenca ancora
 le due cache Alice 1.3.0. Il ramo Dumcem tgc osservato a `ee8d938c` e
 il candidato 196 delle prove 06 non sostituiscono il pacchetto 02.12.
@@ -815,3 +815,128 @@ copia guest né la memoria del motore.
   prestazioni comparative ignoti. Nessuna installazione proposta ora.
   Registro per operazione e pubblicazione progressiva sono riutilizzabili
   altrove. Mount, profili e criteri di ammissione restano specifici TGC.
+
+
+## LAB.02
+
+21 dicembre 2026. Qualifica del percorso [automatizzato](runtime_lab_operations.md#lab02)
+sul bundle TGC `7a38cd2dec1dd66f5abd0584734b7ee05f20890b` e sul
+pacchetto Alice 02.12 adottato, senza ingresso in campagna. Le richieste
+registrano il digest del runner effettivo, cambiato nel corso della qualifica.
+Nessuna variazione al deployer o alla mod.
+
+| Profilo | Sessione e prova effettiva |
+| --- | --- |
+| Alice Core | `lab02-d75fc3581fc4432c858a242f5b0e4c3d` ha generato lo scenario 195, SHA-256 `f940c377ecedea2f43ccd541a22946bfb91b6a1645064969aeefb0444b2febf1`. Due risposte e uscita 0, poi falso negativo sulle cartelle. Dopo la distruzione del guest `lab02-169c161536014bd0b9cb1f79e21474ab` ha rifatto il deployment, riusato il file e completato il carico e finish. |
+| Alice Timeline | `lab02-29b015efc8e94ee99dcdef4d75a9b239` ha generato e caricato il formato 195, SHA-256 `36601e5966d0fc1b1c4ca399f9cbfbcd7124f4f93d9cd9cf8f3e15b2a336b0a7`, due risposte, uscita 0 e finish. |
+| 3.04 Timeline | `lab02-084d502ccad64411b382dae4aab312a1` ha raggiunto il menu TGC. Il primo controllo dei moduli WOW64 ha dato un falso negativo. Il secondo avvio nello stesso guest ha dato 12 risposte, uscita 0 e WARP nel nuovo system.log. Ricevuta, log e immagine in outbox/retry, separati dal fallimento originale. |
+| 3.04 Core | I 16.429 file e il descrittore Core ricostruiti separatamente coincidono con le unità TGC effettivamente distribuite nella prova Timeline. Avvio singolo storico T14. Nessun nuovo avvio separato. |
+| Loader Core | `lab02-6f54f95701404dd58d6a5e5cc1ed9a1b` ha completato startup e finish. Finestra Victoria 2 responsiva, menu TGC, driver d3d10warp.dll, Script Extender 0.1.0 e Performance Patch 1.0.0 caricati, uscita 0. |
+| Loader Timeline | Catalogo, descrittore e 16.547 file ricostruiti dal bundle, digest dello snapshot `d5239a52b9e2facf9a17be0c91c30b7bfd7c72203b1b0c82a9af58e3efae22bc`. Avvio storico tgc0609-loader. Nessun nuovo avvio separato. |
+
+Sui sei profili i test simulano piano, applicazione e verifica. Nei
+confronti di composizione usare checkout dal bundle con
+`core.autocrlf=false` come nel guest. I byte CRLF della working copy
+host producevano una differenza spuria. Con Alice il guest ha esposto
+RTX 4070 Ti SUPER e Microsoft Remote Display Adapter. Entrambi i
+diagnostici hanno 0 errori e 320 avvisi. Gli inventari dei salvataggi
+confrontano percorsi e contenuti dei file. Il primo avvio aveva creato
+soltanto la directory vuota TGCAlice. Il controllo nativo corretto legge
+la riga Graphics driver dal log del motore. L'enumerazione PowerShell
+a 64 bit del processo a 32 bit mostrava solo il livello WOW64.
+
+### Interruzione e recupero
+
+La quota ha interrotto la supervisione durante la prima prova Core.
+Al rientro, dopo oltre tre ore, il guest originale era vivo. Il worker
+aveva concluso alle 09:32:47 locali, conservando deployment, scenario e
+diagnostica mentre la supervisione era assente. I timestamp del log e
+delle ricevute sono osservabili. Non è noto l'istante esatto del limite
+di quota e la sopravvivenza osservata non è una garanzia per altre
+terminazioni.
+
+Dopo le cinque chiusure, una perdita di alimentazione segnalata
+dall'utente ha interrotto la finalizzazione. Dopo il riavvio, controllo
+dei digest delle richieste, confronto indipendente delle catene in
+checkpoints e outbox per tutte le sessioni, verifica del payload della
+cache Core e dei due hash della ripetizione 3.04. Tutti coincidenti,
+inclusi i due esiti negativi originali. Il runner locale corrisponde
+byte per byte alla copia della prova Loader. Confermata la persistenza
+dei dati già pubblicati. Nessuna evidenza di ripristino di un processo
+in corso durante una perdita di alimentazione.
+
+Chiusura verificata senza variazioni sui 105 ambiti host di ciascun
+guest (106 con cache), elenco finale vuoto. Le due preparazioni
+superate prima del lancio sono contrassegnate not-run dopo verifica
+host. I controlli coprono gli ambiti inventariati e non escludono
+scritture transitorie. Gli screenshot nativi mostrano il menu TGC
+parzialmente coperto da Start. Non qualificano interazioni o campagne.
+
+In precedenza, dopo [tsdiscon](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tsdiscon)
+nel solo guest, due letture in stato Disc hanno misurato un aumento di
+81.660.344 byte per il PID 2248. Heartbeat e riaggancio sullo stesso ID
+verificati. Ricollegare prima della grafica. Una seconda generazione
+Core verso un nome dedicato è stata interrotta dopo 5 secondi, senza
+pubblicare un file né alterare l'originale. Le prove sono in outbox,
+file disconnect.txt, disconnected.txt, reconnected.txt, post-load.json e
+interruption.json. La quota e la disconnessione sono episodi distinti.
+
+Conservati 74.987.527 byte di scenario riutilizzabili. La chiave
+`5488e4d7a776e74e29eb3c0e8935c3e5375943ac17237555fb86cbaf0355d790`
+ha consentito il caricamento nel nuovo guest perché il digest del
+deployment `d676729cc8d2eaa6963cb394f4dd871a3cba20073bfcfa07a1d382f9917477fa`
+coincideva. Il ripristino ha richiesto 0,41 s fra inizio della fase e
+caricamento contro 22,62 s con generazione ed export. Dopo perdita del
+guest restano le ricevute, non la radice gestita, lo stato transazionale
+o la memoria dei processi. Rifare il deployment. Interruzioni interne a
+checkout, apply o generazione non danno credito alla fase incompleta.
+
+### Misure
+
+Baseline private locali, digest della directory input verificato sui file
+delle fonti qualificate. Non copiare questi asset nel repository.
+
+- `lab02-57a5a94` · 16.588 file, 2.407.612.099 byte, preparazione una
+  tantum 69 s. Digest `94e92a0fde778b3c41f26541ad26937d10cebf9096dc0fdd8b118145fecf40d8`.
+- `lab02-native-57a5a94` · 16.378 file, 2.526.110.946 byte, preparazione
+  68,9 s. Digest `37b57f1eb345a36b8064d2df7e9916eeef545434be3717db32074a7c16a63481`.
+  La base Shared di tgc0703-v1 e le copie Loader di tgc0609-v2 coincidono
+  sui 9.047 file comuni. I 15 file aggiuntivi sono il payload Loader 3.0.0.
+  Usati i supplementi 3.04 e frontend già qualificati.
+
+Secondi misurati da worker.log e ricevute. Input comprende il trasferimento
+dell'eventuale ZIP e la verifica integrale. Apply include staging e
+pubblicazione. Il totale da start all'archivio include le attese umane o
+di supervisione e non include prepare.
+
+| Prova | Input | Checkout | Copia e verifica gioco | Plan / apply / verify | Worker | Start → archivio |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| Core iniziale | 827,0 | 34,1 | 20,6 | 13,9 / 82,4 / 12,0 | 1.022 | 13.285 con interruzione |
+| Timeline ZIP | 25,2 | 30,8 | 9,6 | 14,8 / 88,6 / 11,7 | 215 | 275 |
+| Core ZIP e cache | 22,9 | 29,7 | 10,5 | 17,4 / 92,3 / 14,6 | 198 | 256 |
+| 3.04 Timeline | 25,1 | 30,9 | 10,2 | 17,1 / 82,9 / 14,4 | 772 | 1.004 con ripetizione mirata |
+| Loader Core | 26,5 | 31,7 | 9,3 | 18,2 / 93,9 / 14,9 | 789 | 861 |
+
+La fase input Core è scesa del 97% circa. Il confronto dipende dalla
+macchina e dalle cache OS. L'archivio senza compressione riduce le
+operazioni per file sul mount, senza eliminare il costo dei byte o
+dell'estrazione. Per 3.04 Timeline le dipendenze hanno richiesto 495 s
+nel guest, per Loader 497 s. Nessuna installazione sull'host. La procedura ordinaria usa
+cinque comandi principali oltre alla revisione, senza supervisione
+continua tra dispatch e status. Nessun dato sul consumo della quota o
+sul tempo attivo dell'agente. Per variazioni circoscritte verificata
+l'invalidazione sintetica della cache al cambio di commit o pacchetto.
+Nessuna simulazione completa aggiuntiva solo per cronometrare una modifica.
+
+
+### Criterio di adozione
+
+Adottare il percorso entro la copertura indicata. Conservare il
+controllo del desktop e la revisione delle evidenze. Al prossimo
+bisogno reale su Core 3.04 o Timeline Loader acquisire il primo
+startup integrato di quel profilo. Nessun motivo per introdurre una VM
+persistente sulla sola base del costo delle dipendenze. Suite generale
+`python -B -m unittest discover -s tools/deploy/tests` con 156 test
+superati e due esclusi per privilegi di creazione symlink. Dopo il
+riavvio, 19 test mirati superati. Nessun cambio a gioco o motore.
+Tooling specifico del fork, nessuna proposta upstream.

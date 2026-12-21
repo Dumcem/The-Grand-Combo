@@ -105,9 +105,12 @@ class RuntimeLabTests(unittest.TestCase):
         (inputs / "checkout.bundle").touch()
         for root in ("Loader", "Loader1966", "Shared"):
             (inputs / "games" / root).mkdir(parents=True)
+        (inputs / "native/loader").mkdir(parents=True)
+        (inputs / "native/loader/dinput8.dll").write_bytes(b"fixture")
+        (inputs / "native/redist").mkdir()
         input_digest = lab.digest(lab.snapshot(inputs))
 
-        for index, (engine, profile, root) in enumerate(cases):
+        for index, (engine, profile, root) in enumerate(cases + cases[:4]):
             with self.subTest(engine=engine, profile=profile):
                 workspace = self.root / f"guest-{index}"
                 evidence = workspace / "Evidence"
@@ -117,6 +120,8 @@ class RuntimeLabTests(unittest.TestCase):
                 state = workspace / "State" / root
                 request = dict(engine=engine, profile=profile, commit=commit,
                                baseline_sha256=input_digest)
+                if index >= len(cases):
+                    request["task"] = "startup"
                 summary = {"phases": {}}
                 phases = []
 
@@ -145,6 +150,7 @@ class RuntimeLabTests(unittest.TestCase):
                 self.assertEqual(phases, ["plan", "apply", "verify"])
                 self.assertEqual(summary["status"], "pass")
                 self.assertEqual([path.name for path in (workspace / "Games").iterdir()], [root])
+                self.assertEqual((game / "dinput8.dll").exists(), index >= len(cases) and root != "Shared")
                 userdir = game / "userdir.txt"
                 if root == "Shared":
                     self.assertFalse(userdir.exists())
@@ -262,6 +268,69 @@ class RuntimeLabTests(unittest.TestCase):
             (transfer / "outbox/worker.log").touch()
             with self.assertRaisesRegex(ValueError, "empty outbox"):
                 lab.operation(self.args(command="dispatch"))
+
+    def test_warp_is_the_selected_driver(self):
+        log = self.root / "system.log"
+        log.write_text("available: d3d10warp.dll")
+        with self.assertRaisesRegex(ValueError, "WARP"):
+            lab.check_warp(log)
+        log.write_text("[graphicssettings.cpp:229]: Graphics driver: d3d10warp.dll")
+        self.assertEqual(lab.check_warp(log), "d3d10warp.dll")
+        log.write_text(log.read_text() + "\nGraphics driver: other.dll")
+        with self.assertRaisesRegex(ValueError, "WARP"):
+            lab.check_warp(log)
+
+    def test_empty_alice_folder_is_not_a_save(self):
+        before = lab.saved_files(self.root)
+        folder = self.root / "saved games/TGCAlice"
+        folder.mkdir(parents=True)
+        self.assertEqual(lab.saved_files(self.root), before)
+        save = folder / "test.bin"
+        save.write_bytes(b"fixture")
+        after = lab.saved_files(self.root)
+        self.assertNotEqual(after, before)
+        save.write_bytes(b"changed")
+        self.assertNotEqual(lab.saved_files(self.root), after)
+
+    def test_packed_roundtrip_and_corruption(self):
+        src = self.root / "source"
+        for name in ("tools/Python/python.exe", "data/game", "checkout.bundle"):
+            path = src / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(name)
+        (src / "empty").mkdir()
+        inv = lab.snapshot(src)
+        req = dict(baseline_sha256=lab.digest(inv))
+        payload = lab.packed_inputs(self.root, src, inv, req)
+        self.assertEqual(payload, lab.packed_inputs(self.root, src, inv, req))
+        guest = self.root / "guest"
+        guest.mkdir()
+        self.assertEqual(lab.snapshot(lab.expand_inputs(payload, guest, req["archive_sha256"])), inv)
+        (payload / "baseline.zip").write_bytes(b"partial")
+        with self.assertRaisesRegex(ValueError, "Damaged"):
+            lab.packed_inputs(self.root, src, inv, req)
+
+    def test_finish_requires_complete_job_and_closes_only_its_id(self):
+        session = self.root / "sessions/test"
+        session.mkdir()
+        sid = str(lab.uuid4())
+        lab.save_json(session / "launch-intent.json", dict(run="test"))
+        result = dict(status="unfinished", sandbox=sid, sandbox_live=True, partial=[])
+        args = self.args(command="finish")
+        with patch.object(lab.subprocess, "run") as call, patch.object(lab, "environments", return_value={"other"}), \
+                patch.object(lab, "host_check") as check, patch.object(lab, "operation") as recover:
+            with self.assertRaisesRegex(ValueError, "incomplete"):
+                lab.finish(args, session, result)
+            call.assert_not_called()
+            call.return_value.stdout = b'{"ExitCode":1}'
+            with self.assertRaisesRegex(ValueError, "ownership"):
+                lab.finish(args, session, dict(result, status="exported"))
+            self.assertFalse((session / "stop-intent.json").exists())
+            call.return_value.stdout = b'{"ExitCode":0}'
+            lab.finish(args, session, dict(result, status="exported"))
+            self.assertEqual(call.call_args.args[0], ["wsb", "stop", "--id", sid])
+            self.assertEqual(check.call_args.args[0].phase, "after")
+            self.assertEqual(recover.call_args.args[0].command, "recover")
 
     def test_package_identity(self):
         revision = "b" * 40
@@ -381,6 +450,49 @@ class RuntimeLabTests(unittest.TestCase):
                     self.assertEqual((result["status"], result["checkpoints"]), ("failed", ["deployment"]))
                 else:
                     self.assertEqual((result["status"], result["checkpoints"]), ("unfinished", []))
+
+    def test_cache_scenario_requires_closed_archive_and_matching_manifest(self):
+        session = self.root / "sessions/test"
+        archive = session / "checkpoints"
+        archive.mkdir(parents=True)
+        request = self.root / "transfer/test/request"
+        request.mkdir(parents=True)
+        (self.root / "baselines/scenario-cache").mkdir()
+        req = dict(run="test", commit="a" * 40, engine_revision=lab.ADOPTED, task="load", profile="core+alice",
+                   scenario_version=195, package_sha256="b" * 64, engine_sha256="c" * 64, baseline_sha256="d" * 64)
+        lab.save_json(request / "request.json", req)
+        lab.save_json(session / "summary.json", dict(request_sha256=lab.digest(req)))
+        lab.save_json(archive / "started.json", dict(request_sha256=lab.digest(req)))
+        evidence = self.root / "Evidence"
+        evidence.mkdir()
+        self.write_deployment(evidence, req)
+        apply = evidence / "apply.json"
+        verify = evidence / "verify.json"
+        manifest = "e" * 64
+        apply.write_text(apply.read_text().replace("xyz", manifest))
+        verify.write_text(verify.read_text().replace("xyz", manifest))
+        lab.save_json(evidence / "summary.json", dict(req, status="pass", phases=dict(plan=0, apply=0, verify=0),
+                                                       manifest_sha256=manifest))
+        published = {}
+        lab.publish_checkpoint(archive, req, evidence, "deployment", published)
+        path = evidence / "tgc-lab-core-alice.bin"
+        path.write_bytes(b"fixture")
+        generated = dict(req, status="generated", header=dict(version=195, roots=[".", "mod/TGCAlice"],
+                                                               checksum="f" * 64),
+                         manifest_sha256=manifest, scenario=path.name, scenario_parameters=dict(auto_build=True),
+                         scenario_file=lab.snapshot(path)["files"][""])
+        lab.save_json(evidence / "alice-build-summary.json", generated)
+        lab.publish_checkpoint(archive, req, evidence, "scenario", published)
+        args = self.args()
+        with self.assertRaises(FileNotFoundError):
+            lab.cache_scenario(args)
+        lab.save_json(session / "host-after-summary.json", dict(run="test", phase="after", status="pass"))
+        stored = lab.cache_scenario(args)
+        self.assertEqual(stored["status"], "stored")
+        self.assertEqual(lab.cache_scenario(args)["key"], stored["key"])
+        (archive / "deployment/payload/apply.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Invalid checkpoint"):
+            lab.cache_scenario(args)
 
     def test_assembled_cache_binds_scenario_and_revision(self):
         cache = self.root / "cache"

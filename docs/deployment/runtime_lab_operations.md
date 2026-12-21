@@ -100,86 +100,95 @@ siano già documentati i diritti d'uso.
   Il generatore registra l'impronta e rifiuta input con link. La presenza
   del file di configurazione attesta solo la preparazione della richiesta.
 
-## LAB.01
+## LAB.02
 
-Percorso candidato per deployment dei sei profili e generazione Alice.
-Usare le variabili del [punto di ingresso](#punto-di-ingresso-locale).
-Nessun cambio dei livelli di verifica. Per prove minime e ordinarie
-senza rischio runtime bastano i controlli previsti da AGENTS.md.
+Usare le [variabili locali](#punto-di-ingresso-locale) e una working
+copy pulita. Consultare la [copertura per profilo](runtime_lab_matrix.md#lab02)
+prima di estendere le conclusioni. Per interventi minimi o ordinari
+applicare AGENTS.md. Nessuna campagna implicita.
 
-1. Scegliere una baseline qualificata per il profilo e leggere il suo
-   digest da una ricevuta indipendente della stessa composizione.
-   Verificare che il bundle contenga il commit. Servono
-   tools/Python/python.exe, tools/Git/cmd/git.exe e games/Shared,
-   Loader o Loader1966 secondo la tabella del laboratorio. Per Alice
-   usare Shared pulita in un guest nuovo per profilo, con il pacchetto
-   completo già integrato, inclusi BUILD.json, LICENSE, SHA256SUMS.txt,
-   senza residui di altre build o asset estranei. Le vecchie ricette con
-   pacchetto separato richiedono una nuova baseline. Non sovrascriverle.
-   Il runner è copiato dalla working copy pulita nella richiesta in sola
-   lettura. Il deployer effettivo viene dal commit del bundle.
-2. Esempio PowerShell per 3.04 con le variabili della baseline scelta.
-   Controllare l'uscita di ogni comando e fermarsi al primo errore.
+### Avvio
+
+Selezionare una baseline ammessa con digest indipendente, verificare che
+il bundle contenga il commit e che ci sia spazio per trasporto, estrazione,
+checkout, stato ed export. Il runner proviene dalla working copy, il
+deployer dal commit richiesto. Per riprodurre le prove locali del 21 dicembre
+usare il bundle di `7a38cd2de` e le [identità archiviate](runtime_lab_matrix.md#lab02).
+Per revisioni successive preparare una nuova baseline se necessario.
 
 ~~~powershell
-$job = python -B $tool prepare --lab-root $lab --workstream lab01 --commit HEAD `
-    --baseline $baseline --baseline-sha256 $digest --profile core | ConvertFrom-Json
+$job = python -B $tool prepare --lab-root $lab --workstream lab02 --commit $commit `
+  --baseline $baseline --baseline-sha256 $digest --packed --profile core+alice `
+  --engine-revision 2937c7168f2fedbd24a434a9dd9f3b8ee0020e49 `
+  --scenario-version 195 --vgpu --task load | ConvertFrom-Json
 if ($LASTEXITCODE -or !$job.run) { throw 'Preparazione fallita' }
 $op = @('--lab-root', $lab, '--run', $job.run)
 Get-Content "$lab/sessions/$($job.run)/session.wsb"
-# Dopo ispezione di isolamento, mount e grafica
+# Dopo aver verificato isolamento, mount e grafica
 python -B $tool launch @op
-# Solo dopo ammissione osservata e registrata nel guest
-python -B $tool dispatch @op
+# Dopo aver osservato il desktop e verificato il confine applicabile
+python -B $tool dispatch @op --admit
 python -B $tool status @op
+# Solo dopo exported e revisione del risultato
+python -B $tool finish @op
 ~~~
 
-Per Alice adottato sostituire la selezione con
-`--profile core+alice --engine-revision 2937c7168f2fedbd24a434a9dd9f3b8ee0020e49 --scenario-version 195 --task scenario`.
-Timeline usa `core+alice+1966`. Per candidati indicare commit di BUILD.json
-e versione corrispondente. Aggiungere `--vgpu` solo per il confine ammesso.
-`--fixture` annota la provenienza. Caricamento, interazioni e campagne
-restano fuori da questa sequenza. Non confondere generated con loaded.
+Verificare il codice di uscita dopo ogni comando. Prepare include
+host-before. Launch rinvia se esiste un guest e registra l'ID prima di
+connect. Dispatch con `--admit` ripete i controlli standard di utente,
+Known Folders, mount e video. La sonda grafica copre gli adattatori
+osservati localmente. Su altri host rivalutare i criteri. Con ammissione
+manuale già registrata usare dispatch senza quel flag. L'outbox deve
+essere libera. Il worker usa ExistingLogin e log proprio. Nessun retry
+automatico. Finish verifica l'identità nel guest, ferma il solo ID della
+richiesta conclusa, controlla l'elenco, confronta le impronte host e
+archivia. I punti di revisione restano espliciti.
 
-3. Prepare include host-before. Launch serializza gli avvii LAB.01 sul
-   medesimo archivio e rinvia se esiste una Sandbox. Prima di dispatch
-   completare i punti 1–2 della [sessione](#sessione-motore-e-riuso),
-   incluse dipendenze offline e admission.json, lasciando Evidence e
-   outbox libere. Dispatch usa ExistingLogin. Guest-start avvia un
-   processo senza console con log dedicato. Nessun retry automatico.
-   Git ha limite di un'ora per comando, il deployer due per fase,
-   il launcher 20 minuti. Controllare spazio prima della prova anche per
-   checkout, copie, stato e archivio. Il controllo prima del singolo
-   export riserva 64 MiB aggiuntivi. Non è una quota del volume.
-4. Per ritrovare il lavoro elencare `Get-ChildItem "$lab/sessions/lab01-*"`
-   (usare il prefisso del mandato). Ricostruire `$op` con l'ID trovato.
-   Leggere summary.json, sandbox-start.json, status e
-   `transfer/<id>/outbox/worker.log`. Il PID è del guest. L'heartbeat
-   ogni minuto indica vitalità del worker. Per distinguere avanzamento
-   e stallo guardare fase, log e processi nel guest. Con ID vivo usare
-   `wsb connect --id <id>` e verificare la richiesta. Non rilanciare.
-   Se manca la ricevuta dopo launch-intent, confrontare con
-   `wsb list --raw` e accertare la proprietà prima di agire.
-5. Waiting può richiedere ammissione, unfinished indica esecuzione o
-   interruzione ancora da diagnosticare. Dopo perdita del guest,
-   interrupted non ha checkpoint, recoverable conserva fasi. Failed
-   conserva diagnostica. Exported indica integrità provvisoria.
-   Una directory .partial è inservibile. Un errore di hash blocca il
-   recupero. Non eseguire mai file provenienti dall'outbox sull'host.
-6. Dopo fine o interruzione seguire la [chiusura](#verifica-della-chiusura-da-cli)
-   sul solo ID registrato, eseguire `python -B $tool host-check @op --phase after`
-   una sola volta e `python -B $tool recover @op` al posto di archive-export.
-   L'archivio sessions/<id>/checkpoints conserva i delta verificati.
-   Ripetere recover con la stessa outbox è sicuro. Conservare log e
-   ricevute. Non cancellare operazioni sospese o di altri mandati.
-   Un deployment archiviato prova la fase conclusa. Se il guest è perso
-   ricostruire stato e deploy prima di generare. Per uno scenario già
-   completo riesaminare manifest, diagnostica, header e bookmark prima
-   del riuso. Per scenario-store/reuse sui profili assemblati aggiungere
-   commit, engine_revision, package_sha256, scenario_version, roots,
-   scenario (nome file) e scenario_sha256 all'identità storica.
-   Il confronto è esatto, nessun riuso automatico tra revisioni. Un
-   cambio del solo runner non richiede una nuova build del motore.
+| Prova | Selezione e input |
+| --- | --- |
+| Solo deployment | `--task deploy` sui sei profili con radici dedicate secondo la [tabella](runtime_lab.md#radici-e-prerequisiti). |
+| Alice | `core+alice` o `core+alice+1966`. Shared pulita con pacchetto completo integrato, inclusi BUILD.json e SHA256SUMS.txt. Per candidati indicare commit di BUILD.json e versione corrispondente. `scenario` si ferma dopo la generazione. `load` richiede due risposte, uscita 0 e conservazione dei file di scenario e salvataggio. Esaminare anche scenario_errors.txt. |
+| 3.04 e Loader | `--task startup` con `core`, `core+1966`, `core+extender` o `core+extender+1966`, senza parametri Alice o vGPU. Shared comprende supplementi game e frontend. La baseline include native/redist e native/loader per Loader. Replicare le [dipendenze qualificate](#victoria-ii-e-loader) nel solo guest. Verificare immagine, moduli e log prima di attribuire l'avvio. |
+
+`--fixture` è un riferimento di provenienza. Il trasporto `--packed`
+crea o verifica baselines/lab-packs/<digest> con ZIP senza compressione e
+Python di bootstrap. Conservare soltanto cache con provenienza nota.
+L'inventario completo estratto nel guest deve coincidere con il digest
+originario prima del checkout. Usare il percorso senza archivio per
+diagnosticare il trasporto. Git ha un'ora per comando, il deployer due
+per fase e il launcher 20 minuti. L'export richiede 64 MiB aggiuntivi
+di margine oltre ai dati del delta.
+
+### Ripresa
+
+1. Elencare `Get-ChildItem "$lab/sessions/lab02-*"` adattando il prefisso.
+   Ricostruire `$op = @('--lab-root',$lab,'--run',$run)`. Leggere
+   summary.json, sandbox-start.json, status e transfer/<id>/outbox/worker.log.
+   L'heartbeat ogni minuto indica vitalità. Confrontare fase e contatori
+   del PID guest prima di diagnosticare uno stallo. Con guest vivo usare
+   `wsb connect --id <id>` e verificare la richiesta. Evitare doppi avvii.
+   Con launch-intent senza ID accertare la proprietà mediante `wsb list --raw`.
+2. Waiting indica ammissione o avvio da controllare. Unfinished con guest
+   vivo richiede osservazione. Interrupted senza checkpoint impone una
+   nuova prova. Recoverable conserva fasi. Failed richiede diagnosi della
+   prima fase fallita. Exported attesta integrità provvisoria. Non utilizzare
+   .partial o export con hash difforme. Mai eseguire file dell'outbox sull'host.
+3. Per errore o interruzione verificare i processi, conservare i log, seguire
+   la [chiusura per ID](#verifica-della-chiusura-da-cli) se necessaria.
+   Dopo la scomparsa del guest acquisire una volta
+   `python -B $tool host-check @op --phase after`, poi
+   `python -B $tool recover @op`. Anche con stato failed e codice 1,
+   archived=true indica conservazione della diagnostica, senza promuovere
+   la prova fallita. Ripetere recover con la stessa outbox è sicuro.
+4. L'archivio sessions/<id>/checkpoints conserva le ricevute. Ricostruire
+   il deployment se il guest è perso. Per uno scenario generato e verificato,
+   dopo revisione di diagnostica, header e bookmark, usare
+   `python -B $tool cache-scenario @op`. In una nuova prepare con
+   `--task load --cache-key <chiave>` il guest confronta commit, baseline,
+   motore, pacchetto, profilo, parametri, manifest e scenario prima del carico.
+   Una voce riusata continua a dipendere dal payload in cache. Mantenere
+   l'originale e la sua provenienza. Un cambio di commit invalida il riuso
+   diretto dello scenario. La build del motore resta separata.
 
 ## Sessione motore e riuso
 
@@ -252,18 +261,10 @@ il deployment dopo la prova se il caso lo richiede.
 
 ### Alice Dumcem
 
-Il percorso [LAB.01](#lab01) accetta i due profili assemblati anche
-nel wrapper. I nomi Alice senza `+alice` restano riservati alla ricetta
-storica. Fino alla [qualifica integrata](../rebaseline_backlog.md#runtime_lab_alice)
-la procedura esplicita seguente resta il riferimento.
-
-Per il checkpoint adottato usare il guest ammesso e la ricetta esplicita
-conservata nelle ricevute indicate dalla [matrice](runtime_lab_matrix.md#alice-dumcem).
-Preparare una copia guest con i dati base e il [pacchetto completo verificato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages).
-La configurazione del confine e il controllo host si possono preparare con
-`sandbox-config` e `host-check` usando gli argomenti ammessi. La richiesta
-così generata inventaria i mount. Registrare nei risultati il profilo Alice
-effettivo e la sua identità separatamente.
+Usare [LAB.02](#lab02) per i profili assemblati. La procedura
+esplicita seguente serve alla riproduzione delle vecchie ricevute con
+pacchetto separato. Per identificare i binari consultare il
+[pacchetto verificato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages).
 
 1. Clonare il bundle in una radice guest separata, estrarre il commit
    previsto in detached HEAD e impostare `origin` all'URL canonico

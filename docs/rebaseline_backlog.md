@@ -9,7 +9,7 @@ La re-baseline di contenuti, strumenti di verifica e bilanciamento 1836–1976 c
 | Ordini di battaglia · censimento concluso | [Esito sul candidato](#ordini-di-battaglia-e-storia). Riprendere per il deployment operativo o una regressione concreta sulle sorgenti, sulle composizioni o sul contratto del motore. |
 | P2 · Diagnostica Timeline e altri avvisi Alice | Eliminate le 34 firme sul checkpoint adottato e sulla baseline TGC equivalente alla qualifica 02.12. Restano [deployment operativo e decisioni progettuali](#reconciliation-timeline-0211). |
 | P2 · Contenuti e bilanciamento | Riprendere per meccanica, dagli ingressi storici ed eventi fino a edifici, economia, localizzazione e GUI/GFX. Per [BALANCE](#balance--bilanciamento-fino-al-1976-e-prosecuzione), selezionare una famiglia, stabilire ruoli e finestre misurabili, ricontrollare modello e consumatori prima della taratura. |
-| P3 · Overlay e laboratorio Alice | [Country Aid](#options_aid--opzioni-di-country-aid-oltre-il-limite) e [Chunnel](#options_canal--opzioni-di-finanziamento-del-chunnel) hanno regressioni distinte. Accorpare [l'allineamento della ricetta](#runtime_lab_alice) al prossimo checkpoint di scenario pertinente. |
+| P3 · Overlay Alice | [Country Aid](#options_aid--opzioni-di-country-aid-oltre-il-limite) e [Chunnel](#options_canal--opzioni-di-finanziamento-del-chunnel) hanno regressioni distinte. |
 | P3 · Contributi | Seguire le PR e le [candidature residue](upstream_delta_register.md#contributi-presentati-e-candidature-residue) nel lavoro ordinario. Privilegiare correzioni minime con contratto condiviso. |
 | Condizionali | [CRASH_1949](#crash_1949--arresto-di-campagna) richiede una fixture identificabile e un nuovo mandato esplicito. [SCENARIO_CHECKSUM](#scenario_checksum) richiede una decisione concreta di compatibilità o multiplayer. |
 
@@ -588,7 +588,7 @@ I due [cataloghi](../tools/deploy/components_alice.json) usano le stesse quattro
 
 ### RUNTIME_LAB_ALICE — Ricetta del laboratorio versionato
 
-**Aperta · Media · P3 · Entrambe le composizioni Alice.** [LAB.01](deployment/runtime_lab_operations.md#lab01) allinea profili, cataloghi, pacchetto e maschere. [Riscontri e limiti](deployment/runtime_lab_matrix.md#lab01). Al prossimo checkpoint pertinente verificare nei due guest separati avvio del worker Python, ammissione, ricevute di deployment, generazione, export progressivo e caricamento distinto. Confrontare con la ricetta esplicita e verificare la ripresa dopo interruzione prima di promuovere il flusso. Il rischio residuo è attribuire un risultato al profilo errato o perdere il delta in transito.
+**Chiusa · LAB.02.** [Qualifica dei due profili assemblati](deployment/runtime_lab_matrix.md#lab02) e [percorso operativo](deployment/runtime_lab_operations.md#lab02). Riesaminare a variazioni di layout, maschere, formato, pacchetto o contratto del launcher.
 
 <a name="questioni-rinviate"></a>
 

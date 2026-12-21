@@ -6,7 +6,7 @@ Client, rete e reindirizzamenti disabilitati. Qualificare la configurazione
 grafica richiesta da ciascun motore.
 [Operazioni e archivio](runtime_lab_operations.md) · [Matrice, fixture e ricevute](runtime_lab_matrix.md)
 
-[LAB.01 · avvio e recupero della sequenza candidata](runtime_lab_operations.md#lab01)
+[LAB.02 · avvio, stato e recupero](runtime_lab_operations.md#lab02)
 
 ## Confine di isolamento
 

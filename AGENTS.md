@@ -72,6 +72,7 @@ Choose checks that provide the most confidence for the time, resources and quota
 3. **Scenario.** Use verified deployment, scenario generation and scenario loading when a concrete compatibility risk remains after cheaper checks. Record generation and loading separately.
 4. **Full.** Extend the lab, build and test the relevant profiles when justified by engine changes, substantial integrations or a significant checkpoint. Reuse applicable builds and fixtures.
 
+- For isolated runtime work, use the [automated lab procedure](docs/deployment/runtime_lab_operations.md#lab02) within its [verified coverage](docs/deployment/runtime_lab_matrix.md#lab02). Check pending sessions and recover completed work before dispatching a replacement.
 - Briefly state the specific risk that warrants level 3 or 4. Share evidence across Core and Timeline when the relevant effective inputs and dependencies coincide. Group nonurgent scenario checks at meaningful checkpoints and record the pending check, revision and risk. Run checks needed to prevent a concrete regression before closing the change.
 - A campaign run establishes a different kind of evidence. Apply the Project Hub's stricter rule on live tests. Before running a campaign on Victoria II or Project Alice, record the concrete question that source review, static analysis, regressions, fixtures and scenario checks cannot answer, and why the campaign is necessary. Limit indispensable runs to the required profiles, interactions and repetitions. Do not assign playtesting to the user.
 
