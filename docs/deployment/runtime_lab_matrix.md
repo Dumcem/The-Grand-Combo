@@ -744,3 +744,74 @@ TGC b91b1ccb8, Alice 2955e596 Release SSE, manifest 5b5075858f4a973333683b7fb288
 | core+alice+1966 | tgc0609-alice-timeline196, deployment, generazione 196 e caricamento pass. SHA-256 b2604a9384c52649410b3147f02fe6cf8d1fe42007223fac7b59ec475f12eb0f. Usare il nome corrente TGC - Timeline Extension (Project Alice). La maschera storica ha bloccato il primo tentativo prima della generazione. |
 
 Entrambi i diagnostici Alice riportano 0 errori e 320 avvisi e coincidono byte per byte con le rispettive prove 02.12. Nessuna nuova prova di bilanciamento. Il caricamento non qualifica tooltip, celle 7/8 nelle due viste, azioni native senza marcatori o consegna e pagamento Loader. Vedere [06-U](../culture_design.md#06-u). Conservare la distinzione tra formato scenario 196 e save 47.
+
+
+## LAB.01
+
+Verifica infrastrutturale del 21 dicembre 2026 su base TGC
+`7a38cd2de`. [Procedura candidata](runtime_lab_operations.md#lab01).
+Nessun cambio di checkpoint. L'indice locale delle baseline elenca ancora
+le due cache Alice 1.3.0. Il ramo Dumcem tgc osservato a `ee8d938c` e
+il candidato 196 delle prove 06 non sostituiscono il pacchetto 02.12.
+Per il launcher vale la ricerca di sottostringa nel
+[sorgente adottato](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/launcher/launcher_main_win.cpp).
+La verifica locale del pacchetto in transfer/tgc0212-core/request/candidate
+ha letto 713 file, 197.070.242 byte in 2,40 s, con manifest coincidente
+con 02.12. I due dumcem-scenario.bin di 02.12 hanno confermato formato
+195, radici esatte, SHA-256 e checksum delle ricevute. Confronto della
+struttura apply/verify su tgc0703-v1c, tgc0609-loader,
+tgc0609-alice-timeline196, tgc0609-alice-core, t16-alice-core-vgpu e
+t15-loader-core-01. È un riscontro sul formato dei sei profili di deploy,
+senza nuova esecuzione dei motori.
+
+### Interruzioni
+
+| Prova | Riscontro e limite |
+| --- | --- |
+| Guest reale lab01-1797839176053 | Solo admission-v1, Protected Client, offline, vGPU disattivata. Il guest è rimasto elencato dopo l'uscita della shell di start. ExistingLogin prima di connect ha restituito 0x80070520. Dopo connect, stop durante 12 scritture distanziate di 4 s ha interrotto exec con 0x80370107. Restano 5 timestamp in outbox/pulse.txt. |
+| Guest reale lab01-1797839176053b | Stesso confine. Da ExistingLogin, PowerShell Start-Process nascosto con figlio finito. Il supervisore ha terminato alle 08:50:28 +01. Tutti gli 8 timestamp sono successivi, dalle 08:50:30 alle 08:50:51. Un nuovo exec sullo stesso ID ha scritto reconnected.txt. |
+| Chiusura | In entrambe le sessioni stop per ID, elenco vuoto e host-check positivo su 105 ambiti, inclusi i due ingressi. Prova circoscritta al catalogo. Non esclude scritture transitorie o fuori inventario. |
+| Processo Windows locale | Supervisore sintetico terminato con os._exit(17) dopo started.json. Figlio Python con CREATE_NO_WINDOW, stdin chiuso e log su file. All'uscita del padre stato unfinished e zero checkpoint. Tre secondi dopo, exported e tre file sintetici verificati da inspect_checkpoints. Cartella temporanea rimossa. Non prova la sopravvivenza alla terminazione di un intero job Windows. |
+| Simulazione locale | unittest in tools/deploy/tests/test_runtime_lab.py con filesystem temporaneo, CLI e motori simulati. Richieste indipendenti, blocco su guest occupato o configurazione mutata, doppio invio, interruzione in preparazione e apply, crash durante scenario, export parziale, archivio ripetibile, corruzione e cambio di identità. Un deployment recuperato su due fasi, nessun credito per lo scenario incompleto. |
+| Limiti | Nessuna terminazione reale di Codex, logout, riavvio host o disconnessione RDP. La CLI locale non offre disconnect. Un processo figlio della shell Codex non ha garanzia di sopravvivenza. La prova PowerShell giustifica il worker guest, da verificare ancora con Python, rename su outbox mappata, perdita del supervisore durante deploy effettivo e ciascun motore. Non inferire isolamento di altre configurazioni grafiche. |
+
+### Costi e scelte
+
+Nel caso tgc04112-v2 progress.log registra 33 min 5 s tra avvio e fine
+deploy e solo il log è rimasto nell'outbox. Il nuovo primo checkpoint
+conserva le ricevute prima del lavoro successivo. Non ripristina la
+copia guest né la memoria del motore.
+
+- Una volta per ambiente qualificare confine e grafica. A ogni nuova
+  build verificare pacchetto, formati e dipendenze. Per sessione mantenere
+  baseline, ammissione, manifest, verifica della copia e doppia impronta
+  host. Per ogni prova confrontare i parametri e la composizione.
+- Misura singola sul disco host con Python 3.12.14. Per games/Shared
+  di tgc04112-v2, estrarre file e directory da host-before, voce
+  lab-input, ha richiesto 0,002 s contro 28,614 s per snapshot diretto.
+  Dizionari identici, 9.047 file e 853.524.709 byte di letture evitabili
+  per deploy. Non è un tempo totale guest. Non si elimina la prima
+  scansione né si risparmia il trasferimento della copia di gioco.
+- Microprova locale con scenario sintetico di 8 MiB e tre ricevute
+  minime con confronto apply/verify. Pubblicazione dei due delta in
+  33 e 46 ms, lettura dopo la prima fase in 24 ms, due riletture
+  complete in 41 e 40 ms.
+  Esclusi motore, mount, CLI e archivio. Il costo cresce con i byte.
+  Evitare polling dei payload, osservare worker.log durante le prove.
+- Per input invariati riusare build e bundle contenente il commit.
+  A modifica circoscritta TGC conservare il pacchetto, rifare deploy
+  e invalidare la cache se cambia l'identità. Cambio del binario
+  simulato respinto prima dell'avvio. Non misurati tempi di build,
+  RAM, CPU, quota Codex o miglioramento totale. Dopo ammissione un
+  dispatch sostituisce deploy, eventuale build e export manuali.
+  Evitare deploy incrementali su stato incerto e guest condivisi.
+- Mantenere [Windows Sandbox](https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-cli)
+  per le prove brevi. Una [VM Hyper-V](https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints)
+  con checkpoint standard può conservare anche la memoria. I checkpoint
+  di produzione non la conservano. Valutarla solo se ripetute perdite
+  misurate di sessioni lunghe giustificano spazio disco, RAM, licenza,
+  aggiornamenti, ripristino e verifica separata di offline, console,
+  accelerazione e compatibilità di tutti i motori. Tempi di avvio e
+  prestazioni comparative ignoti. Nessuna installazione proposta ora.
+  Registro per operazione e pubblicazione progressiva sono riutilizzabili
+  altrove. Mount, profili e criteri di ammissione restano specifici TGC.

@@ -588,7 +588,7 @@ I due [cataloghi](../tools/deploy/components_alice.json) usano le stesse quattro
 
 ### RUNTIME_LAB_ALICE — Ricetta del laboratorio versionato
 
-**Aperta · Media · P3 · Entrambe le composizioni Alice.** Il wrapper locale ha ancora profili e maschere del percorso storico 1.3.0. Il deployer supporta i due profili ad hoc. Usare [la procedura per Dumcem](deployment/runtime_lab_operations.md#alice-dumcem) con il pacchetto completo e ricevute separate per deployment, generazione e caricamento. Riallineare il wrapper al prossimo checkpoint di scenario con fixture di isolamento, verifica delle maschere e dei cataloghi e confronto delle ricevute.
+**Aperta · Media · P3 · Entrambe le composizioni Alice.** [LAB.01](deployment/runtime_lab_operations.md#lab01) allinea profili, cataloghi, pacchetto e maschere. [Riscontri e limiti](deployment/runtime_lab_matrix.md#lab01). Al prossimo checkpoint pertinente verificare nei due guest separati avvio del worker Python, ammissione, ricevute di deployment, generazione, export progressivo e caricamento distinto. Confrontare con la ricetta esplicita e verificare la ripresa dopo interruzione prima di promuovere il flusso. Il rischio residuo è attribuire un risultato al profilo errato o perdere il delta in transito.
 
 <a name="questioni-rinviate"></a>
 

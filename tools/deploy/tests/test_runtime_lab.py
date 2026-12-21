@@ -94,6 +94,8 @@ class RuntimeLabTests(unittest.TestCase):
             ("victoria2", "core+extender+1966", "Loader1966"),
             ("victoria2", "core", "Shared"),
             ("victoria2", "core+1966", "Shared"),
+            ("alice", "core+alice", "Shared"),
+            ("alice", "core+alice+1966", "Shared"),
             ("alice", "core", "Shared"),
             ("alice", "core+1966", "Shared"),
         )
@@ -171,6 +173,243 @@ class RuntimeLabTests(unittest.TestCase):
         entry = config.findall("MappedFolders/MappedFolder")[-1]
         self.assertEqual(entry.findtext("ReadOnly"), "true")
         self.assertEqual(Path(entry.findtext("HostFolder")), cached)
+
+    def test_assembled_selection_and_header(self):
+        import struct
+        mod = self.root / "mod"
+        mod.mkdir()
+        catalog = lab.read_json(Path(lab.__file__).with_name("components_alice.json"))
+        for profile, (component, mask) in lab.ASSEMBLED.items():
+            entry, = [c for c in catalog["components"] if c["id"] in catalog["profiles"][profile]]
+            self.assertEqual((entry["destination_dir"], entry["name"]), (component, mask))
+            descriptor = mod / entry["destination_descriptor"]
+            descriptor.write_text(f'name = "{mask}"')
+            self.assertEqual(lab.alice_lab_mask(self.root, profile), mask)
+            extra = mod / "foreign.mod"
+            extra.write_text(f'name = "{mask} 2"')
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                lab.alice_lab_mask(self.root, profile)
+            extra.unlink()
+            descriptor.unlink()
+            path = self.root / "scenario.bin"
+            roots = f";.;./mod/{component}?ignored".encode()
+            path.write_bytes(struct.pack("<II", 48, 195) + bytes(44) + struct.pack("<I", len(roots)) + roots + b"x")
+            lab.scenario_header(path, self.root, profile, 195)
+            with self.assertRaisesRegex(ValueError, "roots"):
+                lab.scenario_header(path, self.root, next(k for k in lab.ASSEMBLED if k != profile), 195)
+            with self.assertRaisesRegex(ValueError, "format"):
+                lab.scenario_header(path, self.root, profile, 196)
+
+    def test_request_pinning_and_independent_workers(self):
+        inputs = self.root / "baselines/base/input"
+        for name in ("checkout.bundle", "tools/Python/python.exe", "tools/Git/cmd/git.exe", "games/Shared/v2game.exe"):
+            path = inputs / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        args = self.args(command="prepare", baseline="base", profile="core", workstream="lab",
+                         baseline_sha256=lab.digest(lab.snapshot(inputs)), engine_revision="3.04",
+                         task="deploy", commit="HEAD", fixture=None, vgpu=False)
+        with patch.object(lab, "revision", return_value="a" * 40):
+            first = lab.prepare(args)
+            second = lab.prepare(args)
+            self.assertNotEqual(first["run"], second["run"])
+            self.assertEqual(first["runner_sha256"], second["runner_sha256"])
+            self.assertEqual(lab.operation(self.args_for_run(first["run"]))["status"], "waiting")
+            path.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "baseline"):
+                lab.prepare(args)
+
+    def args_for_run(self, run):
+        return argparse.Namespace(command="status", lab_root=self.root, run=run)
+
+    def test_launch_guards_and_dispatch(self):
+        session = self.root / "sessions/test"
+        session.mkdir()
+        xml = session / "session.wsb"
+        xml.write_text("<Configuration/>")
+        config = dict(run="test", config_sha256=lab.digest(lab.snapshot(xml)))
+        start = session / "sandbox-start.json"
+        lab.host_check(self.args(phase="before"))
+        with patch.object(lab, "environments", return_value={"busy"}), self.assertRaisesRegex(ValueError, "busy"):
+            lab.launch(session, config, start)
+        self.assertFalse(start.exists())
+        sandbox = str(lab.uuid4())
+        def simulate(cmd, **kwargs):
+            if cmd[1] == "start":
+                kwargs["stdout"].write(json.dumps({"Id": sandbox}).encode())
+            elif cmd[1] == "connect":
+                self.assertEqual(cmd[-1], sandbox)
+            else:
+                self.assertEqual(cmd[1:6], ["exec", "--id", sandbox, "--run-as", "ExistingLogin"])
+                return CompletedProcess(cmd, 0, stdout=b'{"ExitCode":0}')
+        with patch.object(lab.subprocess, "run", side_effect=simulate), patch.object(lab, "environments") as live:
+            xml.write_text("changed")
+            with self.assertRaisesRegex(ValueError, "configuration"):
+                lab.launch(session, config, start)
+            xml.write_text("<Configuration/>")
+            live.return_value = set()
+            lab.launch(session, config, start)
+            with self.assertRaisesRegex(ValueError, "Already"):
+                lab.launch(session, config, start)
+            live.return_value = {sandbox}
+            transfer = self.root / "transfer/test"
+            (transfer / "request").mkdir(parents=True)
+            (transfer / "outbox").mkdir()
+            req = dict(run="test", profile="core", task="deploy", commit="a" * 40)
+            lab.save_json(transfer / "request/request.json", req)
+            lab.save_json(session / "summary.json", dict(config, request_sha256=lab.digest(req)))
+            self.assertEqual(lab.operation(self.args(command="dispatch"))["status"], "submitted")
+            (transfer / "outbox/worker.log").touch()
+            with self.assertRaisesRegex(ValueError, "empty outbox"):
+                lab.operation(self.args(command="dispatch"))
+
+    def test_package_identity(self):
+        revision = "b" * 40
+        lab.save_json(self.root / "BUILD.json", dict(commit=revision, formats=dict(scenario=196)))
+        for name in ("Alice.exe", "launch_alice.exe", "assets/lua/engine/a"):
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        files = lab.snapshot(self.root)["files"]
+        (self.root / "SHA256SUMS.txt").write_text("\n".join(f"{v['sha256']}  {k}" for k, v in files.items()))
+        files = lab.snapshot(self.root)["files"]
+        lab.verify_package(self.root, files, revision, 196)
+        with self.assertRaisesRegex(ValueError, "adopted"):
+            lab.verify_package(self.root, files, lab.ADOPTED, 195)
+        (self.root / "Alice.exe").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "mismatch"):
+            lab.verify_package(self.root, lab.snapshot(self.root)["files"], revision, 196)
+
+    def write_deployment(self, evidence, req):
+        lab.save_json(evidence / "apply.json", dict(digest="xyz", transaction_id="tx", outcome="verified",
+                                                     components=[dict(id="TGCAlice")], **req))
+        lab.save_json(evidence / "verify.json", dict(TGCAlice=dict(commit=req["commit"], transaction_id="tx",
+                                                                  payload_digest="xyz")))
+
+    def test_interrupted_export_and_repeatable_recovery(self):
+        session = self.root / "sessions/test"
+        session.mkdir()
+        transfer = self.root / "transfer/test"
+        out = transfer / "outbox"
+        out.mkdir(parents=True)
+        (transfer / "request").mkdir()
+        req = dict(run="test", commit="b" * 40, profile="core+alice", task="scenario", scenario_version=195)
+        lab.save_json(transfer / "request/request.json", req)
+        lab.save_json(session / "summary.json", dict(request_sha256=lab.digest(req)))
+        lab.save_json(out / "started.json", dict(request_sha256=lab.digest(req)))
+        lab.save_json(session / "sandbox-start.json", dict(Id=str(lab.uuid4())))
+        evidence = self.root / "evidence"
+        evidence.mkdir()
+        self.write_deployment(evidence, req)
+        lab.save_json(evidence / "summary.json", dict(req, status="pass", phases=dict(plan=0, apply=0, verify=0),
+                                                       manifest_sha256="xyz"))
+        published = {}
+        lab.publish_checkpoint(out, req, evidence, "deployment", published)
+        (evidence / "scenario.bin").write_bytes(b"synthetic")
+        with patch.object(lab.shutil, "copyfile", side_effect=OSError("interrupted")), self.assertRaises(OSError):
+            lab.publish_checkpoint(out, req, evidence, "scenario", published)
+        with self.assertRaisesRegex(ValueError, "Wrong worker"):
+            lab.inspect_checkpoints(out, dict(req, commit="c" * 40))
+        args = self.args(command="recover")
+        with patch.object(lab.subprocess, "run") as cli:
+            cli.return_value.stdout = json.dumps({"WindowsSandboxEnvironments": [lab.read_json(session / "sandbox-start.json")]})
+            with self.assertRaisesRegex(ValueError, "closure"):
+                lab.operation(args)
+            cli.return_value.stdout = '{"WindowsSandboxEnvironments":[]}'
+            with self.assertRaises(FileNotFoundError):
+                lab.operation(args)
+            lab.host_check(self.args(phase="before"))
+            lab.host_check(self.args(phase="after"))
+            first = lab.operation(args)
+            self.assertEqual(first["status"], "recoverable")
+            self.assertEqual(first["partial"], ["scenario.partial"])
+            self.assertEqual(first, lab.operation(args))
+            self.assertFalse((session / "checkpoints/scenario.partial").exists())
+            (out / "deployment/payload/apply.json").write_text("corruption")
+            with self.assertRaisesRegex(ValueError, "Invalid checkpoint"):
+                lab.operation(args)
+
+    def test_worker_stops_at_last_complete_stage(self):
+        for stop in ("preparation", "apply", "crash", "success"):
+            with self.subTest(stop=stop):
+                req = dict(task="scenario", run=stop, profile="core+alice", commit="a" * 40, scenario_version=195)
+                out = self.root / stop
+                out.mkdir()
+                evidence = self.root / (stop + "-evidence")
+
+                def deploy(_):
+                    evidence.mkdir()
+                    if stop == "preparation":
+                        raise KeyboardInterrupt
+                    if stop == "apply":
+                        (evidence / "apply.json").write_text("{")
+                        raise KeyboardInterrupt
+                    self.write_deployment(evidence, req)
+                    summary = dict(req, status="pass", phases=dict(plan=0, apply=0, verify=0), manifest_sha256="xyz")
+                    lab.save_json(evidence / "summary.json", summary)
+                    return summary
+
+                def build(_):
+                    if stop == "crash":
+                        return dict(status="fail", error="crash")
+                    path = evidence / "scenario.bin"
+                    path.write_bytes(b"fixture")
+                    result = dict(req, status="generated", header=dict(version=195), manifest_sha256="xyz",
+                                  scenario=path.name, scenario_file=lab.snapshot(path)["files"][""])
+                    lab.save_json(evidence / "alice-build-summary.json", result)
+                    return result
+
+                with patch.object(lab, "guest_request", return_value=req), \
+                        patch.object(lab, "directory", return_value=out), \
+                        patch.object(lab, "guest_deploy", side_effect=deploy), \
+                        patch.object(lab, "guest_alice_build", side_effect=build), \
+                        patch.object(lab, "Path", side_effect=lambda n: evidence if str(n).endswith("Evidence") else Path(n)):
+                    if stop == "success":
+                        lab.guest_run(None)
+                    elif stop == "crash":
+                        with self.assertRaisesRegex(ValueError, "crash"):
+                            lab.guest_run(None)
+                    else:
+                        with self.assertRaises(KeyboardInterrupt):
+                            lab.guest_run(None)
+                result = lab.inspect_checkpoints(out, req)
+                if stop == "success":
+                    self.assertEqual(result["status"], "exported")
+                    self.assertEqual(result["checkpoints"], ["deployment", "scenario"])
+                    self.assertFalse((out / "scenario/payload/apply.json").exists())
+                elif stop == "crash":
+                    self.assertEqual((result["status"], result["checkpoints"]), ("failed", ["deployment"]))
+                else:
+                    self.assertEqual((result["status"], result["checkpoints"]), ("unfinished", []))
+
+    def test_assembled_cache_binds_scenario_and_revision(self):
+        cache = self.root / "cache"
+        cache.mkdir()
+        source = self.root / "payload"
+        source.mkdir()
+        path = source / "scenario.bin"
+        path.write_bytes(b"synthetic")
+        meta = {key: "c" * 64 for key in lab.IDENTITY_FIELDS}
+        meta.update(profile="core+alice", scenario_version=195, roots=[".", "mod/TGCAlice"],
+                    engine_revision=lab.ADOPTED, commit="a" * 40, package_sha256="b" * 64,
+                    scenario=path.name, scenario_sha256="d" * 64)
+        identity = self.root / "identity.json"
+        lab.save_json(identity, meta)
+        args = self.args(command="scenario-store", cache=cache, identity=identity, payload=source)
+        with self.assertRaisesRegex(ValueError, "different"):
+            lab.scenario_cache(args)
+        meta["scenario_sha256"] = lab.snapshot(path)["files"][""]["sha256"]
+        identity.write_text(json.dumps(meta))
+        lab.scenario_cache(args)
+        args.command = "scenario-reuse"
+        args.payload = self.root / "restore"
+        with patch.object(lab.shutil, "copytree", side_effect=OSError("interrupted")), self.assertRaises(OSError):
+            lab.scenario_cache(args)
+        self.assertFalse(args.payload.exists())
+        self.assertEqual(lab.scenario_cache(args)["status"], "reused")
+        for change in (dict(commit="b" * 40), dict(package_sha256="a" * 64)):
+            identity.write_text(json.dumps({**meta, **change}))
+            self.assertEqual(lab.scenario_cache(args)["status"], "miss")
 
     def test_cache_miss_hit_and_hash_mismatch(self):
         folder = self.root / "payload"

@@ -100,6 +100,87 @@ siano già documentati i diritti d'uso.
   Il generatore registra l'impronta e rifiuta input con link. La presenza
   del file di configurazione attesta solo la preparazione della richiesta.
 
+## LAB.01
+
+Percorso candidato per deployment dei sei profili e generazione Alice.
+Usare le variabili del [punto di ingresso](#punto-di-ingresso-locale).
+Nessun cambio dei livelli di verifica. Per prove minime e ordinarie
+senza rischio runtime bastano i controlli previsti da AGENTS.md.
+
+1. Scegliere una baseline qualificata per il profilo e leggere il suo
+   digest da una ricevuta indipendente della stessa composizione.
+   Verificare che il bundle contenga il commit. Servono
+   tools/Python/python.exe, tools/Git/cmd/git.exe e games/Shared,
+   Loader o Loader1966 secondo la tabella del laboratorio. Per Alice
+   usare Shared pulita in un guest nuovo per profilo, con il pacchetto
+   completo già integrato, inclusi BUILD.json, LICENSE, SHA256SUMS.txt,
+   senza residui di altre build o asset estranei. Le vecchie ricette con
+   pacchetto separato richiedono una nuova baseline. Non sovrascriverle.
+   Il runner è copiato dalla working copy pulita nella richiesta in sola
+   lettura. Il deployer effettivo viene dal commit del bundle.
+2. Esempio PowerShell per 3.04 con le variabili della baseline scelta.
+   Controllare l'uscita di ogni comando e fermarsi al primo errore.
+
+~~~powershell
+$job = python -B $tool prepare --lab-root $lab --workstream lab01 --commit HEAD `
+    --baseline $baseline --baseline-sha256 $digest --profile core | ConvertFrom-Json
+if ($LASTEXITCODE -or !$job.run) { throw 'Preparazione fallita' }
+$op = @('--lab-root', $lab, '--run', $job.run)
+Get-Content "$lab/sessions/$($job.run)/session.wsb"
+# Dopo ispezione di isolamento, mount e grafica
+python -B $tool launch @op
+# Solo dopo ammissione osservata e registrata nel guest
+python -B $tool dispatch @op
+python -B $tool status @op
+~~~
+
+Per Alice adottato sostituire la selezione con
+`--profile core+alice --engine-revision 2937c7168f2fedbd24a434a9dd9f3b8ee0020e49 --scenario-version 195 --task scenario`.
+Timeline usa `core+alice+1966`. Per candidati indicare commit di BUILD.json
+e versione corrispondente. Aggiungere `--vgpu` solo per il confine ammesso.
+`--fixture` annota la provenienza. Caricamento, interazioni e campagne
+restano fuori da questa sequenza. Non confondere generated con loaded.
+
+3. Prepare include host-before. Launch serializza gli avvii LAB.01 sul
+   medesimo archivio e rinvia se esiste una Sandbox. Prima di dispatch
+   completare i punti 1–2 della [sessione](#sessione-motore-e-riuso),
+   incluse dipendenze offline e admission.json, lasciando Evidence e
+   outbox libere. Dispatch usa ExistingLogin. Guest-start avvia un
+   processo senza console con log dedicato. Nessun retry automatico.
+   Git ha limite di un'ora per comando, il deployer due per fase,
+   il launcher 20 minuti. Controllare spazio prima della prova anche per
+   checkout, copie, stato e archivio. Il controllo prima del singolo
+   export riserva 64 MiB aggiuntivi. Non è una quota del volume.
+4. Per ritrovare il lavoro elencare `Get-ChildItem "$lab/sessions/lab01-*"`
+   (usare il prefisso del mandato). Ricostruire `$op` con l'ID trovato.
+   Leggere summary.json, sandbox-start.json, status e
+   `transfer/<id>/outbox/worker.log`. Il PID è del guest. L'heartbeat
+   ogni minuto indica vitalità del worker. Per distinguere avanzamento
+   e stallo guardare fase, log e processi nel guest. Con ID vivo usare
+   `wsb connect --id <id>` e verificare la richiesta. Non rilanciare.
+   Se manca la ricevuta dopo launch-intent, confrontare con
+   `wsb list --raw` e accertare la proprietà prima di agire.
+5. Waiting può richiedere ammissione, unfinished indica esecuzione o
+   interruzione ancora da diagnosticare. Dopo perdita del guest,
+   interrupted non ha checkpoint, recoverable conserva fasi. Failed
+   conserva diagnostica. Exported indica integrità provvisoria.
+   Una directory .partial è inservibile. Un errore di hash blocca il
+   recupero. Non eseguire mai file provenienti dall'outbox sull'host.
+6. Dopo fine o interruzione seguire la [chiusura](#verifica-della-chiusura-da-cli)
+   sul solo ID registrato, eseguire `python -B $tool host-check @op --phase after`
+   una sola volta e `python -B $tool recover @op` al posto di archive-export.
+   L'archivio sessions/<id>/checkpoints conserva i delta verificati.
+   Ripetere recover con la stessa outbox è sicuro. Conservare log e
+   ricevute. Non cancellare operazioni sospese o di altri mandati.
+   Un deployment archiviato prova la fase conclusa. Se il guest è perso
+   ricostruire stato e deploy prima di generare. Per uno scenario già
+   completo riesaminare manifest, diagnostica, header e bookmark prima
+   del riuso. Per scenario-store/reuse sui profili assemblati aggiungere
+   commit, engine_revision, package_sha256, scenario_version, roots,
+   scenario (nome file) e scenario_sha256 all'identità storica.
+   Il confronto è esatto, nessun riuso automatico tra revisioni. Un
+   cambio del solo runner non richiede una nuova build del motore.
+
 ## Sessione motore e riuso
 
 1. Generare la configurazione con `sandbox-config`, ID di baseline e
@@ -171,12 +252,10 @@ il deployment dopo la prova se il caso lo richiede.
 
 ### Alice Dumcem
 
-Il deployer accetta `core+alice` e `core+alice+1966`. Le modalità Alice di
-`runtime_lab.py` restano quelle della ricetta 1.3.0. `sandbox-config`
-accetta per Alice soltanto `core` e `core+1966`, `guest-deploy` inoltra
-questi nomi al deployer e `guest-alice-build` seleziona i vecchi
-descrittori. Anche il controllo del profilo per la cache usa i nomi
-storici. [Riallineamento del tooling](../rebaseline_backlog.md#runtime_lab_alice)
+Il percorso [LAB.01](#lab01) accetta i due profili assemblati anche
+nel wrapper. I nomi Alice senza `+alice` restano riservati alla ricetta
+storica. Fino alla [qualifica integrata](../rebaseline_backlog.md#runtime_lab_alice)
+la procedura esplicita seguente resta il riferimento.
 
 Per il checkpoint adottato usare il guest ammesso e la ricetta esplicita
 conservata nelle ricevute indicate dalla [matrice](runtime_lab_matrix.md#alice-dumcem).
