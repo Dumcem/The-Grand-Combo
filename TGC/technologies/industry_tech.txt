@@ -1231,7 +1231,7 @@
 		year = 1836
 		cost = 3600
 
-		# activate_building = railroad
+		activate_building = railroad
 
 		ai_chance = {
 			factor = 3

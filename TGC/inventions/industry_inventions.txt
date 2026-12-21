@@ -1764,7 +1764,7 @@
 			}
 
 			effect = {
-				activate_building = railroad
+				# Unlock moved to experimental_railroad (V1). Keep the invention chain.
 			}
 		}
 
