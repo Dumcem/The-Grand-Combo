@@ -483,6 +483,10 @@ core and Timeline descriptors.
 
 ## Recording deployment evidence
 
+For isolated runtime checks follow the [automated lab procedure](runtime_lab_operations.md#procedura-ordinaria).
+The worker runs the deployer from the selected commit inside the guest.
+Keep operational deployment separate.
+
 Keep the deployment source revision and profile with the receipt and manifest.
 Record runtime observations separately with the
 [lab evidence](runtime_lab_matrix.md). Track open verification questions

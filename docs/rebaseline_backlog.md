@@ -588,7 +588,7 @@ I due [cataloghi](../tools/deploy/components_alice.json) usano le stesse quattro
 
 ### RUNTIME_LAB_ALICE — Ricetta del laboratorio versionato
 
-**Chiusa · LAB.02.** [Qualifica dei due profili assemblati](deployment/runtime_lab_matrix.md#lab02) e [percorso operativo](deployment/runtime_lab_operations.md#lab02). Riesaminare a variazioni di layout, maschere, formato, pacchetto o contratto del launcher.
+**Chiusa · LAB.02.** [Qualifica dei due profili assemblati](deployment/runtime_lab_matrix.md#lab02) e [percorso operativo](deployment/runtime_lab_operations.md#procedura-ordinaria). Riesaminare a variazioni di layout, maschere, formato, pacchetto o contratto del launcher.
 
 <a name="questioni-rinviate"></a>
 

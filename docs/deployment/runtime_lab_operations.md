@@ -100,12 +100,34 @@ siano già documentati i diritti d'uso.
   Il generatore registra l'impronta e rifiuta input con link. La presenza
   del file di configurazione attesta solo la preparazione della richiesta.
 
-## LAB.02
+<a id="lab02"></a>
+
+## Procedura ordinaria
+
+`prepare → launch → dispatch → status → finish`
+
+Prima di avviare un nuovo lavoro consultare la [ripresa](#ripresa).
+Dopo una perdita di supervisione controllare il worker e i checkpoint
+anche se la shell originale è terminata. Riservare il flusso manuale a
+diagnosi, eccezioni motivate e operazioni non supportate.
 
 Usare le [variabili locali](#punto-di-ingresso-locale) e una working
 copy pulita. Consultare la [copertura per profilo](runtime_lab_matrix.md#lab02)
 prima di estendere le conclusioni. Per interventi minimi o ordinari
 applicare AGENTS.md. Nessuna campagna implicita.
+
+### Working copy e worktree paralleli
+
+Eseguire i comandi dalla radice di un worktree pulito che contenga il
+tooling adottato. Se il worktree del mandato ha modifiche locali o una
+baseline vincolata, lasciarlo intatto. Dopo aver verificato il riferimento
+remoto, usare un worktree pulito esistente oppure crearne uno con
+`git worktree add --detach <percorso-libero> origin/master`. Passare
+a prepare lo SHA completo **del commit del mandato** disponibile nel
+repository e nel bundle. Le modifiche non registrate non sono incluse.
+Al primo checkpoint pulito aggiornare il branch interessato secondo il
+suo piano di integrazione. Su master usare `git merge --ff-only origin/master`
+solo se la storia lo consente. Non spostare né nascondere lavoro altrui.
 
 ### Avvio
 
@@ -116,8 +138,12 @@ deployer dal commit richiesto. Per riprodurre le prove locali del 21 dicembre
 usare il bundle di `7a38cd2de` e le [identità archiviate](runtime_lab_matrix.md#lab02).
 Per revisioni successive preparare una nuova baseline se necessario.
 
+Impostare `$commit`, `$baseline` (nome sotto baselines), `$digest`
+(SHA-256 dell'inventario qualificato) e `$workstream` (ID breve del
+mandato in minuscolo). Esempio per Alice Core con il checkpoint adottato.
+
 ~~~powershell
-$job = python -B $tool prepare --lab-root $lab --workstream lab02 --commit $commit `
+$job = python -B $tool prepare --lab-root $lab --workstream $workstream --commit $commit `
   --baseline $baseline --baseline-sha256 $digest --packed --profile core+alice `
   --engine-revision 2937c7168f2fedbd24a434a9dd9f3b8ee0020e49 `
   --scenario-version 195 --vgpu --task load | ConvertFrom-Json
@@ -148,7 +174,7 @@ archivia. I punti di revisione restano espliciti.
 | --- | --- |
 | Solo deployment | `--task deploy` sui sei profili con radici dedicate secondo la [tabella](runtime_lab.md#radici-e-prerequisiti). |
 | Alice | `core+alice` o `core+alice+1966`. Shared pulita con pacchetto completo integrato, inclusi BUILD.json e SHA256SUMS.txt. Per candidati indicare commit di BUILD.json e versione corrispondente. `scenario` si ferma dopo la generazione. `load` richiede due risposte, uscita 0 e conservazione dei file di scenario e salvataggio. Esaminare anche scenario_errors.txt. |
-| 3.04 e Loader | `--task startup` con `core`, `core+1966`, `core+extender` o `core+extender+1966`, senza parametri Alice o vGPU. Shared comprende supplementi game e frontend. La baseline include native/redist e native/loader per Loader. Replicare le [dipendenze qualificate](#victoria-ii-e-loader) nel solo guest. Verificare immagine, moduli e log prima di attribuire l'avvio. |
+| 3.04 e Loader | `--task startup` con `core`, `core+1966`, `core+extender` o `core+extender+1966`, senza parametri Alice o vGPU. Shared comprende supplementi game e frontend. La baseline include native/redist e native/loader per Loader. Replicare le [dipendenze qualificate](#victoria-ii-e-loader) nel solo guest. Verificare immagine, driver in system.log e log dei plugin prima di attribuire l'avvio. |
 
 `--fixture` è un riferimento di provenienza. Il trasporto `--packed`
 crea o verifica baselines/lab-packs/<digest> con ZIP senza compressione e
@@ -161,7 +187,7 @@ di margine oltre ai dati del delta.
 
 ### Ripresa
 
-1. Elencare `Get-ChildItem "$lab/sessions/lab02-*"` adattando il prefisso.
+1. Elencare `Get-ChildItem "$lab/sessions" -Directory -Filter "$workstream-*"` e scegliere il valore di `$run` dalla richiesta.
    Ricostruire `$op = @('--lab-root',$lab,'--run',$run)`. Leggere
    summary.json, sandbox-start.json, status e transfer/<id>/outbox/worker.log.
    L'heartbeat ogni minuto indica vitalità. Confrontare fase e contatori
@@ -191,6 +217,11 @@ di margine oltre ai dati del delta.
    diretto dello scenario. La build del motore resta separata.
 
 ## Sessione motore e riuso
+
+Procedura manuale per diagnostica e riproduzione storica. Usare
+[il worker](#procedura-ordinaria) per tutte le operazioni supportate.
+I comandi guest-export e archive-export riguardano il vecchio formato
+di export e non sostituiscono finish o recover.
 
 1. Generare la configurazione con `sandbox-config`, ID di baseline e
    sessione, commit, motore e selezione. Acquisire
@@ -261,7 +292,7 @@ il deployment dopo la prova se il caso lo richiede.
 
 ### Alice Dumcem
 
-Usare [LAB.02](#lab02) per i profili assemblati. La procedura
+Usare [la procedura ordinaria](#procedura-ordinaria) per i profili assemblati. La procedura
 esplicita seguente serve alla riproduzione delle vecchie ricevute con
 pacchetto separato. Per identificare i binari consultare il
 [pacchetto verificato](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages).

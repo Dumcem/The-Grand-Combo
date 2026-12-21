@@ -38,7 +38,7 @@ in [AGENTS.md](../AGENTS.md) e i comandi del [validator](../TGC/docs/1966_extens
 
 - [Deployment locale](deployment/local_deployment.md) — profili supportati, pubblicazione, verifica e recupero.
 - [Profilo The Grand Loader](deployment/script_extender_profile.md) — composizione, dipendenze e limiti dei profili con Script Extender.
-- [Laboratorio runtime Windows](deployment/runtime_lab.md) — isolamento e ammissione. [Procedure e riuso delle fixture](deployment/runtime_lab_operations.md) · [Matrice delle qualifiche](deployment/runtime_lab_matrix.md).
+- [Laboratorio runtime Windows](deployment/runtime_lab.md) — isolamento e ammissione. [Procedura ordinaria e recupero](deployment/runtime_lab_operations.md#procedura-ordinaria) · [Matrice delle qualifiche](deployment/runtime_lab_matrix.md).
 
 ## Re-baseline e questioni aperte
 

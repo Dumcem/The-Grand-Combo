@@ -749,7 +749,7 @@ Entrambi i diagnostici Alice riportano 0 errori e 320 avvisi e coincidono byte p
 ## LAB.01
 
 Verifica infrastrutturale del 21 dicembre 2026 su base TGC
-`7a38cd2de`. [Procedura corrente](runtime_lab_operations.md#lab02).
+`7a38cd2de`. [Procedura corrente](runtime_lab_operations.md#procedura-ordinaria).
 Nessun cambio di checkpoint. L'indice locale delle baseline elenca ancora
 le due cache Alice 1.3.0. Il ramo Dumcem tgc osservato a `ee8d938c` e
 il candidato 196 delle prove 06 non sostituiscono il pacchetto 02.12.
@@ -819,7 +819,7 @@ copia guest né la memoria del motore.
 
 ## LAB.02
 
-21 dicembre 2026. Qualifica del percorso [automatizzato](runtime_lab_operations.md#lab02)
+21 dicembre 2026. Qualifica del percorso [automatizzato](runtime_lab_operations.md#procedura-ordinaria)
 sul bundle TGC `7a38cd2dec1dd66f5abd0584734b7ee05f20890b` e sul
 pacchetto Alice 02.12 adottato, senza ingresso in campagna. Le richieste
 registrano il digest del runner effettivo, cambiato nel corso della qualifica.
