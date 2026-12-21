@@ -6,6 +6,8 @@ Client, rete e reindirizzamenti disabilitati. Qualificare la configurazione
 grafica richiesta da ciascun motore.
 [Operazioni e archivio](runtime_lab_operations.md) · [Matrice, fixture e ricevute](runtime_lab_matrix.md)
 
+[Procedura ordinaria · avvio, stato e recupero](runtime_lab_operations.md#procedura-ordinaria)
+
 ## Confine di isolamento
 
 | Soluzione | Condizioni e limiti |
@@ -107,6 +109,16 @@ if ((Get-FileHash "$evidence\host-before.json").Hash -ne
 ```
 
 ## Ciclo per una sessione
+
+Usare la [procedura automatizzata](runtime_lab_operations.md#procedura-ordinaria)
+entro la [copertura qualificata](runtime_lab_matrix.md#lab02). Affidare le
+fasi deterministiche al worker e controllare le operazioni esistenti prima
+di avviarne altre.
+
+### Procedura manuale per diagnosi ed eccezioni
+
+Questi passi servono per prove fuori copertura o per riprodurre le
+ricevute precedenti. Non ripeterli dopo il deployment del worker.
 
 1. Scegliere un ID nuovo, revisione, profilo, motore e fixture. Partire
    da input verificati o da un checkpoint pulito, con motori chiusi.
