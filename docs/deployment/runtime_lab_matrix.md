@@ -940,3 +940,20 @@ persistente sulla sola base del costo delle dipendenze. Suite generale
 superati e due esclusi per privilegi di creazione symlink. Dopo il
 riavvio, 19 test mirati superati. Nessun cambio a gioco o motore.
 Tooling specifico del fork, nessuna proposta upstream.
+
+<a id="0708"></a>
+
+## 07.08 · Economia e infrastrutture Alice
+
+Qualifica tecnica superata. TGC 0eb72d5e214776c9f5e180dd5cec8d7648671fd8 e Alice 7a0d90237f50364a20c6f80ee5c1b37693e16614, Release SSE 197/48. Rimane adottato 2937c716. Il manifest del pacchetto completo in Q0708/candidate ha SHA-256 7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba. Baseline tgc0708b con fixture proof, digest 398d1d6fa0f03762335fec64190301f359866a4d6d927517ab84d4729509e3b8. Nuove generazioni senza cache.
+
+| Profilo e radice sotto Shared/mod | Sessione e SHA-256 scenario | Generazione / carico in secondi | Byte scenario / save |
+|---|---|---|---|
+| core+alice · TGCAlice | tgc0708-1f055b19fbbd4c7db70c0e740533393c · ec177e1a178c8407c837bf722258c45d96ee126172c797b8264942b6db2e4ec4 | 28,18 / 9,49 | 75.034.094 / 5.562.588 |
+| core+alice+1966 · TGCAlice1966 | tgc0708-58c6bbff1b7b45d797635ee1cb7467a2 · d8e78314e4403c68da73807a856170a554653612cfa6aaef5f8b71082c29991f | 28,93 / 9,09 | 75.058.898 / 5.570.907 |
+
+Entrambi passano plan, apply e verify in guest. Header con Shared e la sola composizione prevista. Diagnostica identica byte per byte al rispettivo 06.09, zero errori e 320 avvisi. Alice.exe risponde due volte, esce con 0 e conserva scenario e bookmark. Durate tra inizio fasi e ricevuta load, incluse esportazione e chiusura del processo. Finish archivia 15 file per sessione e verifica 105 ambiti host invariati. Nessun guest residuo.
+
+In transfer/&lt;id&gt;/outbox/proof la sonda separata verifica due save e ricariche alla stessa data, rifiuto delle intestazioni 196 e 47, dimensioni 3.530 × 53 e stabilità di ruolo, capacità e bonus. Nove campi identici byte per byte nei save decompressi, comprese le matrici L e S. Università verificate fino a 6 e 8 in fixture con ricostruzione, coda e completamento. Q0708 conserva script, confronti e log. Il launcher strumentato misura le fasi economiche separatamente dal pacchetto. Nessuna campagna o qualifica grafica aggiuntiva. Per la taratura vedere [A3](../rebaseline_backlog.md#industria-07).
+
+Il primo Core tgc0708-be02eadbcd3345e091fa47db3b11ccb5 fallisce al plan per mod vuota omessa. Conservare anche le directory vuote nelle baseline. Host-after negativo per due righe max_strength nel log Alice host durante le regressioni concorrenti. Guest chiuso, recover rifiutato, diagnostica in outbox/failure. Concludere le suite host prima delle impronte. La prima richiesta Timeline tgc0708-686e5c7a8a63427e8e1e3500f777bb98 non è stata lanciata. Evitare il riuso della baseline tgc0708.
