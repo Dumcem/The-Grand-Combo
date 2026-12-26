@@ -75,4 +75,18 @@ Le concessioni speciali nella capitale devono poter raggiungere anche paesi priv
 
 Lo stock ereditato o divenuto eccedente conserva il deterioramento ordinario. La miniera può migliorare la resa. Ogni ampliamento richiede capitale e lavoro con istruzione di base entro il margine residuo dopo il deterioramento. Il contratto evita la distruzione immediata degli impianti e gli ordini senza spazio. Il ripristino del massimo occupabile precedente al febbraio 2025 eliminerebbe il ruolo degli investimenti. Una semplice accelerazione non aumenterebbe la capienza a saturazione.
 
-Agricoltura, sussistenza e bonus ufficiali restano invariati. Separare il recupero dei premi agricoli dall’eventuale riserva commerciale della terra. Prima della calibrazione verificare i casi territoriali, le attività monetarie, la proprietà e la concorrenza per capitale nel [registro tecnico](rebaseline_backlog.md#industria-07). Il checkpoint 2937c716 conserva il comportamento precedente. Nessuna equivalenza quantitativa dimostrata con Victoria II 3.04.
+La base mineraria locale Alice è bd82a0a5. Prima della calibrazione verificare i casi territoriali, le attività monetarie, la proprietà e la concorrenza per capitale nel [registro tecnico](rebaseline_backlog.md#industria-07). Il checkpoint 2937c716 conserva il comportamento precedente. Nessuna equivalenza quantitativa dimostrata con Victoria II 3.04.
+
+## 07-D03 — Identità dei capitalisti
+
+La capacità dichiarata con can_build può appartenere a più POP. Per il ruolo unico di Alice la candidata 07.07 privilegia fra questi il proprietario dei modelli di fabbrica. Nelle definizioni TGC è capitalists. post_revolt_bureau resta un tipo distinto, con i propri script e redditi. Non estendere automaticamente a tutti i candidati i benefici degli azionisti. Preservare le categorie personalizzate e verificare il ruolo dopo la lettura delle ricette e al ripristino dello scenario.
+
+A dati iniziali fissi, i capitalisti nelle province possedute sono 6.895 persone e la burocrazia post-rivoluzionaria è assente. La selezione incide su incentivi, pesi proprietari, dividendi, investimenti, input industriali e interfaccia. Non cambia la formula della proprietà. Riesaminare su modifiche delle categorie abilitate, dei proprietari delle fabbriche o delle regole native. Vedere [A3](rebaseline_backlog.md#industria-07).
+
+## 07-D04 — Intensificazione agricola
+
+La candidata 07.07 adotta E. Il limite commerciale condiviso è la superficie B. Il singolo bene ha vocazione G, superficie impegnata L e capacità sviluppata S. I posti storici impegnano un’unità ciascuno. I nuovi richiedono 1/M unità per posto, con M = max(0, 1 + premio nazionale per bene + farm_rgo_size nazionale e provinciale). A M nullo non si amplia. I premi non rivalutano il passato. Con 100 unità libere il grano a +75% può sviluppare fino a 175 posti se non ha rivali e G lo consente. Servono ancora capitale e lavoro. Il massimo occupabile resta S.
+
+S e L si deteriorano insieme nel percorso attivo. Gli ordini finanziabili rispettano il residuo individuale e sono ripartiti simultaneamente sulla terra libera. Le nuove concessioni esplicite restano a densità base entro lo spazio disponibile. Un passaggio territoriale o una riduzione di B non demoliscono gli impianti. L persistente evita che una revoca modifichi artificialmente l’ingombro o cancelli investimenti.
+
+La riserva qB avrebbe ridotto il margine aggregato di nuova terra di circa il 25,7% nelle fotografie 06.09 con i ruoli precedenti. Il limite per singola risorsa ponderato per q non risolverebbe la concorrenza aggregata. La decisione mantiene distinti tecnologia e riforma della proprietà. La sussistenza teorica resta B(1−q) e può sovrapporsi all’uso commerciale. Riesaminare questa divergenza nella revisione economica insieme agli effetti distributivi e ai premi estremi. Nessun cambiamento ai valori TGC o al motore nativo.
