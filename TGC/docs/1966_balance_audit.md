@@ -28,9 +28,10 @@ WARN/INFO return 0. Optional `--core-root` and `--timeline-root` select relative
 repository directories with matching adjacent `.mod` descriptors. The tool does
 not inspect the live installation, launcher, scenarios or saves.
 
-The default `--profile alice-adopted` uses Dumcem `2937c716`, qualified in
-02.12, with scenario format 195 and save format 47. The selectable profiles
-include `alice-f126b642` for the previous checkpoint, `alice_1.3.0` for the
+The default `--profile alice-adopted` uses Dumcem `7a0d9023`, qualified in
+07.08, with scenario format 197 and save format 48. References to 2937c716
+below describe the earlier analysis at its original revision. The selectable profiles
+include `alice-f126b642` for the operational checkpoint, `alice_1.3.0` for the
 official historical reference and `victoria_ii` for scoped Steam 3.04 evidence.
 The historical command spelling `alice-candidate` aliases `alice-adopted`.
 Text and JSON reports identify the selection. The V2 selection retains the
@@ -209,7 +210,7 @@ and takes their minimum. Negated/unsupported conditions remain uncertainty notes
 Synchronous updates resolve forward references deterministically; unanchored
 cycles remain unknown. Probability years are recorded separately from eligibility.
 
-In Alice 1.3.0 and adopted Dumcem `2937c716`, both a named predicate and the explicit `invention = name`
+In Alice 1.3.0 and then-adopted Dumcem `2937c716`, both a named predicate and the explicit `invention = name`
 form search technologies before inventions. The Alice diagnostics use that
 precedence for supported predicates. The former `scholarships` limit used the 1910 technology in Alice.
 [06.06](../../docs/culture_design.md) removes that collision and deliberately
@@ -217,8 +218,8 @@ requires `social_science` (1870). The `chicago_school` probability modifier
 still names the technology. Victoria II's precedence for ambiguous IDs
 remains unverified.
 [Named predicate](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L5861-L5883)
-· [Adopted named lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L5953-L5971)
-· [Adopted explicit lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L1516-L1533)
+· [02.12 named lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L5953-L5971)
+· [02.12 explicit lookup](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/parsing/trigger_parsing.hpp#L1516-L1533)
 · [Explicit invention predicate](https://github.com/schombert/Project-Alice/blob/v1.3.0/src/parsing/trigger_parsing.hpp#L1489-L1509)
 
 At a milestone, eligible uncertain positive effects contribute to the upper
@@ -448,7 +449,7 @@ command at `0058AD00`. Its local check (`0058B2F0–32A`) tests target status
 below 1 without repeating full GUI eligibility. This static distinction
 does not establish a player bypass. It may help correct reverse-engineering
 maps for this executable. Recheck addresses for any other build.
-[Alice at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/gamestate/commands.cpp#L273-L305)
+[Alice at the 02.12 checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/gamestate/commands.cpp#L273-L305)
 checks only the previous global ID if its folder index matches, despite the
 broader comment. Both give the same graph for these five disjoint branches.
 Year gates the target independently. The grid groups by area even across a
@@ -597,7 +598,7 @@ create an independent carrier allocation; scripted grants require independently
 verified engine effects and may bypass industrial construction. None is applied.
 The diagnostic covers the selected Alice rules under explicit assumptions.
 Refit, fleet composition, carrier roles and V2 AI retain separate evidence needs.
-[Adopted consumer and open questions](../../docs/rebaseline_backlog.md#naval_ai--selezione-refit-e-ruolo-delle-portaerei)
+[02.12 consumer and open questions](../../docs/rebaseline_backlog.md#naval_ai--selezione-refit-e-ruolo-delle-portaerei)
 
 ## Effective campaign horizon
 
@@ -698,7 +699,7 @@ The four edited inventions are `blue_water_school`, `brown_water_school`,
 army, navy, commerce, culture and industry gives 60 entries each costing
 1,837,600 / 1,912,000 / 1,969,600 / 1,991,400 / 1,992,000 RP respectively.
 
-**Projection (05.03).** Use adopted Alice `2937c716` research mechanics,
+**Projection (05.03).** Use historical Alice `2937c716` research mechanics,
 Gregorian days from 1836-01-01 through 1975-12-31. Start from active
 country-history technologies and zero balance. Freeze territory, rank and
 branch bonuses. Sum 1836.1.1 POP sizes by valid province owner. L is
@@ -841,7 +842,7 @@ The adopted and previous Dumcem projections use current national build time time
 the global multiplier for nominal procurement and required progress days.
 The old calendar floor from enqueue belongs to the historical profile.
 Completion still depends on control, the queue, materials and actual progress.
-[Adopted construction consumers](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/economy/construction.cpp)
+[02.12 construction consumers](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/economy/construction.cpp)
 
 The audit emits an `alice_naval_construction` INFO row for each effective naval
 class in core and in core + Timeline. Each row uses the selected unit definition,

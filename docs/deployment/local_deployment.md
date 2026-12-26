@@ -94,10 +94,13 @@ targeted by three Cherkasy renaming rules.
 ### Project Alice profiles
 
 Use a Victoria II game-data root prepared with the verified Windows runtime
-package for the adopted checkpoint `2937c7168f2fedbd24a434a9dd9f3b8ee0020e49`
-(`tgc-checkpoint-2026-12-10`, adopted on 10 December 2026). The package manifest
-retains the original build revision `8c207d3fb611f2feab76f079c339b78b63d86ced`, with the same Git tree. The operational
-root still uses `f126b642`. The
+package for the adopted checkpoint `7a0d90237f50364a20c6f80ee5c1b37693e16614`
+(`tgc-checkpoint-2026-12-26`, [qualification 07.08](runtime_lab_matrix.md#0708)).
+Both profiles use `Alice-TGC-releases/2026-12-26-7a0d9023-win64-sse-runtime`.
+The manifest SHA-256 is `7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba`.
+Use the compiled commit in BUILD.json. Its adoption context dates from the build.
+The lab checks the engine package. The mod deployer manages TGC content separately.
+See the
 [engine package documentation](https://github.com/Dumcem/Project-Alice/blob/tgc/docs/tgc_fork_maintenance.md#windows-runtime-packages)
 describes the package identity and required assets. The
 root must be separate from the targets of the four Victoria II deployment
@@ -133,12 +136,15 @@ update the shared predicate and run the Alice profile tests.
 
 ### Scenario compatibility and rollback
 
-The adopted engine requires scenario format 195. Format 193 caches are
-incompatible. Both checkpoints use save format 47. A save also needs the
+Regenerate both scenarios in format 197 after verified deployment. Start new
+campaigns with save format 48. Earlier saves lack persistent agricultural
+land data. Do not infer it from capacity. A save also needs the
 matching scenario checksum, so retain the matching engine, TGC data and
 scenario for any campaign that must remain playable. Preserve installed
 files and caches until a separate deployment is authorized.
 
+Keep `tgc-checkpoint-2026-12-10` (2937c716, 195/47) and its tree-equivalent
+`2026-12-10-8c207d3f-win64-sse-runtime` for historical reproduction.
 For rollback retain engine `f126b642cff401e229765c1f29486eaa3ba0e616`,
 tag `tgc-checkpoint-2026-12-02`, package
 `2026-12-03-f126b642-win64-sse-runtime` and manifest SHA-256
@@ -154,8 +160,8 @@ authorized inputs. [Scenario evidence](runtime_lab_matrix.md#alice-dumcem)
 ### Operational installations
 
 The local deployer state records the following installed TGC revisions. In
-the Alice root the hashes of `Alice.exe` and `launch_alice.exe` match the
-qualified Release SSE package. The **Project Alice - TGC** Start menu
+the Alice root all 713 indexed files match operational `f126b642` (193/47)
+on 26 December 2026. Neither Loader root nor Steam contains Alice executables. The **Project Alice - TGC** Start menu
 shortcut uses that dedicated working directory.
 
 | Target | Installed profiles | Recorded TGC revision |
@@ -192,7 +198,7 @@ the full package. When replacing binaries, account for the launcher's
 `Alice512.exe` and `AliceSSE.exe` fallbacks so an older variant cannot
 open a newer scenario. The Release SSE package installs its main engine
 as `Alice.exe`. The multiplayer path asks for `AliceSSE.exe` and needs
-separate verification before use. [Launcher source at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/2937c7168f2fedbd24a434a9dd9f3b8ee0020e49/src/launcher/launcher_main_win.cpp#L244-L333)
+separate verification before use. [Launcher source at the adopted checkpoint](https://github.com/Dumcem/Project-Alice/blob/7a0d90237f50364a20c6f80ee5c1b37693e16614/src/launcher/launcher_main_win.cpp#L244-L333)
 
 The historical 1.3.0 configuration can be restored using
 `ProjectAliceInstallations/task09b-official-1.3.0`, which preserves the

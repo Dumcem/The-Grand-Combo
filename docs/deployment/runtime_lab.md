@@ -8,6 +8,8 @@ grafica richiesta da ciascun motore.
 
 [Procedura ordinaria · avvio, stato e recupero](runtime_lab_operations.md#procedura-ordinaria)
 
+[Prerequisiti di inventario, concorrenza e trasporto](runtime_lab_operations.md#prima-di-prepare)
+
 ## Confine di isolamento
 
 | Soluzione | Condizioni e limiti |

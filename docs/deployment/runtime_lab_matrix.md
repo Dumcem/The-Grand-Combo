@@ -4,7 +4,9 @@
 
 La matrice identifica le verifiche riutilizzabili, il loro perimetro e le
 ricevute. I target supportati sono Victoria II 3.04 e il checkpoint adottato
-di Dumcem. Le qualifiche valgono per motore, composizione e revisione
+di Dumcem [7a0d9023](#0708), adottato in 07.09 con tag
+`tgc-checkpoint-2026-12-26`. Le indicazioni di adozione nelle prove precedenti
+si riferiscono alla data della prova. Le qualifiche valgono per motore, composizione e revisione
 indicati. Lo stato delle copie in uso è nel
 [registro del deployment operativo](local_deployment.md#operational-installations).
 
@@ -733,7 +735,7 @@ la prova GUI 3.04 del 1936 descritta nella 04.11.2.
 
 ## 06.09 · Checkpoint culturale candidato
 
-TGC b91b1ccb8, Alice 2955e596 Release SSE, manifest 5b5075858f4a973333683b7fb288c374d220d267769f9611063e01f82cb65dcc. Rimane adottato 2937c716. Prove circoscritte su checkout puliti, senza deployment operativo.
+TGC b91b1ccb8, Alice 2955e596 Release SSE, manifest 5b5075858f4a973333683b7fb288c374d220d267769f9611063e01f82cb65dcc. In 07.09 questo motore sostituisce 2937c716 per entrambi i profili. Rigenerare gli scenari e iniziare nuove campagne. Nessuna migrazione dei dati agricoli. Prove circoscritte su checkout puliti, senza deployment operativo.
 
 | Composizione | Esito e limite |
 |---|---|
@@ -945,7 +947,7 @@ Tooling specifico del fork, nessuna proposta upstream.
 
 ## 07.08 · Economia e infrastrutture Alice
 
-Qualifica tecnica superata. TGC 0eb72d5e214776c9f5e180dd5cec8d7648671fd8 e Alice 7a0d90237f50364a20c6f80ee5c1b37693e16614, Release SSE 197/48. Rimane adottato 2937c716. Il manifest del pacchetto completo in Q0708/candidate ha SHA-256 7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba. Baseline tgc0708b con fixture proof, digest 398d1d6fa0f03762335fec64190301f359866a4d6d927517ab84d4729509e3b8. Nuove generazioni senza cache.
+Qualifica tecnica superata. TGC 0eb72d5e214776c9f5e180dd5cec8d7648671fd8 e Alice 7a0d90237f50364a20c6f80ee5c1b37693e16614, Release SSE 197/48. In 07.09 questo motore sostituisce 2937c716 per entrambi i profili. Rigenerare gli scenari e iniziare nuove campagne. Nessuna migrazione dei dati agricoli. Il manifest del pacchetto completo in Q0708/candidate ha SHA-256 7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba. Baseline tgc0708b con fixture proof, digest 398d1d6fa0f03762335fec64190301f359866a4d6d927517ab84d4729509e3b8. Nuove generazioni senza cache.
 
 | Profilo e radice sotto Shared/mod | Sessione e SHA-256 scenario | Generazione / carico in secondi | Byte scenario / save |
 |---|---|---|---|
@@ -956,4 +958,4 @@ Entrambi passano plan, apply e verify in guest. Header con Shared e la sola comp
 
 In transfer/&lt;id&gt;/outbox/proof la sonda separata verifica due save e ricariche alla stessa data, rifiuto delle intestazioni 196 e 47, dimensioni 3.530 × 53 e stabilità di ruolo, capacità e bonus. Nove campi identici byte per byte nei save decompressi, comprese le matrici L e S. Università verificate fino a 6 e 8 in fixture con ricostruzione, coda e completamento. Q0708 conserva script, confronti e log. Il launcher strumentato misura le fasi economiche separatamente dal pacchetto. Nessuna campagna o qualifica grafica aggiuntiva. Per la taratura vedere [A3](../rebaseline_backlog.md#industria-07).
 
-Il primo Core tgc0708-be02eadbcd3345e091fa47db3b11ccb5 fallisce al plan per mod vuota omessa. Conservare anche le directory vuote nelle baseline. Host-after negativo per due righe max_strength nel log Alice host durante le regressioni concorrenti. Guest chiuso, recover rifiutato, diagnostica in outbox/failure. Concludere le suite host prima delle impronte. La prima richiesta Timeline tgc0708-686e5c7a8a63427e8e1e3500f777bb98 non è stata lanciata. Evitare il riuso della baseline tgc0708.
+Il primo Core tgc0708-be02eadbcd3345e091fa47db3b11ccb5 fallisce al plan per mod vuota omessa. Conservare anche le directory vuote nelle baseline. Host-after negativo per due righe max_strength nel log Alice host durante le regressioni concorrenti. Guest chiuso, recover rifiutato, diagnostica in outbox/failure. Concludere le suite host prima delle impronte. La prima richiesta Timeline tgc0708-686e5c7a8a63427e8e1e3500f777bb98 non è stata lanciata. Evitare il riuso della baseline tgc0708. Applicare i [controlli preventivi](runtime_lab_operations.md#prima-di-prepare) anche alle fixture di persistenza.

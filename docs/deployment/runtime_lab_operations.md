@@ -129,6 +129,46 @@ Al primo checkpoint pulito aggiornare il branch interessato secondo il
 suo piano di integrazione. Su master usare `git merge --ff-only origin/master`
 solo se la storia lo consente. Non spostare né nascondere lavoro altrui.
 
+### Prima di prepare
+
+1. Completare build e test host. Attendere la chiusura dei processi e delle scritture
+   prima di host-before. Su Windows il controllo con tasklist blocca tests_project.exe,
+   tests-debug.exe e tests-release.exe. Serve accesso all’inventario processi.
+   Il controllo per nome non copre rinomine o avvii successivi. Fino a host-after
+   evitare ogni scrittura concorrente, incluso data_dumps/console_log.txt.
+2. Creare un nuovo input con una copia ricorsiva che conservi anche le directory
+   vuote (per esempio shutil.copytree su sorgenti già verificate senza link).
+   Per tutti i profili di deployment verificare nella radice scelta v2game.exe
+   e le directory mod, common, history e map. Conservare gfx/models se presente,
+   anche vuota. La sua assenza da sola non viola il contratto del deployer.
+   Il trasporto packed registra anche le directory. Non riparare copie già censite.
+3. Includere prima del digest bundle, strumenti e sonde. Per riprodurre [07.08](runtime_lab_matrix.md#0708)
+   usare tgc0708b e il suo bundle per 0eb72d5e. Per un commit assente dal bundle
+   qualificare una nuova baseline. Conservare in Q0708 full.cpp, full.ps1, guest.py,
+   trace.cpp, trace.py, compare.py e savecheck.py. Confrontare proof con inventoryB.json.
+   Ricostruire i derivati con fill_unsaved_data prima dei confronti dopo il carico.
+   Rivalutare al cambio di layout, build o dati. Tenere separato il launcher strumentato.
+4. Prima di avviare il guest, launch ricontrolla le impronte dei mount di sola lettura
+   (input, richiesta e cache selezionata) e della sorgente anche con ZIP.
+   In caso di differenze conservare la diagnosi e ripartire con un nuovo ID
+   e input integri. Restano obbligatori i controlli in guest e host-after.
+
+### Verifica della sessione protetta
+
+Se la cattura è inaffidabile, dopo launch e prima del dispatch verificare con
+l’ID restituito da Sandbox la risposta della CLI e la sessione interattiva.
+
+~~~powershell
+$check=wsb exec --id $id --run-as ExistingLogin -c 'powershell.exe -NoProfile -Command "$ErrorActionPreference=''Stop''; $e=Get-Process explorer; $d=Get-Process dwm; if(!$e.Responding -or !$e.SessionId -or $e.SessionId -notin $d.SessionId -or !(Get-Process -Id $PID).SessionId.Equals($e.SessionId) -or !(Test-Path C:\TGCRequest\request.json)){exit 2}; exit 0"' --raw | ConvertFrom-Json; if($LASTEXITCODE -or $null -eq $check.ExitCode -or $check.ExitCode -ne 0){throw 'desktop not confirmed'}
+~~~
+
+L’esecuzione di un comando attesta vitalità. Explorer responsivo e DWM
+nella stessa sessione non zero del comando ExistingLogin attestano un desktop
+disponibile. Per Alice richiedere separatamente i due riscontri del processo
+nel load. Nessuno di questi controlli attesta che la finestra sia visibile
+o correttamente disegnata. In assenza di osservazione diretta o cattura
+attendibile lasciare aperto il controllo grafico.
+
 ### Avvio
 
 Selezionare una baseline ammessa con digest indipendente, verificare che
@@ -145,8 +185,8 @@ mandato in minuscolo). Esempio per Alice Core con il checkpoint adottato.
 ~~~powershell
 $job = python -B $tool prepare --lab-root $lab --workstream $workstream --commit $commit `
   --baseline $baseline --baseline-sha256 $digest --packed --profile core+alice `
-  --engine-revision 2937c7168f2fedbd24a434a9dd9f3b8ee0020e49 `
-  --scenario-version 195 --vgpu --task load | ConvertFrom-Json
+  --engine-revision 7a0d90237f50364a20c6f80ee5c1b37693e16614 `
+  --scenario-version 197 --vgpu --task load | ConvertFrom-Json
 if ($LASTEXITCODE -or !$job.run) { throw 'Preparazione fallita' }
 $op = @('--lab-root', $lab, '--run', $job.run)
 Get-Content "$lab/sessions/$($job.run)/session.wsb"
@@ -335,7 +375,7 @@ Riutilizzare le fixture dalla [matrice](runtime_lab_matrix.md#fixture-condivise)
 quando revisione, motore, launcher, input, profilo e manifest coincidono.
 Conservare il payload originale, incluse le copie dei bookmark e dei
 salvataggi richieste dalla ricetta. Il formato 183 di 1.3.0 non sostituisce
-il formato 195 del checkpoint adottato.
+il formato 197 del checkpoint adottato (save 48).
 
 Per riprodurre le qualifiche **storiche** di 1.3.0 usare la baseline
 `alice-130-t12`, il supplemento Visual C++ se previsto e

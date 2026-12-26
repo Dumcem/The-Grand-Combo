@@ -25,7 +25,7 @@ When work is delegated by ChatGPT, use the explicit task mandate for scope and o
 
 ## Project Alice compatibility policy
 
-- The supported runtimes for this fork are Victoria II 3.04 (`v2game.exe`) and the explicitly qualified and adopted checkpoint of `Dumcem/Project-Alice:tgc`. Official Project Alice 1.3.0 is a historical reference. Changing either target requires an explicit project decision and relevant compatibility checks.
+- The supported runtimes for this fork are Victoria II 3.04 (`v2game.exe`) and the explicitly qualified and adopted checkpoint `7a0d9023` of `Dumcem/Project-Alice:tgc`. Official Project Alice 1.3.0 is a historical reference. Changing either target requires an explicit project decision and relevant compatibility checks.
 - When implementing or reviewing changes to scripts, triggers/effects, defines, technologies, inventions, units, buildings, economy, AI, GUI/GFX, mod loading, or other engine-facing data, consider both supported runtimes. Prefer shared constructs and use existing deployment overlays or configuration when runtime behavior must differ.
 - Keep mitigations that serve a functional requirement on the supported runtimes. Retire mitigations needed only by previous Alice versions after a targeted review verifies the restored behavior. Record these removals as intentional fork differences with their provenance and reassessment conditions during upstream synchronization. `has_global_flag = project_alice` identifies the engine family.
 - A construct being accepted by the Project Alice parser is not sufficient evidence of compatibility. Check whether relevant fields and mechanics are actually implemented and used by Alice; recognized-but-discarded fields must not be relied upon for gameplay behavior under Alice.
@@ -114,6 +114,8 @@ Choose checks that provide the most confidence for the time, resources and quota
 - Upstream review or acceptance must not block continued use of a validated fix in this fork. If upstream later implements the same fix independently, compare the implementations deliberately rather than merging or duplicating them blindly.
 
 ## Instruction and documentation lifecycle
+
+- For procedural obstacles, tooling defects, repeated manual work and reusable solutions, distinguish reproducible faults, procedural errors and transient environmental issues. Weigh prevention and reuse against frequency, time, quota, reliability and repeatability. Make proportionate authorized improvements to tools, tests or canonical procedures. Verify integrity, security and provenance controls remain effective. Record broader proposals for supervision and separate authorization. Report lasting prevention and remaining gaps at handover.
 
 - Keep the rationale for significant design decisions current by functional family and stable ID. Follow [05-D05](docs/technology_design.md#05-d05--motivazioni-per-famiglia) for evidence, quantitative derivation, alternatives and reassessment.
 
