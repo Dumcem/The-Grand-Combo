@@ -18,8 +18,8 @@ ALICE_PROFILES = (ALICE, PREVIOUS, ADOPTED)
 PROFILES = {
     V2: 'Victoria II Steam 3.04',
     ALICE: 'Project Alice 1.3.0 (historical reference)',
-    PREVIOUS: 'Dumcem Project Alice f126b642 (previous checkpoint)',
-    ADOPTED: 'Dumcem Project Alice 2937c716 (adopted, qualified in 02.12)',
+    PREVIOUS: 'Dumcem Project Alice f126b642 (operational checkpoint)',
+    ADOPTED: 'Dumcem Project Alice 7a0d9023 (adopted, qualified in 07.08)',
 }
 
 

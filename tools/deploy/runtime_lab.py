@@ -1,6 +1,7 @@
 """Local TGC lab preparation, deployment and evidence."""
 
 import argparse
+import csv
 import ctypes
 import hashlib
 import json
@@ -31,7 +32,10 @@ ROOTS = {"core": "Shared", "core+1966": "Shared", "core+extender": "Loader",
          "core+extender+1966": "Loader1966", "core+alice": "Shared", "core+alice+1966": "Shared"}
 ASSEMBLED = {"core+alice": ("TGCAlice", "TGC - Project Alice"),
              "core+alice+1966": ("TGCAlice1966", "TGC - Timeline Extension (Project Alice)")}
-ADOPTED = "2937c7168f2fedbd24a434a9dd9f3b8ee0020e49"
+ADOPTED = "7a0d90237f50364a20c6f80ee5c1b37693e16614"
+ADOPTED_MANIFEST = "7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba"
+ADOPTED_SCENARIO = 197
+ADOPTED_SAVE = 48
 SENTINELS = {"changed.txt": b"initial content\n", "removed.txt": b"present at baseline\n"}
 IDENTITY_FIELDS = ("engine_version", "engine_sha256", "profile", "manifest_sha256",
                    "baseline_sha256", "scenario_parameters", "scenario_checksum")
@@ -80,7 +84,18 @@ def changed_scopes(before, after):
     return sorted(key for key in left.keys() | right.keys() if left.get(key) != right.get(key))
 
 
+def check_host_tests():
+    if os.name != "nt":
+        return
+    listing = subprocess.check_output(["tasklist.exe", "/FO", "CSV", "/NH"], timeout=30)
+    images = {row[0].casefold() for row in csv.reader(listing.decode(errors="replace").splitlines()) if row}
+    active = images & {"tests_project.exe", "tests-debug.exe", "tests-release.exe"}
+    require(not active, f"Finish Alice host tests before taking the lab snapshot: {sorted(active)}")
+
+
 def host_check(args):
+    if args.phase == "before":
+        check_host_tests()
     lab = directory(args.lab_root)
     session = directory(lab / "sessions" / safe_id(args.run))
     mounts = []
@@ -179,14 +194,24 @@ def check_profile(engine, profile):
     require(profile in PROFILES[engine], f"Unsupported profile for {engine}: {profile}")
 
 
+def check_game_root(game):
+    # Same installation contract as deploy_tgc. Empty mod directories matter.
+    for name in ("v2game.exe", "mod", "common", "history", "map"):
+        path = no_links(game / name)
+        require(path.is_file() if name == "v2game.exe" else path.is_dir(),
+                f"Missing required path {path}. Rebuild a new baseline preserving empty directories.")
+
+
 def verify_package(game, files, revision_id, version):
     manifest = "SHA256SUMS.txt"
     fingerprint = files[manifest]["sha256"]
     build = read_json(game / "BUILD.json")
     if revision_id == ADOPTED:
-        require(fingerprint == "edcd6fe525bca6c6e622669fe2b92fb7df8171ef8469b50dad1fcd6448a1f811",
-                "Not the adopted package")
-        revision_id = "8c207d3fb611f2feab76f079c339b78b63d86ced"
+        require(fingerprint == ADOPTED_MANIFEST, "Not the adopted package")
+        require(version == ADOPTED_SCENARIO and build["formats"]["save"] == ADOPTED_SAVE,
+                "Wrong adopted scenario/save formats")
+        require(not {"alice512.exe", "alicesse.exe"}.intersection(k.casefold() for k in files),
+                "Competing Alice launcher executable")
     require(build["commit"] == revision_id and build["formats"]["scenario"] == version,
             "Package build mismatch")
     indexed = set()
@@ -266,6 +291,7 @@ def sandbox_config(args):
         native = args.task == "startup"
         require(not native or (args.engine == "victoria2" and not args.vgpu), "Native startup requires WARP")
         game = directory(inputs / "games" / ("Shared" if native else request["game"]))
+        check_game_root(game)
         for name in ("checkout.bundle", "tools/Python/python.exe", "tools/Git/cmd/git.exe"):
             require((inputs / name).is_file(), f"Missing runtime input: {name}")
         binary = game / ("launch_alice.exe" if args.engine == "alice" else "v2game.exe")
@@ -275,8 +301,8 @@ def sandbox_config(args):
         if args.engine == "alice":
             require(re.fullmatch("[0-9a-f]{40}", args.engine_revision or ""), "Expected Alice commit")
             adopted = args.engine_revision == ADOPTED
-            require(args.scenario_version and (not adopted or args.scenario_version == 195),
-                    "Expected scenario version (195 for adopted Alice)")
+            require(args.scenario_version and (not adopted or args.scenario_version == ADOPTED_SCENARIO),
+                    f"Expected scenario version ({ADOPTED_SCENARIO} for adopted Alice)")
             prefix = "games/Shared/"
             files = {k[len(prefix):]: v for k, v in input_snapshot["files"].items() if k.startswith(prefix)}
             request["package_sha256"] = verify_package(game, files, args.engine_revision, args.scenario_version)
@@ -1120,12 +1146,34 @@ def environments():
     return {str(UUID(item["Id"])) for item in entries}
 
 
+def verify_launch_inputs(session, config, before):
+    original = read_json(session / "host-before.json")
+    require(digest(original) == before["snapshot_sha256"], "Host inventory changed")
+    labels = ["lab-input", "lab-request"]
+    if config.get("cache_key"):
+        labels.append("lab-cache-entry")
+    for label in labels:
+        entry = original["paths"][label]
+        root = directory(Path(entry["path"]))
+        current = snapshot(root)
+        if label == "lab-input" and "archive_sha256" not in config:
+            require(digest(current) == config["baseline_sha256"], "Baseline changed after prepare. Use a new run.")
+        require(current == entry["contents"] and all((root / k).stat().st_nlink == 1 for k in current["files"]),
+                f"{label} changed after prepare. Preserve this request and prepare a fresh run.")
+    if "archive_sha256" in config:
+        # The original tree is not mounted when using ZIP transport.
+        raw = session.parents[1] / "baselines" / safe_id(config["baseline"]) / "input"
+        require(digest(snapshot(directory(raw))) == config["baseline_sha256"],
+                "Packed baseline source changed after prepare. Use a new baseline and run.")
+
+
 def launch(session, config, start):
     require(not start.exists() and not (session / "host-after.json").exists(), "Already launched or closed")
     xml = no_links(session / "session.wsb")
     require(digest(snapshot(xml)) == config["config_sha256"], "Sandbox configuration changed")
     before = read_json(session / "host-before-summary.json")
     require(before["status"] == "captured" and before["run"] == config["run"], "Missing host inventory")
+    verify_launch_inputs(session, config, before)
     # Exclusive per request, never retry a start of uncertain outcome.
     require(not environments(), "Sandbox busy; defer launch")
     save_json(session / "launch-intent.json", dict(utc=utc(), run=config["run"]))
