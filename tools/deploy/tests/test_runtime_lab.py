@@ -212,6 +212,8 @@ class RuntimeLabTests(unittest.TestCase):
             path = inputs / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.touch()
+        for name in ("common", "history", "map", "mod"):
+            (inputs / "games/Shared" / name).mkdir()
         args = self.args(command="prepare", baseline="base", profile="core", workstream="lab",
                          baseline_sha256=lab.digest(lab.snapshot(inputs)), engine_revision="3.04",
                          task="deploy", commit="HEAD", fixture=None, vgpu=False)
@@ -228,12 +230,89 @@ class RuntimeLabTests(unittest.TestCase):
     def args_for_run(self, run):
         return argparse.Namespace(command="status", lab_root=self.root, run=run)
 
+    def test_game_layout_for_each_profile(self):
+        for root in set(lab.ROOTS.values()):
+            game = self.root / root
+            game.mkdir()
+            (game / "v2game.exe").touch()
+            for name in ("mod", "common", "history", "map"):
+                with self.assertRaisesRegex(ValueError, name):
+                    lab.check_game_root(game)
+                (game / name).mkdir()
+            lab.check_game_root(game)
+            self.assertFalse((game / "gfx/models").exists())
+
+    def test_changed_mounts_block_launch_before_intent(self):
+        inputs = self.root / "baselines/base/input"
+        inputs.mkdir(parents=True)
+        with patch.object(lab, "revision", return_value="a" * 40):
+            config = lab.sandbox_config(self.args(baseline="base", commit="HEAD", engine="alice",
+                                                  profile="core", vgpu=False, cache_key=None))
+        session = self.root / "sessions/test"
+        lab.host_check(self.args(phase="before"))
+        for path in (inputs, self.root / "transfer/test/request"):
+            with self.subTest(path=path), patch.object(lab, "environments") as start:
+                (path / "late").touch()
+                with self.assertRaisesRegex(ValueError, "changed after prepare"):
+                    lab.launch(session, config, session / "sandbox-start.json")
+                start.assert_not_called()
+                self.assertFalse((session / "launch-intent.json").exists())
+                (path / "late").unlink()
+
+    def test_packed_source_and_cache_changes_block_launch(self):
+        source = self.root / "baselines/base/input"
+        source.mkdir(parents=True)
+        key = lab.digest(lab.snapshot(source))
+        packed = self.root / "baselines/lab-packs" / key / "input"
+        cache = self.root / "baselines/scenario-cache" / ("b" * 64)
+        session = self.root / "sessions/test"
+        for path in (session, packed, cache, self.root / "transfer/test/request"):
+            path.mkdir(parents=True)
+        config = dict(case="sandbox-config", baseline="base", baseline_sha256=key,
+                      archive_sha256="a" * 64, cache_key=cache.name)
+        lab.save_json(session / "summary.json", config)
+        before = lab.host_check(self.args(phase="before"))
+        lab.verify_launch_inputs(session, config, before)
+        for path in (source, packed, cache):
+            with self.subTest(path=path):
+                (path / "late").touch()
+                with self.assertRaisesRegex(ValueError, "changed after prepare"):
+                    lab.verify_launch_inputs(session, config, before)
+                (path / "late").unlink()
+
+    def test_host_test_guard(self):
+        with patch.object(lab.os, "name", "nt"), patch.object(lab.subprocess, "check_output") as listing:
+            listing.return_value = b'"Tests_Project.EXE","100"'
+            with self.assertRaisesRegex(ValueError, "Finish Alice"):
+                lab.check_host_tests()
+            listing.return_value = b'"other.exe","100"'
+            lab.check_host_tests()
+
+    def test_adopted_contract(self):
+        self.assertEqual(lab.ADOPTED, "7a0d90237f50364a20c6f80ee5c1b37693e16614")
+        self.assertEqual((lab.ADOPTED_SCENARIO, lab.ADOPTED_SAVE), (197, 48))
+        build = dict(commit=lab.ADOPTED, formats=dict(scenario=197, save=48))
+        lab.save_json(self.root / "BUILD.json", build)
+        files = {"SHA256SUMS.txt": {"sha256": lab.ADOPTED_MANIFEST}}
+        with self.assertRaisesRegex(ValueError, "formats"):
+            lab.verify_package(self.root, files, lab.ADOPTED, 195)
+        with self.assertRaisesRegex(ValueError, "Competing"):
+            lab.verify_package(self.root, dict(files, **{"AliceSSE.exe": {}}), lab.ADOPTED, 197)
+        build["formats"]["save"] = 47
+        (self.root / "BUILD.json").write_text(json.dumps(build))
+        with self.assertRaisesRegex(ValueError, "formats"):
+            lab.verify_package(self.root, files, lab.ADOPTED, 197)
+
     def test_launch_guards_and_dispatch(self):
         session = self.root / "sessions/test"
         session.mkdir()
         xml = session / "session.wsb"
         xml.write_text("<Configuration/>")
-        config = dict(run="test", config_sha256=lab.digest(lab.snapshot(xml)))
+        (self.root / "baselines/base/input").mkdir(parents=True)
+        (self.root / "transfer/test/request").mkdir(parents=True)
+        config = dict(run="test", case="sandbox-config", baseline="base", config_sha256=lab.digest(lab.snapshot(xml)),
+                      baseline_sha256=lab.digest(lab.snapshot(self.root / "baselines/base/input")))
+        lab.save_json(session / "summary.json", config)
         start = session / "sandbox-start.json"
         lab.host_check(self.args(phase="before"))
         with patch.object(lab, "environments", return_value={"busy"}), self.assertRaisesRegex(ValueError, "busy"):
@@ -259,10 +338,10 @@ class RuntimeLabTests(unittest.TestCase):
                 lab.launch(session, config, start)
             live.return_value = {sandbox}
             transfer = self.root / "transfer/test"
-            (transfer / "request").mkdir(parents=True)
             (transfer / "outbox").mkdir()
             req = dict(run="test", profile="core", task="deploy", commit="a" * 40)
             lab.save_json(transfer / "request/request.json", req)
+            (session / "summary.json").unlink()
             lab.save_json(session / "summary.json", dict(config, request_sha256=lab.digest(req)))
             self.assertEqual(lab.operation(self.args(command="dispatch"))["status"], "submitted")
             (transfer / "outbox/worker.log").touch()
@@ -298,7 +377,8 @@ class RuntimeLabTests(unittest.TestCase):
             path = src / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(name)
-        (src / "empty").mkdir()
+        for name in ("mod", "gfx/models"):
+            (src / "games/Shared" / name).mkdir(parents=True)
         inv = lab.snapshot(src)
         req = dict(baseline_sha256=lab.digest(inv))
         payload = lab.packed_inputs(self.root, src, inv, req)
@@ -380,7 +460,7 @@ class RuntimeLabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Wrong worker"):
             lab.inspect_checkpoints(out, dict(req, commit="c" * 40))
         args = self.args(command="recover")
-        with patch.object(lab.subprocess, "run") as cli:
+        with patch.object(lab.subprocess, "run") as cli, patch.object(lab, "check_host_tests"):
             cli.return_value.stdout = json.dumps({"WindowsSandboxEnvironments": [lab.read_json(session / "sandbox-start.json")]})
             with self.assertRaisesRegex(ValueError, "closure"):
                 lab.operation(args)
@@ -459,7 +539,7 @@ class RuntimeLabTests(unittest.TestCase):
         request.mkdir(parents=True)
         (self.root / "baselines/scenario-cache").mkdir()
         req = dict(run="test", commit="a" * 40, engine_revision=lab.ADOPTED, task="load", profile="core+alice",
-                   scenario_version=195, package_sha256="b" * 64, engine_sha256="c" * 64, baseline_sha256="d" * 64)
+                   scenario_version=197, package_sha256="b" * 64, engine_sha256="c" * 64, baseline_sha256="d" * 64)
         lab.save_json(request / "request.json", req)
         lab.save_json(session / "summary.json", dict(request_sha256=lab.digest(req)))
         lab.save_json(archive / "started.json", dict(request_sha256=lab.digest(req)))
@@ -477,7 +557,7 @@ class RuntimeLabTests(unittest.TestCase):
         lab.publish_checkpoint(archive, req, evidence, "deployment", published)
         path = evidence / "tgc-lab-core-alice.bin"
         path.write_bytes(b"fixture")
-        generated = dict(req, status="generated", header=dict(version=195, roots=[".", "mod/TGCAlice"],
+        generated = dict(req, status="generated", header=dict(version=197, roots=[".", "mod/TGCAlice"],
                                                                checksum="f" * 64),
                          manifest_sha256=manifest, scenario=path.name, scenario_parameters=dict(auto_build=True),
                          scenario_file=lab.snapshot(path)["files"][""])
@@ -502,7 +582,7 @@ class RuntimeLabTests(unittest.TestCase):
         path = source / "scenario.bin"
         path.write_bytes(b"synthetic")
         meta = {key: "c" * 64 for key in lab.IDENTITY_FIELDS}
-        meta.update(profile="core+alice", scenario_version=195, roots=[".", "mod/TGCAlice"],
+        meta.update(profile="core+alice", scenario_version=197, roots=[".", "mod/TGCAlice"],
                     engine_revision=lab.ADOPTED, commit="a" * 40, package_sha256="b" * 64,
                     scenario=path.name, scenario_sha256="d" * 64)
         identity = self.root / "identity.json"
