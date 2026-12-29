@@ -3083,27 +3083,60 @@ political_decisions = {
 				civilized = yes
 			}
 			money = 75100
+			OR = {
+				can_build_railway_in_capital = {
+					in_whole_capital_state = yes
+					limit_to_world_greatest_level = yes
+				}
+				any_owned_province = {
+					province_id = 1493
+					controlled_by = THIS
+					can_build_in_province = { building = railroad limit_to_world_greatest_level = yes }
+				}
+			}
 		}
 
 		effect = {
-			prestige = 20
-			treasury = -75000
-			random_owned = {
-				limit = { owner = { civilized = no } }
-				owner = { economic_reform = yes_transport_improv }
-			}
-			build_railway_in_capital = {
-				in_whole_capital_state = yes # no = just in main capital province.
-				limit_to_world_greatest_level = yes
-			}
 			random_owned = {
 				limit = {
-					province_id = 1493
+					is_capital = yes
+					owner = {
+						OR = {
+							can_build_railway_in_capital = {
+								in_whole_capital_state = yes
+								limit_to_world_greatest_level = yes
+							}
+							any_owned_province = {
+								province_id = 1493
+								controlled_by = THIS
+								can_build_in_province = { building = railroad limit_to_world_greatest_level = yes }
+							}
+						}
+					}
 				}
-				1493 = { infrastructure = 1 }
+				owner = {
+					treasury = -75000
+					prestige = 20
+					random_owned = {
+						limit = { owner = { civilized = no } }
+						owner = { economic_reform = yes_transport_improv }
+					}
+					build_railway_in_capital = {
+						in_whole_capital_state = yes
+						limit_to_world_greatest_level = yes
+					}
+					random_owned = {
+						limit = {
+							province_id = 1493
+							controlled_by = THIS
+							can_build_in_province = { building = railroad limit_to_world_greatest_level = yes }
+						}
+						infrastructure = 1
+					}
+					activate_technology = experimental_railroad
+					set_global_flag = establish_the_kaiping_tramway
+				}
 			}
-			activate_technology = experimental_railroad
-			set_global_flag = establish_the_kaiping_tramway
 		}
 
 		ai_will_do = { factor = 1 }

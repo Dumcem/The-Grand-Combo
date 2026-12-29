@@ -114,7 +114,6 @@ artillery_production = yes
 explosives_production = yes
 small_arms_production = yes
 steelworks = yes
-first_railroads = yes
 fertilizer_plants = yes
 # Starting Consciouness
 consciousness = 1

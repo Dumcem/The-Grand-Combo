@@ -9,11 +9,25 @@ import unittest
 
 CHECKER = Path(__file__).resolve().parents[2] / "TGC/tools/check_1966_submod_drift.py"
 sys.path.insert(0, str(CHECKER.parent))
-from check_1966_submod_drift import timeline_recap_lines, university_transition
+from check_1966_submod_drift import railroad_transition, timeline_recap_lines, university_transition
 from lib_1966_campaign import DECISIONS
 
 
 class DriftTests(unittest.TestCase):
+    def test_railroad_expansion_matches_only_three_owned_assignments(self):
+        def lines(level, coefficient="0.16", movement="-0.05"):
+            return ["railroad = { type = infrastructure", f"max_level = {level}",
+                    f"infrastructure = {coefficient}", f"movement_cost = {movement}", "}",
+                    "other = {", f"max_level = {level}", "}"]
+
+        core, old, new = lines(6), lines(8), lines(10, "0.142", "-0.044")
+        self.assertEqual(railroad_transition(core, old, new), ({2, 3, 4}, {2, 3, 4}))
+        self.assertIsNone(railroad_transition(old, old, new))
+        self.assertIsNone(railroad_transition(core, core, new))
+        for bad in (lines(10), lines(10, "0.142", "-0.04"), new + new,
+                    ["fort = { type = infrastructure", *new[1:]], [*new[:2], new[1], *new[2:]]):
+            self.assertIsNone(railroad_transition(core, old, bad))
+
     def test_university_expansion_requires_the_exact_owner_and_both_limits(self):
         for path, block, field, low, high in (
             ("common/buildings.txt", "university = { type = university", "max_level", 6, 8),

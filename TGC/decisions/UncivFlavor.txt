@@ -946,17 +946,34 @@ political_decisions = {
 		allow = {
 			war = no
 			money = 155100
+			can_build_railway_in_capital = {
+				in_whole_capital_state = yes
+				limit_to_world_greatest_level = yes
+			}
 		}
 
 		effect = {
-			prestige = 10
-			treasury = -155000
-			economic_reform = yes_transport_improv
-			build_railway_in_capital = {
-				in_whole_capital_state = yes # no = just in main capital province.
-				limit_to_world_greatest_level = yes
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						can_build_railway_in_capital = {
+							in_whole_capital_state = yes
+							limit_to_world_greatest_level = yes
+						}
+					}
+				}
+				owner = {
+					treasury = -155000
+					prestige = 10
+					economic_reform = yes_transport_improv
+					build_railway_in_capital = {
+						in_whole_capital_state = yes
+						limit_to_world_greatest_level = yes
+					}
+					set_country_flag = establish_the_egyptian_railways
+				}
 			}
-			set_country_flag = establish_the_egyptian_railways
 		}
 
 		ai_will_do = { factor = 1 }

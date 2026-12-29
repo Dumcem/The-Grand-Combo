@@ -874,11 +874,11 @@
 		time = 730
 		visibility = yes
 		onmap = yes
-		max_level = 8
+		max_level = 10
 		province = yes
 
-		infrastructure = 0.16
-		movement_cost = -0.05
+		infrastructure = 0.142
+		movement_cost = -0.044
 
 		pop_build_factory = yes
 		spawn_railway_track = yes

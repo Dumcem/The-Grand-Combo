@@ -154,6 +154,30 @@ def university_transition(relpath, core, before, after):
     return None
 
 
+def railroad_transition(core, before, after):
+    """07-D05: match only the three railroad assignments in the approved transition."""
+    fields = ("max_level", "infrastructure", "movement_cost")
+
+    def positions(lines, expected):
+        roots = parse_script("\n".join(lines), file="common/buildings.txt").definitions
+        rail, = [n for n in roots if n.key == "railroad"]
+        if scalar(rail, "type") != "infrastructure":
+            raise ValueError("unexpected railroad type")
+        result = set()
+        for field, value in zip(fields, expected):
+            line = member(rail, field, required=True).start.line
+            if scalar(rail, field) != value or normalize_line(lines[line - 1]) != f"{field} = {value}":
+                raise ValueError("unexpected railroad assignment")
+            result.add(line)
+        return result
+
+    try:
+        positions(core, ("6", "0.16", "-0.05"))
+        return positions(before, ("8", "0.16", "-0.05")), positions(after, ("10", "0.142", "-0.044"))
+    except ValueError:
+        return None  # Leave unrelated, partial or ambiguous changes to ordinary drift checks.
+
+
 def read_text_lines(path: Path) -> list[str]:
     data = path.read_bytes()
     # Victoria 2 mod files in this repo are mostly ASCII/Windows-1252 compatible;
@@ -450,7 +474,16 @@ def check_one_reverse(relpath: str, core_root: Path, timeline_root: Path, base_r
     if relpath in UNIVERSITY_FIELDS and added_lines and removed_lines:
         baseline = run_git(["show", f"{base_ref}:{timeline_path.as_posix()}"])
         if not baseline.returncode:
-            pair = university_transition(relpath, core_lines, baseline.stdout.split("\n"), timeline_lines)
+            before = baseline.stdout.split("\n")
+            if relpath == "common/buildings.txt":
+                transition = railroad_transition(core_lines, before, timeline_lines)
+                if transition and transition[0] <= dict(removed_lines).keys() and transition[1] <= dict(added_lines).keys():
+                    old_rows, new_rows = transition
+                    diagnostics.append(Diagnostic("INFO", relpath, "07-D05: Timeline railroad expansion",
+                                                  [timeline_lines[i - 1] for i in sorted(new_rows)]))
+                    removed_lines = [(i, s) for i, s in removed_lines if i not in old_rows]
+                    added_lines = [(i, s) for i, s in added_lines if i not in new_rows]
+            pair = university_transition(relpath, core_lines, before, timeline_lines)
             if pair and pair[0] in dict(removed_lines) and pair[1] in dict(added_lines):
                 old, new = pair
                 diagnostics.append(Diagnostic("INFO", relpath, "06-U: Timeline university expansion",

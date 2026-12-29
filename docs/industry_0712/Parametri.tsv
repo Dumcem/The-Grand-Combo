@@ -4,11 +4,11 @@ Core	railroad	N_fonti	6	6	invariato
 Core	railroad	infrastructure	0.16	0.16	invariato
 Core	railroad	movement_cost	-0.05	-0.05	invariato
 Core	railroad	frame	7	7	invariato
-Timeline	railroad	max_level	8	8	fallback
+Timeline	railroad	max_level	8	10	07.13 selezionato
 Timeline	railroad	N_fonti	12	12	invariato
-Timeline	railroad	infrastructure	0.16	0.16	fallback
-Timeline	railroad	movement_cost	-0.05	-0.05	fallback
-Timeline	railroad	frame	9	9	fallback
+Timeline	railroad	infrastructure	0.16	0.142	07.13 selezionato
+Timeline	railroad	movement_cost	-0.05	-0.044	07.13 selezionato
+Timeline	railroad	frame	9	11	07.13 provvisorio 07.14
 entrambi	north_america	mine_rgo_size	10	1	qualificata
 entrambi	north_america	farm_rgo_size	10	0.5	qualificata
 entrambi	south_america	mine_rgo_size	10	1	qualificata
@@ -21,7 +21,7 @@ entrambi	australia_new_zealand	mine_rgo_size	10	1	qualificata
 entrambi	australia_new_zealand	farm_rgo_size	10	0.5	qualificata
 entrambi	caribbean_island	mine_rgo_size	-10	-1	qualificata
 entrambi	caribbean_island	farm_rgo_size	-10	-0.5	qualificata
-entrambi	LSK - Alaska.txt	first_railroads	yes	omettere	proposta 07.12
+entrambi	LSK - Alaska.txt	first_railroads	yes	omettere	rimosso in 07.13
 entrambi	coal	rgo_size cumulativo	1.75	1.25	candidato
 entrambi	iron	rgo_size cumulativo	1.75	1.25	candidato
 entrambi	sulphur	rgo_size cumulativo	1.75	1.25	candidato

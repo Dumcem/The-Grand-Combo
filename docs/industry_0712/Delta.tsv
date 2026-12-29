@@ -14,12 +14,12 @@ riga0711	id	stato0711	stato0712	campi_variati	delta_numerico	motivo
 14	geophysical_prospecting	condizionata	candidato con riesame al primo sito	stato	0	Controllare al primo giacimento positivo. G nullo resta nullo.
 15	high_temperature_alloys	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
 16	strategic_materials_engineering	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
-17	high_ways_free_ways	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
-18	interstate_roads	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
-19	national_highway_system	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
-20	arterial_logistics_planning	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
-21	containerized_freight_networks	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
-22	integrated_freight_corridors	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+17	high_ways_free_ways	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+18	interstate_roads	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+19	national_highway_system	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+20	arterial_logistics_planning	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+21	containerized_freight_networks	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+22	integrated_freight_corridors	condizionata	N approvato. Curva Timeline M10 (07.13)	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
 23	electrochemical_cell	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
 24	electronic_circuit	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
 25	integrated_microelectronics	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.

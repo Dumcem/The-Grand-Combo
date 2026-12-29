@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
+import csv
 import re
 import subprocess
 import sys
@@ -114,6 +115,110 @@ class AliceProfileTests(unittest.TestCase):
         assert descriptor_values(text, "user_dir") == [cid]
         assert descriptor_values(text, "replace_path") == descriptor_values(core_text, "replace_path")
         assert not descriptor_values(text, "load") and "dependencies" not in text
+
+    def test_industry_profiles(self):
+        matrix = ROOT / "docs/industry_0712"
+        with (matrix / "Decisioni.tsv").open(encoding="utf-8") as source:
+            rows = list(csv.DictReader(source, delimiter="\t"))
+        with (matrix / "Parametri.tsv").open(encoding="utf-8") as source:
+            params = list(csv.DictReader(source, delimiter="\t"))
+        self.assertEqual(len(rows), 89)
+        self.assertEqual(len(self.inventories), 6)
+        for profile, files in self.inventories.items():
+            with self.subTest(profile=profile):
+                timeline = "1966" in profile
+                tech = nodes(files["technologies/industry_tech.txt"])
+                inventions = list(nodes(files["inventions/industry_inventions.txt"]))
+                if timeline:
+                    inventions.extend(nodes(files["inventions/NEW_industry_inventions.txt"]))
+                areas = Counter(scalar(t, "area") for t in tech)
+                self.assertEqual(len(areas), 5)
+                self.assertEqual(set(areas.values()), {12 if timeline else 7})
+                self.assertEqual(len(inventions), 176 if timeline else 146)
+                ids = {n.key: n for n in [*tech, *inventions]}
+                self.assertEqual(len(ids), len(tech) + len(inventions))
+                for row in rows:
+                    old, key = row["ID_attuale"], row["ID_proposto"]
+                    if old != key:
+                        self.assertNotIn(old, ids)
+                    if row["scelta"] in ("accorpare", "ritirare"):
+                        continue
+                    self.assertEqual(key in ids, timeline or row["profilo"] == "entrambi", key)
+                    if key not in ids:
+                        continue
+                    if row["tipo"] == "T":
+                        self.assertEqual(scalar(ids[key], "cost"), row["RP"])
+                        self.assertEqual(scalar(ids[key], "year"), row["anno_min"])
+                    elif not row["chance"].startswith("base"):
+                        chance = child(ids[key], "chance")
+                        self.assertEqual(scalar(chance, "base"), row["chance"].split()[0])
+                        actual = [(scalar(m, "factor"), m.children[1].value if m.children[1].key == "invention"
+                                   else m.children[1].key) for m in chance.children if m.key == "modifier"]
+                        self.assertEqual(actual, re.findall(r"\+(\d+) (\w+)", row["chance"]), key)
+                totals = Counter()
+                for source in [*tech, *(child(i, "effect") for i in inventions)]:
+                    for item in source.children:
+                        if item.key in ("factory_output", "factory_throughput", "factory_input", "cost"):
+                            totals[item.key] += Fraction(item.value)
+                        elif item.key in ("rgo_size", "rgo_goods_output"):
+                            for entry in item.children:
+                                totals[item.key, entry.key] += Fraction(entry.value)
+                self.assertEqual(totals["cost"], 1836000 if timeline else 536000)
+                self.assertEqual(totals["factory_output"], Fraction("0.30") if timeline else 0)
+                self.assertEqual(totals["factory_throughput"], Fraction("1.77" if timeline else "1.39"))
+                self.assertEqual(totals["factory_input"], Fraction("-0.015") if timeline else 0)
+                for good in ("coal", "iron", "sulphur"):
+                    self.assertEqual(totals["rgo_size", good], Fraction("1.25"))
+                self.assertEqual(totals["rgo_goods_output", "cotton"], Fraction("0.95"))
+                self.assertEqual(totals["rgo_goods_output", "precious_metal"], Fraction("1.05"))
+                self.assertEqual(totals["rgo_size", "precious_metal"], 0)
+                self.assertEqual(scalar(child(ids["nylon"], "limit"), "year"), "1939")
+                self.assertNotIn("first_railroads", [n.key for n in nodes(files["history/countries/LSK - Alaska.txt"])])
+                rail, = (n for n in nodes(files["common/buildings.txt"]) if n.key == "railroad")
+                config = {r["campo"]: r["proposto"] for r in params if r["destinazione"] == "railroad"
+                          and r["profilo"] == ("Timeline" if timeline else "Core")}
+                for field in ("max_level", "movement_cost", "infrastructure"):
+                    self.assertEqual(Fraction(scalar(rail, field)), Fraction(config[field]))
+                gfx = nodes(files["interface/province_interface.gfx"])
+                strip, = (n for n in walk(gfx) if n.keyword == "spritetype"
+                          and scalar(n, "name") == "GFX_province_infra_strip")
+                self.assertEqual(int(scalar(strip, "noofframes")), int(config["max_level"]) + 1)
+                continents = {n.key: n for n in nodes(files["map/continent.txt"])}
+                island, = (n for n in walk(nodes(files["map/terrain.txt"])) if n.key == "caribbean_island")
+                areas = "north_america south_america east_indies south_africa australia_new_zealand".split()
+                for field, value in (("mine_rgo_size", 1), ("farm_rgo_size", Fraction(1, 2))):
+                    self.assertEqual(Fraction(scalar(island, field)), -value)
+                    for key in areas:
+                        self.assertEqual(Fraction(scalar(continents[key], field)), value)
+
+    def test_industry_paid_recipients(self):
+        files = self.inventories["core"]
+        checked = 0
+        for filename in ("China", "UncivFlavor", "Economics"):
+            for decision in nodes(files[f"decisions/{filename}.txt"])[0].children:
+                if decision.key not in ("establish_the_kaiping_tramway", "establish_the_egyptian_railways") and not (
+                        filename == "Economics" and decision.key.startswith("commodity_production_in_")
+                        and decision.key != "commodity_production_in_new_zealand"):
+                    continue
+                checked += 1
+                gate = child(decision, "allow").children[-1]
+                relay = child(child(decision, "effect"), "random_owned")
+                limit = child(relay, "limit")
+                self.assertEqual(scalar(limit, "is_capital"), "yes")
+                self.assertEqual(shape((gate,)), shape(child(limit, "owner").children))
+                award = child(relay, "owner")
+                self.assertLess(int(scalar(award, "treasury")), 0)
+                if filename == "Economics":
+                    expected = [shape(n.children) for n in child(gate, "or").children]
+                else:
+                    capital = child(gate, "can_build_railway_in_capital") if filename == "China" else gate
+                    self.assertEqual(shape(capital.children), shape(child(award, "build_railway_in_capital").children))
+                    expected = [shape(child(gate, "any_owned_province").children)] if filename == "China" else []
+                actual = [shape(child(n, "limit").children) for n in award.children
+                          if n.keyword == "random_owned" and scalar(child(n, "limit"), "province_id")]
+                self.assertEqual(actual, expected)
+        self.assertEqual(checked, 7)
+
 
     def test_railway_activation_precedes_all_increments(self):
         # V1: 3.04 can reset national capacity to one on activation during reload.

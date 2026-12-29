@@ -114,8 +114,9 @@ class ExtenderProfileTests(unittest.TestCase):
                 self.assertIn(("max_level", "6"), expected)
                 expected[expected.index(("max_level", "6"))] = ("max_level", "8")
             self.assertEqual(shape(buildings[name].children), expected, name)
-        for name in ("fort", "naval_base", "railroad"):
+        for name in ("fort", "naval_base"):
             self.assertEqual(scalar(buildings[name], "max_level"), "8")
+        self.assertEqual(scalar(buildings["railroad"], "max_level"), "10")
 
         for cid in ("TGC", "TGC_Timeline_1966"):
             self.assertEqual(descriptor_values(descriptors[cid], "load"), [])

@@ -21,16 +21,58 @@ political_decisions = {
 					investment_banks = 1
 				}
 			}
+			any_owned_province = {
+				OR = {
+					AND = { province_id = 1200 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1198 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1195 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1199 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1202 NOT = { has_province_modifier = plantation } }
+				}
+			}
 		}
 
 		effect = {
-			set_global_flag = uzbekistan_commodities
-			treasury = -50000
-			1200 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
-			1198 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
-			1195 = { trade_goods = silk add_province_modifier = { name = plantation duration = -1 } }
-			1199 = { trade_goods = silk add_province_modifier = { name = plantation duration = -1 } }
-			1202 = { add_province_modifier = { name = plantation duration = -1 } }
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						any_owned_province = {
+							OR = {
+								AND = { province_id = 1200 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1198 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1195 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1199 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1202 NOT = { has_province_modifier = plantation } }
+							}
+						}
+					}
+				}
+				owner = {
+					set_global_flag = uzbekistan_commodities
+					treasury = -50000
+					random_owned = {
+						limit = { province_id = 1200 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1198 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1195 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+						trade_goods = silk add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1199 OR = { NOT = { trade_goods = silk } NOT = { has_province_modifier = plantation } } }
+						trade_goods = silk add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1202 NOT = { has_province_modifier = plantation } }
+						add_province_modifier = { name = plantation duration = -1 }
+					}
+				}
+			}
 		}
 		ai_will_do = {  factor = 1 }
 	}
@@ -55,14 +97,46 @@ political_decisions = {
 					investment_banks = 1
 				}
 			}
+			any_owned_province = {
+				OR = {
+					AND = { province_id = 1203 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1190 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1189 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+				}
+			}
 		}
 
 		effect = {
-			set_global_flag = kyrgyzstan_commodities
-			treasury = -50000
-			1203 = { trade_goods = coal add_province_modifier = { name = plantation duration = -1 } }
-			1190 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
-			1189 = { trade_goods = coal add_province_modifier = { name = plantation duration = -1 } } #Bishkek
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						any_owned_province = {
+							OR = {
+								AND = { province_id = 1203 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1190 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1189 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+							}
+						}
+					}
+				}
+				owner = {
+					set_global_flag = kyrgyzstan_commodities
+					treasury = -50000
+					random_owned = {
+						limit = { province_id = 1203 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+						trade_goods = coal add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1190 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1189 OR = { NOT = { trade_goods = coal } NOT = { has_province_modifier = plantation } } }
+						trade_goods = coal add_province_modifier = { name = plantation duration = -1 }
+					} # Bishkek
+				}
+			}
 		}
 		ai_will_do = {  factor = 1 }
 	}
@@ -87,13 +161,40 @@ political_decisions = {
 					investment_banks = 1
 				}
 			}
+			any_owned_province = {
+				OR = {
+					AND = { province_id = 1206 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1196 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+				}
+			}
 		}
 
 		effect = {
-			set_global_flag = turkmenia_commodities
-			treasury = -50000
-			1206 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
-			1196 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						any_owned_province = {
+							OR = {
+								AND = { province_id = 1206 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1196 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+							}
+						}
+					}
+				}
+				owner = {
+					set_global_flag = turkmenia_commodities
+					treasury = -50000
+					random_owned = {
+						limit = { province_id = 1206 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1196 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+				}
+			}
 		}
 		ai_will_do = {  factor = 1 }
 	}
@@ -117,13 +218,40 @@ political_decisions = {
 					investment_banks = 1
 				}
 			}
+			any_owned_province = {
+				OR = {
+					AND = { province_id = 1208 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+					AND = { province_id = 1201 OR = { NOT = { trade_goods = precious_metal } NOT = { has_province_modifier = plantation } } }
+				}
+			}
 		}
 
 		effect = {
-			set_global_flag = tajikstan_commodities
-			treasury = -50000
-			1208 = { trade_goods = cotton add_province_modifier = { name = plantation duration = -1 } }
-			1201 = { trade_goods = precious_metal add_province_modifier = { name = plantation duration = -1 } }
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						any_owned_province = {
+							OR = {
+								AND = { province_id = 1208 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+								AND = { province_id = 1201 OR = { NOT = { trade_goods = precious_metal } NOT = { has_province_modifier = plantation } } }
+							}
+						}
+					}
+				}
+				owner = {
+					set_global_flag = tajikstan_commodities
+					treasury = -50000
+					random_owned = {
+						limit = { province_id = 1208 OR = { NOT = { trade_goods = cotton } NOT = { has_province_modifier = plantation } } }
+						trade_goods = cotton add_province_modifier = { name = plantation duration = -1 }
+					}
+					random_owned = {
+						limit = { province_id = 1201 OR = { NOT = { trade_goods = precious_metal } NOT = { has_province_modifier = plantation } } }
+						trade_goods = precious_metal add_province_modifier = { name = plantation duration = -1 }
+					}
+				}
+			}
 		}
 		ai_will_do = {  factor = 1 }
 	}
@@ -148,14 +276,46 @@ political_decisions = {
 					investment_banks = 1
 				}
 			}
+			any_owned_province = {
+				OR = {
+					AND = { province_id = 2565 NOT = { trade_goods = tobacco } }
+					AND = { province_id = 1457 NOT = { trade_goods = coffee } }
+					AND = { province_id = 1458 NOT = { trade_goods = coffee } }
+				}
+			}
 		}
 
 		effect = {
-			set_global_flag = philippines_commodities
-			treasury = -50000
-			2565 = { trade_goods = tobacco }
-			1457 = { trade_goods = coffee }
-			1458 = { trade_goods = coffee }
+			random_owned = {
+				limit = {
+					is_capital = yes
+					owner = {
+						any_owned_province = {
+							OR = {
+								AND = { province_id = 2565 NOT = { trade_goods = tobacco } }
+								AND = { province_id = 1457 NOT = { trade_goods = coffee } }
+								AND = { province_id = 1458 NOT = { trade_goods = coffee } }
+							}
+						}
+					}
+				}
+				owner = {
+					set_global_flag = philippines_commodities
+					treasury = -50000
+					random_owned = {
+						limit = { province_id = 2565 NOT = { trade_goods = tobacco } }
+						trade_goods = tobacco
+					}
+					random_owned = {
+						limit = { province_id = 1457 NOT = { trade_goods = coffee } }
+						trade_goods = coffee
+					}
+					random_owned = {
+						limit = { province_id = 1458 NOT = { trade_goods = coffee } }
+						trade_goods = coffee
+					}
+				}
+			}
 		}
 		ai_will_do = {  factor = 1 }
 	}
