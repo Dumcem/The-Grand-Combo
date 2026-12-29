@@ -1,6 +1,6 @@
 #hydropower
 urban_electric_light = {
-    limit = { hydropower = 1 invention = electrical_lighting year = 1924 }
+    limit = { hydropower = 1 invention = electrical_lighting }
     chance = {
         base = 2
     }
@@ -11,9 +11,10 @@ urban_electric_light = {
 
 #civilian_nuclear_grid
 commercial_nuclear_plants = {
-    limit = { civilian_nuclear_grid = 1 year = 1956 }
+    limit = { civilian_nuclear_grid = 1 }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1956 }
     }
     effect = {
         factory_throughput = 0.02
@@ -21,9 +22,10 @@ commercial_nuclear_plants = {
 }
 
 nuclear_grid_management = {
-    limit = { civilian_nuclear_grid = 1 invention = commercial_nuclear_plants year = 1958 }
+    limit = { civilian_nuclear_grid = 1 invention = commercial_nuclear_plants }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1958 }
         modifier = { factor = 1 grid_interconnection_standards = 1 }
     }
     effect = {
@@ -33,7 +35,7 @@ nuclear_grid_management = {
 
 #automated_assemblyline
 conveyor_belt_diffusion = {
-    limit = { automated_assemblyline = 1 year = 1919 }
+    limit = { automated_assemblyline = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = moving_assembly_line }
@@ -45,7 +47,7 @@ conveyor_belt_diffusion = {
 
 #numerically_controlled_machining
 experimental_robotic_production = {
-    limit = { numerically_controlled_machining = 1 year = 1956 }
+    limit = { numerically_controlled_machining = 1 }
     chance = {
         base = 3
         modifier = { factor = 1 electronic_circuit = 1 }
@@ -54,9 +56,10 @@ experimental_robotic_production = {
 }
 
 early_robotic_production = {
-    limit = { numerically_controlled_machining = 1 invention = experimental_robotic_production year = 1961 }
+    limit = { numerically_controlled_machining = 1 invention = experimental_robotic_production }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1961 }
         modifier = { factor = 1 invention = conveyor_belt_diffusion }
     }
     effect = {
@@ -66,7 +69,7 @@ early_robotic_production = {
 
 #borosilicate_glass
 laboratory_glass = {
-    limit = { borosilicate_glass = 1 year = 1919 }
+    limit = { borosilicate_glass = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = vitamins }
@@ -78,7 +81,7 @@ laboratory_glass = {
 
 #advanced_subsurface_mining
 methanometer = {
-    limit = { advanced_subsurface_mining = 1 year = 1936 }
+    limit = { advanced_subsurface_mining = 1 }
     chance = {
         base = 2
     }
@@ -88,7 +91,7 @@ methanometer = {
 }
 
 deep_shaft_ventilation = {
-    limit = { advanced_subsurface_mining = 1 year = 1936 }
+    limit = { advanced_subsurface_mining = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = methanometer }
@@ -101,7 +104,7 @@ deep_shaft_ventilation = {
 
 #national_highway_system
 highway_logistics_corridors = {
-    limit = { national_highway_system = 1 year = 1950 }
+    limit = { national_highway_system = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = autobahn }
@@ -112,7 +115,7 @@ highway_logistics_corridors = {
 }
 
 intermodal_freight_terminals = {
-    limit = { arterial_logistics_planning = 1 year = 1956 }
+    limit = { arterial_logistics_planning = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = highway_logistics_corridors }
@@ -124,7 +127,7 @@ intermodal_freight_terminals = {
 
 #electrochemical_cell
 polarography = {
-    limit = { electrochemical_cell = 1 year = 1925 }
+    limit = { electrochemical_cell = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = laboratory_glass }
@@ -136,10 +139,12 @@ polarography = {
 
 #electronic_circuit
 point_contact_transistor = {
-    limit = { electronic_circuit = 1 year = 1947 }
+    limit = { electronic_circuit = 1 year = 1945 }
     chance = {
-        base = 2
-        modifier = { factor = 2 invention = quantum_theory }
+        base = 1
+        modifier = { factor = 1 year = 1947 }
+        modifier = { factor = 1 invention = quantum_theory }
+        modifier = { factor = 1 year = 1947 invention = quantum_theory }
     }
     effect = {
         factory_goods_output = { radio = 0.01 }
@@ -147,10 +152,11 @@ point_contact_transistor = {
 }
 
 bipolar_junction_transistor = {
-    limit = { electronic_circuit = 1 year = 1951 }
+    limit = { electronic_circuit = 1 year = 1948 }
     chance = {
-        base = 2
-        modifier = { factor = 2 invention = point_contact_transistor }
+        base = 1
+        modifier = { factor = 1 year = 1951 }
+        modifier = { factor = 2 year = 1951 invention = point_contact_transistor }
     }
     effect = {
         factory_goods_output = { telephones = 0.02 }
@@ -158,10 +164,12 @@ bipolar_junction_transistor = {
 }
 
 mosfet = {
-    limit = { integrated_microelectronics = 1 year = 1960 }
+    limit = { integrated_microelectronics = 1 }
     chance = {
-        base = 2
-        modifier = { factor = 2 invention = bipolar_junction_transistor }
+        base = 1
+        modifier = { factor = 1 year = 1960 }
+        modifier = { factor = 1 invention = bipolar_junction_transistor }
+        modifier = { factor = 1 year = 1960 invention = bipolar_junction_transistor }
     }
     effect = {
         factory_goods_output = { electric_gear = 0.02 }
@@ -170,7 +178,7 @@ mosfet = {
 
 #integrated_microelectronics
 solid_state_control_systems = {
-    limit = { integrated_microelectronics = 1 year = 1958 }
+    limit = { integrated_microelectronics = 1 }
     chance = {
         base = 2
         modifier = { factor = 2 invention = bipolar_junction_transistor }
@@ -181,10 +189,11 @@ solid_state_control_systems = {
 }
 
 computerized_logistics = {
-    limit = { integrated_microelectronics = 1 year = 1960 }
+    limit = { integrated_microelectronics = 1 }
     chance = {
-        base = 2
-        modifier = { factor = 2 arterial_logistics_planning = 1 }
+        base = 1
+        modifier = { factor = 1 year = 1960 }
+        modifier = { factor = 2 year = 1960 arterial_logistics_planning = 1 }
     }
     effect = {
         factory_input = -0.005
@@ -193,9 +202,10 @@ computerized_logistics = {
 
 #industrial_automation_networks
 programmable_logic_control = {
-    limit = { industrial_automation_networks = 1 year = 1968 }
+    limit = { industrial_automation_networks = 1 year = 1965 }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1968 }
         modifier = { factor = 1 invention = solid_state_control_systems }
     }
     effect = {
@@ -205,7 +215,7 @@ programmable_logic_control = {
 
 #cybernetic_industrial_planning
 predictive_maintenance_systems = {
-    limit = { cybernetic_industrial_planning = 1 year = 1966 }
+    limit = { cybernetic_industrial_planning = 1 }
     chance = {
         base = 3
         modifier = { factor = 1 invention = solid_state_control_systems }
@@ -216,9 +226,10 @@ predictive_maintenance_systems = {
 }
 
 commercial_microprocessor = {
-    limit = { cybernetic_industrial_planning = 1 year = 1971 }
+    limit = { cybernetic_industrial_planning = 1 year = 1969 }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1971 }
         modifier = { factor = 1 invention = mosfet }
     }
     effect = {
@@ -228,10 +239,11 @@ commercial_microprocessor = {
 
 #resilient_baseload_planning
 coordinated_grid_reserve = {
-    limit = { resilient_baseload_planning = 1 year = 1968 }
+    limit = { resilient_baseload_planning = 1 }
     chance = {
-        base = 3
-        modifier = { factor = 1 invention = commercial_nuclear_plants }
+        base = 1
+        modifier = { factor = 2 year = 1968 }
+        modifier = { factor = 1 year = 1968 invention = commercial_nuclear_plants }
     }
     effect = {
         factory_throughput = 0.02
@@ -240,9 +252,10 @@ coordinated_grid_reserve = {
 
 #numerically_controlled_machining
 automatically_programmed_tools = {
-    limit = { numerically_controlled_machining = 1 year = 1959 }
+    limit = { numerically_controlled_machining = 1 }
     chance = {
-        base = 3
+        base = 1
+        modifier = { factor = 2 year = 1959 }
         modifier = { factor = 1 electronic_circuit = 1 }
     }
     effect = {
@@ -252,10 +265,11 @@ automatically_programmed_tools = {
 
 #high_temperature_alloys
 heat_resistant_superalloys = {
-    limit = { high_temperature_alloys = 1 year = 1956 }
+    limit = { high_temperature_alloys = 1 }
     chance = {
-        base = 2
-        modifier = { factor = 2 precision_tooling = 1 }
+        base = 1
+        modifier = { factor = 1 year = 1956 }
+        modifier = { factor = 2 year = 1956 precision_tooling = 1 }
     }
     effect = {
         factory_goods_output = { steel = 0.02 }
@@ -264,7 +278,7 @@ heat_resistant_superalloys = {
 
 #strategic_materials_engineering
 continuous_steel_casting = {
-    limit = { strategic_materials_engineering = 1 year = 1966 }
+    limit = { strategic_materials_engineering = 1 }
     chance = {
         base = 3
         modifier = { factor = 1 invention = ld_oxygen_steel }
@@ -276,10 +290,11 @@ continuous_steel_casting = {
 
 #containerized_freight_networks
 standard_container_fittings = {
-    limit = { containerized_freight_networks = 1 year = 1965 }
+    limit = { containerized_freight_networks = 1 }
     chance = {
-        base = 3
-        modifier = { factor = 1 invention = intermodal_freight_terminals }
+        base = 1
+        modifier = { factor = 2 year = 1965 }
+        modifier = { factor = 1 year = 1965 invention = intermodal_freight_terminals }
     }
     effect = {
         factory_input = -0.005
@@ -288,7 +303,7 @@ standard_container_fittings = {
 
 #high_temperature_alloys
 ld_oxygen_steel = {
-    limit = { high_temperature_alloys = 1 year = 1952 }
+    limit = { high_temperature_alloys = 1 }
     chance = {
         base = 3
         modifier = { factor = 2 invention = bessemer_steel }
@@ -300,10 +315,11 @@ ld_oxygen_steel = {
 
 #hydropower
 pumped_irrigation = {
-    limit = { hydropower = 1 year = 1945 }
+    limit = { hydropower = 1 year = 1938 }
     chance = {
-        base = 2
-        modifier = { factor = 2 invention = tractors }
+        base = 1
+        modifier = { factor = 1 year = 1945 }
+        modifier = { factor = 2 year = 1945 invention = tractors }
     }
     effect = {
         rgo_size = { grain = 0.15 }
@@ -313,10 +329,11 @@ pumped_irrigation = {
 
 #electrochemical_cell
 crop_protection = {
-    limit = { electrochemical_cell = 1 year = 1945 }
+    limit = { electrochemical_cell = 1 year = 1939 }
     chance = {
-        base = 2
-        modifier = { factor = 2 organic_chemistry = 1 }
+        base = 1
+        modifier = { factor = 1 year = 1945 }
+        modifier = { factor = 2 year = 1945 organic_chemistry = 1 }
     }
     effect = {
         rgo_goods_output = { grain = 0.10 }
@@ -326,11 +343,12 @@ crop_protection = {
 
 #electrochemical_cell
 high_yield_cereals = {
-    limit = { electrochemical_cell = 1 year = 1964 }
+    limit = { electrochemical_cell = 1 year = 1958 }
     chance = {
-        base = 3
-        modifier = { factor = 1 invention = pumped_irrigation }
-        modifier = { factor = 1 invention = artificial_fertilizers }
+        base = 1
+        modifier = { factor = 2 year = 1964 }
+        modifier = { factor = 1 year = 1964 invention = pumped_irrigation }
+        modifier = { factor = 1 year = 1964 invention = artificial_fertilizers }
     }
     effect = {
         rgo_goods_output = { grain = 0.25 }
@@ -339,10 +357,10 @@ high_yield_cereals = {
 
 #precision_tooling
 farm_motorization = {
-    limit = { precision_tooling = 1 year = 1950 }
+    limit = { precision_tooling = 1 invention = tractors }
     chance = {
         base = 2
-        modifier = { factor = 2 invention = tractors }
+        modifier = { factor = 2 year = 1950 }
     }
     effect = {
         rgo_size = { grain = 0.10 }

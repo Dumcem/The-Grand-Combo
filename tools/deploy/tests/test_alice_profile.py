@@ -172,7 +172,7 @@ class AliceProfileTests(unittest.TestCase):
                 self.assertEqual(totals["rgo_goods_output", "cotton"], Fraction("0.95"))
                 self.assertEqual(totals["rgo_goods_output", "precious_metal"], Fraction("1.05"))
                 self.assertEqual(totals["rgo_size", "precious_metal"], 0)
-                self.assertEqual(scalar(child(ids["nylon"], "limit"), "year"), "1939")
+                self.assertEqual(scalar(child(ids["nylon"], "limit"), "year"), "1936")
                 self.assertNotIn("first_railroads", [n.key for n in nodes(files["history/countries/LSK - Alaska.txt"])])
                 rail, = (n for n in nodes(files["common/buildings.txt"]) if n.key == "railroad")
                 config = {r["campo"]: r["proposto"] for r in params if r["destinazione"] == "railroad"
@@ -190,6 +190,30 @@ class AliceProfileTests(unittest.TestCase):
                     self.assertEqual(Fraction(scalar(island, field)), -value)
                     for key in areas:
                         self.assertEqual(Fraction(scalar(continents[key], field)), value)
+
+    def test_industry_invention_windows(self):
+        with (ROOT / "docs/industry_0712/Cronologia.tsv").open(encoding="utf-8") as source:
+            rows = list(csv.DictReader(source, delimiter="\t"))
+        self.assertEqual(len(rows), 176)
+        self.assertEqual(len({r["ID"] for r in rows}), 176)
+        for profile, files in self.inventories.items():
+            timeline = "1966" in profile
+            active = {r["ID"]: r for r in rows if timeline or r["profilo"] == "entrambi"}
+            actual = list(nodes(files["inventions/industry_inventions.txt"]))
+            if timeline:
+                actual.extend(nodes(files["inventions/NEW_industry_inventions.txt"]))
+            self.assertCountEqual([n.key for n in actual], list(active))
+            for n in actual:
+                row = active[n.key]
+                with self.subTest(profile=profile, invention=n.key):
+                    for key in ("limit", "chance"):
+                        expected = parse_script(row[key]).nodes
+                        self.assertEqual(shape(child(n, key).children), shape(expected))
+                    for item in walk(child(n, "chance").children):
+                        if item.keyword in ("factor", "base"):
+                            self.assertEqual(Fraction(item.value).denominator, 1)
+                    self.assertIn(row["classe"], list("ABCDEF"))
+                    self.assertTrue(row["motivazione"].strip())
 
     def test_industry_paid_recipients(self):
         files = self.inventories["core"]

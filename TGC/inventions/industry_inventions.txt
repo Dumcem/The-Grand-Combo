@@ -91,12 +91,13 @@
 		}
 
 		combine_harvesters = {
-			limit = { high_pressure_steam_engine = 1 year = 1886 }
+			limit = { high_pressure_steam_engine = 1 year = 1878 }
 
 			news = no
 
 			chance = {
-				base = 5
+				base = 1
+				modifier = { factor = 4 year = 1886 }
 			}
 
 			effect = {
@@ -225,11 +226,12 @@
 		}
 
 		daimlers_automobile = {
-			limit = { combustion_engine = 1 year = 1886 }
+			limit = { combustion_engine = 1 year = 1883 }
 
 			chance = {
-				base = 2
-				modifier = { factor = 2 electricity = 1 }
+				base = 1
+				modifier = { factor = 1 year = 1886 }
+				modifier = { factor = 2 year = 1886 electricity = 1 }
 			}
 			effect = {
 				activate_building = automobile_factory
@@ -264,11 +266,12 @@
 		}
 
 		tractors = {
-			limit = { combustion_engine = 1 year = 1903 }
+			limit = { combustion_engine = 1 year = 1895 }
 
 			chance = {
-				base = 3
-				modifier = { factor = 2 invention = mechanized_farming_equipment }
+				base = 1
+				modifier = { factor = 2 year = 1903 }
+				modifier = { factor = 2 year = 1903 invention = mechanized_farming_equipment }
 			}
 
 			effect = {
@@ -919,7 +922,7 @@
 		}
 
 		electric_machinery = {
-			limit = { pneumatic_and_hydraulics = 1 electrical_power_generation = 1 year = 1885 }
+			limit = { pneumatic_and_hydraulics = 1 electrical_power_generation = 1 }
 
 			chance = {
 				base = 2
@@ -997,11 +1000,11 @@
 		}
 
 		fordism = {
-			limit = { assembly_line_mechanization = 1 year = 1914 }
+			limit = { assembly_line_mechanization = 1 invention = moving_assembly_line }
 
 			chance = {
-				base = 3
-				modifier = { factor = 2 invention = moving_assembly_line }
+				base = 2
+				modifier = { factor = 3 year = 1914 }
 			}
 
 			effect = {
@@ -1055,18 +1058,13 @@
 		}
 
 		northrop_power_loom = {
-			limit = { assembly_line = 1 year = 1895 }
+			limit = { assembly_line = 1 year = 1890 }
 
 			chance = {
-				base = 2
-				modifier = {
-					factor = 2
-					invention = dobby_loom
-				}
-				modifier = {
-					factor = 2
-					invention = lighting
-				}
+				base = 1
+				modifier = { factor = 1 year = 1895 }
+				modifier = { factor = 2 year = 1895 invention = dobby_loom }
+				modifier = { factor = 2 year = 1895 invention = lighting }
 			}
 
 			effect = {
@@ -1368,21 +1366,13 @@
 		}
 
 		bessemer_steel = {
-			limit = {
-				regenerative_furnaces = 1
-				year = 1860
-			}
+			limit = { regenerative_furnaces = 1 year = 1854 }
 
 			chance = {
-				base = 2
-				modifier = {
-					factor = 2
-					compound_steam_engines = 1
-				}
-				modifier = {
-					factor = 2
-					steel_breech_loaded_artillery = 1
-				}
+				base = 1
+				modifier = { factor = 1 year = 1858 }
+				modifier = { factor = 2 year = 1858 compound_steam_engines = 1 }
+				modifier = { factor = 2 year = 1858 steel_breech_loaded_artillery = 1 }
 			}
 
 			effect = {
@@ -1392,16 +1382,13 @@
 		}
 
 		dynamite = {
-			limit = { regenerative_furnaces = 1 year = 1870 }
+			limit = { regenerative_furnaces = 1 year = 1864 }
 
 			#news = no
 
 			chance = {
 				base = 1
-				modifier = {
-					factor = 5
-					inorganic_chemistry = 1
-				}
+				modifier = { factor = 5 year = 1867 inorganic_chemistry = 1 }
 			}
 
 			effect = {
@@ -1469,15 +1456,13 @@
 		}
 
 		square_set_timbering = {
-			limit = {
-				regenerative_furnaces = 1
-				year = 1860
-			}
+			limit = { regenerative_furnaces = 1 year = 1856 }
 
 			#news = no
 
 			chance = {
-				base = 6
+				base = 1
+				modifier = { factor = 5 year = 1860 }
 			}
 
 			effect = {
@@ -1486,21 +1471,13 @@
 		}
 
 		thomas_steel = {
-			limit = {
-				regenerative_furnaces = 1
-				year = 1880
-			}
+			limit = { regenerative_furnaces = 1 year = 1874 }
 
 			chance = {
-				base = 2
-				modifier = {
-					factor = 2
-					invention = martin_steel
-				}
-				modifier = {
-					factor = 2
-					advanced_metallurgy = 1
-				}
+				base = 1
+				modifier = { factor = 1 year = 1878 }
+				modifier = { factor = 2 year = 1878 invention = martin_steel }
+				modifier = { factor = 2 year = 1878 advanced_metallurgy = 1 }
 			}
 
 			effect = {
@@ -1595,13 +1572,14 @@
 		}
 
 		trinitrotoluene = {
-			limit = { drilling_and_blasting = 1 year = 1895 }
+			limit = { drilling_and_blasting = 1 year = 1889 }
 
 			#news = no
 
 			chance = {
-				base = 3
-				modifier = { factor = 2 invention = dynamite }
+				base = 1
+				modifier = { factor = 2 year = 1895 }
+				modifier = { factor = 2 year = 1895 invention = dynamite }
 			}
 
 			effect = {
@@ -1649,15 +1627,13 @@
 		}
 
 		hydraulic_excavator = {
-			limit = {
-				electric_furnace = 1
-				year = 1920
-			}
+			limit = { electric_furnace = 1 }
 
 			#news = no
 
 			chance = {
-				base = 6
+				base = 1
+				modifier = { factor = 5 year = 1910 }
 			}
 
 			effect = {
@@ -1898,10 +1874,6 @@
 
 			chance = {
 				base = 2
-				modifier = {
-					factor = -60
-					NOT = { year = 1890 }
-				}
 				modifier = {
 					factor = 6
 					synthetic_polymers = 1
@@ -2588,7 +2560,7 @@
 	# Electricity
 
 		bell_and_gray_telephones = {
-			limit = { electricity = 1 year = 1880 }
+			limit = { electricity = 1 }
 
 			chance = {
 				base = 2
@@ -2772,11 +2744,12 @@
 		}
 
 		nylon = {
-			limit = { advanced_polymers = 1 year = 1939 }
+			limit = { advanced_polymers = 1 year = 1936 }
 
 			chance = {
-				base = 2
-				modifier = { factor = 2 invention = rayon }
+				base = 1
+				modifier = { factor = 1 year = 1939 }
+				modifier = { factor = 2 year = 1939 invention = rayon }
 			}
 
 			effect = {
@@ -2851,11 +2824,12 @@
 		}
 
 		absorption_refrigerators = {
-			limit = { advanced_turbine_generators = 1 year = 1910 }
+			limit = { advanced_turbine_generators = 1 }
 
 			chance = {
-				base = 2
-				modifier = { factor = 2 invention = refrigerator_technology }
+				base = 1
+				modifier = { factor = 1 year = 1910 }
+				modifier = { factor = 2 year = 1910 invention = refrigerator_technology }
 			}
 
 			effect = {
@@ -2870,10 +2844,6 @@
 
 			chance = {
 				base = 1
-				modifier = {
-					factor = -100
-					NOT = { year = 1910 }
-				}
 			}
 
 			effect = {
@@ -2888,10 +2858,6 @@
 
 			chance = {
 				base = 1
-				modifier = {
-					factor = -100
-					NOT = { year = 1910 }
-				}
 			}
 
 			effect = {
@@ -2906,10 +2872,6 @@
 
 			chance = {
 				base = 1
-				modifier = {
-					factor = -100
-					NOT = { year = 1910 }
-				}
 			}
 
 			effect = {
@@ -2924,10 +2886,6 @@
 
 			chance = {
 				base = 1
-				modifier = {
-					factor = -100
-					NOT = { year = 1910 }
-				}
 			}
 
 			effect = {
@@ -2936,11 +2894,13 @@
 		}
 
 		haber_process = {
-			limit = { advanced_polymers = 1 year = 1913 }
+			limit = { advanced_polymers = 1 }
 
 			chance = {
-				base = 3
-				modifier = { factor = 2 invention = artificial_fertilizers }
+				base = 1
+				modifier = { factor = 2 year = 1913 }
+				modifier = { factor = 1 invention = artificial_fertilizers }
+				modifier = { factor = 1 year = 1913 invention = artificial_fertilizers }
 			}
 
 			effect = {
@@ -2949,11 +2909,13 @@
 		}
 
 		moving_assembly_line = {
-			limit = { assembly_line_mechanization = 1 year = 1913 }
+			limit = { assembly_line_mechanization = 1 }
 
 			chance = {
-				base = 3
-				modifier = { factor = 2 invention = daimlers_automobile }
+				base = 1
+				modifier = { factor = 2 year = 1913 }
+				modifier = { factor = 1 invention = daimlers_automobile }
+				modifier = { factor = 1 year = 1913 invention = daimlers_automobile }
 			}
 
 			effect = {
@@ -2970,7 +2932,6 @@
 
 			chance = {
 				base = 1
-				modifier = { factor = -100 tag = USA }
 			}
 
 			effect = {
