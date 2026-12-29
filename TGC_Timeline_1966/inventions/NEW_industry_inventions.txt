@@ -1,480 +1,351 @@
 #hydropower
 urban_electric_light = {
-    limit = { hydropower = 1 }
+    limit = { hydropower = 1 invention = electrical_lighting year = 1924 }
     chance = {
         base = 2
-        modifier = {
-            factor = -4
-            NOT = { invention = electrical_lighting }
-        }
-        modifier = {
-            factor = 2
-            average_consciousness = 3
-        }
     }
     effect = {
-        rgo_output = 0.05
         factory_throughput = 0.02
     }
 }
 
-#nuclear_reactor
+#civilian_nuclear_grid
 commercial_nuclear_plants = {
-    limit = { nuclear_reactor = 1 }
+    limit = { civilian_nuclear_grid = 1 year = 1956 }
     chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 3
-        }
+        base = 3
     }
     effect = {
-        rgo_output = 0.05
         factory_throughput = 0.02
     }
 }
 
 nuclear_grid_management = {
-    limit = { nuclear_reactor = 1 }
+    limit = { civilian_nuclear_grid = 1 invention = commercial_nuclear_plants year = 1958 }
     chance = {
-        base = 1
-        modifier = {
-            factor = 2
-            invention = commercial_nuclear_plants
-        }
-        modifier = {
-            factor = 1
-            average_consciousness = 4
-        }
+        base = 3
+        modifier = { factor = 1 grid_interconnection_standards = 1 }
     }
     effect = {
-        factory_input = -0.005
         factory_throughput = 0.01
     }
 }
 
 #automated_assemblyline
 conveyor_belt_diffusion = {
-    limit = { automated_assemblyline = 1 }
+    limit = { automated_assemblyline = 1 year = 1919 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = fordism
-        }
+        modifier = { factor = 2 invention = moving_assembly_line }
     }
     effect = {
         factory_throughput = 0.05
-        factory_goods_output = {
-            automobiles = 0.02
-        }
-        factory_goods_output = {
-            aeroplanes = 0.02
-        }
-        rgo_goods_output = {
-            coal = 0.2
-        }
     }
 }
 
-#optimized_assembly
+#numerically_controlled_machining
 experimental_robotic_production = {
-    limit = { optimized_assembly = 1 }
+    limit = { numerically_controlled_machining = 1 year = 1956 }
     chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            invention = conveyor_belt_diffusion
-        }
+        base = 3
+        modifier = { factor = 1 electronic_circuit = 1 }
     }
-    effect = {
-        factory_throughput = 0.02
-        factory_goods_output = {
-            automobiles = 0.01
-        }
-        factory_goods_output = {
-            aeroplanes = 0.01
-        }
-    }
+    effect = { }
 }
 
 early_robotic_production = {
-    limit = { optimized_assembly = 1 }
+    limit = { numerically_controlled_machining = 1 invention = experimental_robotic_production year = 1961 }
     chance = {
-        base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = conveyor_belt_diffusion }
-        }
+        base = 3
+        modifier = { factor = 1 invention = conveyor_belt_diffusion }
     }
     effect = {
-        factory_throughput = 0.03
-        factory_goods_output = {
-            automobiles = 0.02
-        }
-        factory_goods_output = {
-            aeroplanes = 0.02
-        }
+        factory_goods_output = { automobiles = 0.02 }
     }
 }
 
 #borosilicate_glass
 laboratory_glass = {
-    limit = { borosilicate_glass = 1 }
+    limit = { borosilicate_glass = 1 year = 1919 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = vitamins
-        }
+        modifier = { factor = 2 invention = vitamins }
     }
     effect = {
-        factory_goods_output = {
-            pharmaceuticals = 0.02
-        }
+        factory_goods_output = { pharmaceuticals = 0.02 }
     }
 }
 
 #advanced_subsurface_mining
 methanometer = {
-    limit = { advanced_subsurface_mining = 1 }
+    limit = { advanced_subsurface_mining = 1 year = 1936 }
     chance = {
         base = 2
     }
     effect = {
-        rgo_goods_output = {
-            iron = 0.2
-        }
-        rgo_goods_output = {
-            coal = 0.2
-        }
-        rgo_goods_output = {
-            sulphur = 0.2
-        }
+        rgo_goods_output = { coal = 0.05 }
     }
 }
 
 deep_shaft_ventilation = {
-    limit = { advanced_subsurface_mining = 1 }
+    limit = { advanced_subsurface_mining = 1 year = 1936 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = methanometer
-        }
+        modifier = { factor = 2 invention = methanometer }
     }
     effect = {
-        mine_rgo_eff = 0.05
-        rgo_goods_output = {
-            coal = 0.1
-        }
-        rgo_goods_output = {
-            sulphur = 0.1
-        }
+        rgo_goods_output = { coal = 0.05 }
+        rgo_goods_output = { sulphur = 0.05 }
     }
 }
 
-#interstate_roads
 #national_highway_system
 highway_logistics_corridors = {
-    limit = { national_highway_system = 1 }
+    limit = { national_highway_system = 1 year = 1950 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = autobahn
-        }
+        modifier = { factor = 2 invention = autobahn }
     }
     effect = {
         supply_limit = 0.05
-        land_attrition = -0.01
     }
 }
 
 intermodal_freight_terminals = {
-    limit = { national_highway_system = 1 }
+    limit = { arterial_logistics_planning = 1 year = 1956 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = highway_logistics_corridors
-        }
-        modifier = {
-            factor = 2
-            average_consciousness = 4
-        }
+        modifier = { factor = 2 invention = highway_logistics_corridors }
     }
     effect = {
         factory_input = -0.005
-        rgo_throughput = 0.02
     }
 }
 
 #electrochemical_cell
 polarography = {
-    limit = { electrochemical_cell = 1 }
+    limit = { electrochemical_cell = 1 year = 1925 }
     chance = {
         base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = vitamins }
-        }
+        modifier = { factor = 2 invention = laboratory_glass }
     }
     effect = {
-        factory_goods_output = {
-            pharmaceuticals = 0.02
-        }
+        factory_goods_output = { pharmaceuticals = 0.02 }
     }
 }
 
 #electronic_circuit
 point_contact_transistor = {
-    limit = {
-        electronic_circuit = 1
-    }
+    limit = { electronic_circuit = 1 year = 1947 }
     chance = {
         base = 2
+        modifier = { factor = 2 invention = quantum_theory }
     }
     effect = {
-        factory_goods_output = {
-            radio = 0.01
-        }
-        factory_goods_output = {
-            telephones = 0.01
-        }
+        factory_goods_output = { radio = 0.01 }
     }
 }
 
 bipolar_junction_transistor = {
-    limit = {
-        electronic_circuit = 1
-    }
+    limit = { electronic_circuit = 1 year = 1951 }
     chance = {
         base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = point_contact_transistor }
-        }
+        modifier = { factor = 2 invention = point_contact_transistor }
     }
     effect = {
-        factory_goods_output = {
-            radio = 0.02
-        }
-        factory_goods_output = {
-            telephones = 0.02
-        }
+        factory_goods_output = { telephones = 0.02 }
     }
 }
 
 mosfet = {
-    limit = {
-        electronic_circuit = 1
-    }
+    limit = { integrated_microelectronics = 1 year = 1960 }
     chance = {
         base = 2
-        modifier = {
-            factor = -2
-            NOT = { invention = bipolar_junction_transistor }
-        }
+        modifier = { factor = 2 invention = bipolar_junction_transistor }
     }
     effect = {
-        factory_goods_output = {
-            radio = 0.03
-        }
-        factory_goods_output = {
-            telephones = 0.03
-        }
+        factory_goods_output = { electric_gear = 0.02 }
     }
 }
 
 #integrated_microelectronics
 solid_state_control_systems = {
-    limit = { integrated_microelectronics = 1 }
+    limit = { integrated_microelectronics = 1 year = 1958 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            invention = experimental_robotic_production
-        }
+        modifier = { factor = 2 invention = bipolar_junction_transistor }
     }
     effect = {
-        factory_throughput = 0.03
-        factory_output = 0.02
+        factory_goods_throughput = { machine_parts = 0.03 }
     }
 }
 
 computerized_logistics = {
-    limit = { integrated_microelectronics = 1 }
+    limit = { integrated_microelectronics = 1 year = 1960 }
     chance = {
         base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 4
-        }
+        modifier = { factor = 2 arterial_logistics_planning = 1 }
     }
     effect = {
-        supply_limit = 0.1
-        factory_output = 0.02
-        rgo_throughput = 0.03
+        factory_input = -0.005
     }
 }
 
 #industrial_automation_networks
-distributed_factory_control = {
-    limit = { industrial_automation_networks = 1 }
+programmable_logic_control = {
+    limit = { industrial_automation_networks = 1 year = 1968 }
     chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            invention = computerized_logistics
-        }
+        base = 3
+        modifier = { factor = 1 invention = solid_state_control_systems }
     }
     effect = {
-        factory_throughput = 0.03
         factory_output = 0.02
-    }
-}
-
-adaptive_supply_chains = {
-    limit = { industrial_automation_networks = 1 }
-    chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            average_consciousness = 5
-        }
-    }
-    effect = {
-        rgo_throughput = 0.03
-        supply_limit = 0.1
-        factory_input = -0.01
     }
 }
 
 #cybernetic_industrial_planning
 predictive_maintenance_systems = {
-    limit = { cybernetic_industrial_planning = 1 }
+    limit = { cybernetic_industrial_planning = 1 year = 1966 }
     chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            invention = distributed_factory_control
-        }
+        base = 3
+        modifier = { factor = 1 invention = solid_state_control_systems }
     }
     effect = {
-        factory_throughput = 0.03
-        factory_input = -0.01
+        factory_throughput = 0.02
     }
 }
 
-national_industrial_data_grid = {
-    limit = { cybernetic_industrial_planning = 1 }
+commercial_microprocessor = {
+    limit = { cybernetic_industrial_planning = 1 year = 1971 }
     chance = {
-        base = 2
-        modifier = {
-            factor = 2
-            industry_score = 1500
-        }
+        base = 3
+        modifier = { factor = 1 invention = mosfet }
     }
     effect = {
         factory_output = 0.02
-        rgo_throughput = 0.03
-        supply_limit = 0.1
     }
 }
 
-
-#civilian_nuclear_grid
-civilian_nuclear_grid_program = {
-	limit = { civilian_nuclear_grid = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
-
-#grid_interconnection_standards
-grid_interconnection_standards_program = {
-	limit = { grid_interconnection_standards = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
-
 #resilient_baseload_planning
-resilient_baseload_planning_program = {
-	limit = { resilient_baseload_planning = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+coordinated_grid_reserve = {
+    limit = { resilient_baseload_planning = 1 year = 1968 }
+    chance = {
+        base = 3
+        modifier = { factor = 1 invention = commercial_nuclear_plants }
+    }
+    effect = {
+        factory_throughput = 0.02
+    }
 }
-
-
-#precision_tooling
-precision_tooling_program = {
-	limit = { precision_tooling = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
 
 #numerically_controlled_machining
-numerically_controlled_machining_program = {
-	limit = { numerically_controlled_machining = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+automatically_programmed_tools = {
+    limit = { numerically_controlled_machining = 1 year = 1959 }
+    chance = {
+        base = 3
+        modifier = { factor = 1 electronic_circuit = 1 }
+    }
+    effect = {
+        factory_output = 0.02
+    }
 }
-
-
-#adaptive_precision_manufacturing
-adaptive_precision_manufacturing_program = {
-	limit = { adaptive_precision_manufacturing = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
-
-#geophysical_prospecting
-geophysical_prospecting_program = {
-	limit = { geophysical_prospecting = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
 
 #high_temperature_alloys
-high_temperature_alloys_program = {
-	limit = { high_temperature_alloys = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+heat_resistant_superalloys = {
+    limit = { high_temperature_alloys = 1 year = 1956 }
+    chance = {
+        base = 2
+        modifier = { factor = 2 precision_tooling = 1 }
+    }
+    effect = {
+        factory_goods_output = { steel = 0.02 }
+    }
 }
-
 
 #strategic_materials_engineering
-strategic_materials_engineering_program = {
-	limit = { strategic_materials_engineering = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+continuous_steel_casting = {
+    limit = { strategic_materials_engineering = 1 year = 1966 }
+    chance = {
+        base = 3
+        modifier = { factor = 1 invention = ld_oxygen_steel }
+    }
+    effect = {
+        factory_goods_output = { steel = 0.05 }
+    }
 }
-
-
-#arterial_logistics_planning
-arterial_logistics_planning_program = {
-	limit = { arterial_logistics_planning = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
-}
-
 
 #containerized_freight_networks
-containerized_freight_networks_program = {
-	limit = { containerized_freight_networks = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+standard_container_fittings = {
+    limit = { containerized_freight_networks = 1 year = 1965 }
+    chance = {
+        base = 3
+        modifier = { factor = 1 invention = intermodal_freight_terminals }
+    }
+    effect = {
+        factory_input = -0.005
+    }
 }
 
+#high_temperature_alloys
+ld_oxygen_steel = {
+    limit = { high_temperature_alloys = 1 year = 1952 }
+    chance = {
+        base = 3
+        modifier = { factor = 2 invention = bessemer_steel }
+    }
+    effect = {
+        factory_goods_output = { steel = 0.05 }
+    }
+}
 
-#integrated_freight_corridors
-integrated_freight_corridors_program = {
-	limit = { integrated_freight_corridors = 1 }
-	chance = { base = 2 }
-	effect = { factory_output = 0.01 }
+#hydropower
+pumped_irrigation = {
+    limit = { hydropower = 1 year = 1945 }
+    chance = {
+        base = 2
+        modifier = { factor = 2 invention = tractors }
+    }
+    effect = {
+        rgo_size = { grain = 0.15 }
+        rgo_size = { fruit = 0.15 }
+    }
+}
+
+#electrochemical_cell
+crop_protection = {
+    limit = { electrochemical_cell = 1 year = 1945 }
+    chance = {
+        base = 2
+        modifier = { factor = 2 organic_chemistry = 1 }
+    }
+    effect = {
+        rgo_goods_output = { grain = 0.10 }
+        rgo_goods_output = { fruit = 0.10 }
+    }
+}
+
+#electrochemical_cell
+high_yield_cereals = {
+    limit = { electrochemical_cell = 1 year = 1964 }
+    chance = {
+        base = 3
+        modifier = { factor = 1 invention = pumped_irrigation }
+        modifier = { factor = 1 invention = artificial_fertilizers }
+    }
+    effect = {
+        rgo_goods_output = { grain = 0.25 }
+    }
+}
+
+#precision_tooling
+farm_motorization = {
+    limit = { precision_tooling = 1 year = 1950 }
+    chance = {
+        base = 2
+        modifier = { factor = 2 invention = tractors }
+    }
+    effect = {
+        rgo_size = { grain = 0.10 }
+        rgo_size = { cattle = 0.10 }
+    }
 }

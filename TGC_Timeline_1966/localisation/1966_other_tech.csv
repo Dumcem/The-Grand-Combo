@@ -196,30 +196,30 @@ national_tv_networks;National Television Networks;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;
 national_tv_networks_desc;National TV channels start to be broadcast.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
 radio_tv_propaganda;Broadcast Propaganda;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 radio_tv_propaganda_desc;Officials learnt to arrange news, music and speeches into a persuasive sequence. Broadcasts could carry an official account of events into households far from the capital.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-urban_electric_light;Urban Electric Light;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-urban_electric_light_desc;Electric light diffusion in urban contexts begins.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-commercial_nuclear_plants;Comercial Nuclear Plants;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-commercial_nuclear_plants_desc;The first commercial nuclear plants are built.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-nuclear_grid_management;Nuclear Grid Management;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-nuclear_grid_management_desc;Civilian reactor oversight and grid integration improve efficiency and reduce industrial waste.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-conveyor_belt_diffusion;Conveyor Belt Diffusion;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-conveyor_belt_diffusion_desc;Conveyors are durable and reliable components used in automated distribution and warehousing, as well as manufacturing and production facilities.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-experimental_robotic_production;Experimental Robotic Production;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-experimental_robotic_production_desc;Robotics technologies are experimented with in factories.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-early_robotic_production;Early Robotic Production;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-early_robotic_production_desc;Robotics technologies are introduced in more factories.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-laboratory_glass;Laboratory Glass;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-laboratory_glass_desc;New laboratory glass is used, with qualities ideal for research.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-methanometer;Methanometer;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-methanometer_desc;A methanometer is an instrument used to measure methane gas in the air of a mine.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-polarography;Polarography;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-polarography_desc;Polarography is an instrumental method of chemical analysis used for qualitative and quantitative determinations of reducible or oxidizable substances.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-point_contact_transistor;Point-contact Transistor;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-point_contact_transistor_desc;The point-contact transistor was the first type of transistor to be successfully demonstrated.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-bipolar_junction_transistor;Bipolar Junction Transistor;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-bipolar_junction_transistor_desc;A bipolar junction transistor (BJT) is a type of transistor that uses both electrons and electron holes as charge carriers.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
-mosfet;MOSFET;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-mosfet_desc;The metal–oxide–semiconductor field-effect transistor (MOSFET, MOS-FET, or MOS FET) is a type of field-effect transistor (FET), most commonly fabricated by the controlled oxidation of silicon.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+urban_electric_light;Widespread Urban Electrification;;;;;Elettrificazione urbana estesa;;;;;;;;x
+urban_electric_light_desc;Electric lighting spreads beyond the main thoroughfares into the streets and workshops of the suburbs.;;;;;;;;;;;;;x
+commercial_nuclear_plants;Commercial Nuclear Power Stations;;;;;Centrali commerciali;;;;;;;;x
+commercial_nuclear_plants_desc;The first commercial nuclear plants are built. Their pressure circuits carry heat from the reactor to the generating equipment.;;;;;;;;;;;;;x
+nuclear_grid_management;Nuclear Power Dispatch;;;;;Dispacciamento nucleare;;;;;;;;x
+nuclear_grid_management_desc;Dispatchers schedule the output of the new stations alongside hydroelectric and thermal plant to keep the grid supplied throughout the day.;;;;;;;;;;;;;x
+conveyor_belt_diffusion;Assembly Line Conveyors;;;;;Trasportatori di linea;;;;;;;;x
+conveyor_belt_diffusion_desc;Conveyors are durable and reliable components used in automated distribution and warehousing, as well as manufacturing and production facilities.;;;;;;;;;;;;;x
+experimental_robotic_production;Experimental Manipulators;;;;;Manipolatori sperimentali;;;;;;;;x
+experimental_robotic_production_desc;An experimental arm repeats a sequence of movements at a workbench. Its designers must still teach it to handle the hazards of the factory floor.;;;;;;;;;;;;;x
+early_robotic_production;Material Handling Robots;;;;;Robot di movimentazione;;;;;;;;x
+early_robotic_production_desc;Mechanical arms lift hot castings from the machine and set them down in the same place on every stroke.;;;;;;;;;;;;;x
+laboratory_glass;Laboratory Glassware;;;;;Vetreria di laboratorio;;;;;;;;x
+laboratory_glass_desc;New laboratory glass is used, with qualities ideal for research.;;;;;;;;;;;;;x
+methanometer;Firedamp Detection;;;;;Rilevamento del grisù;;;;;;;;x
+methanometer_desc;A methanometer is an instrument used to measure methane gas in the air of a mine.;;;;;;;;;;;;;x
+polarography;Polarographic Analysis;;;;;Analisi polarografica;;;;;;;;x
+polarography_desc;Polarography is an instrumental method of chemical analysis used for qualitative and quantitative determinations of reducible or oxidizable substances.;;;;;;;;;;;;;x
+point_contact_transistor;Point-Contact Transistor;;;;;Transistor a contatto;;;;;;;;x
+point_contact_transistor_desc;The point-contact transistor was the first type of transistor to be successfully demonstrated.;;;;;;;;;;;;;x
+bipolar_junction_transistor;Junction Transistor;;;;;Transistor a giunzione;;;;;;;;x
+bipolar_junction_transistor_desc;A bipolar junction transistor (BJT) is a type of transistor that uses both electrons and electron holes as charge carriers.;;;;;;;;;;;;;x
+mosfet;MOS Transistor;;;;;Transistor MOS;;;;;;;;x
+mosfet_desc;The metal–oxide–semiconductor field-effect transistor (MOSFET, MOS-FET, or MOS FET) is a type of field-effect transistor (FET), most commonly fabricated by the controlled oxidation of silicon.;;;;;;;;;;;;;x
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -549,10 +549,10 @@ integrated_task_forces;Integrated Task Forces;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
 integrated_task_forces_desc;Carrier groups, cruisers and submarines are now coordinated as a single operational system, improving reaction speed and striking power.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 maritime_aerial_coordination;Maritime Aerial Coordination;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 maritime_aerial_coordination_desc;Naval aviation and surface fleets share targeting and reconnaissance data, improving blockade operations and at-sea coordination.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-solid_state_control_systems;Solid-state Control Systems;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-solid_state_control_systems_desc;Electronic control systems improve process stability and reduce waste in complex production lines.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-computerized_logistics;Computerized Logistics;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-computerized_logistics_desc;Data-driven inventory and transport planning improve factory and resource throughput across the national economy.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
+solid_state_control_systems;Solid-State Controllers;;;;;Regolatori a stato solido;;;;;;;;x
+solid_state_control_systems_desc;Electronic control systems improve process stability and reduce waste in complex production lines.;;;;;;;;;;;;;x
+computerized_logistics;Computerized Inventory Management;;;;;Gestione delle scorte su elaboratore;;;;;;;;x
+computerized_logistics_desc;A running account of materials on hand allows the stores office to order parts in time for the production schedule and to avoid needless purchases.;;;;;;;;;;;;;x
 cognitive_behavioral_therapy;Cognitive Therapy;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 cognitive_behavioral_therapy_desc;Therapists began to examine how a patient's interpretation of an event might deepen distress. Patients were encouraged to test their expectations against the experience of daily life.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 mass_psychometrics;Occupational Aptitude Testing;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
@@ -617,10 +617,8 @@ real_time_fleet_tracking;Real-time Fleet Tracking;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;
 real_time_fleet_tracking_desc;Integrated naval surveillance networks improve tracking, routing and interception across wide maritime theaters.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 coordinated_missile_screening;Coordinated Missile Screening;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 coordinated_missile_screening_desc;Layered naval defense doctrine improves interception coordination against high-speed missile threats.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-distributed_factory_control;Distributed Factory Control;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-distributed_factory_control_desc;Interconnected control systems synchronize factory processes and reduce downtime across industrial regions.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-adaptive_supply_chains;Adaptive Supply Chains;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-adaptive_supply_chains_desc;Dynamic planning systems react quickly to disruptions and improve continuity of strategic production.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
+programmable_logic_control;Programmable Logic Controllers;;;;;Controllori logici programmabili;;;;;;;;x
+programmable_logic_control_desc;Changing a sequence of operations once meant rewiring a cabinet full of relays. The foreman can now have the instructions altered while most of the wiring stays in place.;;;;;;;;;;;;;x
 evidence_based_education;Experimental Teaching Methods;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 evidence_based_education_desc;Parallel classes offered an opportunity to compare different lessons. Teachers and psychologists asked how much pupils retained when the examination was over.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 mass_media_literacy;Critical Reading of Mass Media;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
@@ -629,10 +627,10 @@ automated_convoy_routing;Automated Convoy Routing;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;
 automated_convoy_routing_desc;Automated route optimization improves convoy efficiency and reduces exposure in contested sea lanes.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 integrated_fleet_air_defense;Integrated Fleet Air Defense;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 integrated_fleet_air_defense_desc;Coordinated fleet air-defense doctrine improves survivability against modern aerial and missile threats.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-predictive_maintenance_systems;Predictive Maintenance Systems;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-predictive_maintenance_systems_desc;Data-driven maintenance cycles reduce industrial downtime and improve effective production capacity.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-national_industrial_data_grid;National Industrial Data Grid;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
-national_industrial_data_grid_desc;A national production data network enables faster coordination of resources, transport and manufacturing priorities.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
+predictive_maintenance_systems;Condition-Based Maintenance;;;;;Manutenzione su condizione;;;;;;;;x
+predictive_maintenance_systems_desc;A change in the vibration of a bearing warns the engineer of trouble. Repairs can be arranged before a breakdown brings the line to a halt.;;;;;;;;;;;;;x
+commercial_microprocessor;Commercial Microprocessor;;;;;Microprocessore commerciale;;;;;;;;x
+commercial_microprocessor_desc;A central processing unit is offered for sale on a single chip. The same component can serve many customers, each supplying a different programme.;;;;;;;;;;;;;x
 policy_feedback_institutes;Policy Evaluation Units;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
 policy_feedback_institutes_desc;Small teams of investigators returned to the districts where public measures had been introduced. Their reports compared the promises made at the outset with the results observed years later.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 social_impact_modeling;Social Impact Studies;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
@@ -733,33 +731,29 @@ treaty_institutionalism_program;Codification of Diplomatic Law;;;;;;;;;;;;x,,,,,
 treaty_institutionalism_program_desc;Diplomats compared the privileges and duties recognised in different capitals. Written rules offered guidance where custom had left room for dispute.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
 rules_based_diplomatic_order_program;Self-Determination in International Law;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
 rules_based_diplomatic_order_program_desc;Petitions from dependent territories raised difficult questions of consent and representation. Delegates debated who might speak for a people and how its wishes could be ascertained.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-civilian_nuclear_grid_program;Civilian Nuclear Grid Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-civilian_nuclear_grid_program_desc;Primary invention linked to civilian nuclear grid with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-grid_interconnection_standards_program;Grid Interconnection Standards Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-grid_interconnection_standards_program_desc;Primary invention linked to grid interconnection standards with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-resilient_baseload_planning_program;Resilient Baseload Planning Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-resilient_baseload_planning_program_desc;Primary invention linked to resilient baseload planning with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-precision_tooling_program;Precision Tooling Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-precision_tooling_program_desc;Primary invention linked to precision tooling with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-numerically_controlled_machining_program;Numerically Controlled Machining Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-numerically_controlled_machining_program_desc;Primary invention linked to numerically controlled machining with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-adaptive_precision_manufacturing_program;Adaptive Precision Manufacturing Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-adaptive_precision_manufacturing_program_desc;Primary invention linked to adaptive precision manufacturing with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-geophysical_prospecting_program;Geophysical Prospecting Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-geophysical_prospecting_program_desc;Primary invention linked to geophysical prospecting with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-high_temperature_alloys_program;High Temperature Alloys Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-high_temperature_alloys_program_desc;Primary invention linked to high temperature alloys with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-strategic_materials_engineering_program;Strategic Materials Engineering Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-strategic_materials_engineering_program_desc;Primary invention linked to strategic materials engineering with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-arterial_logistics_planning_program;Arterial Logistics Planning Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-arterial_logistics_planning_program_desc;Primary invention linked to arterial logistics planning with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-containerized_freight_networks_program;Containerized Freight Networks Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-containerized_freight_networks_program_desc;Primary invention linked to containerized freight networks with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
-integrated_freight_corridors_program;Integrated Freight Corridors Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
-integrated_freight_corridors_program_desc;Primary invention linked to integrated freight corridors with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
+coordinated_grid_reserve;Coordinated Reserve Power;;;;;Riserva coordinata fra gestori;;;;;;;;x
+coordinated_grid_reserve_desc;A neighbouring utility can call up spare generating capacity when one of its own stations must be shut down for repairs.;;;;;;;;;;;;;x
+automatically_programmed_tools;Automatic Tool Programming (APT);;;;;Programmazione automatica APT;;;;;;;;x
+automatically_programmed_tools_desc;The draughtsman describes the surfaces to be cut. A computer translates this description into the path of the cutter for a numerically controlled machine.;;;;;;;;;;;;;x
+heat_resistant_superalloys;High-Temperature Superalloys;;;;;Superleghe per alte temperature;;;;;;;;x
+heat_resistant_superalloys_desc;Turbine blades must bear heavy loads at a red heat. Special alloys retain their strength where ordinary steels would soon give way.;;;;;;;;;;;;;x
+continuous_steel_casting;Continuous Casting;;;;;Colata continua;;;;;;;;x
+continuous_steel_casting_desc;Molten steel feeds a water-cooled mould. The strand emerging below is cut to length, dispensing with much of the work of handling separate ingots.;;;;;;;;;;;;;x
+standard_container_fittings;Standard Container Fittings;;;;;Attacchi comuni per contenitori;;;;;;;;x
+standard_container_fittings_desc;Corner fittings of agreed dimensions let cranes and securing devices take hold of containers from many different owners.;;;;;;;;;;;;;x
 art_deco;Art Deco;;;;;;;;;;;;x;
 art_deco_desc;Inlaid woods and polished metal caught the light in hotel foyers and cinema halls. The same bold patterns soon appeared on posters and on the smallest objects of domestic life.;;;;;;;;;;;;x;
 documentary_photography;Documentary Photography;;;;;;;;;;;;x;
 documentary_photography_desc;Photographers returned to the same streets and farms over many months. Printed together with names, dates and testimony, their pictures made a record that readers could compare with official accounts.;;;;;;;;;;;;x;
 general_systems_theory;General Systems Theory;;;;;;;;;;;;x;
 general_systems_theory_desc;A biologist studying an organism and a psychologist studying perception might recognise the same pattern of relations. Scholars sought a language in which such comparisons could be tested.;;;;;;;;;;;;x;
+ld_oxygen_steel;Linz-Donawitz Converter;;;;;Convertitore Linz-Donawitz;;;;;;;;x
+ld_oxygen_steel_desc;A lance blows oxygen onto the surface of the molten charge. The converter produces a heat of steel in a fraction of the time required by the open hearth.;;;;;;;;;;;;;x
+pumped_irrigation;Electrically Pumped Irrigation;;;;;Irrigazione con pompaggio elettrico;;;;;;;;x
+pumped_irrigation_desc;Power lines bring pumps within reach of farms above the canal. Water can now be lifted to fields which the ordinary channels could not serve.;;;;;;;;;;;;;x
+crop_protection;Organized Crop Protection;;;;;Difesa fitosanitaria organizzata;;;;;;;;x
+crop_protection_desc;Field inspections give warning of an outbreak before it spreads. Growers acting together can protect more of the harvest from pests and disease.;;;;;;;;;;;;;x
+high_yield_cereals;High-Yield Cereal Varieties;;;;;Varietà cerealicole ad alta resa;;;;;;;;x
+high_yield_cereals_desc;Plant breeders select short, sturdy stalks able to carry heavier ears of grain on irrigated and well-fertilized land.;;;;;;;;;;;;;x
+farm_motorization;Widespread Farm Motorization;;;;;Motorizzazione agricola diffusa;;;;;;;;x
+farm_motorization_desc;Tractors and their implements reach farms which once relied on draught animals. More ground can be prepared in the brief interval between harvest and sowing.;;;;;;;;;;;;;x

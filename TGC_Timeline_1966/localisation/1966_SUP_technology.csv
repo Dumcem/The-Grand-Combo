@@ -23,8 +23,9 @@ advanced_submarines;Advanced Submarines;Sous-marins avancés;Fortschrittliche U-
 advanced_submarines_desc;The lessons learned from submarine warfare during the First World War were applied to submarine construction in the 1920s and 1930s, further enhancing the submarine as a weapon of naval warfare.;Les enseignements tirés de la guerre sous-marine du premier conflit mondial furent appliqués à la construction de sous-marins dans les années 1920 et 1930 et renforcèrent le sous-marin en tant qu'arme de guerre navale.;Die Erfahrungen des ersten Weltkriegs flossen in den 1920er und 1930er Jahren in den U-Boot-Bau ein, wodurch diese Schiffe für die Seekriegsführung noch bedeutender wurden.;;Las lecciones extraídas de la Primera Guerra Mundial se aplicaron a la construcción de submarinos durante los años 20 y 30, que vivieron un desarrollo aún mayor de este tipo de buques como armas de guerra.;;;;;;;;;x
 ocean_going_submarines;Ocean-Going Submarines;Sous-marins de haute mer;Hochsee-U-Boote;;Submarinos oceánicos;;;;;;;;;x
 ocean_going_submarines_desc;Submarine design continued to improve in the early 20th-century, to the point where submarines became able to spend significant amounts of time at sea, allowing them to intercept enemy warships and shipping at a significant distance from home bases.;La conception des sous-marins a continué de s'améliorer au début du 20e siècle, en un point où les sous-marins sont devenus capable de passer beaucoup de temps en mer, leur permettant d'intercepter les navires de guerre ennemis et d'entreprendre des expéditions à grande distance de leurs bases d'attache. ;Das U-Boot-Design wurde im frühen 20. Jahrhundert so weit verbessert, dass U-Boote beträchtliche Zeit auf See verbringen konnten. Dies ermöglichte ihnen, feindliche Kriegs- und Handelsschiffe weit vor deren Heimatstützpunkten abzufangen.;;El diseño de submarinos continuó mejorando a comienzos del siglo XX, hasta llegar a buques capaces de permanecer periodos significativos en el mar, lo que les permitía interceptar a los barcos de guerra enemigos y operar a gran distancia de sus bases.;;;;;;;;;x
-interstate_roads;Interstate Highway System;;;;;;;;;;;;x;
-national_highway_system;National Freeway System;;;;;;;;;;;;x;
+interstate_roads;Interregional Highways;;;;;Itinerari stradali interregionali;;;;;;;;x
+interstate_roads_desc;By agreeing upon routes and standards beyond their own borders, neighbouring districts turn a patchwork of roads into long-distance highways.;;;;;;;;;;;;;x
+national_highway_system;Funded Motorway Networks;;;;;Reti autostradali finanziate;;;;;;;;x
 combined_arms;Combined Arms;;;;;;;;;;;;x;
 divisional_armament;Divisional Armament;;;;;;;;;;;;x;
 automatic_infantry_weapons;Automatic Infantry Weapons;;;;;;;;;;;;x;
@@ -68,14 +69,18 @@ mass_state_media_desc;A speech delivered in the capital could reach provincial t
 international_protocol;International Cooperation;;;;;;;;;;;;x;
 media_psychology;Media Psychology;;;;;;;;;;;;x;
 media_psychology_desc;A voice heard in a thousand homes offered an unprecedented opportunity to study attention and persuasion. Public authorities tried to learn which messages were remembered and which went unheeded.;;;;;;;;;;;;x;
-hydropower;Hydropower;;;;;;;;;;;;x;
-nuclear_reactor;Nuclear Reactors;;;;;;;;;;;;x;
-optimized_assembly;Optimized Assembly;;;;;;;;;;;;x;
-automated_assemblyline;Automated Assembly Line;;;;;;;;;;;;x;
-borosilicate_glass;Borosilicate Glass;;;;;;;;;;;;x;
-advanced_subsurface_mining;Advanced Sub-surface Mining;;;;;;;;;;;;x;
-electrochemical_cell;Electro-chemical Cell;;;;;;;;;;;;x;
-electronic_circuit;Electronic Circuit;;;;;;;;;;;;x;
+hydropower;Large Reservoirs and Regional Grids;;;;;Grandi bacini e reti regionali;;;;;;;;x
+hydropower_desc;A reservoir stores the spring floods for the dry months. Transmission lines carry the power of distant waterfalls to the workshops of the region.;;;;;;;;;;;;;x
+nuclear_reactor;Experimental Reactors;;;;;Reattori sperimentali;;;;;;;;x
+optimized_assembly;Assembly Line Balancing;;;;;Bilanciamento delle linee;;;;;;;;x
+automated_assemblyline;Spread of Flow Production;;;;;Diffusione delle linee a flusso;;;;;;;;x
+automated_assemblyline_desc;Conveyors and carefully spaced work stations carry the methods of the motor works into a growing number of trades.;;;;;;;;;;;;;x
+borosilicate_glass;Technical Glass;;;;;Vetri tecnici;;;;;;;;x
+borosilicate_glass_desc;Special batches of glass withstand heat and sudden changes of temperature, making possible a new range of vessels for industry and the laboratory.;;;;;;;;;;;;;x
+advanced_subsurface_mining;Mechanized Underground Workings;;;;;Cantieri sotterranei meccanizzati;;;;;;;;x
+electrochemical_cell;Electrochemistry and Agricultural Analysis;;;;;Elettrochimica e analisi agraria;;;;;;;;x
+electrochemical_cell_desc;By measuring the response of a solution to an electric current, the chemist can compare samples of soil and examine the composition of fertilizers.;;;;;;;;;;;;;x
+electronic_circuit;Vacuum Tube Electronics;;;;;Elettronica a valvole;;;;;;;;x
 mechanized_units_desc;With technological advances in armor, and the coming of automobiles, units that use these technologies have become increasingly more common place, ready to assume their role on the battlefield.;;;;;;;;;;;;x;
 tank_modernization_desc;Light Armor has assumed a place in our armies for a fair length of time, however, with further advances in armor designs, even more robust armor may now be deployed on the battlefield.;;;;;;;;;;;;x;
 combined_assault;Combined Assault;;;;;;;;;;;;x;
@@ -86,20 +91,20 @@ combined_arms_regiments;Combined Arms Regiments;;;;;;;;;;;;x;
 combined_arms_regiments_desc;Increased integration of different mechanized units has allowed for greater superiority on the battlefield.;;;;;;;;;;;;x;
 integrated_naval_command;Integrated Naval Command;;;;;;;;;;;;x;
 integrated_naval_command_desc;Global communication, standardized procedures and integrated fleet doctrine let admiralties coordinate dispersed task forces with far greater efficiency.;;;;;;;;;;;;x;
-integrated_microelectronics;Integrated Microelectronics;;;;;;;;;;;;x;
-integrated_microelectronics_desc;Miniaturized electronics and integrated circuitry improve industrial precision, control systems and logistic planning at national scale.;;;;;;;;;;;;x;
+integrated_microelectronics;Experimental Integrated Circuits;;;;;Circuiti integrati sperimentali;;;;;;;;x
+integrated_microelectronics_desc;Several circuit elements are formed together on a minute slice of semiconductor. The first specimens save a remarkable number of hand-soldered joints.;;;;;;;;;;;;;x
 cognitive_science;Cognitive Science;;;;;;;;;;;;x;
 cognitive_science_desc;A more rigorous science of cognition expands education methods, planning and organizational effectiveness across both civilian and military institutions.;;;;;;;;;;;;x;
 satellite_naval_coordination;Satellite Naval Coordination;;;;;;;;;;;;x;
 satellite_naval_coordination_desc;Satellite-assisted command and maritime surveillance provide fleets with faster targeting updates and stronger operational coordination.;;;;;;;;;;;;x;
-industrial_automation_networks;Industrial Automation Networks;;;;;;;;;;;;x;
-industrial_automation_networks_desc;Networked automation and feedback control integrate factories and logistics into a more efficient industrial system.;;;;;;;;;;;;x;
+industrial_automation_networks;Electronic Process Control;;;;;Regolazione elettronica di processo;;;;;;;;x
+industrial_automation_networks_desc;A measuring instrument sends a signal back to a regulator, which adjusts a valve before the temperature of the process can drift far from its proper value.;;;;;;;;;;;;;x
 applied_cognitive_policy;Applied Cognitive Psychology;;;;;;;;;;;;x;
 applied_cognitive_policy_desc;Investigators compared the effects of practice, feedback and the spacing of lessons. Their findings began to influence both professional training and the treatment of distress.;;;;;;;;;;;;x;
 autonomous_fleet_doctrine;Autonomous Fleet Doctrine;;;;;;;;;;;;x;
 autonomous_fleet_doctrine_desc;Advanced command automation and doctrinal integration improve naval tempo, coordination and survivability in modern maritime warfare.;;;;;;;;;;;;x;
-cybernetic_industrial_planning;Cybernetic Industrial Planning;;;;;;;;;;;;x;
-cybernetic_industrial_planning_desc;Cybernetic planning models and national production data improve industrial responsiveness, throughput and system resilience.;;;;;;;;;;;;x;
+cybernetic_industrial_planning;Industrial Computing;;;;;Calcolo industriale;;;;;;;;x
+cybernetic_industrial_planning_desc;A works office equipped with an electronic computer can compare production schedules and recalculate material requirements while the orders are still on the books.;;;;;;;;;;;;;x
 behavioral_systems_analysis;Behavioral Systems Analysis;;;;;;;;;;;;x;
 behavioral_systems_analysis_desc;A public programme might alter the behaviour of people far beyond its intended beneficiaries. Follow-up surveys gave investigators a means of tracing these consequences over time.;;;;;;;;;;;;x;
 asymmetric_warfare_doctrine_desc;Doctrines centered on dispersed operations, local initiative and asymmetrical responses improve flexibility in modern conflicts.;;;;;;;;;;;;x;
@@ -114,12 +119,12 @@ consumer_protection_laws_desc;Regulatory protections improve product standards a
 operational_research_desc;Quantitative planning and optimization methods improve logistical efficiency and strategic resource allocation.;;;;;;;;;;;;x;
 social_psychology_advanced;Applied Social Psychology;;;;;;;;;;;;x;
 social_psychology_advanced_desc;The study of small groups found its way into factories, offices and training establishments. Selection boards compared individual aptitude with the demands of particular duties.;;;;;;;;;;;;x;
-deep_shaft_ventilation;Deep-Shaft Ventilation;;;;;;;;;;;;x;
-deep_shaft_ventilation_desc;Improved ventilation systems for deep mines reduce operational limits and stabilize extraction in difficult underground conditions.;;;;;;;;;;;;x;
-highway_logistics_corridors;Highway Logistics Corridors;;;;;;;;;;;;x;
-highway_logistics_corridors_desc;Coordinated freight corridors built around national highways improve strategic overland supply and reduce movement friction.;;;;;;;;;;;;x;
-intermodal_freight_terminals;Intermodal Freight Terminals;;;;;;;;;;;;x;
-intermodal_freight_terminals_desc;Linking road, rail and industrial depots improves input efficiency and resource throughput across the domestic economy.;;;;;;;;;;;;x;
+deep_shaft_ventilation;Mechanical Ventilation;;;;;Ventilazione meccanica;;;;;;;;x
+deep_shaft_ventilation_desc;Improved ventilation systems for deep mines reduce operational limits and stabilize extraction in difficult underground conditions.;;;;;;;;;;;;;x
+highway_logistics_corridors;Road Supply Routes;;;;;Assi di rifornimento stradale;;;;;;;;x
+highway_logistics_corridors_desc;Coordinated freight corridors built around national highways improve the supply of stores to forces in the field.;;;;;;;;;;;;;x
+intermodal_freight_terminals;Road-Rail Terminals and Pallets;;;;;Terminali ferrovia-autocarro e pallet;;;;;;;;x
+intermodal_freight_terminals_desc;A fork-lift truck can carry a whole pallet from wagon to lorry. Fewer packages are damaged in the course of transshipment.;;;;;;;;;;;;;x
 mass_opinion_research;Public Opinion Polling;;;;;;;;;;;;x;
 mass_opinion_research_desc;A carefully selected sample could reveal differences of opinion concealed by a crowded public meeting. The wording of a single question could also mislead the unwary pollster.;;;;;;;;;;;;x;
 applied_social_psychology;Organisational Psychology;;;;;;;;;;;;x;
@@ -148,11 +153,11 @@ divisional_armament_desc;Divisional-level armament integration improves combined
 rocket_propelled_artillery_desc;Rocket-propelled artillery expands strike saturation and deep-fire capability beyond conventional guns.;;;;;;;;;;;;x;
 advanced_radar_applications_desc;Mature radar applications improve battlefield awareness, interception timing and command response.;;;;;;;;;;;;x;
 global_military_tactics_desc;Globalized military methods codify shared operational lessons from modern industrial warfare.;;;;;;;;;;;;x;
-nuclear_reactor_desc;Nuclear reactors unlock high-density energy production and support advanced industrial expansion.;;;;;;;;;;;;x;
-optimized_assembly_desc;Refined assembly methods reduce bottlenecks and improve consistency in complex industrial chains.;;;;;;;;;;;;x;
-advanced_subsurface_mining_desc;Advanced underground extraction methods increase output and safety in deep resource deposits.;;;;;;;;;;;;x;
-national_highway_system_desc;A national highway network strengthens overland logistics and economic integration between regions.;;;;;;;;;;;;x;
-electronic_circuit_desc;Electronic circuit design enables miniaturization and supports modern communications and control systems.;;;;;;;;;;;;x;
+nuclear_reactor_desc;An experimental pile sustains a chain reaction under the watchful eyes of its attendants. Much must still be learnt before its heat can be put to regular use.;;;;;;;;;;;;;x
+optimized_assembly_desc;Refined assembly methods reduce bottlenecks and improve consistency in complex industrial chains.;;;;;;;;;;;;;x
+advanced_subsurface_mining_desc;Advanced underground extraction methods increase output and safety in deep resource deposits.;;;;;;;;;;;;;x
+national_highway_system_desc;A national highway network strengthens overland logistics and economic integration between regions.;;;;;;;;;;;;;x
+electronic_circuit_desc;A small change of voltage at the grid of a valve can govern a much greater current. Amplifiers bring faint signals within reach of the radio listener.;;;;;;;;;;;;;x
 adaptive_battle_networks;Adaptive Battle Networks;;;;;;;;;;;;x;
 adaptive_battle_networks_desc;Digitally coordinated command networks improve responsiveness and resilience across modern field operations.;;;;;;;;;;;;x;
 integrated_battlefield_systems;Integrated Battlefield Systems;;;;;;;;;;;;x;
@@ -241,27 +246,27 @@ treaty_institutionalism;International Legal Institutions;;;;;;;;;;;;x;
 treaty_institutionalism_desc;The growing volume of treaties required trained officials to reconcile international obligations with domestic practice. A misplaced clause might occupy the attention of several ministries.;;;;;;;;;;;;x;
 rules_based_diplomatic_order;International Governance;;;;;;;;;;;;x;
 rules_based_diplomatic_order_desc;Newly independent states brought fresh claims before international assemblies. Questions of representation and self-determination entered negotiations once conducted by a handful of powers.;;;;;;;;;;;;x;
-civilian_nuclear_grid;Civilian Nuclear Grid;;;;;;;;;;;;x;
-civilian_nuclear_grid_desc;Late-era capstone development for civilian nuclear grid with conservative balancing.;;;;;;;;;;;;x;
-grid_interconnection_standards;Grid Interconnection Standards;;;;;;;;;;;;x;
-grid_interconnection_standards_desc;Late-era capstone development for grid interconnection standards with conservative balancing.;;;;;;;;;;;;x;
-resilient_baseload_planning;Resilient Baseload Planning;;;;;;;;;;;;x;
-resilient_baseload_planning_desc;Late-era capstone development for resilient baseload planning with conservative balancing.;;;;;;;;;;;;x;
-precision_tooling;Precision Tooling;;;;;;;;;;;;x;
-precision_tooling_desc;Late-era capstone development for precision tooling with conservative balancing.;;;;;;;;;;;;x;
-numerically_controlled_machining;Numerically Controlled Machining;;;;;;;;;;;;x;
-numerically_controlled_machining_desc;Late-era capstone development for numerically controlled machining with conservative balancing.;;;;;;;;;;;;x;
-adaptive_precision_manufacturing;Adaptive Precision Manufacturing;;;;;;;;;;;;x;
-adaptive_precision_manufacturing_desc;Late-era capstone development for adaptive precision manufacturing with conservative balancing.;;;;;;;;;;;;x;
-geophysical_prospecting;Geophysical Prospecting;;;;;;;;;;;;x;
-geophysical_prospecting_desc;Late-era capstone development for geophysical prospecting with conservative balancing.;;;;;;;;;;;;x;
-high_temperature_alloys;High Temperature Alloys;;;;;;;;;;;;x;
-high_temperature_alloys_desc;Late-era capstone development for high temperature alloys with conservative balancing.;;;;;;;;;;;;x;
-strategic_materials_engineering;Strategic Materials Engineering;;;;;;;;;;;;x;
-strategic_materials_engineering_desc;Late-era capstone development for strategic materials engineering with conservative balancing.;;;;;;;;;;;;x;
-arterial_logistics_planning;Arterial Logistics Planning;;;;;;;;;;;;x;
-arterial_logistics_planning_desc;Late-era capstone development for arterial logistics planning with conservative balancing.;;;;;;;;;;;;x;
-containerized_freight_networks;Containerized Freight Networks;;;;;;;;;;;;x;
-containerized_freight_networks_desc;Late-era capstone development for containerized freight networks with conservative balancing.;;;;;;;;;;;;x;
-integrated_freight_corridors;Integrated Freight Corridors;;;;;;;;;;;;x;
-integrated_freight_corridors_desc;Late-era capstone development for integrated freight corridors with conservative balancing.;;;;;;;;;;;;x;
+civilian_nuclear_grid;Civilian Power Plant Integration;;;;;Integrazione delle centrali civili;;;;;;;;x
+civilian_nuclear_grid_desc;A generating station must deliver its current at the frequency of the public network. Switchgear and protective relays allow the new stations to take their place alongside older works.;;;;;;;;;;;;;x
+grid_interconnection_standards;Grid Interconnection;;;;;Interconnessione delle reti;;;;;;;;x
+grid_interconnection_standards_desc;A disturbance in one district need no longer leave the whole town in darkness. Interconnected grids can draw on their neighbours, while direct current links bridge networks running at different frequencies.;;;;;;;;;;;;;x
+resilient_baseload_planning;Reserve Power and Continuity of Service;;;;;Riserva e continuità del servizio;;;;;;;;x
+resilient_baseload_planning_desc;Keeping spare plant ready for the evening peak allows the engineer to take a worn turbine out of service without stopping the mills.;;;;;;;;;;;;;x
+precision_tooling;Metrology and Production Tooling;;;;;Metrologia e utensili di serie;;;;;;;;x
+precision_tooling_desc;A set of gauges travels from the toolroom to the shop floor. Parts made at opposite ends of the works can now be fitted together without filing each one by hand.;;;;;;;;;;;;;x
+numerically_controlled_machining;Numerical Control;;;;;Controllo numerico;;;;;;;;x
+numerically_controlled_machining_desc;Instructions recorded on tape guide the cutting tool through a succession of movements. A fresh copy of the tape will reproduce even a complicated contour.;;;;;;;;;;;;;x
+adaptive_precision_manufacturing;Programmable Manufacturing Cells;;;;;Celle programmabili;;;;;;;;x
+adaptive_precision_manufacturing_desc;Several machine tools can share a programme of work. An automatic tool changer equips each spindle for its next operation.;;;;;;;;;;;;;x
+geophysical_prospecting;Geophysical Prospecting;;;;;Prospezione geofisica;;;;;;;;x
+geophysical_prospecting_desc;Surveyors trace buried formations by their effect on seismic waves. Airborne magnetic surveys extend the search across country scarcely accessible on foot.;;;;;;;;;;;;;x
+high_temperature_alloys;Oxygen Steelmaking and Special Steels;;;;;Siderurgia a ossigeno e acciai speciali;;;;;;;;x
+high_temperature_alloys_desc;A jet of oxygen removes carbon from molten iron. The steelmaker can then adjust the composition of the heat to the requirements of the customer.;;;;;;;;;;;;;x
+strategic_materials_engineering;Secondary Metallurgy;;;;;Metallurgia secondaria;;;;;;;;x
+strategic_materials_engineering_desc;Between furnace and mould the ladle has become a workshop in its own right. Refining under controlled conditions removes gases and permits fine adjustments to the alloy.;;;;;;;;;;;;;x
+arterial_logistics_planning;Freight Hubs and Trunk Routes;;;;;Nodi e dorsali merci;;;;;;;;x
+arterial_logistics_planning_desc;At the freight depot consignments from many small towns are sorted for the trunk journey. A regular service can leave with a full load.;;;;;;;;;;;;;x
+containerized_freight_networks;Unitized Freight Transport;;;;;Trasporto unitizzato;;;;;;;;x
+containerized_freight_networks_desc;Goods packed into standard units can be lifted from a lorry to a railway wagon without unpacking the individual cases.;;;;;;;;;;;;;x
+integrated_freight_corridors;Multimodal Corridors;;;;;Corridoi multimodali;;;;;;;;x
+integrated_freight_corridors_desc;Connecting timetables, depots and port approaches lets a consignment travel by successive modes of transport with shorter waits at each transfer.;;;;;;;;;;;;;x

@@ -820,9 +820,9 @@ categories = {
 
 				color = { 210 155 10 }
 
-				farm_rgo_size = -10.000
+				farm_rgo_size = -0.5
 				farm_rgo_eff = 0.050
-				mine_rgo_size = -10.000
+				mine_rgo_size = -1
 				mine_rgo_eff = 0.0
 
 				min_build_fort = 0

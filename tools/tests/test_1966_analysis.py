@@ -465,14 +465,14 @@ class RealDataTests(unittest.TestCase):
                     self.assertEqual(meta["area"], direct[(meta["key"], "area")])
                     self.assertEqual(meta["year"], int(direct[(meta["key"], "year")]))
                 self.assertEqual(len(actual), 60)
-        self.assertEqual((actual_total, expected_total), (627, 627))
-        # The industrial file excludes the two inventions removed in 7796f9a7f.
+        self.assertEqual((actual_total, expected_total), (624, 624))
+        # 07.13: 33 industrial entries minus seven mergers and one retirement, plus five additions.
         self.assertEqual(invention_counts, {
             "NEW_army_inventions.txt": 62,
             "NEW_navy_inventions.txt": 43,
             "NEW_commerce_inventions.txt": 53,
             "NEW_culture_inventions.txt": 42,
-            "NEW_industry_inventions.txt": 33,
+            "NEW_industry_inventions.txt": 30,
         })
 
     def test_effects_individually_match_independent_inventory(self):

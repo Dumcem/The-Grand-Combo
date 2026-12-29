@@ -330,8 +330,8 @@ social_science;Social Science;;;;;;;;;;;;;x
 social_science_desc;Social Science;;;;;;;;;;;;;x
 state_n_government;State & Government;;;;;;;;;;;;;x
 state_n_government_desc;State & Government;;;;;;;;;;;;;x
-steam_turbine;Steam Turbine;;;;;;;;;;;;;x
-steam_turbine_desc;Steam Turbine;;;;;;;;;;;;;x
+steam_turbine;Multiple Expansion and Steam Economy;;;;;Espansione multipla ed economia di vapore;;;;;;;;x
+steam_turbine_desc;Steam leaving the high-pressure cylinder still has work to do. Passing it through successively larger cylinders extracts more work from the same charge of fuel.;;;;;;;;;;;;;x
 steam_turbine_ships;Steam Turbine Ships;;;;;;;;;;;;;x
 steam_turbine_ships_desc;Steam Turbine Ships;;;;;;;;;;;;;x
 steamers;Paddle Steamers;;;;;;;;;;;;;x
@@ -356,7 +356,7 @@ time_saving_measures;Time-Saving Measures;;;;;;;;;;;;;x
 time_saving_measures_desc;Time-Saving Measures;;;;;;;;;;;;;x
 weapon_platforms;Weapon Platforms;;;;;;;;;;;;;x
 weapon_platforms_desc;Weapon Platforms;;;;;;;;;;;;;x
-advanced_turbine_generators;Advanced Turbine Generators;;;;;;;;;;;;;x
+advanced_turbine_generators;Modern Turbines and Large Generators;;;;;Turbine moderne e grandi generatori;;;;;;;;x
 advanced_turbine_generators_desc;Improved turbines are already well-known and well-studied technology, and using them to generate energy can result in enormous production gains.;;;;;;;;;;;;;x
 assembly_line_mechanization;Assembly Line Mechanization;;;;;;;;;;;;;x
 assembly_line_mechanization_desc;Assembly Line Mechanization;;;;;;;;;;;;;x
@@ -364,8 +364,8 @@ piece_work;Piece Work;;;;;;;;;;;;;x
 piece_work_desc;Piecework is a system of work where workers were paid based on the amount of work they produced, rather than by the hour or by the day. This system is particularly well-suited to factory work, where a worker could be assigned a specific task and then paid based on how many units they were able to produce in a given amount of time.;;;;;;;;;;;;;x
 advanced_steel_alloys;Complex Steel Alloys;;;;;;;;;;;;;x
 advanced_steel_alloys_desc;Research is managing the uncovering of a plethora of several new steel alloys, which had superior strength, durability, and resistance to corrosion compared to traditional steels, such as Stainless Steel, High-Speed Steel, Tool Steel and many others.;;;;;;;;;;;;;x
-high_ways_free_ways;Advanced Interchange Design;;;;;;;;;;;;;x
-high_ways_free_ways_desc;Advanced Interchange Design;;;;;;;;;;;;;x
+high_ways_free_ways;Interchanges and Traffic Separation;;;;;Svincoli e separazione dei flussi;;;;;;;;x
+high_ways_free_ways_desc;Through traffic passes over the crossing road, while ramps lead turning vehicles clear of the main carriageway.;;;;;;;;;;;;;x
 advanced_polymers;Large Scale Chemical Production;;;;;;;;;;;;;x
 advanced_polymers_desc;Large Scale Chemical Production;;;;;;;;;;;;;x
 modernism;Modernism;;;;;;;;;;;;;x
