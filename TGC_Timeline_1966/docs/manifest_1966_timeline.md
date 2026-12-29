@@ -83,14 +83,20 @@ integrated checkpoint. Save compatibility across this change is unverified.
   existing TGC tree and extends its five areas to twelve tiers, for 300
   technology entries. The [verification guide](../../TGC/docs/1966_extension_audit.md)
   describes the evidence needed for functional compatibility and balance.
-- **Inventions:** five additive `NEW_*_inventions.txt` files provide late
-  233 additional inventions (42 cultural), for 856 effective definitions.
+- **Inventions:** five additive `NEW_*_inventions.txt` files provide
+  230 additional inventions (42 cultural and 30 industrial), for 853 effective definitions.
+  With 07.13, rebuild Alice scenarios for both profiles and start fresh campaigns.
+  Replaced and merged inventions can invalidate older saves. The 07.08 checks
+  predate these changes. See [industrial decisions](../../docs/technology_design.md#07-d05--specifica-industriale-0712).
   `inventions/navy_inventions.txt` is a carrier override
   for base navy inventions that need submarine-specific 1966 effects.
 - **Units:** `units/submarine.txt` and `units/aircraftcarrier.txt` define the
   timeline-only naval unit types used by late inventions and UI assets.
 - **Buildings:** `common/buildings.txt` carries the 1966 building-level
-  extension for forts, naval bases, and infrastructure.
+  extension for forts, naval bases, and infrastructure. The railroad ceiling
+  is 10 with 12 national increments including activation. The provisional
+  11-frame `province_infra_strip.dds` includes the unbuilt state. Replace and
+  verify it in 07.14. Forts, naval bases and universities retain level 8.
 - **UI/interface:** interface carrier files support the extended technology tree,
   the extended technology tree layout, additional unit folders, expanded unit
   strips, naval combat frame counts, and level 7-8 building strips.

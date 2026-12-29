@@ -615,31 +615,43 @@ Probability-only years do not become gates. The reported window is an upper
 bound from that reference, before research, discovery, or construction time.
 Missing dates remain unverified. Historical and scripted grants may differ.
 
+### Industrial revision 07.13
+
+Against 95dc03f0 the adopted Alice profile retains all 1,708 warnings
+with identical messages and multiplicities. There are no failures. INFO
+falls from 2,990 to 2,987. Forty availability observations leave the report
+and 37 enter it after merging, retiring, adding or changing prerequisites.
+The year and horizon summaries now cover 1,153 definitions (300 technologies
+and 853 inventions). Two non-unit field inventories change. These counts
+do not establish profitability or the likelihood of reaching the last tier.
+
 ### Research progression and terminal cohorts
 
 The five technology carriers declare 175 Core technologies and 2,653,000
 nominal RP, through 1925. Their Timeline counterparts declare 300 technologies
-and 9,702,600 nominal RP. These are sums of direct year and cost fields,
+and 9,546,600 nominal RP. These are sums of direct year and cost fields,
 before prior ownership, discounts, bonuses and research income.
 
 | Timeline cohort | Technologies | Nominal RP cost |
 |---|---:|---:|
 | Through 1935 | 203 | 3,708,600 |
-| 1936–1945 | 21 | 968,000 |
-| 1950–1956 | 26 | 1,416,000 |
-| 1962–1964 | 25 | 1,710,000 |
-| 1966 | 25 | 1,900,000 |
+| 1936–1945 | 20 | 902,000 |
+| 1946–1956 | 28 | 1,502,000 |
+| 1957–1965 | 24 | 1,594,000 |
+| 1966 | 25 | 1,840,000 |
 
-The 50 entries from 1962 onward account for 37.2% of the nominal Timeline cost.
-Each of the 25 technologies dated 1966 costs 76,000 RP. At illustrative
-constant incomes of 10, 20, 40 and 60 RP/day, one of these costs about
+The 47 entries from 1962 onward account for 34.8% of the nominal Timeline cost.
+In 1966 the five industrial entries cost 64,000 RP each and the other
+20 cost 76,000 RP. At illustrative
+constant incomes of 10, 20, 40 and 60 RP/day, an industrial entry costs about
+17.5, 8.8, 4.4 and 2.9 years. Other entries take
 20.8, 10.4, 5.2 and 3.5 years at face value. These are selected income
 scenarios, not observed averages by rank. An advanced country can select
 several terminal priorities with reserves and bonuses. A late industrializer
 must also pay for earlier prerequisites. An uncivilized country must first
 gain access to normal research. An eligible subject gets the 0.5 cost factor
 only when its overlord owns the technology. Holding costs fixed, ten years
-at 40 RP/day cover about 1.92 terminal technologies before reserves and
+at 40 RP/day cover about 2.28 industrial or 1.92 other terminal technologies before reserves and
 bonuses. Those figures illustrate why 1976 gives a usable development window
 without promising completion of the tree.
 

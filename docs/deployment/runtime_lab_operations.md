@@ -159,12 +159,21 @@ solo se la storia lo consente. Non spostare né nascondere lavoro altrui.
 
 ### Verifica della sessione protetta
 
-Se la cattura è inaffidabile, dopo launch e prima del dispatch verificare con
+Dopo launch e prima del dispatch, se la cattura è inaffidabile o il desktop
+è ancora in avvio, verificare con
 l’ID restituito da Sandbox la risposta della CLI e la sessione interattiva.
 
 ~~~powershell
 $check=wsb exec --id $id --run-as ExistingLogin -c 'powershell.exe -NoProfile -Command "$ErrorActionPreference=''Stop''; $e=Get-Process explorer; $d=Get-Process dwm; if(!$e.Responding -or !$e.SessionId -or $e.SessionId -notin $d.SessionId -or !(Get-Process -Id $PID).SessionId.Equals($e.SessionId) -or !(Test-Path C:\TGCRequest\request.json)){exit 2}; exit 0"' --raw | ConvertFrom-Json; if($LASTEXITCODE -or $null -eq $check.ExitCode -or $check.ExitCode -ne 0){throw 'desktop not confirmed'}
 ~~~
+
+In 07.13 ExistingLogin ha restituito 0x80070520 alla prima ammissione.
+Se la sessione interattiva non è ancora pronta, attendere e verificare di nuovo
+il desktop sullo stesso ID. Prima di ritentare manualmente controllare status,
+ammissione, outbox vuota e assenza di worker. Se esistono attività o evidenze,
+riprendere dai checkpoint senza rilanciare il lavoro.
+
+Nelle prove manuali con overlay, controllare un valore discriminante dopo il caricamento. Le sole impronte non provano la precedenza. Per i salvataggi controllare anche la data interna e distinguere una copia dell’ingresso da una nuova scrittura (07.13).
 
 L’esecuzione di un comando attesta vitalità. Explorer responsivo e DWM
 nella stessa sessione non zero del comando ExistingLogin attestano un desktop

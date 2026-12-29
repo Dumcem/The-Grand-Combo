@@ -250,7 +250,8 @@ python -B TGC/tools/check_1966_submod_drift.py --reverse --fail-on-warn
 ```
 
 At this checkpoint all profiles covered 300 technologies and 230 scoped inventions.
-The [culture revision](../../docs/culture_design.md) raises the scoped count to 233.
+The [culture revision](../../docs/culture_design.md) raised the scoped count to 233.
+07.13 brings it back to 230 through industrial consolidation (30 late industrial inventions).
 
 | Profile | Validator | Physical findings | Audit FAIL / WARN / INFO |
 | --- | --- | ---: | ---: |
@@ -286,3 +287,15 @@ inventories. Only the three Timeline profiles contain the new `supertankers`
 effect. The separate deployment-tool suite ran 138 fixture cases with no
 failures and six platform-dependent filesystem link cases skipped.
 See the [backlog qualification criteria](../../docs/rebaseline_backlog.md#reconciliation-timeline-0211).
+
+### Industrial progression (07.13)
+
+The manifest checks cover technology structure and localization. For the separate
+[industrial contract](../../docs/technology_design.md#07-d05--specifica-industriale-0712),
+run `python -B -m unittest discover -s tools/deploy/tests -p test_alice_profile.py`.
+This compares six effective profiles against the matrix, including national
+railway sources, physical limits, direct totals and geographic modifiers.
+The paid-recipient test compares selection and execution filters structurally.
+Reverse drift recognizes only the exact 07-D05 railroad transition in the
+railroad definition. Other assignments remain subject to the ordinary checks.
+The tests do not simulate movement, construction, profitability or migration.
