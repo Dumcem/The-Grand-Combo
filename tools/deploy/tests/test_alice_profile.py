@@ -191,6 +191,50 @@ class AliceProfileTests(unittest.TestCase):
                     for key in areas:
                         self.assertEqual(Fraction(scalar(continents[key], field)), value)
 
+    def test_industry_artwork(self):
+        core = {n.key for n in nodes(self.inventories["core"]["technologies/industry_tech.txt"])}
+        for profile, files in self.inventories.items():
+            timeline = "1966" in profile
+            technologies = nodes(files["technologies/industry_tech.txt"])
+            self.assertEqual(len(technologies), 60 if timeline else 35)
+            roots = {}
+            for key in files:
+                if key.startswith("gfx/pictures/tech/"):
+                    stem, _, ext = key.lower().rpartition(".")
+                    if ext in ("dds", "tga", "png"):
+                        roots.setdefault(stem, []).append(key)
+            images = set()
+            for tech in technologies:
+                with self.subTest(profile=profile, technology=tech.key):
+                    stem = "gfx/pictures/tech/" + tech.key
+                    candidates = roots.get(stem, [])
+                    self.assertEqual(len(candidates), 1, candidates)
+                    path = candidates[0]
+                    self.assertEqual(path, stem + (".dds" if tech.key in core else ".tga"))
+                    data = files[path].read_bytes()
+                    self.assertNotIn(data, images)
+                    images.add(data)
+                    if path.endswith(".dds"):
+                        self.assertEqual(data[:4], b"DDS ")
+                        self.assertEqual(int.from_bytes(data[12:16], "little"), 185)
+                        self.assertEqual(int.from_bytes(data[16:20], "little"), 165)
+                    else:
+                        self.assertTrue(timeline and path.endswith(".tga"))
+                        self.assertIn(data[2], (2, 10))
+                        self.assertEqual(int.from_bytes(data[12:14], "little"), 165)
+                        self.assertEqual(int.from_bytes(data[14:16], "little"), 185)
+                        self.assertEqual(data[16], 24)
+            strip = files["gfx/interface/province_infra_strip.dds"].read_bytes()
+            width = 440 if timeline else 280
+            self.assertEqual(strip[:4], b"DDS ")
+            self.assertEqual(int.from_bytes(strip[12:16], "little"), 32)
+            self.assertEqual(int.from_bytes(strip[16:20], "little"), width)
+            self.assertEqual(int.from_bytes(strip[88:92], "little"), 32)
+            self.assertEqual(len(strip), 128 + width * 32 * 4)
+            cells = {b"".join(strip[128+4*(width*y+x):128+4*(width*y+x+40)]
+                              for y in range(32)) for x in range(0, width, 40)}
+            self.assertEqual(len(cells), width // 40)
+
     def test_industry_invention_windows(self):
         with (ROOT / "docs/industry_0712/Cronologia.tsv").open(encoding="utf-8") as source:
             rows = list(csv.DictReader(source, delimiter="\t"))
