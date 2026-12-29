@@ -94,9 +94,10 @@ integrated checkpoint. Save compatibility across this change is unverified.
   timeline-only naval unit types used by late inventions and UI assets.
 - **Buildings:** `common/buildings.txt` carries the 1966 building-level
   extension for forts, naval bases, and infrastructure. The railroad ceiling
-  is 10 with 12 national increments including activation. The provisional
-  11-frame `province_infra_strip.dds` includes the unbuilt state. Replace and
-  verify it in 07.14. Forts, naval bases and universities retain level 8.
+  is 10 with 12 national increments including activation. The final
+  11-frame `province_infra_strip.dds` includes the unbuilt state and levels
+  1–10. See [07.14](../../docs/deployment/runtime_lab_matrix.md#0714).
+  Forts, naval bases and universities retain level 8.
 - **UI/interface:** interface carrier files support the extended technology tree,
   the extended technology tree layout, additional unit folders, expanded unit
   strips, naval combat frame counts, and level 7-8 building strips.
@@ -132,7 +133,7 @@ Vanilla definitions when the submod is active.
 | `TGC_Timeline_1966/interface/buildunit.gui` | `TGC/interface/buildunit.gui` | Victoria 2 loader UI carrier | Carries the full build-unit interface layout for additional submarine/carrier folders and the adjusted queue/list spacing. |
 | `TGC_Timeline_1966/interface/combat.gfx` | `TGC/interface/combat.gfx` | Victoria 2 loader UI carrier | Increases naval combat unit strip frame counts to include the 1966 naval unit icons. |
 | `TGC_Timeline_1966/interface/country_military.gfx` | `TGC/interface/country_military.gfx` | Victoria 2 loader UI carrier | Defines the additional submarine and aircraft carrier unit-folder sprites while preserving military UI sprite definitions. |
-| `TGC_Timeline_1966/interface/province_interface.gfx` | `TGC/interface/province_interface.gfx` | Victoria 2 loader UI carrier | Increases province building strip frame counts for level 7-8 fort, naval-base, and infrastructure display. |
+| `TGC_Timeline_1966/interface/province_interface.gfx` | `TGC/interface/province_interface.gfx` | Victoria 2 loader UI carrier | Increases province building strip frame counts for fort and naval-base levels through 8 and infrastructure through 10. |
 | `TGC_Timeline_1966/interface/ships.gfx` | `TGC/interface/ships.gfx` | 1966 extension UI/GFX carrier | Adds carrier and submarine ship actor bindings for the timeline-only naval units. |
 | `TGC_Timeline_1966/interface/unitpanel.gfx` | `TGC/interface/unitpanel.gfx` | Victoria 2 loader UI carrier | Increases the unit strip frame count so the unit panel can address the added unit icons. |
 
