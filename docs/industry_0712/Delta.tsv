@@ -1,0 +1,90 @@
+riga0711	id	stato0711	stato0712	campi_variati	delta_numerico	motivo
+2	hydropower	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Moneta secondo Parametri.tsv. Nessuna modifica alla creazione monetaria.
+3	nuclear_reactor	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Moneta secondo Parametri.tsv. Nessuna modifica alla creazione monetaria.
+4	civilian_nuclear_grid	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+5	grid_interconnection_standards	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+6	resilient_baseload_planning	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+7	automated_assemblyline	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+8	optimized_assembly	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+9	precision_tooling	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+10	numerically_controlled_machining	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+11	adaptive_precision_manufacturing	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+12	borosilicate_glass	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+13	advanced_subsurface_mining	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Moneta secondo Parametri.tsv. Nessuna modifica alla creazione monetaria.
+14	geophysical_prospecting	condizionata	candidato con riesame al primo sito	stato	0	Controllare al primo giacimento positivo. G nullo resta nullo.
+15	high_temperature_alloys	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+16	strategic_materials_engineering	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+17	high_ways_free_ways	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+18	interstate_roads	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+19	national_highway_system	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+20	arterial_logistics_planning	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+21	containerized_freight_networks	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+22	integrated_freight_corridors	condizionata	N approvato. Curva Timeline fallback	stato	0	07-D05. Nessun tetto N=M. Curve e limiti in Parametri.tsv. Core invariato.
+23	electrochemical_cell	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+24	electronic_circuit	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+25	integrated_microelectronics	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+26	industrial_automation_networks	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+27	cybernetic_industrial_planning	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+28	urban_electric_light	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+29	commercial_nuclear_plants	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+30	nuclear_grid_management	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+31	conveyor_belt_diffusion	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+32	experimental_robotic_production	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+33	early_robotic_production	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+34	laboratory_glass	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+35	methanometer	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+36	deep_shaft_ventilation	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+37	highway_logistics_corridors	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+38	intermodal_freight_terminals	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+39	polarography	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+40	point_contact_transistor	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+41	bipolar_junction_transistor	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+42	mosfet	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+43	solid_state_control_systems	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+44	computerized_logistics	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+45	distributed_factory_control	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+46	adaptive_supply_chains	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+47	predictive_maintenance_systems	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Alla riga 361 sostituire distributed_factory_control con solid_state_control_systems.
+48	national_industrial_data_grid	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+49	civilian_nuclear_grid_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+50	grid_interconnection_standards_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+51	resilient_baseload_planning_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+52	precision_tooling_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+53	numerically_controlled_machining_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+54	adaptive_precision_manufacturing_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+55	geophysical_prospecting_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+56	high_temperature_alloys_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+57	strategic_materials_engineering_program	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+58	arterial_logistics_planning_program	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+59	containerized_freight_networks_program	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+60	integrated_freight_corridors_program	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+61	steam_turbine	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Moneta secondo Parametri.tsv. Nessuna modifica alla creazione monetaria.
+62	advanced_turbine_generators	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. Moneta secondo Parametri.tsv. Nessuna modifica alla creazione monetaria.
+63	first_railroads	condizionata	approvata per implementazione	stato	0	Attivazione unica tramite experimental_railroad. Conservare rinvio da industrial_railroads. Rimuovere concessione isolata LSK.
+64	moving_assembly_line	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. A8 da riesaminare con Commercio, senza modifiche al motore.
+65	fordism	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+66	haber_process	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+67	nylon	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+68	cotton_gin	raccomandata	valore di lavoro confermato	stato	0	Cotone.md. +95% di lavoro. Nessun premio dei telai alla fibra. Riesame con Commercio.
+69	jacquard_power_loom	condizionata	valore di lavoro confermato	stato	0	Cotone.md. +95% di lavoro. Nessun premio dei telai alla fibra. Riesame con Commercio.
+70	sharp_n_roberts_power_loom	condizionata	valore di lavoro confermato	stato	0	Cotone.md. +95% di lavoro. Nessun premio dei telai alla fibra. Riesame con Commercio.
+71	northrop_power_loom	condizionata	valore di lavoro confermato	stato	0	Cotone.md. +95% di lavoro. Nessun premio dei telai alla fibra. Riesame con Commercio.
+72	combine_harvesters	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+73	tractors	raccomandata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+74	mechanized_farming_equipment	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+75	industrial_farming	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+76	food_packing_system	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+77	absorption_refrigerators	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+78	refrigerator_technology	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+79	artificial_fertilizers	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+80	dynamite	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+81	trinitrotoluene	raccomandata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+82	electric_machinery	condizionata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione. A8 da riesaminare con Commercio, senza modifiche al motore.
+83	daimlers_automobile	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+84	wright_n_langleys_aeroplanes	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+85	bell_and_gray_telephones	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+86	ld_oxygen_steel	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+87	pumped_irrigation	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.
+88	crop_protection	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+89	high_yield_cereals	raccomandata	approvata per implementazione	stato	0	Mandato 07.12 §1 e §8. Valori confermati, nessuna compensazione.
+90	farm_motorization	condizionata	approvata per implementazione	stato	0	07-D02/04. Premio approvato separatamente dal delta territoriale. Geografia qualificata.

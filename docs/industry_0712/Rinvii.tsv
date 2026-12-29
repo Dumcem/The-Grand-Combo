@@ -1,0 +1,706 @@
+id	file	riga	tipo	estratto
+hydropower	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	1	commento	#hydropower
+hydropower	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	3	script/tool	limit = { hydropower = 1 }
+hydropower	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	71	loc	hydropower;Hydropower;;;;;;;;;;;;x;
+hydropower	TGC_Timeline_1966/technologies/industry_tech.txt	404	script/tool	hydropower = {
+nuclear_reactor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	21	commento	#nuclear_reactor
+nuclear_reactor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	23	script/tool	limit = { nuclear_reactor = 1 }
+nuclear_reactor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	38	script/tool	limit = { nuclear_reactor = 1 }
+nuclear_reactor	TGC_Timeline_1966/inventions/NEW_navy_inventions.txt	439	script/tool	nuclear_reactor = 1
+nuclear_reactor	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	72	loc	nuclear_reactor;Nuclear Reactors;;;;;;;;;;;;x;
+nuclear_reactor	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	151	loc	nuclear_reactor_desc;Nuclear reactors unlock high-density energy production and support advanced industrial expansion.;;;;;;;;;;;;x;
+nuclear_reactor	TGC_Timeline_1966/technologies/industry_tech.txt	459	script/tool	nuclear_reactor = {
+nuclear_reactor	TGC_Timeline_1966/technologies/industry_tech.txt	529	script/tool	NOT = { nuclear_reactor = 1 }
+civilian_nuclear_grid	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	387	commento	#civilian_nuclear_grid
+civilian_nuclear_grid	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	389	script/tool	limit = { civilian_nuclear_grid = 1 }
+civilian_nuclear_grid	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	244	loc	civilian_nuclear_grid;Civilian Nuclear Grid;;;;;;;;;;;;x;
+civilian_nuclear_grid	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	245	loc	civilian_nuclear_grid_desc;Late-era capstone development for civilian nuclear grid with conservative balancing.;;;;;;;;;;;;x;
+civilian_nuclear_grid	TGC_Timeline_1966/technologies/industry_tech.txt	517	script/tool	civilian_nuclear_grid = {
+civilian_nuclear_grid	TGC_Timeline_1966/technologies/industry_tech.txt	547	script/tool	NOT = { civilian_nuclear_grid = 1 }
+grid_interconnection_standards	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	395	commento	#grid_interconnection_standards
+grid_interconnection_standards	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	397	script/tool	limit = { grid_interconnection_standards = 1 }
+grid_interconnection_standards	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	246	loc	grid_interconnection_standards;Grid Interconnection Standards;;;;;;;;;;;;x;
+grid_interconnection_standards	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	247	loc	grid_interconnection_standards_desc;Late-era capstone development for grid interconnection standards with conservative balancing.;;;;;;;;;;;;x;
+grid_interconnection_standards	TGC_Timeline_1966/technologies/industry_tech.txt	535	script/tool	grid_interconnection_standards = {
+grid_interconnection_standards	TGC_Timeline_1966/technologies/industry_tech.txt	565	script/tool	NOT = { grid_interconnection_standards = 1 }
+resilient_baseload_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	403	commento	#resilient_baseload_planning
+resilient_baseload_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	405	script/tool	limit = { resilient_baseload_planning = 1 }
+resilient_baseload_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	248	loc	resilient_baseload_planning;Resilient Baseload Planning;;;;;;;;;;;;x;
+resilient_baseload_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	249	loc	resilient_baseload_planning_desc;Late-era capstone development for resilient baseload planning with conservative balancing.;;;;;;;;;;;;x;
+resilient_baseload_planning	TGC_Timeline_1966/technologies/industry_tech.txt	553	script/tool	resilient_baseload_planning = {
+automated_assemblyline	TGC_Timeline_1966/inventions/NEW_army_inventions.txt	1112	script/tool	automated_assemblyline = 1
+automated_assemblyline	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	56	commento	#automated_assemblyline
+automated_assemblyline	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	58	script/tool	limit = { automated_assemblyline = 1 }
+automated_assemblyline	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	74	loc	automated_assemblyline;Automated Assembly Line;;;;;;;;;;;;x;
+automated_assemblyline	TGC_Timeline_1966/technologies/industry_tech.txt	848	script/tool	automated_assemblyline = {
+optimized_assembly	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	80	commento	#optimized_assembly
+optimized_assembly	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	82	script/tool	limit = { optimized_assembly = 1 }
+optimized_assembly	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	102	script/tool	limit = { optimized_assembly = 1 }
+optimized_assembly	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	73	loc	optimized_assembly;Optimized Assembly;;;;;;;;;;;;x;
+optimized_assembly	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	152	loc	optimized_assembly_desc;Refined assembly methods reduce bottlenecks and improve consistency in complex industrial chains.;;;;;;;;;;;;x;
+optimized_assembly	TGC_Timeline_1966/technologies/industry_tech.txt	882	script/tool	optimized_assembly = {
+optimized_assembly	TGC_Timeline_1966/technologies/industry_tech.txt	929	script/tool	NOT = { optimized_assembly = 1 }
+precision_tooling	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	411	commento	#precision_tooling
+precision_tooling	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	413	script/tool	limit = { precision_tooling = 1 }
+precision_tooling	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	250	loc	precision_tooling;Precision Tooling;;;;;;;;;;;;x;
+precision_tooling	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	251	loc	precision_tooling_desc;Late-era capstone development for precision tooling with conservative balancing.;;;;;;;;;;;;x;
+precision_tooling	TGC_Timeline_1966/technologies/industry_tech.txt	917	script/tool	precision_tooling = {
+precision_tooling	TGC_Timeline_1966/technologies/industry_tech.txt	947	script/tool	NOT = { precision_tooling = 1 }
+numerically_controlled_machining	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	419	commento	#numerically_controlled_machining
+numerically_controlled_machining	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	421	script/tool	limit = { numerically_controlled_machining = 1 }
+numerically_controlled_machining	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	252	loc	numerically_controlled_machining;Numerically Controlled Machining;;;;;;;;;;;;x;
+numerically_controlled_machining	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	253	loc	numerically_controlled_machining_desc;Late-era capstone development for numerically controlled machining with conservative balancing.;;;;;;;;;;;;
+numerically_controlled_machining	TGC_Timeline_1966/technologies/industry_tech.txt	935	script/tool	numerically_controlled_machining = {
+numerically_controlled_machining	TGC_Timeline_1966/technologies/industry_tech.txt	965	script/tool	NOT = { numerically_controlled_machining = 1 }
+adaptive_precision_manufacturing	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	427	commento	#adaptive_precision_manufacturing
+adaptive_precision_manufacturing	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	429	script/tool	limit = { adaptive_precision_manufacturing = 1 }
+adaptive_precision_manufacturing	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	254	loc	adaptive_precision_manufacturing;Adaptive Precision Manufacturing;;;;;;;;;;;;x;
+adaptive_precision_manufacturing	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	255	loc	adaptive_precision_manufacturing_desc;Late-era capstone development for adaptive precision manufacturing with conservative balancing.;;;;;;;;;;;;
+adaptive_precision_manufacturing	TGC_Timeline_1966/technologies/industry_tech.txt	953	script/tool	adaptive_precision_manufacturing = {
+borosilicate_glass	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	121	commento	#borosilicate_glass
+borosilicate_glass	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	123	script/tool	limit = { borosilicate_glass = 1 }
+borosilicate_glass	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	75	loc	borosilicate_glass;Borosilicate Glass;;;;;;;;;;;;x;
+borosilicate_glass	TGC_Timeline_1966/technologies/industry_tech.txt	1518	script/tool	borosilicate_glass = {
+advanced_subsurface_mining	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	138	commento	#advanced_subsurface_mining
+advanced_subsurface_mining	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	140	script/tool	limit = { advanced_subsurface_mining = 1 }
+advanced_subsurface_mining	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	158	script/tool	limit = { advanced_subsurface_mining = 1 }
+advanced_subsurface_mining	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	76	loc	advanced_subsurface_mining;Advanced Sub-surface Mining;;;;;;;;;;;;x;
+advanced_subsurface_mining	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	153	loc	advanced_subsurface_mining_desc;Advanced underground extraction methods increase output and safety in deep resource deposits.;;;;;;;;;;;;x;
+advanced_subsurface_mining	TGC_Timeline_1966/technologies/industry_tech.txt	1586	script/tool	advanced_subsurface_mining = {
+advanced_subsurface_mining	TGC_Timeline_1966/technologies/industry_tech.txt	1667	script/tool	NOT = { advanced_subsurface_mining = 1 }
+geophysical_prospecting	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	435	commento	#geophysical_prospecting
+geophysical_prospecting	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	437	script/tool	limit = { geophysical_prospecting = 1 }
+geophysical_prospecting	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	256	loc	geophysical_prospecting;Geophysical Prospecting;;;;;;;;;;;;x;
+geophysical_prospecting	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	257	loc	geophysical_prospecting_desc;Late-era capstone development for geophysical prospecting with conservative balancing.;;;;;;;;;;;;x;
+geophysical_prospecting	TGC_Timeline_1966/technologies/industry_tech.txt	1655	script/tool	geophysical_prospecting = {
+geophysical_prospecting	TGC_Timeline_1966/technologies/industry_tech.txt	1685	script/tool	NOT = { geophysical_prospecting = 1 }
+high_temperature_alloys	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	443	commento	#high_temperature_alloys
+high_temperature_alloys	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	445	script/tool	limit = { high_temperature_alloys = 1 }
+high_temperature_alloys	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	258	loc	high_temperature_alloys;High Temperature Alloys;;;;;;;;;;;;x;
+high_temperature_alloys	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	259	loc	high_temperature_alloys_desc;Late-era capstone development for high temperature alloys with conservative balancing.;;;;;;;;;;;;x;
+high_temperature_alloys	TGC_Timeline_1966/technologies/industry_tech.txt	1673	script/tool	high_temperature_alloys = {
+high_temperature_alloys	TGC_Timeline_1966/technologies/industry_tech.txt	1703	script/tool	NOT = { high_temperature_alloys = 1 }
+strategic_materials_engineering	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	451	commento	#strategic_materials_engineering
+strategic_materials_engineering	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	453	script/tool	limit = { strategic_materials_engineering = 1 }
+strategic_materials_engineering	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	260	loc	strategic_materials_engineering;Strategic Materials Engineering;;;;;;;;;;;;x;
+strategic_materials_engineering	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	261	loc	strategic_materials_engineering_desc;Late-era capstone development for strategic materials engineering with conservative balancing.;;;;;;;;;;;;x;
+strategic_materials_engineering	TGC_Timeline_1966/technologies/industry_tech.txt	1691	script/tool	strategic_materials_engineering = {
+high_ways_free_ways	TGC/docs/1966_balance_audit.md	695	script/tool	engineering entries, `market_regulations` and `high_ways_free_ways`.
+high_ways_free_ways	TGC/events/Debug.txt	265	script/tool	activate_technology = high_ways_free_ways
+high_ways_free_ways	TGC/inventions/industry_inventions.txt	3062	script/tool	high_ways_free_ways = 1
+high_ways_free_ways	TGC/localisation/00_technology.csv	367	loc	high_ways_free_ways;Advanced Interchange Design;;;;;;;;;;;;;x
+high_ways_free_ways	TGC/localisation/00_technology.csv	368	loc	high_ways_free_ways_desc;Advanced Interchange Design;;;;;;;;;;;;;x
+high_ways_free_ways	TGC/technologies/industry_tech.txt	1457	script/tool	high_ways_free_ways = {
+high_ways_free_ways	TGC_Timeline_1966/technologies/industry_tech.txt	1939	script/tool	high_ways_free_ways = {
+high_ways_free_ways	tools/deploy/tests/test_alice_profile.py	123	script/tool	"extra = (""high_ways_free_ways interstate_roads national_highway_system arterial_logistics_planning """
+interstate_roads	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	177	commento	#interstate_roads
+interstate_roads	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	26	loc	interstate_roads;Interstate Highway System;;;;;;;;;;;;x;
+interstate_roads	TGC_Timeline_1966/technologies/industry_tech.txt	1968	script/tool	interstate_roads = {
+interstate_roads	tools/deploy/tests/test_alice_profile.py	123	script/tool	"extra = (""high_ways_free_ways interstate_roads national_highway_system arterial_logistics_planning """
+national_highway_system	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	178	commento	#national_highway_system
+national_highway_system	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	180	script/tool	limit = { national_highway_system = 1 }
+national_highway_system	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	195	script/tool	limit = { national_highway_system = 1 }
+national_highway_system	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	27	loc	national_highway_system;National Freeway System;;;;;;;;;;;;x;
+national_highway_system	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	154	loc	national_highway_system_desc;A national highway network strengthens overland logistics and economic integration between regions.;;;;;;;;;;;;x;
+national_highway_system	TGC_Timeline_1966/technologies/industry_tech.txt	2000	script/tool	national_highway_system = {
+national_highway_system	TGC_Timeline_1966/technologies/industry_tech.txt	2045	script/tool	NOT = { national_highway_system = 1 }
+national_highway_system	tools/deploy/tests/test_alice_profile.py	123	script/tool	"extra = (""high_ways_free_ways interstate_roads national_highway_system arterial_logistics_planning """
+arterial_logistics_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	459	commento	#arterial_logistics_planning
+arterial_logistics_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	461	script/tool	limit = { arterial_logistics_planning = 1 }
+arterial_logistics_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	262	loc	arterial_logistics_planning;Arterial Logistics Planning;;;;;;;;;;;;x;
+arterial_logistics_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	263	loc	arterial_logistics_planning_desc;Late-era capstone development for arterial logistics planning with conservative balancing.;;;;;;;;;;;;x;
+arterial_logistics_planning	TGC_Timeline_1966/technologies/industry_tech.txt	2033	script/tool	arterial_logistics_planning = {
+arterial_logistics_planning	TGC_Timeline_1966/technologies/industry_tech.txt	2063	script/tool	NOT = { arterial_logistics_planning = 1 }
+arterial_logistics_planning	tools/deploy/tests/test_alice_profile.py	123	script/tool	"extra = (""high_ways_free_ways interstate_roads national_highway_system arterial_logistics_planning """
+containerized_freight_networks	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	467	commento	#containerized_freight_networks
+containerized_freight_networks	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	469	script/tool	limit = { containerized_freight_networks = 1 }
+containerized_freight_networks	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	264	loc	containerized_freight_networks;Containerized Freight Networks;;;;;;;;;;;;x;
+containerized_freight_networks	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	265	loc	containerized_freight_networks_desc;Late-era capstone development for containerized freight networks with conservative balancing.;;;;;;;;;;;;x;
+containerized_freight_networks	TGC_Timeline_1966/technologies/industry_tech.txt	2051	script/tool	containerized_freight_networks = {
+containerized_freight_networks	TGC_Timeline_1966/technologies/industry_tech.txt	2081	script/tool	NOT = { containerized_freight_networks = 1 }
+containerized_freight_networks	tools/deploy/tests/test_alice_profile.py	124	script/tool	"""containerized_freight_networks integrated_freight_corridors"").split()"
+integrated_freight_corridors	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	475	commento	#integrated_freight_corridors
+integrated_freight_corridors	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	477	script/tool	limit = { integrated_freight_corridors = 1 }
+integrated_freight_corridors	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	266	loc	integrated_freight_corridors;Integrated Freight Corridors;;;;;;;;;;;;x;
+integrated_freight_corridors	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	267	loc	integrated_freight_corridors_desc;Late-era capstone development for integrated freight corridors with conservative balancing.;;;;;;;;;;;;x;
+integrated_freight_corridors	TGC_Timeline_1966/technologies/industry_tech.txt	2069	script/tool	integrated_freight_corridors = {
+integrated_freight_corridors	tools/deploy/tests/test_alice_profile.py	124	script/tool	"""containerized_freight_networks integrated_freight_corridors"").split()"
+electrochemical_cell	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	213	commento	#electrochemical_cell
+electrochemical_cell	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	215	script/tool	limit = { electrochemical_cell = 1 }
+electrochemical_cell	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	77	loc	electrochemical_cell;Electro-chemical Cell;;;;;;;;;;;;x;
+electrochemical_cell	TGC_Timeline_1966/technologies/industry_tech.txt	2342	script/tool	electrochemical_cell = {
+electronic_circuit	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	230	commento	#electronic_circuit
+electronic_circuit	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	233	script/tool	electronic_circuit = 1
+electronic_circuit	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	250	script/tool	electronic_circuit = 1
+electronic_circuit	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	271	script/tool	electronic_circuit = 1
+electronic_circuit	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	78	loc	electronic_circuit;Electronic Circuit;;;;;;;;;;;;x;
+electronic_circuit	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	155	loc	electronic_circuit_desc;Electronic circuit design enables miniaturization and supports modern communications and control systems.;;;;;;;;;;;;x;
+electronic_circuit	TGC_Timeline_1966/technologies/industry_tech.txt	2383	script/tool	electronic_circuit = {
+electronic_circuit	TGC_Timeline_1966/technologies/industry_tech.txt	2454	script/tool	NOT = { electronic_circuit = 1 }
+integrated_microelectronics	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	290	commento	#integrated_microelectronics
+integrated_microelectronics	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	292	script/tool	limit = { integrated_microelectronics = 1 }
+integrated_microelectronics	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	307	script/tool	limit = { integrated_microelectronics = 1 }
+integrated_microelectronics	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	89	loc	integrated_microelectronics;Integrated Microelectronics;;;;;;;;;;;;x;
+integrated_microelectronics	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	90	loc	integrated_microelectronics_desc;Miniaturized electronics and integrated circuitry improve industrial precision, control systems and logistic pla
+integrated_microelectronics	TGC_Timeline_1966/technologies/industry_tech.txt	2424	script/tool	integrated_microelectronics = {
+integrated_microelectronics	TGC_Timeline_1966/technologies/industry_tech.txt	2492	script/tool	NOT = { integrated_microelectronics = 1 }
+industrial_automation_networks	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	322	commento	#industrial_automation_networks
+industrial_automation_networks	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	324	script/tool	limit = { industrial_automation_networks = 1 }
+industrial_automation_networks	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	339	script/tool	limit = { industrial_automation_networks = 1 }
+industrial_automation_networks	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	95	loc	industrial_automation_networks;Industrial Automation Networks;;;;;;;;;;;;x;
+industrial_automation_networks	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	96	loc	industrial_automation_networks_desc;Networked automation and feedback control integrate factories and logistics into a more efficient industrial
+industrial_automation_networks	TGC_Timeline_1966/technologies/industry_tech.txt	2463	script/tool	industrial_automation_networks = {
+industrial_automation_networks	TGC_Timeline_1966/technologies/industry_tech.txt	2527	script/tool	NOT = { industrial_automation_networks = 1 }
+cybernetic_industrial_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	354	commento	#cybernetic_industrial_planning
+cybernetic_industrial_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	356	script/tool	limit = { cybernetic_industrial_planning = 1 }
+cybernetic_industrial_planning	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	371	script/tool	limit = { cybernetic_industrial_planning = 1 }
+cybernetic_industrial_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	101	loc	cybernetic_industrial_planning;Cybernetic Industrial Planning;;;;;;;;;;;;x;
+cybernetic_industrial_planning	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	102	loc	cybernetic_industrial_planning_desc;Cybernetic planning models and national production data improve industrial responsiveness, throughput and sys
+cybernetic_industrial_planning	TGC_Timeline_1966/technologies/industry_tech.txt	2501	script/tool	cybernetic_industrial_planning = {
+urban_electric_light	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	2	script/tool	urban_electric_light = {
+urban_electric_light	TGC_Timeline_1966/localisation/1966_other_tech.csv	199	loc	urban_electric_light;Urban Electric Light;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+urban_electric_light	TGC_Timeline_1966/localisation/1966_other_tech.csv	200	loc	urban_electric_light_desc;Electric light diffusion in urban contexts begins.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+commercial_nuclear_plants	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	22	script/tool	commercial_nuclear_plants = {
+commercial_nuclear_plants	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	43	script/tool	invention = commercial_nuclear_plants
+commercial_nuclear_plants	TGC_Timeline_1966/localisation/1966_other_tech.csv	201	loc	commercial_nuclear_plants;Comercial Nuclear Plants;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+commercial_nuclear_plants	TGC_Timeline_1966/localisation/1966_other_tech.csv	202	loc	commercial_nuclear_plants_desc;The first commercial nuclear plants are built.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+nuclear_grid_management	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	37	script/tool	nuclear_grid_management = {
+nuclear_grid_management	TGC_Timeline_1966/localisation/1966_other_tech.csv	203	loc	nuclear_grid_management;Nuclear Grid Management;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+nuclear_grid_management	TGC_Timeline_1966/localisation/1966_other_tech.csv	204	loc	nuclear_grid_management_desc;Civilian reactor oversight and grid integration improve efficiency and reduce industrial waste.;;;;;;;;;;;;x,,,,,;;;
+conveyor_belt_diffusion	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	57	script/tool	conveyor_belt_diffusion = {
+conveyor_belt_diffusion	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	87	script/tool	invention = conveyor_belt_diffusion
+conveyor_belt_diffusion	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	107	script/tool	NOT = { invention = conveyor_belt_diffusion }
+conveyor_belt_diffusion	TGC_Timeline_1966/localisation/1966_other_tech.csv	205	loc	conveyor_belt_diffusion;Conveyor Belt Diffusion;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+conveyor_belt_diffusion	TGC_Timeline_1966/localisation/1966_other_tech.csv	206	loc	conveyor_belt_diffusion_desc;Conveyors are durable and reliable components used in automated distribution and warehousing, as well as manufacturi
+experimental_robotic_production	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	81	script/tool	experimental_robotic_production = {
+experimental_robotic_production	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	297	script/tool	invention = experimental_robotic_production
+experimental_robotic_production	TGC_Timeline_1966/localisation/1966_other_tech.csv	207	loc	experimental_robotic_production;Experimental Robotic Production;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+experimental_robotic_production	TGC_Timeline_1966/localisation/1966_other_tech.csv	208	loc	experimental_robotic_production_desc;Robotics technologies are experimented with in factories.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+early_robotic_production	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	101	script/tool	early_robotic_production = {
+early_robotic_production	TGC_Timeline_1966/localisation/1966_other_tech.csv	209	loc	early_robotic_production;Early Robotic Production;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+early_robotic_production	TGC_Timeline_1966/localisation/1966_other_tech.csv	210	loc	early_robotic_production_desc;Robotics technologies are introduced in more factories.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+laboratory_glass	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	122	script/tool	laboratory_glass = {
+laboratory_glass	TGC_Timeline_1966/localisation/1966_other_tech.csv	211	loc	laboratory_glass;Laboratory Glass;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+laboratory_glass	TGC_Timeline_1966/localisation/1966_other_tech.csv	212	loc	laboratory_glass_desc;New laboratory glass is used, with qualities ideal for research.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+methanometer	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	139	script/tool	methanometer = {
+methanometer	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	163	script/tool	invention = methanometer
+methanometer	TGC_Timeline_1966/localisation/1966_other_tech.csv	213	loc	methanometer;Methanometer;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+methanometer	TGC_Timeline_1966/localisation/1966_other_tech.csv	214	loc	methanometer_desc;A methanometer is an instrument used to measure methane gas in the air of a mine.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;;
+deep_shaft_ventilation	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	157	script/tool	deep_shaft_ventilation = {
+deep_shaft_ventilation	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	117	loc	deep_shaft_ventilation;Deep-Shaft Ventilation;;;;;;;;;;;;x;
+deep_shaft_ventilation	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	118	loc	deep_shaft_ventilation_desc;Improved ventilation systems for deep mines reduce operational limits and stabilize extraction in difficult undergrou
+highway_logistics_corridors	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	179	script/tool	highway_logistics_corridors = {
+highway_logistics_corridors	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	200	script/tool	invention = highway_logistics_corridors
+highway_logistics_corridors	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	119	loc	highway_logistics_corridors;Highway Logistics Corridors;;;;;;;;;;;;x;
+highway_logistics_corridors	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	120	loc	highway_logistics_corridors_desc;Coordinated freight corridors built around national highways improve strategic overland supply and reduce moveme
+intermodal_freight_terminals	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	194	script/tool	intermodal_freight_terminals = {
+intermodal_freight_terminals	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	121	loc	intermodal_freight_terminals;Intermodal Freight Terminals;;;;;;;;;;;;x;
+intermodal_freight_terminals	TGC_Timeline_1966/localisation/1966_SUP_technology.csv	122	loc	intermodal_freight_terminals_desc;Linking road, rail and industrial depots improves input efficiency and resource throughput across the domestic
+polarography	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	214	script/tool	polarography = {
+polarography	TGC_Timeline_1966/localisation/1966_other_tech.csv	215	loc	polarography;Polarography;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+polarography	TGC_Timeline_1966/localisation/1966_other_tech.csv	216	loc	polarography_desc;Polarography is an instrumental method of chemical analysis used for qualitative and quantitative determinations of reducible o
+point_contact_transistor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	231	script/tool	point_contact_transistor = {
+point_contact_transistor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	256	script/tool	NOT = { invention = point_contact_transistor }
+point_contact_transistor	TGC_Timeline_1966/localisation/1966_other_tech.csv	217	loc	point_contact_transistor;Point-contact Transistor;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+point_contact_transistor	TGC_Timeline_1966/localisation/1966_other_tech.csv	218	loc	point_contact_transistor_desc;The point-contact transistor was the first type of transistor to be successfully demonstrated.;;;;;;;;;;;;x,,,,,;;;
+bipolar_junction_transistor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	248	script/tool	bipolar_junction_transistor = {
+bipolar_junction_transistor	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	277	script/tool	NOT = { invention = bipolar_junction_transistor }
+bipolar_junction_transistor	TGC_Timeline_1966/localisation/1966_other_tech.csv	219	loc	bipolar_junction_transistor;Bipolar Junction Transistor;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+bipolar_junction_transistor	TGC_Timeline_1966/localisation/1966_other_tech.csv	220	loc	bipolar_junction_transistor_desc;A bipolar junction transistor (BJT) is a type of transistor that uses both electrons and electron holes as charg
+mosfet	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	269	script/tool	mosfet = {
+mosfet	TGC_Timeline_1966/localisation/1966_other_tech.csv	221	loc	mosfet;MOSFET;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+mosfet	TGC_Timeline_1966/localisation/1966_other_tech.csv	222	loc	mosfet_desc;The metalâoxideâsemiconductor field-effect transistor (MOSFET, MOS-FET, or MOS FET) is a type of field-effect transistor (FET), m
+solid_state_control_systems	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	291	script/tool	solid_state_control_systems = {
+solid_state_control_systems	TGC_Timeline_1966/localisation/1966_other_tech.csv	552	loc	solid_state_control_systems;Solid-state Control Systems;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+solid_state_control_systems	TGC_Timeline_1966/localisation/1966_other_tech.csv	553	loc	solid_state_control_systems_desc;Electronic control systems improve process stability and reduce waste in complex production lines.;;;;;;;;;;;;x,
+computerized_logistics	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	306	script/tool	computerized_logistics = {
+computerized_logistics	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	329	script/tool	invention = computerized_logistics
+computerized_logistics	TGC_Timeline_1966/localisation/1966_other_tech.csv	554	loc	computerized_logistics;Computerized Logistics;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+computerized_logistics	TGC_Timeline_1966/localisation/1966_other_tech.csv	555	loc	computerized_logistics_desc;Data-driven inventory and transport planning improve factory and resource throughput across the national economy.;;;;
+distributed_factory_control	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	323	script/tool	distributed_factory_control = {
+distributed_factory_control	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	361	script/tool	invention = distributed_factory_control
+distributed_factory_control	TGC_Timeline_1966/localisation/1966_other_tech.csv	620	loc	distributed_factory_control;Distributed Factory Control;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+distributed_factory_control	TGC_Timeline_1966/localisation/1966_other_tech.csv	621	loc	distributed_factory_control_desc;Interconnected control systems synchronize factory processes and reduce downtime across industrial regions.;;;;;
+adaptive_supply_chains	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	338	script/tool	adaptive_supply_chains = {
+adaptive_supply_chains	TGC_Timeline_1966/localisation/1966_other_tech.csv	622	loc	adaptive_supply_chains;Adaptive Supply Chains;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+adaptive_supply_chains	TGC_Timeline_1966/localisation/1966_other_tech.csv	623	loc	adaptive_supply_chains_desc;Dynamic planning systems react quickly to disruptions and improve continuity of strategic production.;;;;;;;;;;;;x,,,
+predictive_maintenance_systems	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	355	script/tool	predictive_maintenance_systems = {
+predictive_maintenance_systems	TGC_Timeline_1966/localisation/1966_other_tech.csv	632	loc	predictive_maintenance_systems;Predictive Maintenance Systems;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+predictive_maintenance_systems	TGC_Timeline_1966/localisation/1966_other_tech.csv	633	loc	predictive_maintenance_systems_desc;Data-driven maintenance cycles reduce industrial downtime and improve effective production capacity.;;;;;;;;;
+national_industrial_data_grid	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	370	script/tool	national_industrial_data_grid = {
+national_industrial_data_grid	TGC_Timeline_1966/localisation/1966_other_tech.csv	634	loc	national_industrial_data_grid;National Industrial Data Grid;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;;
+national_industrial_data_grid	TGC_Timeline_1966/localisation/1966_other_tech.csv	635	loc	national_industrial_data_grid_desc;A national production data network enables faster coordination of resources, transport and manufacturing prior
+civilian_nuclear_grid_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	388	script/tool	civilian_nuclear_grid_program = {
+civilian_nuclear_grid_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	736	loc	civilian_nuclear_grid_program;Civilian Nuclear Grid Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+civilian_nuclear_grid_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	737	loc	civilian_nuclear_grid_program_desc;Primary invention linked to civilian nuclear grid with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;
+grid_interconnection_standards_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	396	script/tool	grid_interconnection_standards_program = {
+grid_interconnection_standards_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	738	loc	grid_interconnection_standards_program;Grid Interconnection Standards Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+grid_interconnection_standards_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	739	loc	grid_interconnection_standards_program_desc;Primary invention linked to grid interconnection standards with moderate systemic impact.;;;;;;;;;;;;
+resilient_baseload_planning_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	404	script/tool	resilient_baseload_planning_program = {
+resilient_baseload_planning_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	740	loc	resilient_baseload_planning_program;Resilient Baseload Planning Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+resilient_baseload_planning_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	741	loc	resilient_baseload_planning_program_desc;Primary invention linked to resilient baseload planning with moderate systemic impact.;;;;;;;;;;;;x,,,,,
+precision_tooling_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	412	script/tool	precision_tooling_program = {
+precision_tooling_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	742	loc	precision_tooling_program;Precision Tooling Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+precision_tooling_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	743	loc	precision_tooling_program_desc;Primary invention linked to precision tooling with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;;;;;;;;
+numerically_controlled_machining_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	420	script/tool	numerically_controlled_machining_program = {
+numerically_controlled_machining_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	744	loc	numerically_controlled_machining_program;Numerically Controlled Machining Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+numerically_controlled_machining_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	745	loc	numerically_controlled_machining_program_desc;Primary invention linked to numerically controlled machining with moderate systemic impact.;;;;;;;;
+adaptive_precision_manufacturing_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	428	script/tool	adaptive_precision_manufacturing_program = {
+adaptive_precision_manufacturing_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	746	loc	adaptive_precision_manufacturing_program;Adaptive Precision Manufacturing Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+adaptive_precision_manufacturing_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	747	loc	adaptive_precision_manufacturing_program_desc;Primary invention linked to adaptive precision manufacturing with moderate systemic impact.;;;;;;;;
+geophysical_prospecting_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	436	script/tool	geophysical_prospecting_program = {
+geophysical_prospecting_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	748	loc	geophysical_prospecting_program;Geophysical Prospecting Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+geophysical_prospecting_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	749	loc	geophysical_prospecting_program_desc;Primary invention linked to geophysical prospecting with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;
+high_temperature_alloys_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	444	script/tool	high_temperature_alloys_program = {
+high_temperature_alloys_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	750	loc	high_temperature_alloys_program;High Temperature Alloys Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+high_temperature_alloys_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	751	loc	high_temperature_alloys_program_desc;Primary invention linked to high temperature alloys with moderate systemic impact.;;;;;;;;;;;;x,,,,,;;;;;;;;
+strategic_materials_engineering_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	452	script/tool	strategic_materials_engineering_program = {
+strategic_materials_engineering_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	752	loc	strategic_materials_engineering_program;Strategic Materials Engineering Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+strategic_materials_engineering_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	753	loc	strategic_materials_engineering_program_desc;Primary invention linked to strategic materials engineering with moderate systemic impact.;;;;;;;;;;
+arterial_logistics_planning_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	460	script/tool	arterial_logistics_planning_program = {
+arterial_logistics_planning_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	754	loc	arterial_logistics_planning_program;Arterial Logistics Planning Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+arterial_logistics_planning_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	755	loc	arterial_logistics_planning_program_desc;Primary invention linked to arterial logistics planning with moderate systemic impact.;;;;;;;;;;;;x,,,,,
+containerized_freight_networks_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	468	script/tool	containerized_freight_networks_program = {
+containerized_freight_networks_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	756	loc	containerized_freight_networks_program;Containerized Freight Networks Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+containerized_freight_networks_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	757	loc	containerized_freight_networks_program_desc;Primary invention linked to containerized freight networks with moderate systemic impact.;;;;;;;;;;;;
+integrated_freight_corridors_program	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	476	script/tool	integrated_freight_corridors_program = {
+integrated_freight_corridors_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	758	loc	integrated_freight_corridors_program;Integrated Freight Corridors Program;;;;;;;;;;;;x,,,,,,,;;;;;;;;;;;;;;;
+integrated_freight_corridors_program	TGC_Timeline_1966/localisation/1966_other_tech.csv	759	loc	integrated_freight_corridors_program_desc;Primary invention linked to integrated freight corridors with moderate systemic impact.;;;;;;;;;;;;x,,,
+advanced_turbine_generators	TGC/events/Debug.txt	241	script/tool	activate_technology = advanced_turbine_generators
+advanced_turbine_generators	TGC/inventions/industry_inventions.txt	2894	script/tool	advanced_turbine_generators = 1
+advanced_turbine_generators	TGC/inventions/industry_inventions.txt	2916	script/tool	advanced_turbine_generators = 1
+advanced_turbine_generators	TGC/inventions/industry_inventions.txt	2938	script/tool	advanced_turbine_generators = 1
+advanced_turbine_generators	TGC/localisation/00_technology.csv	359	loc	advanced_turbine_generators;Advanced Turbine Generators;;;;;;;;;;;;;x
+advanced_turbine_generators	TGC/localisation/00_technology.csv	360	loc	advanced_turbine_generators_desc;Improved turbines are already well-known and well-studied technology, and using them to generate energy can resu
+advanced_turbine_generators	TGC/technologies/industry_tech.txt	353	script/tool	advanced_turbine_generators = {
+advanced_turbine_generators	TGC_Timeline_1966/technologies/industry_tech.txt	353	script/tool	advanced_turbine_generators = {
+first_railroads	TGC/history/countries/ACA - Acadia.txt	160	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/ATC - Antillean Confederation.txt	159	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/BHM - Bahamas.txt	180	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/BLZ - Belize.txt	184	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/BMD - Bermuda.txt	181	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/BRB - Barbados.txt	180	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/CAL - Californian Republic.txt	176	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/CAN - Canada.txt	187	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/CAS - Cascadia.txt	192	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/COL - Columbia.txt	182	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/CRB - Caribbean Federation.txt	180	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/CSA - CSA.txt	177	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/DES - Deseret.txt	176	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/DOM - Dominican Republic.txt	160	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/ENG - United Kingdom.txt	183	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/FCA - French Canada.txt	186	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/FIL - Filibuster State.txt	192	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/FRA - France.txt	166	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/FSA - Free States of America.txt	175	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/GDL - Guadeloupe.txt	158	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/JAM - Jamaica.txt	181	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/LSK - Alaska.txt	117	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/LTU - Latin Union.txt	167	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/MRU - Maritime Union.txt	185	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/MTC - Metis Confederacy.txt	186	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/MTQ - Martinique.txt	158	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/NAF - NAF.txt	172	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/NBR - New Brunswick.txt	186	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/NEN - New England.txt	174	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/NEW - Newfoundland.txt	183	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/NSC - Nova Scotia.txt	185	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/PEI - Prince Edward Island.txt	185	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/QCI - Queen Charlotte Islands.txt	181	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/QUE - Quebec.txt	185	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/RPL - Rupert's Land.txt	183	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/RUS - Russia.txt	129	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/SON - Sonora.txt	173	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/STK - Stickeen.txt	181	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/TEX - Texas.txt	179	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/TTB - Trinidad & Tobago.txt	183	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UIL - Illinois.txt	173	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UKY - Kentucky.txt	159	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/ULA - Louisiana.txt	160	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UNB - Nebraska.txt	174	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UNY - New York.txt	171	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UOR - Oregon.txt	174	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/USA - USA.txt	193	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/UVT - Vermont.txt	172	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/VAN - Vancouver Island.txt	181	script/tool	first_railroads = yes
+first_railroads	TGC/history/countries/WIN - West Indies.txt	180	script/tool	first_railroads = yes
+first_railroads	TGC/inventions/industry_inventions.txt	1749	script/tool	first_railroads = {
+first_railroads	TGC/inventions/industry_inventions.txt	1782	script/tool	NOT = { invention = first_railroads }
+first_railroads	TGC/localisation/00_tech-invent.csv	402	loc	first_railroads;First Railroads;;;;;;;;;;;;;x
+first_railroads	TGC/localisation/00_tech-invent.csv	403	loc	first_railroads_desc;The first railroads using steam engines were built after 1825 and propelled the industrial revolution into high gear.;;;;;;;
+first_railroads	tools/deploy/tests/test_alice_profile.py	121	script/tool	"chain = ""first_railroads industrial_railroads the_iron_horse commercial_railroads arteries_of_commerce autobahn"".split()"
+steam_turbine	TGC/decisions/France.txt	1631	script/tool	steam_turbine = 1
+steam_turbine	TGC/decisions/France.txt	1766	script/tool	steam_turbine = 1
+steam_turbine	TGC/decisions/RUS.txt	3460	script/tool	steam_turbine = 1
+steam_turbine	TGC/decisions/SAF.txt	22	script/tool	steam_turbine = 1
+steam_turbine	TGC/decisions/SAF.txt	761	script/tool	owner = { NOT = { steam_turbine = 1 } }
+steam_turbine	TGC/decisions/SAF.txt	762	script/tool	TRN = { steam_turbine = 1 }
+steam_turbine	TGC/decisions/SAF.txt	765	script/tool	activate_technology = steam_turbine
+steam_turbine	TGC/events/Debug.txt	238	script/tool	activate_technology = steam_turbine
+steam_turbine	TGC/events/EIC.txt	116	script/tool	overlord = { steam_turbine = 1 }
+steam_turbine	TGC/events/EIC.txt	117	script/tool	NOT = { steam_turbine = 1 }
+steam_turbine	TGC/events/EIC.txt	277	script/tool	NOT = { steam_turbine = 1 }
+steam_turbine	TGC/events/EIC.txt	278	script/tool	overlord = { steam_turbine = 1 }
+steam_turbine	TGC/events/EIC.txt	281	script/tool	owner = { activate_technology = steam_turbine }
+steam_turbine	TGC/events/MiscFlavor.txt	101	script/tool	NOT = { steam_turbine = 1 }
+steam_turbine	TGC/events/MiscFlavor.txt	102	script/tool	overlord = { steam_turbine = 1 }
+steam_turbine	TGC/events/MiscFlavor.txt	111	script/tool	activate_technology = steam_turbine
+steam_turbine	TGC/inventions/industry_inventions.txt	193	script/tool	limit = { steam_turbine = 1 }
+steam_turbine	TGC/inventions/industry_inventions.txt	1001	commento	#steam_turbine = 1
+steam_turbine	TGC/inventions/industry_inventions.txt	1810	script/tool	steam_turbine = 1
+steam_turbine	TGC/localisation/00_technology.csv	333	loc	steam_turbine;Steam Turbine;;;;;;;;;;;;;x
+steam_turbine	TGC/localisation/00_technology.csv	334	loc	steam_turbine_desc;Steam Turbine;;;;;;;;;;;;;x
+steam_turbine	TGC/technologies/industry_tech.txt	178	script/tool	steam_turbine = {
+steam_turbine	TGC_Timeline_1966/technologies/industry_tech.txt	178	script/tool	steam_turbine = {
+fordism	TGC/inventions/industry_inventions.txt	1041	script/tool	fordism = {
+fordism	TGC/inventions/navy_inventions.txt	1506	script/tool	invention = fordism
+fordism	TGC/localisation/00_tech-invent.csv	428	loc	fordism;Fordism;;;;;;;;;;;;;x
+fordism	TGC/localisation/00_tech-invent.csv	429	loc	fordism_desc;Fordism was a technique of mass production. The product moved on a moving line and workers stood by it ready to attach the part they
+fordism	TGC_Timeline_1966/inventions/NEW_industry_inventions.txt	63	script/tool	invention = fordism
+fordism	TGC_Timeline_1966/inventions/navy_inventions.txt	1515	script/tool	invention = fordism
+moving_assembly_line	TGC/inventions/industry_inventions.txt	3044	script/tool	moving_assembly_line = {
+moving_assembly_line	TGC/localisation/00_tech-invent.csv	780	loc	moving_assembly_line;Moving Assembly Line;;;;;;;;;;;;;x
+moving_assembly_line	TGC/localisation/00_tech-invent.csv	781	loc	moving_assembly_line_desc;The moving assembly line reorganized factory work into sequential tasks along a continuously advancing production path,
+nylon	TGC/inventions/industry_inventions.txt	2854	script/tool	nylon = {
+nylon	TGC/localisation/00_tech-invent.csv	834	loc	nylon;Nylon;;;;;;;;;;;;;x
+nylon	TGC/localisation/00_tech-invent.csv	835	loc	nylon_desc;Nylon was intended to be a synthetic replacement for silk and substituted for it in many different products after silk became scarce d
+haber_process	TGC/inventions/industry_inventions.txt	2694	commento	# NOT = { invention = haber_process }
+haber_process	TGC/inventions/industry_inventions.txt	3030	script/tool	haber_process = {
+haber_process	TGC/localisation/00_tech-invent.csv	478	loc	haber_process;HaberâBosch process;;;;;;;;;;;;;x
+haber_process	TGC/localisation/00_tech-invent.csv	479	loc	haber_process_desc;The Haber-Bosch process is a chemical process that converts atmospheric nitrogen and hydrogen gas into ammonia, which is a key
+tractors	TGC/events/RGOSpreadEvents.txt	20	script/tool	owner = { invention = tractors }
+tractors	TGC/inventions/army_inventions.txt	1562	script/tool	invention = tractors
+tractors	TGC/inventions/industry_inventions.txt	277	script/tool	tractors = {
+tractors	TGC/localisation/00_events_0100000.csv	253	loc	EVTDESC181000;With the dawn of the twentieth century, slavery in modern countries is fading away due to the prevalence of industry. A mere thirty
+tractors	TGC/localisation/00_modifiers.csv	772	loc	local_tractors_desc;Mechanized farming has arrived in this province in the form of tractors, increasing the efficiency, and reducing the labour i
+tractors	TGC/localisation/00_tech-invent.csv	1176	loc	tractors;Tractors;;;;;;;;;;;;;x
+tractors	TGC/localisation/00_tech-invent.csv	1177	loc	tractors_desc;When automobiles had started to gain popularity on the roads, it did not take long for more innovative engineers to find a way to b
+combine_harvesters	TGC/history/countries/ACA - Acadia.txt	143	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ADV - Adelsverein.txt	132	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ATC - Antillean Confederation.txt	142	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/BHM - Bahamas.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/BLZ - Belize.txt	164	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/BMD - Bermuda.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/BRB - Barbados.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CAL - Californian Republic.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CAN - Canada.txt	167	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CAS - Cascadia.txt	171	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CHP - Chiapas.txt	112	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/COL - Columbia.txt	162	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/COS - Costa Rica.txt	113	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CRB - Caribbean Federation.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CSA - CSA.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/CUB - Cuba.txt	115	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/DES - Deseret.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/DOM - Dominican Republic.txt	143	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ELS - El Salvador.txt	113	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ENG - United Kingdom.txt	163	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/FCA - French Canada.txt	166	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/FIL - Filibuster State.txt	176	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/FRA - France.txt	149	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/FSA - Free States of America.txt	159	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/GDL - Guadeloupe.txt	141	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/GUA - Guatemala.txt	113	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/HAI - Haiti.txt	126	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/HON - Honduras.txt	113	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/JAM - Jamaica.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/JLS - Jalisco.txt	111	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/KRO - Kronprinzinsel.txt	124	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/LOS - Los Altos.txt	112	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/LTU - Latin Union.txt	150	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/MEX - Mexico.txt	122	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/MRU - Maritime Union.txt	165	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/MTC - Metis Confederacy.txt	166	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/MTQ - Martinique.txt	141	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/MYA - Maya.txt	113	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NAF - NAF.txt	156	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NBR - New Brunswick.txt	166	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NEN - New England.txt	158	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NEW - Newfoundland.txt	163	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NIC - Nicaragua.txt	114	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/NSC - Nova Scotia.txt	165	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/OAX - Oaxaca.txt	112	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/PEI - Prince Edward Island.txt	165	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/PRI - Puerto Rico.txt	115	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/PRU - Prussia.txt	135	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/QCI - Queen Charlotte Islands.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/QUE - Quebec.txt	165	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/RGR - Rio Grande.txt	111	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/RPL - Rupert's Land.txt	163	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/SON - Sonora.txt	157	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/STK - Stickeen.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/TBS - Tabasco.txt	112	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/TEX - Texas.txt	163	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/TTB - Trinidad & Tobago.txt	163	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UCA - United States of Central America.txt	114	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UIL - Illinois.txt	157	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UKY - Kentucky.txt	142	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ULA - Louisiana.txt	143	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UNB - Nebraska.txt	158	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UNY - New York.txt	155	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UOR - Oregon.txt	158	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/USA - USA.txt	177	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/UVT - Vermont.txt	156	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/VAN - Vancouver Island.txt	161	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/WIN - West Indies.txt	160	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/YUC - Yucatan.txt	112	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/history/countries/ZAC - Zacatecas.txt	111	script/tool	combine_harvesters = yes
+combine_harvesters	TGC/inventions/industry_inventions.txt	93	script/tool	combine_harvesters = {
+combine_harvesters	TGC/inventions/industry_inventions.txt	175	script/tool	invention = combine_harvesters
+combine_harvesters	TGC/localisation/00_tech-invent.csv	256	loc	combine_harvesters;Combine Harvesters;;;;;;;;;;;;;x
+combine_harvesters	TGC/localisation/00_tech-invent.csv	257	loc	combine_harvesters_desc;The Combine Harvester, or simply Combine, is a versatile machine designed to efficiently harvest a variety of grain crops
+cotton_gin	TGC/history/countries/CAL - Californian Republic.txt	163	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/CAS - Cascadia.txt	175	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/CSA - CSA.txt	164	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/DES - Deseret.txt	163	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/FIL - Filibuster State.txt	179	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/FSA - Free States of America.txt	162	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/NAF - NAF.txt	159	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/NEN - New England.txt	161	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/SON - Sonora.txt	160	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/TEX - Texas.txt	166	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/UIL - Illinois.txt	160	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/UNB - Nebraska.txt	161	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/UNY - New York.txt	158	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/UOR - Oregon.txt	161	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/USA - USA.txt	180	script/tool	cotton_gin = yes
+cotton_gin	TGC/history/countries/UVT - Vermont.txt	159	script/tool	cotton_gin = yes
+cotton_gin	TGC/inventions/industry_inventions.txt	152	script/tool	cotton_gin = {
+cotton_gin	TGC/localisation/00_tech-invent.csv	268	loc	cotton_gin;Cotton Gin;;;;;;;;;;;;;x
+cotton_gin	TGC/localisation/00_tech-invent.csv	269	loc	cotton_gin_desc;The Cotton Gin is a machine for cleaning cotton of its seeds. The device pulls the cotton through a set of wire teeth mounted on
+industrial_farming	TGC/inventions/industry_inventions.txt	1155	script/tool	industrial_farming = {
+industrial_farming	TGC/localisation/00_tech-invent.csv	558	loc	industrial_farming;Industrial Farming;;;;;;;;;;;;;x
+industrial_farming	TGC/localisation/00_tech-invent.csv	559	loc	industrial_farming_desc;The notion of a farm being the province of a single family or landowner is slowly becoming a thing of the past. The produ
+mechanized_farming_equipment	TGC/inventions/industry_inventions.txt	1086	script/tool	mechanized_farming_equipment = {
+mechanized_farming_equipment	TGC/localisation/00_tech-invent.csv	730	loc	mechanized_farming_equipment;Mechanized Farming Equipment;;;;;;;;;;;;;x
+mechanized_farming_equipment	TGC/localisation/00_tech-invent.csv	731	loc	mechanized_farming_equipment_desc;Traditional methods of harvest are slowly being discarded as new, mechanical inventions are being produced. The
+trinitrotoluene	TGC/inventions/industry_inventions.txt	1650	script/tool	trinitrotoluene = {
+trinitrotoluene	TGC/localisation/00_tech-invent.csv	1186	loc	trinitrotoluene;TNT;;;;;;;;;;;;;x
+trinitrotoluene	TGC/localisation/00_tech-invent.csv	1187	loc	trinitrotoluene_desc;Trinitrotoluene, or TNT, was first prepared in 1863 by German chemist Julius Wilbrand and originally used as a yellow dye. I
+dynamite	TGC/inventions/industry_inventions.txt	1444	script/tool	dynamite = {
+dynamite	TGC/inventions/industry_inventions.txt	1662	script/tool	NOT = { invention = dynamite }
+dynamite	TGC/localisation/00_buildings.csv	23	loc	explosives_factory_desc;The chemical factory manufactures a variety of components for industrial and military use like nitroglycerin, dynamite an
+dynamite	TGC/localisation/00_tech-invent.csv	45	loc	alfred_nobel_desc;Alfred Bernhard Nobel was a Swedish chemist, engineer, innovator, and armaments manufacturer. Known for inventing dynamite, Nob
+dynamite	TGC/localisation/00_tech-invent.csv	324	loc	dynamite;Dynamite;;;;;;;;;;;;;x
+dynamite	TGC/localisation/00_tech-invent.csv	325	loc	dynamite_desc;Dynamite is an explosive made of nitroglycerin, sorbents (such as powdered shells or clay) and stabilizers. It was invented by the
+electric_machinery	TGC/inventions/industry_inventions.txt	956	script/tool	electric_machinery = {
+electric_machinery	TGC/inventions/industry_inventions.txt	1008	script/tool	invention = electric_machinery
+electric_machinery	TGC/localisation/00_tech-invent.csv	350	loc	electric_machinery;Electric Machinery;;;;;;;;;;;;;x
+electric_machinery	TGC/localisation/00_tech-invent.csv	351	loc	electric_machinery_desc;By being able to electrify certain parts of the machinery at an industrial plant more complicated work could be done. Thi
+food_packing_system	TGC/history/countries/BHM - Bahamas.txt	172	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/BLZ - Belize.txt	176	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/BMD - Bermuda.txt	173	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/BRB - Barbados.txt	172	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/CAN - Canada.txt	179	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/CAS - Cascadia.txt	184	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/COL - Columbia.txt	174	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/CRB - Caribbean Federation.txt	172	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/ENG - United Kingdom.txt	175	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/FCA - French Canada.txt	178	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/ION - Ionian Islands.txt	132	commento	# food_packing_system = yes
+food_packing_system	TGC/history/countries/JAM - Jamaica.txt	173	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/MRU - Maritime Union.txt	177	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/MTC - Metis Confederacy.txt	178	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/NBR - New Brunswick.txt	178	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/NEW - Newfoundland.txt	175	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/NSC - Nova Scotia.txt	177	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/PEI - Prince Edward Island.txt	177	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/QCI - Queen Charlotte Islands.txt	173	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/QUE - Quebec.txt	177	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/RPL - Rupert's Land.txt	175	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/STK - Stickeen.txt	173	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/TTB - Trinidad & Tobago.txt	175	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/VAN - Vancouver Island.txt	173	script/tool	food_packing_system = yes
+food_packing_system	TGC/history/countries/WIN - West Indies.txt	172	script/tool	food_packing_system = yes
+food_packing_system	TGC/inventions/industry_inventions.txt	788	script/tool	food_packing_system = {
+food_packing_system	TGC/inventions/industry_inventions.txt	1136	script/tool	invention = food_packing_system
+food_packing_system	TGC/localisation/00_tech-invent.csv	424	loc	food_packing_system;Food-Packing System;;;;;;;;;;;;;x
+food_packing_system	TGC/localisation/00_tech-invent.csv	425	loc	food_packing_system_desc;By introducing new methods for packing food, the export of food stuff peaked in the industrialized world enabling people
+jacquard_power_loom	TGC/history/countries/ACA - Acadia.txt	148	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/ADV - Adelsverein.txt	137	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/ATC - Antillean Confederation.txt	147	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/BHM - Bahamas.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/BLZ - Belize.txt	169	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/BMD - Bermuda.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/BRB - Barbados.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/CAL - Californian Republic.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/CAN - Canada.txt	172	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/CAS - Cascadia.txt	177	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/COL - Columbia.txt	167	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/CRB - Caribbean Federation.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/CSA - CSA.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/DES - Deseret.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/DOM - Dominican Republic.txt	148	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/ENG - United Kingdom.txt	168	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/FCA - French Canada.txt	171	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/FIL - Filibuster State.txt	181	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/FRA - France.txt	154	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/FSA - Free States of America.txt	164	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/GDL - Guadeloupe.txt	146	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/JAM - Jamaica.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/KRO - Kronprinzinsel.txt	129	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/LTU - Latin Union.txt	155	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/MRU - Maritime Union.txt	170	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/MTC - Metis Confederacy.txt	171	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/MTQ - Martinique.txt	146	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/NAF - NAF.txt	161	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/NBR - New Brunswick.txt	171	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/NEN - New England.txt	163	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/NEW - Newfoundland.txt	168	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/NSC - Nova Scotia.txt	170	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/PEI - Prince Edward Island.txt	170	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/PRU - Prussia.txt	140	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/QCI - Queen Charlotte Islands.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/QUE - Quebec.txt	170	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/RPL - Rupert's Land.txt	168	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/SON - Sonora.txt	162	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/STK - Stickeen.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/SYC - Sicily.txt	119	commento	# jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/TEX - Texas.txt	168	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/TTB - Trinidad & Tobago.txt	168	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UIL - Illinois.txt	162	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UKY - Kentucky.txt	147	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/ULA - Louisiana.txt	148	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UNB - Nebraska.txt	163	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UNY - New York.txt	160	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UOR - Oregon.txt	163	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/USA - USA.txt	182	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/UVT - Vermont.txt	161	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/VAN - Vancouver Island.txt	166	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/history/countries/WIN - West Indies.txt	165	script/tool	jacquard_power_loom = yes
+jacquard_power_loom	TGC/inventions/industry_inventions.txt	606	script/tool	jacquard_power_loom = {
+jacquard_power_loom	TGC/localisation/00_tech-invent.csv	596	loc	jacquard_power_loom;Jacquard Machine Power Looms;;;;;;;;;;;;;x
+jacquard_power_loom	TGC/localisation/00_tech-invent.csv	597	loc	jacquard_power_loom_desc;This was a mechanized power loom that produced fabric with a much higher quality than before.;;;;;;;;;;;;;x
+sharp_n_roberts_power_loom	TGC/history/countries/ACA - Acadia.txt	154	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ADV - Adelsverein.txt	140	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ATC - Antillean Confederation.txt	153	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/BHM - Bahamas.txt	171	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/BLZ - Belize.txt	175	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/BMD - Bermuda.txt	172	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/BRB - Barbados.txt	171	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/CAL - Californian Republic.txt	168	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/CAN - Canada.txt	178	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/CAS - Cascadia.txt	183	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/COL - Columbia.txt	173	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/CRB - Caribbean Federation.txt	171	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/CSA - CSA.txt	169	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/DES - Deseret.txt	168	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/DOM - Dominican Republic.txt	154	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ENG - United Kingdom.txt	174	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/FCA - French Canada.txt	177	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/FIL - Filibuster State.txt	184	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/FRA - France.txt	160	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/FSA - Free States of America.txt	167	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/GDL - Guadeloupe.txt	152	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ION - Ionian Islands.txt	127	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ISR - Israel.txt	164	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/JAM - Jamaica.txt	172	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/KRO - Kronprinzinsel.txt	135	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/LTU - Latin Union.txt	161	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/LUC - Lucca.txt	122	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/MOD - Modena.txt	128	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/MRU - Maritime Union.txt	176	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/MTC - Metis Confederacy.txt	177	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/MTQ - Martinique.txt	152	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/NAF - NAF.txt	164	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/NBR - New Brunswick.txt	177	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/NEN - New England.txt	166	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/NEW - Newfoundland.txt	174	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/NSC - Nova Scotia.txt	176	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/PEI - Prince Edward Island.txt	176	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/PRU - Prussia.txt	146	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/QCI - Queen Charlotte Islands.txt	172	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/QUE - Quebec.txt	176	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/RPL - Rupert's Land.txt	174	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/SON - Sonora.txt	165	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/STK - Stickeen.txt	172	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/SYC - Sicily.txt	115	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/TEX - Texas.txt	171	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/TTB - Trinidad & Tobago.txt	174	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/TUS - Tuscany.txt	127	commento	# sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UIL - Illinois.txt	165	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UKY - Kentucky.txt	153	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/ULA - Louisiana.txt	154	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UNB - Nebraska.txt	166	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UNY - New York.txt	163	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UOR - Oregon.txt	166	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/USA - USA.txt	185	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/UVT - Vermont.txt	164	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/VAN - Vancouver Island.txt	172	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/history/countries/WIN - West Indies.txt	171	script/tool	sharp_n_roberts_power_loom = yes
+sharp_n_roberts_power_loom	TGC/inventions/culture_inventions.txt	1003	script/tool	invention = sharp_n_roberts_power_loom
+sharp_n_roberts_power_loom	TGC/inventions/industry_inventions.txt	36	script/tool	invention = sharp_n_roberts_power_loom
+sharp_n_roberts_power_loom	TGC/inventions/industry_inventions.txt	613	script/tool	invention = sharp_n_roberts_power_loom
+sharp_n_roberts_power_loom	TGC/inventions/industry_inventions.txt	743	script/tool	sharp_n_roberts_power_loom = {
+sharp_n_roberts_power_loom	TGC/inventions/industry_inventions.txt	774	script/tool	invention = sharp_n_roberts_power_loom
+sharp_n_roberts_power_loom	TGC/inventions/industry_inventions.txt	898	script/tool	invention = sharp_n_roberts_power_loom
+sharp_n_roberts_power_loom	TGC/localisation/00_tech-invent.csv	1028	loc	sharp_n_roberts_power_loom;Sharp & Robertsâ Power Loom;;;;;;;;;;;;;x
+sharp_n_roberts_power_loom	TGC/localisation/00_tech-invent.csv	1029	loc	sharp_n_roberts_power_loom_desc;This was one of the first mechanized power looms and it revolutionized production. From now on the textile indust
+northrop_power_loom	TGC/history/countries/ION - Ionian Islands.txt	120	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/history/countries/ISR - Israel.txt	166	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/history/countries/LUC - Lucca.txt	128	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/history/countries/MOD - Modena.txt	134	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/history/countries/SYC - Sicily.txt	122	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/history/countries/TUS - Tuscany.txt	125	commento	# northrop_power_loom = yes
+northrop_power_loom	TGC/inventions/industry_inventions.txt	1106	script/tool	northrop_power_loom = {
+northrop_power_loom	TGC/localisation/00_tech-invent.csv	830	loc	northrop_power_loom;Northrop Power Loom;;;;;;;;;;;;;x
+northrop_power_loom	TGC/localisation/00_tech-invent.csv	831	loc	northrop_power_loom_desc;This was a mechanized power loom that produced fabric with a much higher quality than before. But also, the one and the
+artificial_fertilizers	TGC/history/countries/ISR - Israel.txt	209	commento	# artificial_fertilizers = yes
+artificial_fertilizers	TGC/inventions/industry_inventions.txt	2209	script/tool	artificial_fertilizers = {
+artificial_fertilizers	TGC/inventions/industry_inventions.txt	2498	script/tool	invention = artificial_fertilizers
+artificial_fertilizers	TGC/localisation/00_tech-invent.csv	122	loc	artificial_fertilizers;Artificial Fertilizers;;;;;;;;;;;;;x
+artificial_fertilizers	TGC/localisation/00_tech-invent.csv	123	loc	artificial_fertilizers_desc;This was the technique of making fertilizers in a laboratory instead of relying on by-products from animals.;;;;;;;;;
+absorption_refrigerators	TGC/inventions/industry_inventions.txt	2936	script/tool	absorption_refrigerators = {
+absorption_refrigerators	TGC/localisation/00_tech-invent.csv	6	loc	absorption_refrigerators;Absorption Refrigerators;;;;;;;;;;;;;x
+absorption_refrigerators	TGC/localisation/00_tech-invent.csv	7	loc	absorption_refrigerators_desc;The basic principle behind absorption refrigerators is that certain chemicals, such as ammonia and water, can be us
+refrigerator_technology	TGC/events/ColonialUprisings.txt	1543	script/tool	invention = refrigerator_technology
+refrigerator_technology	TGC/inventions/industry_inventions.txt	1129	script/tool	refrigerator_technology = {
+refrigerator_technology	TGC/inventions/industry_inventions.txt	2949	script/tool	NOT = { invention = refrigerator_technology }
+refrigerator_technology	TGC/localisation/00_tech-invent.csv	954	loc	refrigerator_technology;Refrigerator Technology;;;;;;;;;;;;;x
+refrigerator_technology	TGC/localisation/00_tech-invent.csv	955	loc	refrigerator_technology_desc;The introduction of refrigerator technology revolutionized food industry, but also distillery industry which had alw
+pattinson_process	TGC/inventions/industry_inventions.txt	1322	script/tool	pattinson_process = {
+pattinson_process	TGC/localisation/00_tech-invent.csv	858	loc	pattinson_process;Pattinsonâs Process;;;;;;;;;;;;;x
+pattinson_process	TGC/localisation/00_tech-invent.csv	859	loc	pattinson_process_desc;Pattinsonâs Process is a method for removing silver from lead. The process is dependent on the fact that lead which has
+parkes_process	TGC/inventions/industry_inventions.txt	1508	script/tool	parkes_process = {
+parkes_process	TGC/localisation/00_tech-invent.csv	852	loc	parkes_process;Parkes Process;;;;;;;;;;;;;x
+parkes_process	TGC/localisation/00_tech-invent.csv	853	loc	parkes_process_desc;The Parkes process is a pyrometallurgical process for removing silver from lead during the production of bullion. The process
+cyanide_milling	TGC/inventions/industry_inventions.txt	1566	script/tool	cyanide_milling = {
+cyanide_milling	TGC/localisation/00_tech-invent.csv	280	loc	cyanide_milling;Cyanide Milling;;;;;;;;;;;;;x
+cyanide_milling	TGC/localisation/00_tech-invent.csv	281	loc	cyanide_milling_desc;The cyanide process (also known as the MacArthurâForrest process) is a hydrometallurgical technique for extracting gold fr
+daimlers_automobile	TGC/events/FRAFlavor.txt	865	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/events/Goods.txt	328	script/tool	owner = { part_of_sphere = yes sphere_owner = { invention = daimlers_automobile } }
+daimlers_automobile	TGC/events/Goods.txt	334	script/tool	owner = { invention = daimlers_automobile }
+daimlers_automobile	TGC/events/Goods.txt	369	script/tool	owner = { part_of_sphere = yes sphere_owner = { invention = daimlers_automobile } }
+daimlers_automobile	TGC/events/Goods.txt	375	script/tool	owner = { invention = daimlers_automobile }
+daimlers_automobile	TGC/events/ITAFlavor.txt	150	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/events/RUSFlavor.txt	349	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/events/USAFlavor.txt	1795	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/inventions/industry_inventions.txt	211	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/inventions/industry_inventions.txt	227	script/tool	daimlers_automobile = {
+daimlers_automobile	TGC/inventions/industry_inventions.txt	1048	script/tool	invention = daimlers_automobile
+daimlers_automobile	TGC/localisation/00_tech-invent.csv	282	loc	daimlers_automobile;Daimlerâs Automobile;;;;;;;;;;;;;x
+daimlers_automobile	TGC/localisation/00_tech-invent.csv	283	loc	daimlers_automobile_desc;This was the first commercial automobile. It was reliable, but slow, and it took a decade before they became usual even
+wright_n_langleys_aeroplanes	TGC/decisions/ENG.txt	150	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	TGC/events/FRAFlavor.txt	829	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	TGC/events/GERFlavor.txt	2036	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	TGC/events/Goods.txt	329	script/tool	owner = { part_of_sphere = yes sphere_owner = { invention = wright_n_langleys_aeroplanes } }
+wright_n_langleys_aeroplanes	TGC/events/Goods.txt	335	script/tool	owner = { invention = wright_n_langleys_aeroplanes }
+wright_n_langleys_aeroplanes	TGC/events/Goods.txt	370	script/tool	owner = { part_of_sphere = yes sphere_owner = { invention = wright_n_langleys_aeroplanes } }
+wright_n_langleys_aeroplanes	TGC/events/Goods.txt	376	script/tool	owner = { invention = wright_n_langleys_aeroplanes }
+wright_n_langleys_aeroplanes	TGC/inventions/army_inventions.txt	1537	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	TGC/inventions/army_inventions.txt	2344	script/tool	NOT = { invention = wright_n_langleys_aeroplanes }
+wright_n_langleys_aeroplanes	TGC/inventions/industry_inventions.txt	302	script/tool	wright_n_langleys_aeroplanes = {
+wright_n_langleys_aeroplanes	TGC/inventions/navy_inventions.txt	1545	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	TGC/localisation/00_tech-invent.csv	1242	loc	wright_n_langleys_aeroplanes;Wright & Langleyâs Aeroplanes;;;;;;;;;;;;;x
+wright_n_langleys_aeroplanes	TGC/localisation/00_tech-invent.csv	1243	loc	wright_n_langleys_aeroplanes_desc;Early powered aircraft pioneers such as the Wright brothers and Samuel Langley demonstrated the military and co
+wright_n_langleys_aeroplanes	TGC_Timeline_1966/inventions/navy_inventions.txt	1554	script/tool	invention = wright_n_langleys_aeroplanes
+wright_n_langleys_aeroplanes	tools/deploy/alice_overlay/events/GERFlavor.txt	2036	script/tool	invention = wright_n_langleys_aeroplanes
+bell_and_gray_telephones	TGC/decisions/Military-Decisions.txt	15	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	376	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	438	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	522	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	2659	script/tool	bell_and_gray_telephones = {
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	2772	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/inventions/industry_inventions.txt	2840	script/tool	invention = bell_and_gray_telephones
+bell_and_gray_telephones	TGC/localisation/00_tech-invent.csv	162	loc	bell_and_gray_telephones;Bell & Gray's Telephones;;;;;;;;;;;;;x
+bell_and_gray_telephones	TGC/localisation/00_tech-invent.csv	163	loc	bell_and_gray_telephones_desc;The spread of practical telephones made direct communication between households and businesses far more accessible,

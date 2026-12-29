@@ -134,6 +134,10 @@ solo se la storia lo consente. Non spostare né nascondere lavoro altrui.
 1. Completare build e test host. Attendere la chiusura dei processi e delle scritture
    prima di host-before. Su Windows il controllo con tasklist blocca tests_project.exe,
    tests-debug.exe e tests-release.exe. Serve accesso all’inventario processi.
+   Prima delle regressioni Windows verificare che `tasklist.exe /FO CSV /NH`
+   riesca nello stesso contesto di esecuzione. Se l'inventario è negato dal
+   contenitore, conservare l'errore e ripetere da un contesto host autorizzato.
+   Non disattivare la guardia o interpretare l'errore come assenza di processi.
    Il controllo per nome non copre rinomine o avvii successivi. Fino a host-after
    evitare ogni scrittura concorrente, incluso data_dumps/console_log.txt.
 2. Creare un nuovo input con una copia ricorsiva che conservi anche le directory
@@ -453,3 +457,14 @@ gli ID di archivio e i riferimenti immutabili della matrice.
 <a id="diagnosi-e-avviso-bitdefender"></a>
 
 [Diagnosi di avvio Loader e attribuzione del rifiuto di processo](runtime_lab_matrix.md#avvio-loader)
+
+### Riscontri manuali su salvataggi nativi
+
+Controllare che il pannello sia libero da avvisi e verificare nome, data interna
+e contenuto discriminante del file esportato. La copia del file più recente può
+riproporre uno stato precedente. Preservare e classificare le copie obsolete.
+Per i confronti economici distinguere la vista appena caricata dal primo
+aggiornamento giornaliero autorizzato. Registrare anche differenze intervenute
+in invenzioni e modificatori locali. Per i coefficienti decimali confrontare il
+passo fra due livelli nel salvataggio e nel tooltip prima di interpretare i
+benefici o convalidare l'interfaccia.

@@ -1,0 +1,32 @@
+profilo	destinazione	campo	precedente	proposto	stato
+Core	railroad	max_level	6	6	invariato
+Core	railroad	N_fonti	6	6	invariato
+Core	railroad	infrastructure	0.16	0.16	invariato
+Core	railroad	movement_cost	-0.05	-0.05	invariato
+Core	railroad	frame	7	7	invariato
+Timeline	railroad	max_level	8	8	fallback
+Timeline	railroad	N_fonti	12	12	invariato
+Timeline	railroad	infrastructure	0.16	0.16	fallback
+Timeline	railroad	movement_cost	-0.05	-0.05	fallback
+Timeline	railroad	frame	9	9	fallback
+entrambi	north_america	mine_rgo_size	10	1	qualificata
+entrambi	north_america	farm_rgo_size	10	0.5	qualificata
+entrambi	south_america	mine_rgo_size	10	1	qualificata
+entrambi	south_america	farm_rgo_size	10	0.5	qualificata
+entrambi	east_indies	mine_rgo_size	10	1	qualificata
+entrambi	east_indies	farm_rgo_size	10	0.5	qualificata
+entrambi	south_africa	mine_rgo_size	10	1	qualificata
+entrambi	south_africa	farm_rgo_size	10	0.5	qualificata
+entrambi	australia_new_zealand	mine_rgo_size	10	1	qualificata
+entrambi	australia_new_zealand	farm_rgo_size	10	0.5	qualificata
+entrambi	caribbean_island	mine_rgo_size	-10	-1	qualificata
+entrambi	caribbean_island	farm_rgo_size	-10	-0.5	qualificata
+entrambi	LSK - Alaska.txt	first_railroads	yes	omettere	proposta 07.12
+entrambi	coal	rgo_size cumulativo	1.75	1.25	candidato
+entrambi	iron	rgo_size cumulativo	1.75	1.25	candidato
+entrambi	sulphur	rgo_size cumulativo	1.75	1.25	candidato
+entrambi	cotton	rgo_goods_output cumulativo	3.3	0.95	valore di lavoro
+Core	precious_metal	rgo_goods_output cumulativo	1.05	1.05	provvisorio
+Timeline	precious_metal	rgo_goods_output cumulativo	1.35	1.05	approvato
+Timeline	precious_metal	rgo_size cumulativo	0.25	0	approvato
+entrambi	precious_goods	nuovi premi diretti	0	0	approvato
