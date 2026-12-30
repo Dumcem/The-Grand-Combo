@@ -18,6 +18,7 @@ sys.path[:0] = [str(TOOL), str(CORE / "tools")]
 
 from deploy_tgc import (ALICE_CATALOG, ALICE_PROFILES, EXTENDER_CATALOGS, component_descriptor,
                         descriptor_values, load_catalog, payload_sources, selected_components)
+import check_industry_contracts as industry
 from lib_1966_campaign import EXTENSION, ORIGINAL, RECOVER, validate_campaign
 from lib_1966_parser import parse_script, scalar, walk
 from lib_1966_runtime import RuntimeInventory, Source
@@ -190,6 +191,50 @@ class AliceProfileTests(unittest.TestCase):
                     self.assertEqual(Fraction(scalar(island, field)), -value)
                     for key in areas:
                         self.assertEqual(Fraction(scalar(continents[key], field)), value)
+
+    def test_industry_engine_contracts(self):
+        for profile, files in self.inventories.items():
+            tech = nodes(files["technologies/industry_tech.txt"])
+            inventions = list(nodes(files["inventions/industry_inventions.txt"]))
+            if "1966" in profile:
+                inventions.extend(nodes(files["inventions/NEW_industry_inventions.txt"]))
+            items = list(industry.assignments(tech, inventions))
+            self.assertIn(("invention_contents", "walkable_cities", "chance"),
+                          {(ctx, key, field.keyword) for ctx, key, field in items})
+            specific = [(key, g.key, Fraction(g.value)) for ctx, key, field in items
+                        if ctx == "technology_contents" and field.keyword == industry.TARGET
+                        for g in field.children]
+            expected = [("numerically_controlled_machining", "machine_parts", Fraction("0.05")),
+                        ("high_temperature_alloys", "steel", Fraction("0.10"))] if "1966" in profile else []
+            self.assertCountEqual(specific, expected, profile)
+            adopted = list(industry.diagnose(items, "adopted"))
+            self.assertCountEqual([label.split()[-1] for kind, label, _ in adopted if kind == "FAIL"],
+                                  [key for key, _, _ in expected])
+            self.assertIn(("DISCARD", "inv_effect.factory_goods_input alite", "S"), adopted)
+            for column in ("native", "candidate"):
+                self.assertFalse([x for x in industry.diagnose(items, column) if x[0] == "FAIL"], profile)
+
+    def test_industry_parser_is_not_a_functional_verdict(self):
+        defs = "technology_contents\ninv_effect\n factory_goods_throughput group inv member\n"
+        items = list(industry.assignments(nodes(b"probe = { factory_goods_throughput = { steel = 0.1 } }"), []))
+        self.assertEqual(industry.declaration(defs, "inv_effect", industry.TARGET), "declared")
+        self.assertEqual(list(industry.diagnose(items, "candidate", defs))[0][2], "absent")
+        defs = defs.replace("inv_effect", " factory_goods_throughput group tech member\ninv_effect")
+        self.assertEqual(list(industry.diagnose(items, "adopted", defs))[0][0], "FAIL")
+        discarded = defs.replace("tech member", "tech discard")
+        self.assertEqual(list(industry.diagnose(items, "candidate", discarded))[0][2], "discard")
+        errors = "unexpected value key steel found on line 1 of file technology file\nInvalid unit type factory_goods_throughput"
+        self.assertEqual(sum(r[0] == "FAIL" for r in industry.diagnose(items, "candidate", defs, errors)), 2)
+
+    def test_industry_handover(self):
+        design = (ROOT / "docs/technology_design.md").read_text(encoding="utf-8")
+        backlog = (ROOT / "docs/rebaseline_backlog.md").read_text(encoding="utf-8")
+        for anchor, title in (("lezione0713b", "PLAUSIBILITÀ STORICA E CONFORMITÀ PROGETTUALE"),
+                              ("lezione0715a", "CONFORMITÀ FUNZIONALE E CONTRATTI DEI MOTORI")):
+            self.assertIn(f'name="{anchor}"', design)
+            self.assertIn("LEZIONE METODOLOGICA — " + title, design)
+            self.assertIn(f"technology_design.md#{anchor}", backlog)
+        self.assertIn("campo × contesto × motore × percorso applicativo", design)
 
     def test_industry_artwork(self):
         core = {n.key for n in nodes(self.inventories["core"]["technologies/industry_tech.txt"])}
