@@ -19,7 +19,7 @@ PROFILES = {
     V2: 'Victoria II Steam 3.04',
     ALICE: 'Project Alice 1.3.0 (historical reference)',
     PREVIOUS: 'Dumcem Project Alice f126b642 (operational checkpoint)',
-    ADOPTED: 'Dumcem Project Alice 7a0d9023 (adopted, qualified in 07.08)',
+    ADOPTED: 'Dumcem Project Alice c11e519f (adopted, qualified in 07.15b)',
 }
 
 

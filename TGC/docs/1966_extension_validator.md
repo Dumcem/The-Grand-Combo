@@ -137,7 +137,7 @@ scoped: broadening target validation does not claim broad localisation coverage.
 
 The validator reports physical unit-modifier limitations by property for the
 selected `--profile`. The default `alice-adopted` identifies Dumcem
-`7a0d9023`, qualified in 07.08. `alice-f126b642` preserves the operational
+`c11e519f`, qualified in 07.15b. `alice-f126b642` preserves the operational
 checkpoint. `alice_1.3.0` keeps the official historical reference.
 `alice-candidate` is a command-line alias for `alice-adopted` and
 reproduces the 02.12 capabilities under the current report identity.

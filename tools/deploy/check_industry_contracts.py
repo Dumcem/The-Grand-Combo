@@ -72,7 +72,7 @@ def diagnose(items, column, defs=None, log=""):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", choices=["native", "adopted", "candidate"], required=True)
+    parser.add_argument("--target", choices=["native", "adopted", "7a0d9023"], required=True)
     parser.add_argument("--parser", type=Path, help="Matching Alice parser_defs.txt")
     parser.add_argument("--log", type=Path, help="Matching scenario_errors.txt")
     parser.add_argument("--timeline", action="store_true")

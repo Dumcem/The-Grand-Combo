@@ -28,8 +28,15 @@ WARN/INFO return 0. Optional `--core-root` and `--timeline-root` select relative
 repository directories with matching adjacent `.mod` descriptors. The tool does
 not inspect the live installation, launcher, scenarios or saves.
 
-The default `--profile alice-adopted` uses Dumcem `7a0d9023`, qualified in
-07.08, with scenario format 197 and save format 48. References to 2937c716
+The default `--profile alice-adopted` uses Dumcem `c11e519f`, qualified in
+07.15b, with scenario format 198 and save format 48. The delta from
+7a0d9023 changes industrial technology parsing, commodity throughput
+reconstruction, a UI scale explanation and the railway legend. Unit
+properties, research supply baskets, naval limits and calendar semantics
+are unchanged. This audit does not simulate factory throughput. Use the
+[industrial contracts](../../docs/technology_design.md#registro-e-diagnosi-ripetibile)
+for that distinction. To reproduce the previous audit identity and inputs
+run the same command in a checkout of TGC b2335e3cd. References to 2937c716
 below describe the earlier analysis at its original revision. The selectable profiles
 include `alice-f126b642` for the operational checkpoint, `alice_1.3.0` for the
 official historical reference and `victoria_ii` for scoped Steam 3.04 evidence.

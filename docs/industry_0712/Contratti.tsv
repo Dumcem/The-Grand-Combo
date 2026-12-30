@@ -1,4 +1,4 @@
-contesto	campo	native	adopted	candidate	tipo_unità	percorso_e_limite
+contesto	campo	native	7a0d9023	adopted	tipo_unità	percorso_e_limite
 technology_contents	year	P	V	V	anno intero	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
 technology_contents	cost	P	V	V	RP interi	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
 technology_contents	area	P	V	V	ID categoria	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
@@ -28,7 +28,7 @@ inv_effect	supply_limit	P	P	P	quota nazionale	modifier_base → nation → milit
 technology_contents	activate_building	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
 technology_contents	max_railroad	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
 inv_effect	activate_building	P	P	P	ID fabbrica	inv_effect → active_building → disponibilità produttiva. Non implica costruzione né acquisto.
-railroad	max_level	V	V	V	livello fisico	common/buildings → M, province::building_ceiling. 07.04 e 07.14. Legenda del candidato verificata in 07.15b, M6 e M10 distinti da N.
+railroad	max_level	V	V	V	livello fisico	common/buildings → M, province::building_ceiling. 07.04 e 07.14. Legenda di c11e519f verificata in 07.15b, M6 e M10 distinti da N.
 railroad	infrastructure	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
 railroad	movement_cost	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
 continent	mine_rgo_size	P	D	D	quota provinciale	Continent modifier → province → capacità, posti e terreno. 07-D02 e 07-D04. Ricontrollare dopo cambio proprietà.

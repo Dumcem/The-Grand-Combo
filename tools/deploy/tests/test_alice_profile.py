@@ -207,24 +207,27 @@ class AliceProfileTests(unittest.TestCase):
             expected = [("numerically_controlled_machining", "machine_parts", Fraction("0.05")),
                         ("high_temperature_alloys", "steel", Fraction("0.10"))] if "1966" in profile else []
             self.assertCountEqual(specific, expected, profile)
-            adopted = list(industry.diagnose(items, "adopted"))
-            self.assertCountEqual([label.split()[-1] for kind, label, _ in adopted if kind == "FAIL"],
+            historical = list(industry.diagnose(items, "7a0d9023"))
+            self.assertCountEqual([label.split()[-1] for kind, label, _ in historical if kind == "FAIL"],
                                   [key for key, _, _ in expected])
-            self.assertIn(("DISCARD", "inv_effect.factory_goods_input alite", "S"), adopted)
-            for column in ("native", "candidate"):
+            self.assertIn(("DISCARD", "inv_effect.factory_goods_input alite", "S"), historical)
+            self.assertIn(("DISCARD", "inv_effect.factory_goods_input alite", "S"),
+                          list(industry.diagnose(items, "adopted")))
+            for column in ("native", "adopted"):
                 self.assertFalse([x for x in industry.diagnose(items, column) if x[0] == "FAIL"], profile)
 
     def test_industry_parser_is_not_a_functional_verdict(self):
         defs = "technology_contents\ninv_effect\n factory_goods_throughput group inv member\n"
         items = list(industry.assignments(nodes(b"probe = { factory_goods_throughput = { steel = 0.1 } }"), []))
         self.assertEqual(industry.declaration(defs, "inv_effect", industry.TARGET), "declared")
-        self.assertEqual(list(industry.diagnose(items, "candidate", defs))[0][2], "absent")
+        self.assertEqual(list(industry.diagnose(items, "adopted", defs))[0][2], "absent")
         defs = defs.replace("inv_effect", " factory_goods_throughput group tech member\ninv_effect")
-        self.assertEqual(list(industry.diagnose(items, "adopted", defs))[0][0], "FAIL")
+        self.assertEqual(list(industry.diagnose(items, "7a0d9023", defs))[0][0], "FAIL")
+        self.assertEqual(list(industry.diagnose(items, "adopted", defs)), [])
         discarded = defs.replace("tech member", "tech discard")
-        self.assertEqual(list(industry.diagnose(items, "candidate", discarded))[0][2], "discard")
+        self.assertEqual(list(industry.diagnose(items, "adopted", discarded))[0][2], "discard")
         errors = "unexpected value key steel found on line 1 of file technology file\nInvalid unit type factory_goods_throughput"
-        self.assertEqual(sum(r[0] == "FAIL" for r in industry.diagnose(items, "candidate", defs, errors)), 2)
+        self.assertEqual(sum(r[0] == "FAIL" for r in industry.diagnose(items, "adopted", defs, errors)), 2)
 
     def test_industry_handover(self):
         design = (ROOT / "docs/technology_design.md").read_text(encoding="utf-8")

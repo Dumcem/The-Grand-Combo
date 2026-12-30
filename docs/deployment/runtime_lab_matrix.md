@@ -4,8 +4,8 @@
 
 La matrice identifica le verifiche riutilizzabili, il loro perimetro e le
 ricevute. I target supportati sono Victoria II 3.04 e il checkpoint adottato
-di Dumcem [7a0d9023](#0708), adottato in 07.09 con tag
-`tgc-checkpoint-2026-12-26`. Le indicazioni di adozione nelle prove precedenti
+di Dumcem [c11e519f](#0715b), adottato in 07.15c con tag
+`tgc-checkpoint-2026-12-30`. Le indicazioni di adozione nelle prove precedenti
 si riferiscono alla data della prova. Le qualifiche valgono per motore, composizione e revisione
 indicati. Lo stato delle copie in uso è nel
 [registro del deployment operativo](local_deployment.md#operational-installations).
@@ -1010,13 +1010,13 @@ Domanda circoscritta prima della qualifica. Il campo delle tecnologie registrato
 - Victoria II 3.04 SHA-256 62d48c204364dd706584777c2e2b3c7ab3c5f1dd0170872554943575d53d6648. CTechnology 0x56A330 → CTechStatistics 0x56D450, token 0x20B → 0x56DD55. Scrittura per ID a 0x56DE30. Accumulo nazionale 0x56CDAF. Il ciclo produttivo di 0x4EE990 legge a 0x4EECC9–0x4EECE1 l'offset 16 × (23 + 4 × categoria + fattore), cioè 0x1D0 per fabbrica 1 e throughput 2. La conversione e la somma precedono il prodotto a 0x4EED76.
 - Nel guest partire da probe.v2 di 07.12, RUS, 1 gennaio 1836. In ENG.technology aggiungere resilient_baseload_planning nel controllo oppure numerically_controlled_machining e high_temperature_alloys nella prova, ciascuna con {1 0.000}. Entrambi ricevono factory_output +0,02. Confrontare produces di state_buildings per tipo e state_province_id a parità di data, occupazione e livello. Conservare il primo intervallo senza disponibilità garantita. Nei due salvataggi del 2 gennaio early715 e test715 lo stabilimento 268 passa da 32,77502 a 32,27472 per steel, da 4,12463 a 4,08255 per machine_parts. Anche al 3 gennaio (base715 e warm715) la produzione realizzata non cresce sistematicamente. Lo stesso tempo di attesa non garantisce la stessa data.
 - Ripetere dal 1° gennaio portando a 1000,00000 ogni voce di stockpile già presente nelle sole 17 fabbriche ENG di acciaio, parti meccaniche e cemento. Risultati al 2 gennaio in V1/amplecontrol.v2 (680c0778346d0f314e48d71db06c9a72a80ba3fc42c538df96b2307e6a6148c0) e V1/ampletest.v2 (bc294e4840def55888244811ba3357ca0893e6b32eaee50e34d7e8f10651e813). Produzione maggiore in 7/7 acciaierie e 5/5 fabbriche meccaniche, invariata in 5/5 cementifici. In 268 a livelli 4/4/2 e occupati 14889/7012/5817 si osservano 51,74268 → 56,36719, 4,46606 → 4,66553 e 3,07681 invariato. Incrementi sul fattore preesistente, senza promessa di variazioni percentuali identiche del prodotto finale. I salvataggi confermano gli ID dopo caricamento. Nessuna prova autonoma di ricerca nativa completa.
-- Esito A1. Candidato Alice locale c11e519f con A7, legenda e4c33eb2 e throughput. MSVC SSE Debug e Release, 39 casi e 1.600 asserzioni per configurazione. Scenario 198, save 48. Il checkpoint resta 7a0d9023. Vedere [contratti e limiti](../technology_design.md#lezione0715a). In 07.15b verificare scenari nuovi 198 su Core e Timeline, effetti nazionali ricostruiti, scala e legenda. Non riusare i 197 per il candidato.
+- Esito A1. Candidato Alice locale c11e519f con A7, legenda e4c33eb2 e throughput. MSVC SSE Debug e Release, 39 casi e 1.600 asserzioni per configurazione. Scenario 198, save 48. Il checkpoint resta 7a0d9023. Vedere [contratti e limiti](../technology_design.md#lezione0715a). Verifica completata in [07.15b](#0715b).
 
 <a name="0715b"></a>
 
 ## 07.15b · Qualifica integrata di Industria
 
-**Perimetro Full.** La nuova lista per tecnologia cambia il formato e la ricostruzione. TGC a4b05db1e82d0bcd004c10de43e5b0b9649fe896, Alice c11e519f0971bffe7a4127284923e575884fc7e7, tree 1cc29f11c3d883b711a2de2a2075c79874ef48c0. bdc02da2 aggiunge solo documentazione. Candidato separato 2026-12-30-c11e519f-win64-sse-runtime, SHA-256 di SHA256SUMS.txt 45141b1c2efcc787e6cc79daaa3e943c1b7001fe6109826ed41cf94b4443fdba. Checkpoint adottato 7a0d9023, 197/48. Nessuna installazione operativa.
+**Perimetro Full.** La nuova lista per tecnologia cambia il formato e la ricostruzione. TGC a4b05db1e82d0bcd004c10de43e5b0b9649fe896, Alice c11e519f0971bffe7a4127284923e575884fc7e7, tree 1cc29f11c3d883b711a2de2a2075c79874ef48c0. bdc02da2 aggiunge solo documentazione. Candidato separato 2026-12-30-c11e519f-win64-sse-runtime, SHA-256 di SHA256SUMS.txt 45141b1c2efcc787e6cc79daaa3e943c1b7001fe6109826ed41cf94b4443fdba. Durante la qualifica era adottato 7a0d9023, 197/48. In 07.15c è stato adottato lo stesso pacchetto c11e519f, 198/48. Le ricevute restano immutate. Nessuna installazione operativa.
 
 Q0711 MSVC x64 SSE Debug e Release. Per configurazione 190 casi censiti, selezione integrata 07.08 più goods_throughput, factory_throughput e rail_legend. 121 casi Catch2, 10.685 asserzioni e 120 CTest pass. State eligibility cost for empty regions è nascosto e gira in Catch. Pacchetto di 719 file, 141 Lua invariati. In caso di nuovi asset rigenerare il glob CMake e verificare il piano Ninja. Qui sono bastate sei copie aggiuntive per configurazione. Il tentativo iniziale è stato fermato prima dell'assemblaggio.
 

@@ -198,8 +198,8 @@ mandato in minuscolo). Esempio per Alice Core con il checkpoint adottato.
 ~~~powershell
 $job = python -B $tool prepare --lab-root $lab --workstream $workstream --commit $commit `
   --baseline $baseline --baseline-sha256 $digest --packed --profile core+alice `
-  --engine-revision 7a0d90237f50364a20c6f80ee5c1b37693e16614 `
-  --scenario-version 197 --vgpu --task load | ConvertFrom-Json
+  --engine-revision c11e519f0971bffe7a4127284923e575884fc7e7 `
+  --scenario-version 198 --vgpu --task load | ConvertFrom-Json
 if ($LASTEXITCODE -or !$job.run) { throw 'Preparazione fallita' }
 $op = @('--lab-root', $lab, '--run', $job.run)
 Get-Content "$lab/sessions/$($job.run)/session.wsb"
@@ -388,7 +388,8 @@ Riutilizzare le fixture dalla [matrice](runtime_lab_matrix.md#fixture-condivise)
 quando revisione, motore, launcher, input, profilo e manifest coincidono.
 Conservare il payload originale, incluse le copie dei bookmark e dei
 salvataggi richieste dalla ricetta. Il formato 183 di 1.3.0 non sostituisce
-il formato 197 del checkpoint adottato (save 48).
+il formato 198 del checkpoint adottato (save 48). Conservare 197 per riprodurre le prove precedenti.
+Per [07.15b](runtime_lab_matrix.md#0715b) il ruolo candidate nelle ricevute è storico. Per nuove prove usare il pacchetto adottato e il commit compilato, senza rinominare i vecchi input.
 
 Per riprodurre le qualifiche **storiche** di 1.3.0 usare la baseline
 `alice-130-t12`, il supplemento Visual C++ se previsto e

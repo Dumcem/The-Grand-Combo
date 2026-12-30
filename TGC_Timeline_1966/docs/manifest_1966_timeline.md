@@ -85,9 +85,10 @@ integrated checkpoint. Save compatibility across this change is unverified.
   describes the evidence needed for functional compatibility and balance.
 - **Inventions:** five additive `NEW_*_inventions.txt` files provide
   230 additional inventions (42 cultural and 30 industrial), for 853 effective definitions.
-  With 07.13, rebuild Alice scenarios for both profiles and start fresh campaigns.
-  Replaced and merged inventions can invalidate older saves. The 07.08 checks
-  predate these changes. See [industrial decisions](../../docs/technology_design.md#07-d05--specifica-industriale-0712).
+  Use adopted Alice c11e519f and regenerate both scenarios in format 198.
+  Start fresh campaigns. The unchanged save version 48 does not guarantee
+  compatibility. The [07.15b qualification](../../docs/deployment/runtime_lab_matrix.md#0715b)
+  confirms the two Timeline commodity throughput awards missing on 7a0d9023. See [industrial decisions](../../docs/technology_design.md#07-d05--specifica-industriale-0712).
   `inventions/navy_inventions.txt` is a carrier override
   for base navy inventions that need submarine-specific 1966 effects.
 - **Units:** `units/submarine.txt` and `units/aircraftcarrier.txt` define the

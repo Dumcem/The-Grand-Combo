@@ -32,9 +32,9 @@ ROOTS = {"core": "Shared", "core+1966": "Shared", "core+extender": "Loader",
          "core+extender+1966": "Loader1966", "core+alice": "Shared", "core+alice+1966": "Shared"}
 ASSEMBLED = {"core+alice": ("TGCAlice", "TGC - Project Alice"),
              "core+alice+1966": ("TGCAlice1966", "TGC - Timeline Extension (Project Alice)")}
-ADOPTED = "7a0d90237f50364a20c6f80ee5c1b37693e16614"
-ADOPTED_MANIFEST = "7ffada826ac7e5952997c033088c5599bba5ef8e41d0f65c789943d2252e90ba"
-ADOPTED_SCENARIO = 197
+ADOPTED = "c11e519f0971bffe7a4127284923e575884fc7e7"
+ADOPTED_MANIFEST = "45141b1c2efcc787e6cc79daaa3e943c1b7001fe6109826ed41cf94b4443fdba"
+ADOPTED_SCENARIO = 198
 ADOPTED_SAVE = 48
 SENTINELS = {"changed.txt": b"initial content\n", "removed.txt": b"present at baseline\n"}
 IDENTITY_FIELDS = ("engine_version", "engine_sha256", "profile", "manifest_sha256",

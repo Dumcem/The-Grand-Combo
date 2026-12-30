@@ -289,19 +289,20 @@ class RuntimeLabTests(unittest.TestCase):
             lab.check_host_tests()
 
     def test_adopted_contract(self):
-        self.assertEqual(lab.ADOPTED, "7a0d90237f50364a20c6f80ee5c1b37693e16614")
-        self.assertEqual((lab.ADOPTED_SCENARIO, lab.ADOPTED_SAVE), (197, 48))
-        build = dict(commit=lab.ADOPTED, formats=dict(scenario=197, save=48))
+        self.assertEqual(lab.ADOPTED, "c11e519f0971bffe7a4127284923e575884fc7e7")
+        self.assertEqual((lab.ADOPTED_SCENARIO, lab.ADOPTED_SAVE), (198, 48))
+        self.assertEqual(lab.ADOPTED_MANIFEST, "45141b1c2efcc787e6cc79daaa3e943c1b7001fe6109826ed41cf94b4443fdba")
+        build = dict(commit=lab.ADOPTED, formats=dict(scenario=198, save=48))
         lab.save_json(self.root / "BUILD.json", build)
         files = {"SHA256SUMS.txt": {"sha256": lab.ADOPTED_MANIFEST}}
         with self.assertRaisesRegex(ValueError, "formats"):
-            lab.verify_package(self.root, files, lab.ADOPTED, 195)
+            lab.verify_package(self.root, files, lab.ADOPTED, 197)
         with self.assertRaisesRegex(ValueError, "Competing"):
-            lab.verify_package(self.root, dict(files, **{"AliceSSE.exe": {}}), lab.ADOPTED, 197)
+            lab.verify_package(self.root, dict(files, **{"AliceSSE.exe": {}}), lab.ADOPTED, 198)
         build["formats"]["save"] = 47
         (self.root / "BUILD.json").write_text(json.dumps(build))
         with self.assertRaisesRegex(ValueError, "formats"):
-            lab.verify_package(self.root, files, lab.ADOPTED, 197)
+            lab.verify_package(self.root, files, lab.ADOPTED, 198)
 
     def test_launch_guards_and_dispatch(self):
         session = self.root / "sessions/test"
@@ -424,7 +425,7 @@ class RuntimeLabTests(unittest.TestCase):
         files = lab.snapshot(self.root)["files"]
         lab.verify_package(self.root, files, revision, 196)
         with self.assertRaisesRegex(ValueError, "adopted"):
-            lab.verify_package(self.root, files, lab.ADOPTED, 195)
+            lab.verify_package(self.root, files, lab.ADOPTED, 197)
         (self.root / "Alice.exe").write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "mismatch"):
             lab.verify_package(self.root, lab.snapshot(self.root)["files"], revision, 196)
@@ -539,7 +540,7 @@ class RuntimeLabTests(unittest.TestCase):
         request.mkdir(parents=True)
         (self.root / "baselines/scenario-cache").mkdir()
         req = dict(run="test", commit="a" * 40, engine_revision=lab.ADOPTED, task="load", profile="core+alice",
-                   scenario_version=197, package_sha256="b" * 64, engine_sha256="c" * 64, baseline_sha256="d" * 64)
+                   scenario_version=198, package_sha256="b" * 64, engine_sha256="c" * 64, baseline_sha256="d" * 64)
         lab.save_json(request / "request.json", req)
         lab.save_json(session / "summary.json", dict(request_sha256=lab.digest(req)))
         lab.save_json(archive / "started.json", dict(request_sha256=lab.digest(req)))
@@ -557,7 +558,7 @@ class RuntimeLabTests(unittest.TestCase):
         lab.publish_checkpoint(archive, req, evidence, "deployment", published)
         path = evidence / "tgc-lab-core-alice.bin"
         path.write_bytes(b"fixture")
-        generated = dict(req, status="generated", header=dict(version=197, roots=[".", "mod/TGCAlice"],
+        generated = dict(req, status="generated", header=dict(version=198, roots=[".", "mod/TGCAlice"],
                                                                checksum="f" * 64),
                          manifest_sha256=manifest, scenario=path.name, scenario_parameters=dict(auto_build=True),
                          scenario_file=lab.snapshot(path)["files"][""])
@@ -582,7 +583,7 @@ class RuntimeLabTests(unittest.TestCase):
         path = source / "scenario.bin"
         path.write_bytes(b"synthetic")
         meta = {key: "c" * 64 for key in lab.IDENTITY_FIELDS}
-        meta.update(profile="core+alice", scenario_version=197, roots=[".", "mod/TGCAlice"],
+        meta.update(profile="core+alice", scenario_version=198, roots=[".", "mod/TGCAlice"],
                     engine_revision=lab.ADOPTED, commit="a" * 40, package_sha256="b" * 64,
                     scenario=path.name, scenario_sha256="d" * 64)
         identity = self.root / "identity.json"
