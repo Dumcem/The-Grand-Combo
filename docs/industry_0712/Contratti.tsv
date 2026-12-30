@@ -1,0 +1,37 @@
+contesto	campo	native	adopted	candidate	tipo_unità	percorso_e_limite
+technology_contents	year	P	V	V	anno intero	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
+technology_contents	cost	P	V	V	RP interi	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
+technology_contents	area	P	V	V	ID categoria	parsers_declarations → technology → culture::technology_cost, research_cost. Costo per anno e categoria, non data obbligatoria. Definizioni scenario.
+technology_contents	ai_chance	P	D	D	fattore e condizioni	technology_set_ai_chance memorizza. ai_campaign.cpp usa ai_weight proprio. Nessuna garanzia di priorità dai fattori testuali.
+invention_contents	limit	P	P	P	trigger / punti percentuali	make_inv_limit e make_inv_chance → culture::discover_inventions. Base e fattori additivi, ID, anno, negazione. Controllo mensile Alice, stime native 07.13b parziali.
+invention_contents	chance	P	P	P	trigger / punti percentuali	make_inv_limit e make_inv_chance → culture::discover_inventions. Base e fattori additivi, ID, anno, negazione. Controllo mensile Alice, stime native 07.13b parziali.
+invention_contents	news	U	S	S	booleano	invention_contents discard. Quattro no, nessun effetto di produzione. Non dedurre il comportamento nativo delle notifiche.
+technology_contents	rgo_goods_output	P	P	P	quota per merce	Liste scenario → culture → nation.rgo_goods_output → economy_production, produzione RGO. Nessuna equivalenza di resa garantita.
+inv_effect	rgo_goods_output	P	P	P	quota per merce	Liste scenario → culture → nation.rgo_goods_output → economy_production, produzione RGO. Nessuna equivalenza di resa garantita.
+technology_contents	rgo_size	P	D	D	quota per merce	Liste → nation.rgo_size → capacità e investimenti, 07-D02 e 07-D04. Alice distingue posti, terra e utilizzo. mine_growth e farm_growth.
+inv_effect	rgo_size	P	D	D	quota per merce	Liste → nation.rgo_size → capacità e investimenti, 07-D02 e 07-D04. Alice distingue posti, terra e utilizzo. mine_growth e farm_growth.
+technology_contents	farm_rgo_eff	P	P	P	quota nazionale	modifier_base → valori nazionali → economy_production, selettore is_mine. Controllare composizione con effetti territoriali al cambio motore.
+technology_contents	mine_rgo_eff	P	P	P	quota nazionale	modifier_base → valori nazionali → economy_production, selettore is_mine. Controllare composizione con effetti territoriali al cambio motore.
+technology_contents	factory_output	P	P	P	quota nazionale	modifier_base → modificatore nazionale → economy_production, quantità prodotta. Distinto dai costi.
+inv_effect	factory_output	P	P	P	quota nazionale	modifier_base → modificatore nazionale → economy_production, quantità prodotta. Distinto dai costi.
+technology_contents	factory_goods_output	P	P	P	quota per merce	Lista scenario → nation.factory_goods_output → economy_production, merce prodotta. Separata dal throughput.
+inv_effect	factory_goods_output	P	P	P	quota per merce	Lista scenario → nation.factory_goods_output → economy_production, merce prodotta. Separata dal throughput.
+technology_contents	factory_throughput	P	D	D	quota nazionale	modifier_base → nation → economy.cpp e economy_production. Scala iniziale e investimento Alice, non moltiplicatore locale. 07.11.
+inv_effect	factory_throughput	P	D	D	quota nazionale	modifier_base → nation → economy.cpp e economy_production. Scala iniziale e investimento Alice, non moltiplicatore locale. 07.11.
+technology_contents	factory_goods_throughput	V	N	P	quota per merce	07.15a, CTechStatistics +1D0. Adottato assente, candidato percorso verificato in test goods_throughput, scenario integrato da rigenerare.
+inv_effect	factory_goods_throughput	P	V	V	quota per merce	inv_effect → lista → nation.factory_goods_throughput. Scala iniziale e investimento. Percorso distinto dalla tecnologia, caso +0,03 e composizione.
+inv_effect	factory_goods_input	U	S	S	quota per merce	alite ereditata 1ff528d50. discard_group, nessuna riduzione cemento accreditabile ad Alice. Verificare nativo prima di decidere.
+inv_effect	factory_input	P	P	P	quota nazionale	modifier_base → nation → economy_production, input generali. Non trasferire al gruppo per merce.
+inv_effect	factory_cost	P	P	P	quota nazionale	construction.cpp 227 e 267. Valore netto negativo troncato a zero nel moltiplicatore di costruzione, +0,05 e −0,05 si compensano. Verificare ordine e altri bonus.
+technology_contents	supply_limit	P	P	P	quota nazionale	modifier_base → nation → military.cpp, limite di rifornimento. Nessuna asserzione su attrito finale.
+inv_effect	supply_limit	P	P	P	quota nazionale	modifier_base → nation → military.cpp, limite di rifornimento. Nessuna asserzione su attrito finale.
+technology_contents	activate_building	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
+technology_contents	max_railroad	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
+inv_effect	activate_building	P	P	P	ID fabbrica	inv_effect → active_building → disponibilità produttiva. Non implica costruzione né acquisto.
+railroad	max_level	V	V	V	livello fisico	common/buildings → M, province::building_ceiling. 07.04 e 07.14. Legenda separata.
+railroad	infrastructure	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
+railroad	movement_cost	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
+continent	mine_rgo_size	P	D	D	quota provinciale	Continent modifier → province → capacità, posti e terreno. 07-D02 e 07-D04. Ricontrollare dopo cambio proprietà.
+continent	farm_rgo_size	P	D	D	quota provinciale	Continent modifier → province → capacità, posti e terreno. 07-D02 e 07-D04. Ricontrollare dopo cambio proprietà.
+effect	activate_technology	P	P	P	ID	Grant diretto e ID = yes, effects.cpp → apply_technology si protegge con flag attivo. 07-D01 e prova goods_throughput.
+history	first_railroads	P	P	P	flag invenzione	LSK rimosso, test_industry_profiles. Attivazione da tecnologia, nessuna fonte addizionale.

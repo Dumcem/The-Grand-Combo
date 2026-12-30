@@ -47,10 +47,13 @@ Riesaminare tutte le aggiunte e variazioni Timeline, comprese le [tre compensazi
 
 - [06 · Cultura e capacità scientifica](culture_design.md) — configurazione 06.05, automazione 06.10 e [registro per ID](culture_design.md#06-r--registro-delle-decisioni-per-id).
 
-### Due giudizi obbligatori per ogni ramo
+### Tre giudizi obbligatori per ogni ramo
 
 1. **A · Specifica e decisioni generali.** Già in deliberazione, prima di implementare, confrontare le proposte con le decisioni generali, in particolare 05-D02 e 05-D03. Registrare per famiglia le alternative, gli scarti ammessi, le lacune e il giudizio motivato. Ripetere se cambia la specifica.
-2. **B · Implementazione e specifica deliberata.** Verificare ID, parametri, condizioni, effetti, composizioni e rinvii contro la specifica versionata. Prima della chiusura esporre entrambi gli esiti e i limiti residui. Un confronto esatto dei file da solo lascia aperto A.
+2. **B · Implementazione e specifica deliberata.** Verificare ID, parametri, condizioni, effetti, composizioni e rinvii contro la specifica versionata. Un confronto esatto dei file da solo lascia aperto A.
+3. **C · Conformità funzionale.** Per ogni nuovo contratto **campo × contesto × motore × percorso applicativo**, registrare prima della decisione il tipo, l’unità e il supporto previsto. In implementazione seguire riconoscimento, memorizzazione, acquisizione o rimozione, consumatore e ricostruzione, incluse persistenza e divergenze. Prima della qualifica confrontare con gli ingressi effettivi e la diagnostica dello scenario, distinguendo il checkpoint dal candidato. Riportare tutti e tre gli esiti e i limiti. Un errore concreto richiede correzione o decisione esplicita. Un’evidenza parziale richiede un limite e un criterio di riesame.
+
+Riutilizzare prove equivalenti per revisione e dipendenze, senza ripetere una prova per ID. Raggruppare le verifiche costose secondo AGENTS.md quando il rischio è controllato. In caso di omissione estendere la regressione pertinente e aggiornare il [registro industriale](industry_0712/Contratti.tsv). Il riconoscimento sintattico non promuove un contratto a verificato.
 
 Applicare a Economia e commercio, Esercito e aviazione, Marina e guerra navale, armonizzazione e revisioni successive. Secondo il miglioramento incrementale di 07.09, individuare la causa delle omissioni e consolidare controlli riutilizzabili proporzionati. Estendere quelli esistenti quando conveniente.
 
@@ -160,3 +163,21 @@ In 07.13b il riesame delle 176 invenzioni ha distinto ricerca, scoperta, eserciz
 05-D03 e 05-D05 richiedono ora due giudizi espliciti. Durante la deliberazione, prima di implementare, verificare la specifica contro le decisioni generali. Alla chiusura confrontare i file con la specifica e confermare la validità del primo giudizio. Ripetere entrambi in Commercio, Esercito e aviazione, Marina e guerra navale, armonizzazione e revisioni successive. I controlli automatici segnalano differenze e combinazioni critiche. Il giudizio di plausibilità resta motivato per contenuto.
 
 In armonizzazione esaminare selettivamente le finestre di Cultura, i rinvii militari, la disponibilità effettiva di trattrici e gli effetti distributivi della rimozione del veto USA. Restano da verificare la cronologia di alcuni impianti minerari e siderurgici e i dettagli della valutazione nativa delle probabilità. Spetta alla Direzione valutare l’estensione della procedura al workflow generale.
+
+<a name="lezione0715a"></a>
+
+## LEZIONE METODOLOGICA — CONFORMITÀ FUNZIONALE E CONTRATTI DEI MOTORI
+
+**Da includere integralmente con la lezione 07.13b nella restituzione conclusiva alla Direzione.**
+
+La policy richiedeva già di verificare applicazione e consumatori. Progettazione, implementazione e supervisione hanno condiviso una lacuna. Abbiamo esteso al contesto delle tecnologie una proprietà verificata nelle invenzioni. Il confronto testuale, il validator e l’audit di bilanciamento non hanno scoperto l’errore. La generazione 07.14 ha segnalato quattro errori. In Alice 7a0d9023 mancano +0,05 per machine_parts da numerically_controlled_machining e +0,10 per steel da high_temperature_alloys. Il parser tenta un modificatore di unità. Rifiuta prima la merce, poi il tipo sconosciuto. Senza unità omonima non aggiunge una modifica militare. L’output generale separato rimane valido.
+
+Victoria II 3.04 (62d48c20…) instrada il token 0x20B da CTechnology a CTechStatistics. Memorizza per merce a +0x1D0, somma al blocco nazionale e legge per categoria, fattore e prodotto nel calcolo a 0x4EE990. La [prova nativa](deployment/runtime_lab_matrix.md#0715a) con scorte abbondanti conferma gli aumenti per entrambe le merci a occupazione uguale e il controllo invariato. Il candidato estende il percorso delle invenzioni alla tecnologia, preservando la scala iniziale e l’efficienza degli investimenti proprie di Alice. Nessuna conversione in output o scoperta mensile. Il dato aggiuntivo richiede scenario 198, il save resta 48. A7 corregge la spiegazione, la legenda usa il tetto fisico. Checkpoint adottato e candidato restano distinti fino a qualifica e decisione.
+
+Applicare 05-D05 in Commercio, Esercito, Marina e armonizzazione. A verifica la specifica contro le decisioni, B i file contro la specifica, C il comportamento contro il contratto. In deliberazione separare i contesti. Durante l’implementazione usare controlli negativi, variazioni prima/dopo e ricostruzione. In qualifica riaprire i casi con dipendenze cambiate e verificare la diagnostica effettiva. I test Alice goods_throughput, factory_throughput e rail_legend coprono percorsi distinti. Restano da verificare i profili integrati, la resa della legenda e le lacune indicate nel registro.
+
+### Registro e diagnosi ripetibile
+
+[Contratti](industry_0712/Contratti.tsv) registra per percorso V verificato, P supporto parziale, N non supportato, S riconosciuto ma scartato, D divergenza intenzionale, U non verificato. V è circoscritto alla proprietà descritta. Per tecnologie e invenzioni le definizioni sono di scenario, lo stato attivo è salvato e gli effetti nazionali derivati vengono azzerati e ricostruiti da culture.cpp. Le righe native parziali non trasferiscono questa semantica al motore originale. Il registro copre le famiglie modificate di Decisioni, Parametri e l’attivazione iniziale. I sotto-trigger riusano Cronologia e Finestre, le risorse grafiche 07-G.
+
+Eseguire dalla radice `python -B tools/deploy/check_industry_contracts.py --target adopted --timeline --parser <parser_defs.txt> --log <scenario_errors.txt>` con prove della medesima revisione. Per il candidato usare `--target candidate`, per Core omettere `--timeline`. Per `--target native` omettere gli ingressi Alice. I test di profilo leggono anche le composizioni effettive. Il comando esamina solo la base condivisa e i carrier industriali. Segnala esplicitamente le lacune e restituisce 1 per incompatibilità nota, gruppo throughput assente o scartato o errori specifici di scenario. La presenza di una dichiarazione non certifica il comportamento. Non usare l’uscita zero come qualifica.

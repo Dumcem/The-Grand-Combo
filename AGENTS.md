@@ -117,7 +117,7 @@ Choose checks that provide the most confidence for the time, resources and quota
 
 - For procedural obstacles, tooling defects, repeated manual work and reusable solutions, distinguish reproducible faults, procedural errors and transient environmental issues. Weigh prevention and reuse against frequency, time, quota, reliability and repeatability. Make proportionate authorized improvements to tools, tests or canonical procedures. Verify integrity, security and provenance controls remain effective. Record broader proposals for supervision and separate authorization. Report lasting prevention and remaining gaps at handover.
 
-- For each technology branch, apply both reviews in [05-D05](docs/technology_design.md#05-d05--motivazioni-per-famiglia). Assess the specification against design decisions before implementation and report both that assessment and implementation conformity at closeout.
+- For each technology branch, apply all three reviews in [05-D05](docs/technology_design.md#05-d05--motivazioni-per-famiglia). Assess the specification against design decisions before implementation and check implementation conformity and functional behavior on each supported engine. Report all three judgments at closeout.
 - Keep the rationale for significant design decisions current by functional family and stable ID. Follow [05-D05](docs/technology_design.md#05-d05--motivazioni-per-famiglia) for evidence, quantitative derivation, alternatives and reassessment.
 
 <a name="instruction-lifecycle-policy"></a>
