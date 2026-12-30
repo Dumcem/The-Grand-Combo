@@ -18,7 +18,7 @@ technology_contents	factory_goods_output	P	P	P	quota per merce	Lista scenario �
 inv_effect	factory_goods_output	P	P	P	quota per merce	Lista scenario → nation.factory_goods_output → economy_production, merce prodotta. Separata dal throughput.
 technology_contents	factory_throughput	P	D	D	quota nazionale	modifier_base → nation → economy.cpp e economy_production. Scala iniziale e investimento Alice, non moltiplicatore locale. 07.11.
 inv_effect	factory_throughput	P	D	D	quota nazionale	modifier_base → nation → economy.cpp e economy_production. Scala iniziale e investimento Alice, non moltiplicatore locale. 07.11.
-technology_contents	factory_goods_throughput	V	N	P	quota per merce	07.15a, CTechStatistics +1D0. Adottato assente, candidato percorso verificato in test goods_throughput, scenario integrato da rigenerare.
+technology_contents	factory_goods_throughput	V	N	V	quota per merce	07.15a, CTechStatistics +1D0. Assente in 7a0d9023. 07.15b c11e519f, ID 262 e 274 → merci 21 e 19 → scala e investimento, due ricariche 198/48.
 inv_effect	factory_goods_throughput	P	V	V	quota per merce	inv_effect → lista → nation.factory_goods_throughput. Scala iniziale e investimento. Percorso distinto dalla tecnologia, caso +0,03 e composizione.
 inv_effect	factory_goods_input	U	S	S	quota per merce	alite ereditata 1ff528d50. discard_group, nessuna riduzione cemento accreditabile ad Alice. Verificare nativo prima di decidere.
 inv_effect	factory_input	P	P	P	quota nazionale	modifier_base → nation → economy_production, input generali. Non trasferire al gruppo per merce.
@@ -28,7 +28,7 @@ inv_effect	supply_limit	P	P	P	quota nazionale	modifier_base → nation → milit
 technology_contents	activate_building	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
 technology_contents	max_railroad	V	V	V	ID / incremento +1	parsers_declarations → increase_building → N, 07-D01, building_state. Ramo provinciale, non fabbrica.
 inv_effect	activate_building	P	P	P	ID fabbrica	inv_effect → active_building → disponibilità produttiva. Non implica costruzione né acquisto.
-railroad	max_level	V	V	V	livello fisico	common/buildings → M, province::building_ceiling. 07.04 e 07.14. Legenda separata.
+railroad	max_level	V	V	V	livello fisico	common/buildings → M, province::building_ceiling. 07.04 e 07.14. Legenda del candidato verificata in 07.15b, M6 e M10 distinti da N.
 railroad	infrastructure	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
 railroad	movement_cost	V	P	P	quota per livello	Victoria II 07.12–14, 0,142 e −0,044 Timeline. Percorsi movimento e flusso locale distinti. Evitare estrapolazioni fra motori.
 continent	mine_rgo_size	P	D	D	quota provinciale	Continent modifier → province → capacità, posti e terreno. 07-D02 e 07-D04. Ricontrollare dopo cambio proprietà.
